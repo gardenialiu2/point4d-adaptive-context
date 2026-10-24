@@ -1,0 +1,23 @@
+# AI assistance record
+
+This is a working log, not a finished course acknowledgement. Students should review it, correct it, and describe actual use in their own submission.
+
+## October 24 2026
+
+Tool: OpenAI Codex, in the desktop application.
+
+Assistance provided:
+
+- Reviewed linked literature and searched for related work during brainstorming.
+- Discussed the student's proposal to adapt Point4D chunk length and overlap to reduce track loss.
+- Suggested risk features, scheduling/controller designs, evaluation controls, and a backward-recovery extension.
+- Prepared repository documentation and a handoff brief for an implementation agent.
+- Assisted with private GitHub repository setup and collaborator invitation; see the chat/GitHub state for the confirmed outcome.
+
+Human-originated direction: the student proposed addressing Point4D's limitation by predicting chunk duration, and subsequently considering adaptive overlap. The student chose to pursue adaptive scheduling as the core and recovery as the extension after discussion.
+
+No model implementation, experiments, numerical results, or course submission drafts were produced in this preparation stage. Claims of novelty and feasibility remain to be validated.
+
+## Future entries
+
+Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
