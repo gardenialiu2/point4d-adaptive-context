@@ -6,7 +6,7 @@ Can changing temporal context at successive chunk boundaries improve long-range 
 
 Keep Point4D frozen. Initially compare 48 and 64 frames with an eight-frame overlap, subject to actual model and GPU feasibility. A shared length can change at every boundary. It is neither one length for an entire video nor a separate schedule for every point.
 
-Status: a Part A fixed-baseline runner and local input/CLI checks are implemented; no GPU inference or tracking results are verified. See [PART_A_START.md](PART_A_START.md) for current commands and limitations. These are engineering notes, not graded submission prose. See [AI_USAGE.md](AI_USAGE.md) for assistance history.
+Status: a Part A fixed-baseline runner and local input/CLI checks are implemented. One fixed-48 GPU smoke test completed and passed output-structure/finite-value checks; see [THUNDER_BASELINE.md](THUNDER_BASELINE.md). No accuracy benchmark, fixed-64 comparison, or adaptive-policy benefit is established. See [PART_A_START.md](PART_A_START.md) for current commands and limitations. These are engineering notes, not graded submission prose. See [AI_USAGE.md](AI_USAGE.md) for assistance history.
 
 Start with sparse points on one moving object in annotated synthetic video, then test heterogeneous occlusions. Even points on one object can have different visibility; measure difficult-point behavior as well as averages. Longer context may include a reappearance, but cannot guarantee recovery of a wrong incoming query or an occlusion beyond its reach. Whether longer windows hurt accuracy is an experimental question. If they consistently help, scheduling becomes allocation of computation.
 

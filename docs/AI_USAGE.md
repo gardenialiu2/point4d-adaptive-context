@@ -30,6 +30,12 @@ The student requested the work split and documentation commit. No tracker code, 
 
 OpenAI Codex inspected the execution environment and upstream Point4D source, pinned the upstream revision, and implemented hardware preflight, input validation, a frozen fixed-schedule adapter, baseline export, and a checkpoint-download helper. Added local input/CLI checks and setup notes. The student supplied Thunder GPU availability and selected SSH access. No Thunder connection, checkpoint download, Point4D inference, tracking accuracy, or compute improvement has been verified in this session. Local checks exercise input handling and command behavior, not model performance.
 
+## Thunder execution (November 19, 2026 America/New_York)
+
+OpenAI Codex verified browser controls and the signed-in console, checked organization/workspace selectors, and created one RTX A6000 instance only after the student approved its displayed $0.35/hour cost. The student separately approved a dedicated named API token and SSH key; credentials were stored outside the repository. Codex preserved GitHub reference documents and the local baseline by merging both histories on a separate local branch; no push occurred.
+
+Codex inspected remote hardware, created an isolated Python 3.10/Torch 2.6 CUDA 12.4 environment, documented upstream OpenCV pin/headless corrections, downloaded weights only on Thunder, ran the fixed-48 smoke test, and inspected real output arrays and the run manifest. Measured tracking runtime was 14.341 seconds; peak allocated/reserved CUDA memory was 23.486/27.332 GiB. The 88-frame, two-query smoke test had finite predictions and matching planned/actual windows. No accuracy metric, fixed-64 run, scheduler training, or graded submission prose was produced. Source/provenance records and small output files were saved for student review and Part B handoff.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

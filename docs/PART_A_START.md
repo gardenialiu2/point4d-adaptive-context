@@ -2,11 +2,11 @@
 
 ## Current implementation status
 
-Implemented: read-only hardware preflight, input/manifest validation, pinned frozen-backbone adapter, fixed-schedule runner, and output/provenance export. Local input/CLI checks pass. No Point4D GPU inference, baseline reproduction, 48/64 memory feasibility, or tracking accuracy has been verified yet.
+Implemented: read-only hardware preflight, input/manifest validation, pinned frozen-backbone adapter, fixed-schedule runner, and output/provenance export. Local input/CLI checks pass. The first fixed-48 Point4D GPU smoke test completed on RTX A6000 and its arrays/manifest passed inspection; see [THUNDER_BASELINE.md](THUNDER_BASELINE.md). This establishes feasibility only for the documented 88-frame/two-query example. Fixed-64 feasibility, accuracy, and numerical equivalence to a separate upstream reference run remain unverified.
 
 This first runner calls the inspected upstream `track_long_video` rather than replacing its chunk stitching. It records actual encoder windows with a temporary timing hook. It does not implement adaptive scheduling or paired state branching yet. Those follow one measured baseline.
 
-The development machine is macOS ARM with no available CUDA device and approximately 4 GiB of free disk at inspection. Keep weights and full datasets on the research GPU machine. A Thunder SSH instance is available according to the student; connection details are still needed.
+The development machine is macOS ARM with no available CUDA device and approximately 4 GiB of free disk at inspection. Keep weights and full datasets on the research GPU machine. Thunder instance 0 (`yb6rivht`) was created with user approval in My Organization / main at $0.35/hour, then connected over SSH. Keep all checkpoints and example data there.
 
 ## Upstream findings
 
@@ -37,7 +37,10 @@ Run from a checkout containing this working branch's files; they are not publish
    mkdir -p third_party
    git clone https://github.com/point-4d/Point4D.git third_party/Point4D
    git -C third_party/Point4D checkout --detach 4da8153711a4d37afbdea9cdc789db20ac9d3f4a
-   python -m pip install -r third_party/Point4D/requirements.txt
+   # Upstream requests nonexistent opencv-python==4.10.0.86.
+   # The server also lacks GUI libraries; use the matching headless build.
+   python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+   python -m pip install numpy==2.2.6 opencv-python-headless==4.10.0.84 einops==0.8.1 omegaconf==2.3.0 addict==2.4.0 pillow==11.3.0 pyyaml==6.0.3 huggingface_hub==0.36.0
    python -m pip install --no-deps -e third_party/Point4D
    python -m pip install --no-deps -e .
    python scripts/preflight.py
