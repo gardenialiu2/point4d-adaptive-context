@@ -42,7 +42,7 @@ Assistance provided: finished the Part B measurement code. Added the shared reco
 
 Tool: Cursor, Grok.
 
-Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`. No model was trained and no Point4D result was produced.
+Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`, then updated the action to the three lengths 32, 48, and 64. No model was trained and no Point4D result was produced.
 
 ## Future entries
 
