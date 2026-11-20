@@ -1,0 +1,6653 @@
+{
+  "archive_sha256": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+  "local_files_checksum_verified": true,
+  "verified_manifest_files": 277,
+  "prediction_npz_files": 122,
+  "numeric_nonfinite_values": 0,
+  "npz_inspection": [
+    {
+      "path": "baselines/d78/fixed32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "baselines/d78/fixed48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "baselines/d78/fixed64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "baselines/r4/fixed32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "baselines/r4/fixed48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "baselines/r4/fixed64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            200,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            200
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_incoming.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_0_length_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            72,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            72,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_0_length_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            88,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            88,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_0_length_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            104,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            104,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_1_length_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            72,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            72,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_1_length_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            88,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            88,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/branch_order_1_length_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            104,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            104,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_reference_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_reference_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_reference_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_stateful_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_stateful_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/d78/fixed_stateful_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_incoming.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_0_length_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            72,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            72,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_0_length_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            88,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            88,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_0_length_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            104,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            104,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_1_length_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            72,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            72,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            72
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_1_length_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            88,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            88,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            88
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/branch_order_1_length_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            104,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            104,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            104
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_reference_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_reference_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_reference_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_stateful_32.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_stateful_48.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "gpu-verification/r4/fixed_stateful_64.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "last_traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "appearance_values": {
+          "shape": [
+            1,
+            32,
+            1536
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "transform_scale": {
+          "shape": [],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_rotation": {
+          "shape": [
+            3,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "transform_translation": {
+          "shape": [
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "overlap_geometry": {
+          "shape": [
+            8064,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_uv": {
+          "shape": [
+            32,
+            2
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        },
+        "source_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/pass_004.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_48/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_48/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_64/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_64/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-040/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_32/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_48/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_64/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-080/shared_prefix/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U38",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/shared_prefix/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/d78/boundary-120/shared_prefix/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/pass_004.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_48/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_48/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_64/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_64/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            160,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            160,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            160
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-040/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_32/pass_003.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_48/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_64/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            120,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            120,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            120
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-080/shared_prefix/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_32/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            32,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            32,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_32/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_32/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            16,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            16,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            16
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_32/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_48/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_48/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            40,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            40,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            40
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_48/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_64/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            64,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            64,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            64
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_64/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            24,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            24,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            24
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/branch_64/tracks.npz",
+      "arrays": {
+        "traj": {
+          "shape": [
+            80,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "conf": {
+          "shape": [
+            80,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            80
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "query_ids": {
+          "shape": [
+            32
+          ],
+          "dtype": "<U28",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/shared_prefix/pass_000.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/shared_prefix/pass_001.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    },
+    {
+      "path": "triples/r4/boundary-120/shared_prefix/pass_002.npz",
+      "arrays": {
+        "traj_global": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float64",
+          "nonfinite_values": 0
+        },
+        "pred_local": {
+          "shape": [
+            48,
+            32,
+            3
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "confidence": {
+          "shape": [
+            48,
+            32
+          ],
+          "dtype": "float32",
+          "nonfinite_values": 0
+        },
+        "frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        },
+        "model_frame_ids": {
+          "shape": [
+            48
+          ],
+          "dtype": "int64",
+          "nonfinite_values": null
+        }
+      }
+    }
+  ],
+  "legacy_robot_reproduction": {
+    "48": {
+      "old_sha256": "a8913a3696dbde5e02951245b112058b88a6d93daaf6d012d525a3d5cae39102",
+      "new_sha256": "a8913a3696dbde5e02951245b112058b88a6d93daaf6d012d525a3d5cae39102",
+      "arrays_equal": {
+        "traj": true,
+        "conf": true,
+        "query_ids": true,
+        "frame_ids": true,
+        "query_uv": true
+      }
+    },
+    "64": {
+      "old_sha256": "140c991a22e1529442c8a1cf09922013c9d5e4e0386bfe84a51e65561a10abe5",
+      "new_sha256": "140c991a22e1529442c8a1cf09922013c9d5e4e0386bfe84a51e65561a10abe5",
+      "arrays_equal": {
+        "traj": true,
+        "conf": true,
+        "query_ids": true,
+        "frame_ids": true,
+        "query_uv": true
+      }
+    }
+  }
+}

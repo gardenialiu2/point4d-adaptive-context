@@ -1,0 +1,15 @@
+{
+  "archive": "point4d-session-3-results.tar.gz",
+  "sha256": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+  "size_bytes": 16830288,
+  "manifest_files": 277,
+  "execution_status": "completed",
+  "repository_path": "results/pointodyssey-two-scenes-threeway-artifacts.tar.gz",
+  "local_files_checksum_verified": true,
+  "verified_manifest_files": 277,
+  "prediction_npz_files": 122,
+  "numeric_nonfinite_values": 0,
+  "executed_source_commit": "6604083cbeb0e227a6c129abc00df5cb2d852157",
+  "scope": "Two development scenes: six fixed baselines, six scored same-state triples, two strict three-length GPU gates; no scheduler training or held-out policy comparison.",
+  "gpu_state_at_backup": "batch completed; instance awaiting verified cloud backup and authorized deletion"
+}
