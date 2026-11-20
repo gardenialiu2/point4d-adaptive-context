@@ -1,0 +1,123 @@
+{
+  "plan_kind": "three_way_development_proposal",
+  "plan_version": 1,
+  "status": "proposal_only_no_paid_session_authorized",
+  "purpose": "Check three-length execution and label variation on two development sequences before expanding to held-out data or training.",
+  "dataset": {
+    "repository": "aharley/pointodyssey",
+    "revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+    "archive": "sample.tar.gz",
+    "download_location": "future approved remote instance only",
+    "new_archives_in_this_batch": false
+  },
+  "clips": [
+    {
+      "source_sequence": "r4_new_f",
+      "start_frame": 0,
+      "frame_count": 200,
+      "split": "train",
+      "development_only": true,
+      "object_selection": "Reuse original robot BGR [38,217,66]; same deterministic initial-visible/valid query sampling."
+    },
+    {
+      "source_sequence": "scene_d78_0318_3rd",
+      "start_frame": 0,
+      "frame_count": 200,
+      "split": "train",
+      "development_only": true,
+      "object_selection": "Inspect initial image/mask and scene metadata remotely; identify one foreground-object region, record its BGR, then sample initially visible/valid points deterministically. Do not reuse the robot mask color by assumption."
+    }
+  ],
+  "query_count": 32,
+  "input_height": 294,
+  "input_width": 518,
+  "overlap": 8,
+  "seed": 0,
+  "lengths": [
+    32,
+    48,
+    64
+  ],
+  "manifest_version": "0.2",
+  "fixed_baselines": {
+    "lengths": [
+      32,
+      48,
+      64
+    ],
+    "warmup_runs_per_setting": 1,
+    "planned_runs": 6
+  },
+  "triples": {
+    "prefix_length": 48,
+    "continuation_length": 48,
+    "endpoint_frame": 199,
+    "boundaries": [
+      {
+        "prefix_chunks": 1,
+        "candidate_start_frame": 40,
+        "scoring_start_frame": 88
+      },
+      {
+        "prefix_chunks": 2,
+        "candidate_start_frame": 80,
+        "scoring_start_frame": 128
+      },
+      {
+        "prefix_chunks": 3,
+        "candidate_start_frame": 120,
+        "scoring_start_frame": 168
+      }
+    ],
+    "planned_records": 6,
+    "candidate_branches": 18,
+    "scoring_note": "Within each triple all branches share identical scoring frames and query IDs. These overlap across boundaries; rows are correlated."
+  },
+  "before_inference": [
+    "Verify GPU/VRAM/free disk remotely, preserve existing environments, restore the pinned isolated environment.",
+    "Check extracted archive sequence names, lengths, annotation camera convention, initial image/mask, valid query count and RGB availability.",
+    "Freeze version0.2 manifests, mask/object identity, frame/query IDs and hashes before any tracking error is observed.",
+    "If a proposed clip cannot satisfy the declaration, save the validation failure and skip it; do not search for a clip based on model error.",
+    "Run upstream/stateful32/48/64 and branch-order correctness gate with original atol1e-4/rtol1e-3; stop inference on failure.",
+    "Dry-run every baseline/triple input declaration before real collection."
+  ],
+  "expected_outputs": [
+    "Exact frozen input manifests and preparation reports",
+    "Raw predicted tracks/confidence and result contracts",
+    "Every attempted prefix/candidate/continuation pass and failure journal",
+    "Runtime, peak memory, pass counts and full collection wall time",
+    "Part B scores plus branch coverage/hindsight eligibility",
+    "Previous-accepted and48-standard-pass confidence features with source hashes",
+    "Environment/source/checkpoint/dataset provenance",
+    "Checksum manifest, private GitHub backup verification and shutdown receipt"
+  ],
+  "exclusions": [
+    "No training or threshold tuning in this batch",
+    "No held-out or adaptive-improvement claim",
+    "No downloads of weights, images or ground-truth datasets to the laptop",
+    "No full185GB dataset download",
+    "No new paid snapshot"
+  ],
+  "decision_after_batch": "Report whether eligible lengths vary, stratified by sequence/boundary. Even varied winners across six correlated rows are insufficient to claim a learned policy generalizes. If useful variation exists, plan additional scene-family-disjoint train/validation/test data with Part B before training.",
+  "proposed_compute": {
+    "gpu": "RTX A6000",
+    "vram_gb": 48,
+    "vcpus": 6,
+    "ram_gb": 48,
+    "disk_gb": 100,
+    "hourly_usd": 0.35,
+    "pricing_source": "https://www.thundercompute.com/pricing",
+    "pricing_checked_date": "2026-11-20",
+    "wall_time_estimate_minutes": [
+      45,
+      90
+    ],
+    "estimate_basis": "Earlier approved restoration/check/three-pair session took about28billable minutes; this adds another sequence,32branches,baselines and scoring. Transfer/setup variability remains.",
+    "maximum_session_minutes": 120,
+    "proposed_maximum_compute_usd": 0.7,
+    "reserve_backup_and_shutdown_minutes": 20,
+    "do_not_start_new_inference_after_minute": 90,
+    "shutdown": "Back up completed outputs, verify cloud commit/checksums, delete only the approved instance without a snapshot; do not continue beyond cap."
+  },
+  "launch_note": "Planning declaration only; do not pass this file to collect_pair_batch.py. Actual version0.2 manifests and collect_triples.py jobs are prepared and validated remotely after budget approval."
+}

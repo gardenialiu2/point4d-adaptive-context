@@ -77,6 +77,10 @@ Published code, raw paired/correctness artifacts, scores, and stage-scoped confi
 
 Codex fetched and preserved Viv's main commit7241331, then checked its actual scoring/label CLI on the supplied constructed fixture. No new real data was scored in this check. At the student's request for continued parallel work, subagents prepared explicit version0.2 contracts,32/48/64 branching/scoring, fixed32 and three-way random execution, and an expanded GPU correctness harness on a separate `part-a/three-way-prep` branch. All119 local tests passed; legacy48/64 defaults and artifacts remain compatible. The32frame path has not run on a GPU. No confidence thresholds were tuned, no learned policy was trained, and no new paid instance was created. This is code and handoff documentation, not a student report draft. Remaining data, validation and model requirements are recorded in `THREE_WAY_PREP.md`.
 
+## Bounded multi-sequence development proposal
+
+At the student's request, Codex prepared a concrete two-sequence development plan with six fixed32/48/64 runs and six same-state triples, declared boundaries, matching scoring intervals, validation gates, artifact requirements and a proposed120minute/$0.70 A6000 limit. Checked public dataset-file sizes and official Thunder pricing. The plan distinguishes development work from a later scene-family-disjoint held-out study. Updated non-robot object metadata naming while preserving historical robot labels. No new GPU was created, no dataset or weights were downloaded locally, and no new result or trained policy was produced.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

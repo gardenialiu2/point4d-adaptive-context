@@ -45,3 +45,17 @@ python scripts/score_triples.py --triple NEW_TRIPLE/triple_record.json --ground-
 ```
 
 The scorer requires measured costs by default. Do not use `--allow-unmeasured` for experimental claims. Existing legacy confidence/random selectors remain two-way; the runner explicitly rejects missing three-way confidence or learned selectors.
+
+## Concrete first batch proposal
+
+`configs/three-way-development-proposal.json` declares the next bounded development batch. It is a planning record, not an input to the legacy paired-batch CLI. No paid session has been authorized by this proposal.
+
+Use the first200frames of both sequences already known from the small pinned sample archive: `r4_new_f` and `scene_d78_0318_3rd`. Each has32queries, overlap8 and input294x518. Keep both in development/train. Six fixed runs compare32/48/64 on the same points within each clip. Six same-state triples (three boundaries per clip) supply18candidate branches, each continued with fixed48 to frame199. Scoring begins at88,128 or168 for the corresponding boundary, equally for all three branches within a comparison. Do not treat overlapping rows as independent samples.
+
+The second sequence needs remote inspection of its initial image, segmentation mask and scene metadata to identify one foreground object. Its mask color is not established yet; the robot-specific default must not be reused blindly. Freeze the query selection/manifests before inference, verify annotation projection, and skip a clip that fails the declared input checks. This is part of remote preparation, not evidence that the second clip is ready today. The preparation script takes an explicit `--color` and now names non-robot object metadata after its actual source sequence while preserving the original robot label.
+
+Proposed machine: one A6000 with48GB VRAM,6vCPU,48GB RAM and100GB disk. Thunder's official pricing page checked November20,2026 lists$0.35/hour and includes the first100GB disk. Estimate45–90minutes including reconstruction, gates, inference, scoring and backup; request a maximum120minutes/$0.70. This is a planning estimate, not a runtime guarantee. Preserve20minutes for backup/shutdown and stop launching inference after90minutes. No bigger dataset archive or paid snapshot is included. Verify the actual console/API quote before creation and ask again if it differs.
+
+The small archive has only two sequences, so this batch does not establish separate train/validation/test sets. Additional scene families and Part B's frozen policy are needed for that comparison. Current public archive sizes are approximately20.4GB for validation and26.5GB for test; these would be a separate remote data/setup scope, not laptop downloads or part of this proposed batch. Source: [PointOdyssey files](https://huggingface.co/datasets/aharley/pointodyssey/tree/4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb) and [Thunder pricing](https://www.thundercompute.com/pricing).
+
+The student only needs to decide whether to approve this new compute budget. Part A can handle setup, declared runs, scoring with the existing metrics, artifact verification and no-snapshot deletion. Part B can concurrently prepare the three-way confidence selector, guarded trainer/loader and plots, then supply scene-family-disjoint manifests and frozen validation settings before a held-out comparison. No message is sent to the collaborator by this preparation.
