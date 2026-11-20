@@ -1,0 +1,195 @@
+{
+  "label": {
+    "label_version": "0.1",
+    "pair_id": "box_reappear_boundary_47",
+    "sequence_id": "box_reappear_v1",
+    "split": "train",
+    "scoring_frame_ids": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103
+    ],
+    "query_ids": [
+      "p0",
+      "p1"
+    ],
+    "error_48": 0.04062500000000001,
+    "error_64": 0.0,
+    "benefit": 0.04062500000000001,
+    "scale_48": 1.0,
+    "scale_64": 1.0,
+    "costs_48": {
+      "runtime_s": null,
+      "flops": null,
+      "peak_memory_mb": null,
+      "n_passes": 2,
+      "measured": false,
+      "notes": "Synthetic fixture. These pass counts are not Point4D measurements."
+    },
+    "costs_64": {
+      "runtime_s": null,
+      "flops": null,
+      "peak_memory_mb": null,
+      "n_passes": 1,
+      "measured": false,
+      "notes": "Synthetic fixture. These pass counts are not Point4D measurements."
+    },
+    "hindsight_choice": "64",
+    "hindsight_is_diagnostic": true
+  },
+  "diagnostics": {
+    "note": "Diagnostics can use ground truth. Policies cannot.",
+    "hindsight_is_diagnostic": true,
+    "score_48": {
+      "epe": 0.04062500000000001,
+      "apd_percent": {
+        "0.1": 89.84375,
+        "0.3": 89.84375,
+        "0.5": 100.0,
+        "1": 100.0
+      },
+      "survival": {
+        "0.1": 0.8984375,
+        "0.3": 0.8984375,
+        "0.5": 1.0,
+        "1": 1.0
+      },
+      "survival_mean": 0.94921875,
+      "n_valid": 128,
+      "n_missing_pred": 0,
+      "scale": 1.0,
+      "scale_defined": true,
+      "per_query_epe": {
+        "p0": 0.0,
+        "p1": 0.08125
+      },
+      "difficult_point_epe": 0.08125,
+      "post_reappearance_epe": 0.4,
+      "n_reappearance_events": 8,
+      "occlusion_bins": {
+        "0": {
+          "n_queries": 1,
+          "mean_epe": 0.0
+        },
+        "1-8": {
+          "n_queries": 0,
+          "mean_epe": null
+        },
+        "9-32": {
+          "n_queries": 1,
+          "mean_epe": 0.08125
+        },
+        "33+": {
+          "n_queries": 0,
+          "mean_epe": null
+        }
+      }
+    },
+    "score_64": {
+      "epe": 0.0,
+      "apd_percent": {
+        "0.1": 100.0,
+        "0.3": 100.0,
+        "0.5": 100.0,
+        "1": 100.0
+      },
+      "survival": {
+        "0.1": 1.0,
+        "0.3": 1.0,
+        "0.5": 1.0,
+        "1": 1.0
+      },
+      "survival_mean": 1.0,
+      "n_valid": 128,
+      "n_missing_pred": 0,
+      "scale": 1.0,
+      "scale_defined": true,
+      "per_query_epe": {
+        "p0": 0.0,
+        "p1": 0.0
+      },
+      "difficult_point_epe": 0.0,
+      "post_reappearance_epe": 0.0,
+      "n_reappearance_events": 8,
+      "occlusion_bins": {
+        "0": {
+          "n_queries": 1,
+          "mean_epe": 0.0
+        },
+        "1-8": {
+          "n_queries": 0,
+          "mean_epe": null
+        },
+        "9-32": {
+          "n_queries": 1,
+          "mean_epe": 0.0
+        },
+        "33+": {
+          "n_queries": 0,
+          "mean_epe": null
+        }
+      }
+    }
+  }
+}

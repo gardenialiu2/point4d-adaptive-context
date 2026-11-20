@@ -36,6 +36,18 @@ OpenAI Codex verified browser controls and the signed-in console, checked organi
 
 Codex inspected remote hardware, created an isolated Python 3.10/Torch 2.6 CUDA 12.4 environment, documented upstream OpenCV pin/headless corrections, downloaded weights only on Thunder, ran the fixed-48 smoke test, and inspected real output arrays and the run manifest. Measured tracking runtime was 14.341 seconds; peak allocated/reserved CUDA memory was 23.486/27.332 GiB. The 88-frame, two-query smoke test had finite predictions and matching planned/actual windows. No accuracy metric, fixed-64 run, scheduler training, or graded submission prose was produced. Source/provenance records and small output files were saved for student review and Part B handoff.
 
+## November 19 2026, report outline
+
+Tool: Cursor, Grok.
+
+Assistance provided: prepared an ACM `sigconf` LaTeX outline at `report/main.tex` with the course section order, figure and table placeholders, and the three references already chosen in the proposal. The italic paragraphs are prompts, not report prose. No measured results were entered. Overleaf could not be edited because the browser session was not logged in.
+
+## November 19 2026, Part B scorer
+
+Tool: Cursor, Grok.
+
+Assistance provided: finished the Part B measurement code. Added the shared record format, synthetic manifest, 3D error and survival metrics, confidence features, fixed and confidence policies, command-line scripts, and tests. No Point4D run was executed. No scheduler was trained. The fixture numbers are constructed examples, not measured tracking results.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
