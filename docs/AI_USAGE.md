@@ -63,6 +63,12 @@ Assistance provided: wrote the two-person plan for the learned scheduler experim
 
 At the student's request, fetched Viv's latest main and confirmed the metric implementation and scoring CLI match the original GPU scoring run byte-for-byte. Verified score hashes, raw-prediction/export equality, exact frame/query coverage and measured costs, and saved the grading audit. No new inference or ground-truth evaluation was performed after shutdown. The student explicitly approved deleting instance0 without a snapshot after private GitHub/local backup verification; the console then showed zero instances. No ongoing GPU or snapshot-storage charge was added.
 
+## Real GPU state/policy verification and paired collection
+
+With explicit student approval for one A6000 session capped at2hours/$0.70, Codex restored the exact pinned environment/data/checkpoint on Thunder, ran strict real-GPU tracker/branch/policy correctness gates, and collected/scored three predeclared same-state48/64 cases. Both fixed settings matched upstream and scripted accept/extend paths exactly on the tested120frame input; the three200frame development pairs all favored64 under the existing scorer. No tolerance was relaxed and no scheduler was trained. More diverse scene-family-disjoint manifests and frozen policies remain necessary.
+
+Subagents prepared bounded verification/batch code and a raw-pass-only confidence handoff to avoid future-continuation feature leakage. Codex corrected an initial plan-schema metadata mismatch before paired inference and retained the log. All137 experiment files were checksum-verified locally before private GitHub publication and the approved no-snapshot GPU shutdown. Weights and datasets stayed off the laptop and out of GitHub. These are engineering records, not graded report prose.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

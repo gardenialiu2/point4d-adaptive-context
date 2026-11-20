@@ -1,0 +1,271 @@
+{
+  "status": "verified_completed",
+  "tracker_gate_source_commit": "23fa762aadd9f72d934e7ae7a6ee7a28ccf87b43",
+  "tracker_checks": [
+    {
+      "name": "upstream_vs_stateful_fixed_48",
+      "status": "passed"
+    },
+    {
+      "name": "upstream_vs_stateful_fixed_64",
+      "status": "passed"
+    },
+    {
+      "name": "branch_order_from_same_predicted_snapshot",
+      "status": "passed"
+    }
+  ],
+  "policy_gate_source_commit": "23fa762aadd9f72d934e7ae7a6ee7a28ccf87b43",
+  "policy_checks": [
+    {
+      "label": "fixed_48_vs_upstream_traj",
+      "shape": [
+        120,
+        32,
+        3
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "fixed_48_vs_upstream_conf",
+      "shape": [
+        120,
+        32
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "fixed_64_vs_upstream_traj",
+      "shape": [
+        120,
+        32,
+        3
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "fixed_64_vs_upstream_conf",
+      "shape": [
+        120,
+        32
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "verification_accept_vs_fixed_48_traj",
+      "shape": [
+        120,
+        32,
+        3
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "verification_accept_vs_fixed_48_conf",
+      "shape": [
+        120,
+        32
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "verification_extend_vs_fixed_64_traj",
+      "shape": [
+        120,
+        32,
+        3
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "verification_extend_vs_fixed_64_conf",
+      "shape": [
+        120,
+        32
+      ],
+      "atol": 0.0001,
+      "rtol": 0.001,
+      "max_abs_error": 0.0,
+      "mismatch_values": 0,
+      "passed": true
+    },
+    {
+      "label": "extension_ledger",
+      "passed": true,
+      "attempted_passes": 4,
+      "rejected_passes": 2,
+      "extension_count": 2,
+      "noninitial_extension_count": 1,
+      "encoded_frames_all_passes": 224,
+      "inference_pass_seconds": 25.132903261000138
+    }
+  ],
+  "policy_verification_only": true,
+  "tolerances": {
+    "atol": 0.0001,
+    "rtol": 0.001,
+    "notes": "Elementwise |candidate-reference| <= atol + rtol*|reference|, separately for trajectory coordinates and confidence. Default rtol is 0.1%, below the approximately 0.78% spacing of bf16 values near one; atol is in model coordinate units (or confidence-score units). This is a predeclared strict engineering equivalence gate, not an empirically calibrated bf16 noise bound or an accuracy threshold. Failure never automatically relaxes it."
+  },
+  "pairs": [
+    {
+      "boundary_source_frame": 40,
+      "scoring_source_frames": [
+        88,
+        199
+      ],
+      "incoming_state_id": "9704a9b8e4fda55dbb5058f9d244c58900a55acab47f38167da69ab2582a2b14",
+      "error_48_m": 1.43764065238221,
+      "error_64_m": 0.6723733458821185,
+      "benefit_m": 0.7652673065000916,
+      "hindsight_choice_diagnostic_only": "64",
+      "shared_prefix_costs": {
+        "runtime_s": 9.253046321000056,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 1,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_48_costs": {
+        "runtime_s": 19.221704713999884,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 4,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_64_costs": {
+        "runtime_s": 20.527484923999964,
+        "flops": null,
+        "peak_memory_mb": 18046.81103515625,
+        "n_passes": 4,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "total_completed_passes": 9,
+      "model_loading_seconds": 64.33260552899992,
+      "all_predictions_finite": true,
+      "paired_source_commit": "c3ccf9c84272d7c33d34d2097f37e1042646c9e6"
+    },
+    {
+      "boundary_source_frame": 80,
+      "scoring_source_frames": [
+        128,
+        199
+      ],
+      "incoming_state_id": "fc47a22f8e8eb4e8bf024f721498496f720df81c5480e3304883291edf51e097",
+      "error_48_m": 1.6668074568548723,
+      "error_64_m": 0.8649397694589199,
+      "benefit_m": 0.8018676873959524,
+      "hindsight_choice_diagnostic_only": "64",
+      "shared_prefix_costs": {
+        "runtime_s": 14.27898719000018,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 2,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_48_costs": {
+        "runtime_s": 14.248282729000039,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 3,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_64_costs": {
+        "runtime_s": 15.204809631999751,
+        "flops": null,
+        "peak_memory_mb": 18046.81103515625,
+        "n_passes": 3,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "total_completed_passes": 8,
+      "model_loading_seconds": 66.72529643299981,
+      "all_predictions_finite": true,
+      "paired_source_commit": "c3ccf9c84272d7c33d34d2097f37e1042646c9e6"
+    },
+    {
+      "boundary_source_frame": 120,
+      "scoring_source_frames": [
+        168,
+        199
+      ],
+      "incoming_state_id": "4ea07675ec26a0df65416e9e35b7e7d8eb450b532281c2cd4fd3373e8407e91e",
+      "error_48_m": 1.6426148850003233,
+      "error_64_m": 1.4767621704259621,
+      "benefit_m": 0.16585271457436113,
+      "hindsight_choice_diagnostic_only": "64",
+      "shared_prefix_costs": {
+        "runtime_s": 19.012721275999866,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 3,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_48_costs": {
+        "runtime_s": 9.111818513000117,
+        "flops": null,
+        "peak_memory_mb": 14936.990234375,
+        "n_passes": 2,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "branch_64_costs": {
+        "runtime_s": 10.207178327999827,
+        "flops": null,
+        "peak_memory_mb": 18046.81103515625,
+        "n_passes": 2,
+        "measured": true,
+        "notes": "Sum of executed chunk runtimes; peak allocated CUDA memory in MiB. FLOPs unmeasured. See pass ledger for reserved memory and encoder costs. Shared prefix and model loading are recorded separately for paired runs."
+      },
+      "total_completed_passes": 7,
+      "model_loading_seconds": 67.60191899100005,
+      "all_predictions_finite": true,
+      "paired_source_commit": "c3ccf9c84272d7c33d34d2097f37e1042646c9e6"
+    }
+  ],
+  "development_scene": "PointOdyssey r4_new_f, first200frames, same32points",
+  "dataset_revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+  "ground_truth_sha256": "dc3c74191c1d4172ab633e63796b73953d31a3950fca031faf76298da1e29bc3",
+  "interpretation": "64 has lower mean error in all3predeclared same-state cases on this single development clip. Benefits vary in magnitude but no tested boundary prefers48. This does not establish adaptive scheduling advantage or justify scheduler training yet.",
+  "remaining_requirements": [
+    "More scene-family-disjoint train/validation/test manifests",
+    "Validation-selected confidence operating point",
+    "Learned inference adapter and frozen model only if evidence gate passes",
+    "Full heldout policy comparisons"
+  ],
+  "scoring_protocol": "Existing PartB scorer; one global median norm-ratio scale per branch on identical scoring frames/queries, not perwindow alignment. All actual sharedprefix/candidate/continuation calls retained.",
+  "scope_note": "Tracker and scripted policy paths real-GPU verified; not learned-policy or heldout accuracy results."
+}

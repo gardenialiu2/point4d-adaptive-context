@@ -10,3 +10,5 @@ Read [RESEARCH_PLAN.md](RESEARCH_PLAN.md) for shared interfaces, experiments, ev
 Agree on a small manifest and output format. Part A verifies real-model execution while Part B prepares data/evaluation. Integrate one real baseline before scaling paired experiments. Train a scheduler only if the diagnostics support it. Compare direct length selection with standard-pass extension rather than assuming one is superior.
 
 Preserve provenance, keep large dependencies/data/weights out of Git, and record actual assistance in [AI_USAGE.md](AI_USAGE.md). The proposal/report first drafts remain student-authored under the project instructions. Do not assume the current environment has research GPU access. Repository work does not authorize messaging collaborators or publishing changes without the user's instruction.
+
+Latest execution status: [the real GPU correctness gates and first three same-state pairs](PAIRED_EXPERIMENTS.md) are complete. Final policy evaluation still needs Part B's frozen scene splits/configurations and any learned inference adapter.

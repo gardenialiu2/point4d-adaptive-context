@@ -51,3 +51,7 @@ Fetched Viv's latest main `53cea39985355ac5ae17aee235854a28d71d9c5c`. Its `metri
 The 64 setting has lower EPE and post-reappearance error and higher mean APD on this clip. The first-failure survival metric is poor for both and slightly lower for64 (0.0160 versus0.0180), so it is not an across-all-metrics improvement.
 
 After explicit user confirmation, instance0 was deleted without a snapshot; the console showed zero total/running instances. No ongoing GPU or snapshot-storage charge remains for this experiment. Cloud source/output backups are on the private `part-a/experiments` GitHub branch. A future GPU session requires a newly approved instance and environment/data reconstruction from the saved instructions.
+
+## Later GPU verification and paired batch
+
+The previously pending tracker/policy GPU checks have now passed on120frames/32queries, and three same-state pairs on the200frame clip are scored. See [PAIRED_EXPERIMENTS.md](PAIRED_EXPERIMENTS.md) for exact scopes, results, source versions, artifacts and remaining held-out requirements.
