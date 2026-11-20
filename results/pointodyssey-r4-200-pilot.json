@@ -1,0 +1,474 @@
+{
+  "status": "both_runs_completed_and_inspected",
+  "sequence": "r4_new_f",
+  "frames": 200,
+  "queries": 32,
+  "runs": [
+    {
+      "length": 48,
+      "score": {
+        "epe": 1.077912474684665,
+        "apd_percent": {
+          "0.1": 0.421875,
+          "0.3": 22.796875,
+          "0.5": 48.515625,
+          "1": 62.84375
+        },
+        "survival": {
+          "0.1": 0.0018750000000000001,
+          "0.3": 0.0109375,
+          "0.5": 0.019218750000000003,
+          "1": 0.04000000000000001
+        },
+        "survival_mean": 0.018007812500000005,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 6.3341633758404035,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-r4_new_f-p03170": 1.2439460748955657,
+          "pointodyssey-r4_new_f-p03475": 1.1047821947838303,
+          "pointodyssey-r4_new_f-p03353": 1.0465249859708416,
+          "pointodyssey-r4_new_f-p03408": 0.7330624050565302,
+          "pointodyssey-r4_new_f-p03247": 1.004248360519697,
+          "pointodyssey-r4_new_f-p03232": 1.2363450119841826,
+          "pointodyssey-r4_new_f-p03405": 1.1887382829309543,
+          "pointodyssey-r4_new_f-p03251": 1.24960239663904,
+          "pointodyssey-r4_new_f-p03239": 1.1768324379074142,
+          "pointodyssey-r4_new_f-p03470": 0.6973275328848405,
+          "pointodyssey-r4_new_f-p03328": 1.0760211227926137,
+          "pointodyssey-r4_new_f-p03272": 1.2096087263557123,
+          "pointodyssey-r4_new_f-p03186": 1.2147907183274276,
+          "pointodyssey-r4_new_f-p03379": 1.0951311196536702,
+          "pointodyssey-r4_new_f-p03480": 1.2075143320368,
+          "pointodyssey-r4_new_f-p03466": 1.198888734640585,
+          "pointodyssey-r4_new_f-p03234": 0.5710302459348304,
+          "pointodyssey-r4_new_f-p03433": 1.0661078664538801,
+          "pointodyssey-r4_new_f-p03301": 0.5124902312532665,
+          "pointodyssey-r4_new_f-p03166": 1.262892921676289,
+          "pointodyssey-r4_new_f-p03172": 1.1749464372394471,
+          "pointodyssey-r4_new_f-p03299": 1.0999140341638167,
+          "pointodyssey-r4_new_f-p03477": 1.0902012215115355,
+          "pointodyssey-r4_new_f-p03164": 0.5932820069026006,
+          "pointodyssey-r4_new_f-p03352": 1.180456256242242,
+          "pointodyssey-r4_new_f-p03463": 1.2724076761272578,
+          "pointodyssey-r4_new_f-p03420": 1.2055806666773827,
+          "pointodyssey-r4_new_f-p03449": 1.1928274353117927,
+          "pointodyssey-r4_new_f-p03443": 1.1310223722503494,
+          "pointodyssey-r4_new_f-p03202": 1.0013683254234191,
+          "pointodyssey-r4_new_f-p03494": 1.234918203900894,
+          "pointodyssey-r4_new_f-p03453": 1.2203888514605696
+        },
+        "difficult_point_epe": 1.2419114818764032,
+        "post_reappearance_epe": 0.6457954243910746,
+        "n_reappearance_events": 1600,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 2,
+            "mean_epe": 1.1938135087857695
+          },
+          "33+": {
+            "n_queries": 30,
+            "mean_epe": 1.0701857390779246
+          }
+        }
+      },
+      "costs": {
+        "tracking_seconds": 24.192856606000078,
+        "peak_cuda_allocated_bytes": 25226955264,
+        "peak_cuda_reserved_bytes": 32025608192,
+        "encoded_frames": 232,
+        "handoff_count": 4,
+        "encoder_calls": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48,
+            "encode_seconds": 4.570992433999891
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48,
+            "encode_seconds": 4.6016726980001295
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48,
+            "encode_seconds": 4.820500595000112
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48,
+            "encode_seconds": 4.599053434000098
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40,
+            "encode_seconds": 3.8124725479999597
+          }
+        ],
+        "flops": null,
+        "flops_status": "not measured; frame counts are not FLOPs",
+        "timing_notes": "Includes encode-hook synchronization; excludes loading and serialization."
+      },
+      "warmup_costs": {
+        "tracking_seconds": 28.289855266999894,
+        "peak_cuda_allocated_bytes": 25226954752,
+        "peak_cuda_reserved_bytes": 29343350784,
+        "encoded_frames": 232,
+        "handoff_count": 4,
+        "encoder_calls": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48,
+            "encode_seconds": 8.301997894999886
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48,
+            "encode_seconds": 5.068307456999946
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48,
+            "encode_seconds": 4.595172950000006
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48,
+            "encode_seconds": 4.553565961999993
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40,
+            "encode_seconds": 3.6816306480000094
+          }
+        ],
+        "flops": null,
+        "flops_status": "not measured; frame counts are not FLOPs",
+        "timing_notes": "Includes encode-hook synchronization; excludes loading and serialization."
+      },
+      "model_loading_seconds": 56.83358399100007,
+      "input_hashes": {
+        "processed_images_sha256": "94533da18575e88ee8341f311891fb91f9642bc4843afdb7694238700761209b",
+        "query_uv_sha256": "e555905e6497f08a2f3aec767ea4b2ef598d4b79ad3b72484965714d9f0828e8",
+        "query_ids_sha256": "9c7bf9db5eef429411607cd769352316e29202d45edc35064158c62a2c4818fc"
+      },
+      "runner_commit": "521bb20e89da5b5bb62f3f86623dff8191521c1a",
+      "hardware": {
+        "upstream_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "checkpoint_file": "point4d_final.pt",
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_total_memory_bytes": 50896568320,
+        "precision": "upstream bf16 autocast",
+        "frozen": true
+      },
+      "all_predictions_finite": true,
+      "output_sha256": {
+        "tracks.npz": "a8913a3696dbde5e02951245b112058b88a6d93daaf6d012d525a3d5cae39102",
+        "run.json": "2d469a52feb95bd6cc1905928bf3a728c5c64df4cdd82ea947596d80c40ac8c0",
+        "chunk_result.json": "4d6dedcdc226593220040314f40960ddf87a8773d74af096f614c7137ad980f0",
+        "score.json": "c5ba93b3b4d898eb0b11826e34e3115e6a800ebfc4fef0ed279b5f967ba0023c"
+      }
+    },
+    {
+      "length": 64,
+      "score": {
+        "epe": 0.562300510234632,
+        "apd_percent": {
+          "0.1": 0.953125,
+          "0.3": 34.359375,
+          "0.5": 65.875,
+          "1": 83.21875
+        },
+        "survival": {
+          "0.1": 0.004375,
+          "0.3": 0.010312499999999999,
+          "0.5": 0.0153125,
+          "1": 0.0340625
+        },
+        "survival_mean": 0.016015625,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 6.453410137079109,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-r4_new_f-p03170": 0.39850934341814,
+          "pointodyssey-r4_new_f-p03475": 0.8782728607999181,
+          "pointodyssey-r4_new_f-p03353": 0.8462782955930496,
+          "pointodyssey-r4_new_f-p03408": 0.4086388692126887,
+          "pointodyssey-r4_new_f-p03247": 0.450616760244663,
+          "pointodyssey-r4_new_f-p03232": 0.5552864201179232,
+          "pointodyssey-r4_new_f-p03405": 0.7127640232724505,
+          "pointodyssey-r4_new_f-p03251": 0.38399863856347494,
+          "pointodyssey-r4_new_f-p03239": 0.8225194467040728,
+          "pointodyssey-r4_new_f-p03470": 0.47124219540333184,
+          "pointodyssey-r4_new_f-p03328": 0.8077373227241111,
+          "pointodyssey-r4_new_f-p03272": 0.39816702980469215,
+          "pointodyssey-r4_new_f-p03186": 0.4046444404221795,
+          "pointodyssey-r4_new_f-p03379": 0.6023410577822266,
+          "pointodyssey-r4_new_f-p03480": 0.44588298259341047,
+          "pointodyssey-r4_new_f-p03466": 0.6960959896391335,
+          "pointodyssey-r4_new_f-p03234": 0.39705081155536925,
+          "pointodyssey-r4_new_f-p03433": 0.7379558717625627,
+          "pointodyssey-r4_new_f-p03301": 0.5684555215764345,
+          "pointodyssey-r4_new_f-p03166": 0.4783574804588372,
+          "pointodyssey-r4_new_f-p03172": 0.4380252967214848,
+          "pointodyssey-r4_new_f-p03299": 0.8161590052737232,
+          "pointodyssey-r4_new_f-p03477": 0.5821826956756637,
+          "pointodyssey-r4_new_f-p03164": 0.43721413336327286,
+          "pointodyssey-r4_new_f-p03352": 0.8345744818293634,
+          "pointodyssey-r4_new_f-p03463": 0.6451985298367728,
+          "pointodyssey-r4_new_f-p03420": 0.5735822006788964,
+          "pointodyssey-r4_new_f-p03449": 0.4494993956029358,
+          "pointodyssey-r4_new_f-p03443": 0.45744993325289734,
+          "pointodyssey-r4_new_f-p03202": 0.43327198428764274,
+          "pointodyssey-r4_new_f-p03494": 0.3984018603080059,
+          "pointodyssey-r4_new_f-p03453": 0.46324144902889336
+        },
+        "difficult_point_epe": 0.8070326634949064,
+        "post_reappearance_epe": 0.3655629228214076,
+        "n_reappearance_events": 1600,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 2,
+            "mean_epe": 0.704430006455792
+          },
+          "33+": {
+            "n_queries": 30,
+            "mean_epe": 0.5528252104865545
+          }
+        }
+      },
+      "costs": {
+        "tracking_seconds": 24.790235775999918,
+        "peak_cuda_allocated_bytes": 31682999808,
+        "peak_cuda_reserved_bytes": 36295409664,
+        "encoded_frames": 224,
+        "handoff_count": 3,
+        "encoder_calls": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64,
+            "encode_seconds": 6.599114989999862
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64,
+            "encode_seconds": 6.568494908000048
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64,
+            "encode_seconds": 6.61322200099994
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32,
+            "encode_seconds": 2.8629252860000634
+          }
+        ],
+        "flops": null,
+        "flops_status": "not measured; frame counts are not FLOPs",
+        "timing_notes": "Includes encode-hook synchronization; excludes loading and serialization."
+      },
+      "warmup_costs": {
+        "tracking_seconds": 29.317718627999966,
+        "peak_cuda_allocated_bytes": 31682519552,
+        "peak_cuda_reserved_bytes": 34852569088,
+        "encoded_frames": 224,
+        "handoff_count": 3,
+        "encoder_calls": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64,
+            "encode_seconds": 10.206402804999925
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64,
+            "encode_seconds": 7.1866925749998245
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64,
+            "encode_seconds": 6.641243632999931
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32,
+            "encode_seconds": 2.852216315000078
+          }
+        ],
+        "flops": null,
+        "flops_status": "not measured; frame counts are not FLOPs",
+        "timing_notes": "Includes encode-hook synchronization; excludes loading and serialization."
+      },
+      "model_loading_seconds": 48.541795252000156,
+      "input_hashes": {
+        "processed_images_sha256": "94533da18575e88ee8341f311891fb91f9642bc4843afdb7694238700761209b",
+        "query_uv_sha256": "e555905e6497f08a2f3aec767ea4b2ef598d4b79ad3b72484965714d9f0828e8",
+        "query_ids_sha256": "9c7bf9db5eef429411607cd769352316e29202d45edc35064158c62a2c4818fc"
+      },
+      "runner_commit": "521bb20e89da5b5bb62f3f86623dff8191521c1a",
+      "hardware": {
+        "upstream_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "checkpoint_file": "point4d_final.pt",
+        "torch_version": "2.6.0+cu124",
+        "cuda_version": "12.4",
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_total_memory_bytes": 50896568320,
+        "precision": "upstream bf16 autocast",
+        "frozen": true
+      },
+      "all_predictions_finite": true,
+      "output_sha256": {
+        "tracks.npz": "140c991a22e1529442c8a1cf09922013c9d5e4e0386bfe84a51e65561a10abe5",
+        "run.json": "51c8776853c0f0f594ccdd720631c7d7c3149c6712f065905c21e4e294d30a5a",
+        "chunk_result.json": "9e051a03dd24a38903e11acf095173c94e261fbcc6600b69bc8370a64ed504e7",
+        "score.json": "9afaf693aac01b6ae8c03333809a1d6d2b5fbba9ac785e6f2e05a3f90559a234"
+      }
+    }
+  ],
+  "actual_reappearance_transitions": 200,
+  "metric_field_caveat": "Part B n_reappearance_events currently counts expanded post-event window entries (8 per transition), not unique transitions. Preserve scorer output and use actual_reappearance_transitions for event count.",
+  "dataset_download": {
+    "repository": "aharley/pointodyssey",
+    "revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+    "filename": "sample.tar.gz",
+    "size_bytes": 3324284510
+  },
+  "preparation": {
+    "source_sequence": "r4_new_f",
+    "source_frame_ids": [
+      0,
+      199
+    ],
+    "source_image_hw": [
+      540,
+      960
+    ],
+    "mask_color_bgr": [
+      38,
+      217,
+      66
+    ],
+    "queries": 32,
+    "annotation_point_indices": [
+      3170,
+      3475,
+      3353,
+      3408,
+      3247,
+      3232,
+      3405,
+      3251,
+      3239,
+      3470,
+      3328,
+      3272,
+      3186,
+      3379,
+      3480,
+      3466,
+      3234,
+      3433,
+      3301,
+      3166,
+      3172,
+      3299,
+      3477,
+      3164,
+      3352,
+      3463,
+      3420,
+      3449,
+      3443,
+      3202,
+      3494,
+      3453
+    ],
+    "query_selection": "initial visible/valid points in one eroded segmentation region, deterministic farthest-pixel sampling; no future prediction/error filtering",
+    "world_to_anchor_camera": [
+      [
+        -0.73583984375,
+        -5.960464477539063e-08,
+        -0.67724609375,
+        8.990367632577545e-07
+      ],
+      [
+        0.2353515625,
+        -0.9375,
+        -0.255615234375,
+        0.390625
+      ],
+      [
+        -0.63525390625,
+        -0.347412109375,
+        0.68994140625,
+        4.2369794845581055
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "projection_error_median_pixels": 0.20436327904462814,
+    "projection_error_p95_pixels": 0.43988334834575654,
+    "reappearance_events": 200,
+    "hidden_observations": 3631,
+    "valid_observations": 6400,
+    "moving_points_over_5cm": 32,
+    "annotation_sha256": "382d1edca0d6d88279ed1a61ee63c9ba27b7c5418f2269f4592c1658fd7d8e77",
+    "split_note": "Local development/train assignment only. Official sample split and pretrained model exposure are not established; do not claim held-out generalization.",
+    "coordinate_note": "World trajectories transformed once by first selected frame extrinsic. Original-pixel query coordinates scaled to model resolution. No per-window ground-truth alignment."
+  },
+  "ground_truth_sha256": "dc3c74191c1d4172ab633e63796b73953d31a3950fca031faf76298da1e29bc3",
+  "ground_truth_storage": "Remains on Thunder; regenerated deterministically by pinned preparation code and public dataset revision if instance is deleted. No ground-truth dataset copied to laptop.",
+  "epe_reduction_percent_on_this_clip": 47.83430719649768,
+  "limits": [
+    "Single development clip and one measured repeat per setting",
+    "Not a held-out benchmark or matched-FLOP result",
+    "No shared-prefix branching or policy inference executed in these baseline runs",
+    "Real GPU verification of newly added branch/policy code remains pending"
+  ]
+}

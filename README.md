@@ -2,7 +2,7 @@
 
 CS2883 final project studying when changing chunk length improves long-range 3D point tracking at comparable computation.
 
-**Status:** First fixed-48 GPU smoke test completed and inspected on Thunder RTX A6000. Tracking accuracy, fixed-64 feasibility, and adaptive-policy improvements remain unverified.
+**Status:** First annotated fixed48/fixed64 development pilot completed on Thunder RTX A6000; see [results and remaining checks](docs/REAL_EXPERIMENTS.md). Immutable branching and policy execution pass CPU tests but remain GPU-unverified. No held-out adaptive-policy improvement is established.
 
 ## Start here
 

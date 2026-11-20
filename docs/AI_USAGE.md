@@ -48,6 +48,12 @@ Tool: Cursor, Grok.
 
 Assistance provided: finished the Part B measurement code. Added the shared record format, synthetic manifest, 3D error and survival metrics, confidence features, fixed and confidence policies, command-line scripts, and tests. No Point4D run was executed. No scheduler was trained. The fixture numbers are constructed examples, not measured tracking results.
 
+## Annotated pilot and parallel Part A implementation
+
+OpenAI Codex integrated the collaborator's Part B contracts/scorer while preserving both Git histories, prepared a development-only PointOdyssey robot clip, validated world-to-camera projection and exact point/frame identities, and executed/scored fixed48 and fixed64 with one warmup each on the approved A6000. Actual measurements and limitations are in REAL_EXPERIMENTS.md and results/pointodyssey-r4-200-pilot.json. Original Part B scoring semantics were retained; the post-event count-field caveat is documented.
+
+At the student's explicit request, three subagents implemented immutable tracker snapshots, paired collection, and policy execution. The combined 52 CPU tests pass; those new execution paths remain GPU-unverified. No scheduler was trained and no held-out policy experiment was claimed. Results and source were backed up with checksums before the requested GPU shutdown. No graded report prose or GitHub publication was produced.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
