@@ -24,20 +24,26 @@
     "verification_shorten"
   ],
   "actual_completed_pipeline_stages": [
-    "Ground-truth scoring of three real48/64same-state pairs on Thunder",
-    "Availability-correct previous_accepted and standard_pass confidence exports",
-    "Measured prefix/branch/continuation costs and real-GPU correctness gates"
+    "Strict real-GPU upstream/stateful32/48/64 and branch-order checks on both120frame/32query inputs",
+    "Six full200frame fixed baselines with one warmup each",
+    "Six real same-state32/48/64 triples, fixed48 continuation, and original Part B ground-truth scoring",
+    "Six previous-accepted and six standard-pass confidence feature exports from availability-correct raw passes",
+    "All277 result/log files checksum-verified;122prediction NPZ files inspected, zero nonfinite numeric values",
+    "Raw archive and complete project source history verified on private GitHub before authorized no-snapshot deletion"
   ],
   "real_pairs": 3,
   "real_feature_rows_by_timing": {
-    "direct": 3,
-    "extend": 3
+    "direct": 6,
+    "extend": 6
   },
-  "scene_families": 1,
+  "scene_families": 2,
   "available_splits": [
     "development/train"
   ],
   "observed_hindsight_choices": [
+    "64",
+    "64",
+    "64",
     "64",
     "64",
     "64"
@@ -48,20 +54,23 @@
     "scripts/plot_results.py"
   ],
   "missing_artifacts": [
-    "Real 32-frame baseline and same-state 32/48/64 GPU correctness and collection results",
-    "Scene-family-disjoint real train/validation/test manifests",
-    "Validation-frozen confidence operating point and three-way selector",
-    "Learned-policy adapter/checkpoint and feature metadata only if evidence supports training",
-    "Matched held-out fixed/random/confidence/learned rollouts and comparison plots"
+    "Additional scene-family-disjoint real train/validation/test manifests and varied training labels if continuing the learned-policy study",
+    "Validation-frozen three-way confidence operating point/selector",
+    "Learned-policy adapter/checkpoint and feature metadata only if the evidence gate supports training",
+    "Real three-way direct/inspect-and-shorten policy execution gates and matched held-out policy rollouts",
+    "Held-out policy-comparison figures; FLOPs remain unmeasured"
   ],
-  "training_gate_status": "Insufficient: only3correlated48/64rows from one development scene, all favor64;32branch absent. No valid three-action policy comparison can be inferred from these artifacts.",
-  "gpu_state": "off; no new paid instance created",
+  "training_gate_status": "Not passed: all6correlateddevelopment triples across2scenes choose64. No action-label variation; no trained scheduler or held-out adaptive benefit can be inferred.",
+  "gpu_state": "off; approved instance tex976dh deleted and verified; zero instances",
   "existing_data_archives": {
     "pointodyssey-r4-pairs-artifacts.tar.gz": "23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5",
-    "pointodyssey-r4-pair-features.tar.gz": "65b065b95285599b7c8af801587ec1299fbf22c5473dc56d16846d5069a26a62"
+    "pointodyssey-r4-pair-features.tar.gz": "65b065b95285599b7c8af801587ec1299fbf22c5473dc56d16846d5069a26a62",
+    "pointodyssey-two-scenes-threeway-artifacts.tar.gz": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+    "pointodyssey-two-scenes-threeway-features.tar.gz": "6f275b4e4d87570bcf634527229131f1e53e9e1b1495c858ca4a049201e176ae"
   },
-  "interpretation": "Approved 48/64 GPU work is complete and backed up. Latest main expands the documented plan to 32/48/64 but does not supply training or plotting executables. Separate CPU preparation adds explicit version 0.2 contracts and execution/collection/scoring support; 32-frame real-GPU behavior remains unverified. No new paid session has started.",
+  "interpretation": "The approved two-sequence development batch is complete.64has lowest EPE on both full clips and all6same-state triples.32sometimes beats48 on robot branches but never beats64 here. Keep the negative learning-gate result; no policy was trained, tuned, or evaluated on held-out data.",
   "gpu_verified_action_set": [
+    32,
     48,
     64
   ],
@@ -69,18 +78,41 @@
   "completed_experiment_branch": "part-a/experiments",
   "implemented_policies_note": "Legacy confidence/random policies still choose only 48/64. Three-way confidence and learned policies require a supplied frozen implementation/configuration.",
   "cpu_checks": {
-    "tests_passed": 119,
-    "new_three_way_gpu_inference": false,
+    "tests_passed": 134,
     "legacy_defaults_preserved": true,
     "saved_real_legacy_artifacts_validated": {
       "chunk_results": 10,
       "paired_records": 3
+    },
+    "latest_real_results_audited": {
+      "baselines": 6,
+      "triples": 6,
+      "feature_rows": 12,
+      "comparison_passes_including_warmup": 140
     }
   },
   "thunder_recheck": {
-    "verified_utc": "2026-11-20T06:10:57.377299+00:00",
-    "method": "official Thunder instances/list API",
+    "verified_utc": "2026-11-20T14:26:20.910102+00:00",
+    "method": "official Thunder instance deletion and instances/list API",
     "total_instances": 0,
-    "response": {}
+    "target_uuid": "tex976dh",
+    "snapshot_created": false,
+    "estimated_session_compute_usd": 0.245
+  },
+  "real_triples": 6,
+  "three_way_policy_rollout_gpu_verified": false,
+  "data_pool_note": "Legacy3r4pairs overlap the current3r4boundaries; do not count them as3additional independent examples. Direct/extend rows are separate decision timings for the same6states.",
+  "gpu_execution": {
+    "status": "completed",
+    "executed_commit": "6604083cbeb0e227a6c129abc00df5cb2d852157",
+    "tracker_and_branch_lengths": [
+      32,
+      48,
+      64
+    ],
+    "correctness_frames_per_clip": 120,
+    "queries_per_clip": 32,
+    "scored_frames_per_clip": 200,
+    "three_way_policy_rollout_verified": false
   }
 }

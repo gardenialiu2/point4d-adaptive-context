@@ -1,0 +1,4035 @@
+{
+  "summary_version": 1,
+  "status": "completed",
+  "executed_commit": "6604083cbeb0e227a6c129abc00df5cb2d852157",
+  "scope": {
+    "development_scene_count": 2,
+    "development_clips": [
+      "r4",
+      "d78"
+    ],
+    "overlapping_diagnostic_rows": 6,
+    "held_out_evaluation": false,
+    "scheduler_trained": false,
+    "policy_fitted": false,
+    "independence_note": "Three temporal rows per scene overlap and share the same scene; six rows are not six independent videos."
+  },
+  "baselines": [
+    {
+      "clip": "r4",
+      "length": 32,
+      "score": {
+        "epe": 1.2531609983745193,
+        "apd_percent": {
+          "0.1": 0.296875,
+          "0.3": 7.953125,
+          "0.5": 35.125,
+          "1": 56.96875
+        },
+        "survival": {
+          "0.1": 0.0,
+          "0.3": 0.013437500000000002,
+          "0.5": 0.02375,
+          "1": 0.18453125
+        },
+        "survival_mean": 0.055429687500000005,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 5.755753988567491,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-r4_new_f-p03170": 1.2825634728069562,
+          "pointodyssey-r4_new_f-p03475": 1.6190528278441443,
+          "pointodyssey-r4_new_f-p03353": 1.1327314654137148,
+          "pointodyssey-r4_new_f-p03408": 1.3148041408009137,
+          "pointodyssey-r4_new_f-p03247": 1.1454582881135316,
+          "pointodyssey-r4_new_f-p03232": 1.2876041577067545,
+          "pointodyssey-r4_new_f-p03405": 1.1935993224443708,
+          "pointodyssey-r4_new_f-p03251": 1.2847836836565067,
+          "pointodyssey-r4_new_f-p03239": 1.1193761727906757,
+          "pointodyssey-r4_new_f-p03470": 1.0941956032228937,
+          "pointodyssey-r4_new_f-p03328": 1.1100949995978473,
+          "pointodyssey-r4_new_f-p03272": 1.2966968384732638,
+          "pointodyssey-r4_new_f-p03186": 1.253058599656751,
+          "pointodyssey-r4_new_f-p03379": 1.6568044364625802,
+          "pointodyssey-r4_new_f-p03480": 1.2830835323052059,
+          "pointodyssey-r4_new_f-p03466": 1.2257530466258246,
+          "pointodyssey-r4_new_f-p03234": 1.0682801633304984,
+          "pointodyssey-r4_new_f-p03433": 1.1959295246097559,
+          "pointodyssey-r4_new_f-p03301": 1.084284232169387,
+          "pointodyssey-r4_new_f-p03166": 1.2842248113999761,
+          "pointodyssey-r4_new_f-p03172": 1.304774843315809,
+          "pointodyssey-r4_new_f-p03299": 1.6101867001100445,
+          "pointodyssey-r4_new_f-p03477": 1.2025315420646763,
+          "pointodyssey-r4_new_f-p03164": 1.305849942024731,
+          "pointodyssey-r4_new_f-p03352": 1.159235707460908,
+          "pointodyssey-r4_new_f-p03463": 1.2599109037119443,
+          "pointodyssey-r4_new_f-p03420": 1.1803107316675523,
+          "pointodyssey-r4_new_f-p03449": 1.2394331012132338,
+          "pointodyssey-r4_new_f-p03443": 1.275842006168188,
+          "pointodyssey-r4_new_f-p03202": 1.0583223593393234,
+          "pointodyssey-r4_new_f-p03494": 1.2924099752444298,
+          "pointodyssey-r4_new_f-p03453": 1.2799648162322281
+        },
+        "difficult_point_epe": 1.4250724630344895,
+        "post_reappearance_epe": 0.8186762569079774,
+        "n_reappearance_events": 1600,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 2,
+            "mean_epe": 1.2096761845350978
+          },
+          "33+": {
+            "n_queries": 30,
+            "mean_epe": 1.2560599859638144
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 26.49561401400001,
+        "n_passes": 8,
+        "encoded_frames": 256,
+        "peak_allocated_gib": 17.488483905792236,
+        "peak_reserved_gib": 21.208984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 31,
+            "length": 32
+          },
+          {
+            "start": 24,
+            "end": 55,
+            "length": 32
+          },
+          {
+            "start": 48,
+            "end": 79,
+            "length": 32
+          },
+          {
+            "start": 72,
+            "end": 103,
+            "length": 32
+          },
+          {
+            "start": 96,
+            "end": 127,
+            "length": 32
+          },
+          {
+            "start": 120,
+            "end": 151,
+            "length": 32
+          },
+          {
+            "start": 144,
+            "end": 175,
+            "length": 32
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 30.24398802500002,
+        "n_passes": 8,
+        "encoded_frames": 256,
+        "peak_allocated_gib": 17.488483905792236,
+        "peak_reserved_gib": 21.208984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 31,
+            "length": 32
+          },
+          {
+            "start": 24,
+            "end": 55,
+            "length": 32
+          },
+          {
+            "start": 48,
+            "end": 79,
+            "length": 32
+          },
+          {
+            "start": 72,
+            "end": 103,
+            "length": 32
+          },
+          {
+            "start": 96,
+            "end": 127,
+            "length": 32
+          },
+          {
+            "start": 120,
+            "end": 151,
+            "length": 32
+          },
+          {
+            "start": 144,
+            "end": 175,
+            "length": 32
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 53.77807125200002,
+      "provenance": [
+        {
+          "path": "baselines/r4/fixed32/run.json",
+          "sha256": "cd97b67d84a89ffb6a09e496ea34a492e81436b109f15ee9a42bc684f9fd02ad"
+        },
+        {
+          "path": "baselines/r4/fixed32/score.json",
+          "sha256": "11eba0b26650e68f6460ae157b41210588088ff76519a10e586fb7bd920ec63f"
+        }
+      ]
+    },
+    {
+      "clip": "r4",
+      "length": 48,
+      "score": {
+        "epe": 1.077912474684665,
+        "apd_percent": {
+          "0.1": 0.421875,
+          "0.3": 22.796875,
+          "0.5": 48.515625,
+          "1": 62.84375
+        },
+        "survival": {
+          "0.1": 0.0018750000000000001,
+          "0.3": 0.0109375,
+          "0.5": 0.019218750000000003,
+          "1": 0.04000000000000001
+        },
+        "survival_mean": 0.018007812500000005,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 6.3341633758404035,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-r4_new_f-p03170": 1.2439460748955657,
+          "pointodyssey-r4_new_f-p03475": 1.1047821947838303,
+          "pointodyssey-r4_new_f-p03353": 1.0465249859708416,
+          "pointodyssey-r4_new_f-p03408": 0.7330624050565302,
+          "pointodyssey-r4_new_f-p03247": 1.004248360519697,
+          "pointodyssey-r4_new_f-p03232": 1.2363450119841826,
+          "pointodyssey-r4_new_f-p03405": 1.1887382829309543,
+          "pointodyssey-r4_new_f-p03251": 1.24960239663904,
+          "pointodyssey-r4_new_f-p03239": 1.1768324379074142,
+          "pointodyssey-r4_new_f-p03470": 0.6973275328848405,
+          "pointodyssey-r4_new_f-p03328": 1.0760211227926137,
+          "pointodyssey-r4_new_f-p03272": 1.2096087263557123,
+          "pointodyssey-r4_new_f-p03186": 1.2147907183274276,
+          "pointodyssey-r4_new_f-p03379": 1.0951311196536702,
+          "pointodyssey-r4_new_f-p03480": 1.2075143320368,
+          "pointodyssey-r4_new_f-p03466": 1.198888734640585,
+          "pointodyssey-r4_new_f-p03234": 0.5710302459348304,
+          "pointodyssey-r4_new_f-p03433": 1.0661078664538801,
+          "pointodyssey-r4_new_f-p03301": 0.5124902312532665,
+          "pointodyssey-r4_new_f-p03166": 1.262892921676289,
+          "pointodyssey-r4_new_f-p03172": 1.1749464372394471,
+          "pointodyssey-r4_new_f-p03299": 1.0999140341638167,
+          "pointodyssey-r4_new_f-p03477": 1.0902012215115355,
+          "pointodyssey-r4_new_f-p03164": 0.5932820069026006,
+          "pointodyssey-r4_new_f-p03352": 1.180456256242242,
+          "pointodyssey-r4_new_f-p03463": 1.2724076761272578,
+          "pointodyssey-r4_new_f-p03420": 1.2055806666773827,
+          "pointodyssey-r4_new_f-p03449": 1.1928274353117927,
+          "pointodyssey-r4_new_f-p03443": 1.1310223722503494,
+          "pointodyssey-r4_new_f-p03202": 1.0013683254234191,
+          "pointodyssey-r4_new_f-p03494": 1.234918203900894,
+          "pointodyssey-r4_new_f-p03453": 1.2203888514605696
+        },
+        "difficult_point_epe": 1.2419114818764032,
+        "post_reappearance_epe": 0.6457954243910746,
+        "n_reappearance_events": 1600,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 2,
+            "mean_epe": 1.1938135087857695
+          },
+          "33+": {
+            "n_queries": 30,
+            "mean_epe": 1.0701857390779246
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 25.198291517000143,
+        "n_passes": 5,
+        "encoded_frames": 232,
+        "peak_allocated_gib": 23.49443292617798,
+        "peak_reserved_gib": 29.826171875,
+        "windows": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 29.358852563000028,
+        "n_passes": 5,
+        "encoded_frames": 232,
+        "peak_allocated_gib": 23.49443244934082,
+        "peak_reserved_gib": 27.328125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 57.77687454399995,
+      "provenance": [
+        {
+          "path": "baselines/r4/fixed48/run.json",
+          "sha256": "314ee62c1dfce4f50ad2a3cd16f147d6f28b1b395f6f26c7a520ce64a265f204"
+        },
+        {
+          "path": "baselines/r4/fixed48/score.json",
+          "sha256": "c5ba93b3b4d898eb0b11826e34e3115e6a800ebfc4fef0ed279b5f967ba0023c"
+        }
+      ]
+    },
+    {
+      "clip": "r4",
+      "length": 64,
+      "score": {
+        "epe": 0.562300510234632,
+        "apd_percent": {
+          "0.1": 0.953125,
+          "0.3": 34.359375,
+          "0.5": 65.875,
+          "1": 83.21875
+        },
+        "survival": {
+          "0.1": 0.004375,
+          "0.3": 0.010312499999999999,
+          "0.5": 0.0153125,
+          "1": 0.0340625
+        },
+        "survival_mean": 0.016015625,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 6.453410137079109,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-r4_new_f-p03170": 0.39850934341814,
+          "pointodyssey-r4_new_f-p03475": 0.8782728607999181,
+          "pointodyssey-r4_new_f-p03353": 0.8462782955930496,
+          "pointodyssey-r4_new_f-p03408": 0.4086388692126887,
+          "pointodyssey-r4_new_f-p03247": 0.450616760244663,
+          "pointodyssey-r4_new_f-p03232": 0.5552864201179232,
+          "pointodyssey-r4_new_f-p03405": 0.7127640232724505,
+          "pointodyssey-r4_new_f-p03251": 0.38399863856347494,
+          "pointodyssey-r4_new_f-p03239": 0.8225194467040728,
+          "pointodyssey-r4_new_f-p03470": 0.47124219540333184,
+          "pointodyssey-r4_new_f-p03328": 0.8077373227241111,
+          "pointodyssey-r4_new_f-p03272": 0.39816702980469215,
+          "pointodyssey-r4_new_f-p03186": 0.4046444404221795,
+          "pointodyssey-r4_new_f-p03379": 0.6023410577822266,
+          "pointodyssey-r4_new_f-p03480": 0.44588298259341047,
+          "pointodyssey-r4_new_f-p03466": 0.6960959896391335,
+          "pointodyssey-r4_new_f-p03234": 0.39705081155536925,
+          "pointodyssey-r4_new_f-p03433": 0.7379558717625627,
+          "pointodyssey-r4_new_f-p03301": 0.5684555215764345,
+          "pointodyssey-r4_new_f-p03166": 0.4783574804588372,
+          "pointodyssey-r4_new_f-p03172": 0.4380252967214848,
+          "pointodyssey-r4_new_f-p03299": 0.8161590052737232,
+          "pointodyssey-r4_new_f-p03477": 0.5821826956756637,
+          "pointodyssey-r4_new_f-p03164": 0.43721413336327286,
+          "pointodyssey-r4_new_f-p03352": 0.8345744818293634,
+          "pointodyssey-r4_new_f-p03463": 0.6451985298367728,
+          "pointodyssey-r4_new_f-p03420": 0.5735822006788964,
+          "pointodyssey-r4_new_f-p03449": 0.4494993956029358,
+          "pointodyssey-r4_new_f-p03443": 0.45744993325289734,
+          "pointodyssey-r4_new_f-p03202": 0.43327198428764274,
+          "pointodyssey-r4_new_f-p03494": 0.3984018603080059,
+          "pointodyssey-r4_new_f-p03453": 0.46324144902889336
+        },
+        "difficult_point_epe": 0.8070326634949064,
+        "post_reappearance_epe": 0.3655629228214076,
+        "n_reappearance_events": 1600,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 2,
+            "mean_epe": 0.704430006455792
+          },
+          "33+": {
+            "n_queries": 30,
+            "mean_epe": 0.5528252104865545
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 26.813054303000172,
+        "n_passes": 4,
+        "encoded_frames": 224,
+        "peak_allocated_gib": 29.50709295272827,
+        "peak_reserved_gib": 33.802734375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 30.74066075199994,
+        "n_passes": 4,
+        "encoded_frames": 224,
+        "peak_allocated_gib": 29.506645679473877,
+        "peak_reserved_gib": 32.458984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 61.68469185499998,
+      "provenance": [
+        {
+          "path": "baselines/r4/fixed64/run.json",
+          "sha256": "439728418584fcd568656a0f9d078e8ffb9f3fb8076884b2d9c1af1f657f1643"
+        },
+        {
+          "path": "baselines/r4/fixed64/score.json",
+          "sha256": "9afaf693aac01b6ae8c03333809a1d6d2b5fbba9ac785e6f2e05a3f90559a234"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "length": 32,
+      "score": {
+        "epe": 0.12802832745762008,
+        "apd_percent": {
+          "0.1": 51.171875,
+          "0.3": 92.015625,
+          "0.5": 99.28125,
+          "1": 100.0
+        },
+        "survival": {
+          "0.1": 0.48875,
+          "0.3": 0.9153125,
+          "0.5": 0.99125,
+          "1": 1.0
+        },
+        "survival_mean": 0.848828125,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 4.917873849751853,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-scene_d78_0318_3rd-p10147": 0.053096531988300714,
+          "pointodyssey-scene_d78_0318_3rd-p17068": 0.2853361010003645,
+          "pointodyssey-scene_d78_0318_3rd-p15551": 0.20735528245925403,
+          "pointodyssey-scene_d78_0318_3rd-p09079": 0.06947944900490487,
+          "pointodyssey-scene_d78_0318_3rd-p20333": 0.1470890350996445,
+          "pointodyssey-scene_d78_0318_3rd-p19083": 0.10431927137063843,
+          "pointodyssey-scene_d78_0318_3rd-p20650": 0.1046900968926922,
+          "pointodyssey-scene_d78_0318_3rd-p13451": 0.22514895886253966,
+          "pointodyssey-scene_d78_0318_3rd-p16278": 0.09832321527155692,
+          "pointodyssey-scene_d78_0318_3rd-p20399": 0.08133615634465947,
+          "pointodyssey-scene_d78_0318_3rd-p22198": 0.12048013486236851,
+          "pointodyssey-scene_d78_0318_3rd-p21389": 0.1444387814905352,
+          "pointodyssey-scene_d78_0318_3rd-p14311": 0.20575996617624234,
+          "pointodyssey-scene_d78_0318_3rd-p17752": 0.05626248432285639,
+          "pointodyssey-scene_d78_0318_3rd-p20985": 0.08170863328843442,
+          "pointodyssey-scene_d78_0318_3rd-p21834": 0.13951108483211458,
+          "pointodyssey-scene_d78_0318_3rd-p19612": 0.1007810704653878,
+          "pointodyssey-scene_d78_0318_3rd-p18253": 0.05082215071843338,
+          "pointodyssey-scene_d78_0318_3rd-p19988": 0.12706523345794682,
+          "pointodyssey-scene_d78_0318_3rd-p08717": 0.2046868067500686,
+          "pointodyssey-scene_d78_0318_3rd-p13894": 0.02376043319548674,
+          "pointodyssey-scene_d78_0318_3rd-p14808": 0.0624012528508455,
+          "pointodyssey-scene_d78_0318_3rd-p15026": 0.04609045519366873,
+          "pointodyssey-scene_d78_0318_3rd-p15350": 0.049198992072310516,
+          "pointodyssey-scene_d78_0318_3rd-p17920": 0.15117834569780517,
+          "pointodyssey-scene_d78_0318_3rd-p23254": 0.18743769986845163,
+          "pointodyssey-scene_d78_0318_3rd-p22764": 0.2993186865791073,
+          "pointodyssey-scene_d78_0318_3rd-p13402": 0.05077872641900924,
+          "pointodyssey-scene_d78_0318_3rd-p15135": 0.14684208589982262,
+          "pointodyssey-scene_d78_0318_3rd-p19397": 0.14937473146127492,
+          "pointodyssey-scene_d78_0318_3rd-p19499": 0.16415873507630446,
+          "pointodyssey-scene_d78_0318_3rd-p12553": 0.15867588967081223
+        },
+        "difficult_point_epe": 0.22240027959654157,
+        "post_reappearance_epe": 0.10342933348013902,
+        "n_reappearance_events": 2520,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 4,
+            "mean_epe": 0.17926881556551558
+          },
+          "9-32": {
+            "n_queries": 12,
+            "mean_epe": 0.14086824842809367
+          },
+          "33+": {
+            "n_queries": 16,
+            "mean_epe": 0.10558826470279103
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 26.394135531000074,
+        "n_passes": 8,
+        "encoded_frames": 256,
+        "peak_allocated_gib": 17.488483905792236,
+        "peak_reserved_gib": 21.208984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 31,
+            "length": 32
+          },
+          {
+            "start": 24,
+            "end": 55,
+            "length": 32
+          },
+          {
+            "start": 48,
+            "end": 79,
+            "length": 32
+          },
+          {
+            "start": 72,
+            "end": 103,
+            "length": 32
+          },
+          {
+            "start": 96,
+            "end": 127,
+            "length": 32
+          },
+          {
+            "start": 120,
+            "end": 151,
+            "length": 32
+          },
+          {
+            "start": 144,
+            "end": 175,
+            "length": 32
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 30.417129153999895,
+        "n_passes": 8,
+        "encoded_frames": 256,
+        "peak_allocated_gib": 17.488483905792236,
+        "peak_reserved_gib": 21.208984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 31,
+            "length": 32
+          },
+          {
+            "start": 24,
+            "end": 55,
+            "length": 32
+          },
+          {
+            "start": 48,
+            "end": 79,
+            "length": 32
+          },
+          {
+            "start": 72,
+            "end": 103,
+            "length": 32
+          },
+          {
+            "start": 96,
+            "end": 127,
+            "length": 32
+          },
+          {
+            "start": 120,
+            "end": 151,
+            "length": 32
+          },
+          {
+            "start": 144,
+            "end": 175,
+            "length": 32
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 58.94151643999999,
+      "provenance": [
+        {
+          "path": "baselines/d78/fixed32/run.json",
+          "sha256": "8ade65f9feae7b0a58b7b6656eabd8baec65862f1a5ab29cfe840652570f541f"
+        },
+        {
+          "path": "baselines/d78/fixed32/score.json",
+          "sha256": "4523188b152a038628ce059af2faeecdd78be9f2add4c96720b4c10886b771c6"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "length": 48,
+      "score": {
+        "epe": 0.09676514801641639,
+        "apd_percent": {
+          "0.1": 62.015625,
+          "0.3": 97.0,
+          "0.5": 100.0,
+          "1": 100.0
+        },
+        "survival": {
+          "0.1": 0.52328125,
+          "0.3": 0.96609375,
+          "0.5": 1.0,
+          "1": 1.0
+        },
+        "survival_mean": 0.87234375,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 4.833279850947876,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-scene_d78_0318_3rd-p10147": 0.027878530819156228,
+          "pointodyssey-scene_d78_0318_3rd-p17068": 0.1916234538247172,
+          "pointodyssey-scene_d78_0318_3rd-p15551": 0.1699271045844366,
+          "pointodyssey-scene_d78_0318_3rd-p09079": 0.09856292824887249,
+          "pointodyssey-scene_d78_0318_3rd-p20333": 0.11353102259730599,
+          "pointodyssey-scene_d78_0318_3rd-p19083": 0.0805407262971214,
+          "pointodyssey-scene_d78_0318_3rd-p20650": 0.0802790129056207,
+          "pointodyssey-scene_d78_0318_3rd-p13451": 0.14440489640006463,
+          "pointodyssey-scene_d78_0318_3rd-p16278": 0.07724772703909405,
+          "pointodyssey-scene_d78_0318_3rd-p20399": 0.08612973754507265,
+          "pointodyssey-scene_d78_0318_3rd-p22198": 0.09585478265465822,
+          "pointodyssey-scene_d78_0318_3rd-p21389": 0.10065144917971125,
+          "pointodyssey-scene_d78_0318_3rd-p14311": 0.1468759429620885,
+          "pointodyssey-scene_d78_0318_3rd-p17752": 0.030030601578505466,
+          "pointodyssey-scene_d78_0318_3rd-p20985": 0.05384635756382338,
+          "pointodyssey-scene_d78_0318_3rd-p21834": 0.10174032371972559,
+          "pointodyssey-scene_d78_0318_3rd-p19612": 0.06090998776028525,
+          "pointodyssey-scene_d78_0318_3rd-p18253": 0.026793913550690523,
+          "pointodyssey-scene_d78_0318_3rd-p19988": 0.10958309810844241,
+          "pointodyssey-scene_d78_0318_3rd-p08717": 0.16139096853414028,
+          "pointodyssey-scene_d78_0318_3rd-p13894": 0.02273592436910957,
+          "pointodyssey-scene_d78_0318_3rd-p14808": 0.04700435251832839,
+          "pointodyssey-scene_d78_0318_3rd-p15026": 0.04866938204141181,
+          "pointodyssey-scene_d78_0318_3rd-p15350": 0.041933091254153475,
+          "pointodyssey-scene_d78_0318_3rd-p17920": 0.1156448360203274,
+          "pointodyssey-scene_d78_0318_3rd-p23254": 0.1380266707650285,
+          "pointodyssey-scene_d78_0318_3rd-p22764": 0.2478528233366054,
+          "pointodyssey-scene_d78_0318_3rd-p13402": 0.041647869295877625,
+          "pointodyssey-scene_d78_0318_3rd-p15135": 0.11517398387624464,
+          "pointodyssey-scene_d78_0318_3rd-p19397": 0.0640643263148985,
+          "pointodyssey-scene_d78_0318_3rd-p19499": 0.14187829777481534,
+          "pointodyssey-scene_d78_0318_3rd-p12553": 0.11405061308499122
+        },
+        "difficult_point_epe": 0.16774751977273705,
+        "post_reappearance_epe": 0.08063807327455179,
+        "n_reappearance_events": 2520,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 4,
+            "mean_epe": 0.13046914356888795
+          },
+          "9-32": {
+            "n_queries": 12,
+            "mean_epe": 0.10675685693307752
+          },
+          "33+": {
+            "n_queries": 16,
+            "mean_epe": 0.08084536744080269
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 25.242553110000017,
+        "n_passes": 5,
+        "encoded_frames": 232,
+        "peak_allocated_gib": 23.49443292617798,
+        "peak_reserved_gib": 29.826171875,
+        "windows": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 30.416017299000032,
+        "n_passes": 5,
+        "encoded_frames": 232,
+        "peak_allocated_gib": 23.49443244934082,
+        "peak_reserved_gib": 27.328125,
+        "windows": [
+          {
+            "start": 0,
+            "end": 47,
+            "length": 48
+          },
+          {
+            "start": 40,
+            "end": 87,
+            "length": 48
+          },
+          {
+            "start": 80,
+            "end": 127,
+            "length": 48
+          },
+          {
+            "start": 120,
+            "end": 167,
+            "length": 48
+          },
+          {
+            "start": 160,
+            "end": 199,
+            "length": 40
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 60.265089150999984,
+      "provenance": [
+        {
+          "path": "baselines/d78/fixed48/run.json",
+          "sha256": "1ca308e138dd7d6187751e3e77ff48d9d869371bc52469efd582589f33c8e7ff"
+        },
+        {
+          "path": "baselines/d78/fixed48/score.json",
+          "sha256": "298a43bf5fec89254506381869abcbd21e0a42e1d05fd61b7f1a4e8d81365e78"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "length": 64,
+      "score": {
+        "epe": 0.09237852946786639,
+        "apd_percent": {
+          "0.1": 63.5625,
+          "0.3": 98.34375,
+          "0.5": 100.0,
+          "1": 100.0
+        },
+        "survival": {
+          "0.1": 0.4440625,
+          "0.3": 0.9834375,
+          "0.5": 1.0,
+          "1": 1.0
+        },
+        "survival_mean": 0.856875,
+        "n_valid": 6400,
+        "n_missing_pred": 0,
+        "scale": 4.554366155365981,
+        "scale_defined": true,
+        "per_query_epe": {
+          "pointodyssey-scene_d78_0318_3rd-p10147": 0.03243729158660075,
+          "pointodyssey-scene_d78_0318_3rd-p17068": 0.15972877730696702,
+          "pointodyssey-scene_d78_0318_3rd-p15551": 0.16774398660551632,
+          "pointodyssey-scene_d78_0318_3rd-p09079": 0.06600333201201516,
+          "pointodyssey-scene_d78_0318_3rd-p20333": 0.14863128777816223,
+          "pointodyssey-scene_d78_0318_3rd-p19083": 0.08635254998916018,
+          "pointodyssey-scene_d78_0318_3rd-p20650": 0.027812005612159164,
+          "pointodyssey-scene_d78_0318_3rd-p13451": 0.17383036893128564,
+          "pointodyssey-scene_d78_0318_3rd-p16278": 0.05182251661304724,
+          "pointodyssey-scene_d78_0318_3rd-p20399": 0.0833637995161463,
+          "pointodyssey-scene_d78_0318_3rd-p22198": 0.11762984879673237,
+          "pointodyssey-scene_d78_0318_3rd-p21389": 0.06308018531855672,
+          "pointodyssey-scene_d78_0318_3rd-p14311": 0.10591844565068848,
+          "pointodyssey-scene_d78_0318_3rd-p17752": 0.0228462826188595,
+          "pointodyssey-scene_d78_0318_3rd-p20985": 0.10449723329860668,
+          "pointodyssey-scene_d78_0318_3rd-p21834": 0.04449477545285372,
+          "pointodyssey-scene_d78_0318_3rd-p19612": 0.047472574819345435,
+          "pointodyssey-scene_d78_0318_3rd-p18253": 0.02889939269793204,
+          "pointodyssey-scene_d78_0318_3rd-p19988": 0.1348976384106595,
+          "pointodyssey-scene_d78_0318_3rd-p08717": 0.171231940671624,
+          "pointodyssey-scene_d78_0318_3rd-p13894": 0.023899430513360628,
+          "pointodyssey-scene_d78_0318_3rd-p14808": 0.07908707673531361,
+          "pointodyssey-scene_d78_0318_3rd-p15026": 0.029089896793094035,
+          "pointodyssey-scene_d78_0318_3rd-p15350": 0.05679463017677826,
+          "pointodyssey-scene_d78_0318_3rd-p17920": 0.09311807888922453,
+          "pointodyssey-scene_d78_0318_3rd-p23254": 0.0862575615601931,
+          "pointodyssey-scene_d78_0318_3rd-p22764": 0.20799462344532743,
+          "pointodyssey-scene_d78_0318_3rd-p13402": 0.04182488948965063,
+          "pointodyssey-scene_d78_0318_3rd-p15135": 0.17145577578836718,
+          "pointodyssey-scene_d78_0318_3rd-p19397": 0.1044722563166081,
+          "pointodyssey-scene_d78_0318_3rd-p19499": 0.16099558518197363,
+          "pointodyssey-scene_d78_0318_3rd-p12553": 0.06242890439491475
+        },
+        "difficult_point_epe": 0.17020154321365294,
+        "post_reappearance_epe": 0.08309429187208839,
+        "n_reappearance_events": 2520,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 4,
+            "mean_epe": 0.11468926485401688
+          },
+          "9-32": {
+            "n_queries": 12,
+            "mean_epe": 0.09879145188355155
+          },
+          "33+": {
+            "n_queries": 16,
+            "mean_epe": 0.08199115380956487
+          }
+        }
+      },
+      "frame_count": 200,
+      "query_count": 32,
+      "tracking": {
+        "runtime_s": 26.77258942100002,
+        "n_passes": 4,
+        "encoded_frames": 224,
+        "peak_allocated_gib": 29.50709295272827,
+        "peak_reserved_gib": 33.802734375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup": {
+        "runtime_s": 31.019236331000002,
+        "n_passes": 4,
+        "encoded_frames": 224,
+        "peak_allocated_gib": 29.506645679473877,
+        "peak_reserved_gib": 32.458984375,
+        "windows": [
+          {
+            "start": 0,
+            "end": 63,
+            "length": 64
+          },
+          {
+            "start": 56,
+            "end": 119,
+            "length": 64
+          },
+          {
+            "start": 112,
+            "end": 175,
+            "length": 64
+          },
+          {
+            "start": 168,
+            "end": 199,
+            "length": 32
+          }
+        ]
+      },
+      "warmup_runs": 1,
+      "model_loading_seconds": 54.15825618000008,
+      "provenance": [
+        {
+          "path": "baselines/d78/fixed64/run.json",
+          "sha256": "49f875db656fcfd4cee9b55aa1fceb7c8baa612511c4a85cb77fed0aeaae379e"
+        },
+        {
+          "path": "baselines/d78/fixed64/score.json",
+          "sha256": "f48c00fe0fa777e679caef37e04d505ed3f7c19e90e13328721fb5d0097adc0b"
+        }
+      ]
+    }
+  ],
+  "triples": [
+    {
+      "clip": "r4",
+      "boundary": 40,
+      "triple_id": "r4-boundary-040",
+      "incoming_state_id": "8a33db8a67414759cc39f6f5cd9dff2f52a50adb97abc2ee00e6c1e6ccc95cb1",
+      "query_ids": [
+        "pointodyssey-r4_new_f-p03170",
+        "pointodyssey-r4_new_f-p03475",
+        "pointodyssey-r4_new_f-p03353",
+        "pointodyssey-r4_new_f-p03408",
+        "pointodyssey-r4_new_f-p03247",
+        "pointodyssey-r4_new_f-p03232",
+        "pointodyssey-r4_new_f-p03405",
+        "pointodyssey-r4_new_f-p03251",
+        "pointodyssey-r4_new_f-p03239",
+        "pointodyssey-r4_new_f-p03470",
+        "pointodyssey-r4_new_f-p03328",
+        "pointodyssey-r4_new_f-p03272",
+        "pointodyssey-r4_new_f-p03186",
+        "pointodyssey-r4_new_f-p03379",
+        "pointodyssey-r4_new_f-p03480",
+        "pointodyssey-r4_new_f-p03466",
+        "pointodyssey-r4_new_f-p03234",
+        "pointodyssey-r4_new_f-p03433",
+        "pointodyssey-r4_new_f-p03301",
+        "pointodyssey-r4_new_f-p03166",
+        "pointodyssey-r4_new_f-p03172",
+        "pointodyssey-r4_new_f-p03299",
+        "pointodyssey-r4_new_f-p03477",
+        "pointodyssey-r4_new_f-p03164",
+        "pointodyssey-r4_new_f-p03352",
+        "pointodyssey-r4_new_f-p03463",
+        "pointodyssey-r4_new_f-p03420",
+        "pointodyssey-r4_new_f-p03449",
+        "pointodyssey-r4_new_f-p03443",
+        "pointodyssey-r4_new_f-p03202",
+        "pointodyssey-r4_new_f-p03494",
+        "pointodyssey-r4_new_f-p03453"
+      ],
+      "scoring_frame_ids": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 1.1088821483275346,
+        "48": 1.43764065238221,
+        "64": 0.6723733458821185
+      },
+      "scores": {
+        "32": {
+          "epe": 1.1088821483275346,
+          "apd_percent": {
+            "0.1": 0.13950892857142858,
+            "0.3": 20.424107142857142,
+            "0.5": 43.861607142857146,
+            "1": 53.599330357142854
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.1275111607142857,
+            "0.5": 0.27176339285714285,
+            "1": 0.45228794642857145
+          },
+          "survival_mean": 0.212890625,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 6.19098188925248,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 0.9699543543989092,
+            "pointodyssey-r4_new_f-p03475": 1.5709278776578817,
+            "pointodyssey-r4_new_f-p03353": 1.029754294876485,
+            "pointodyssey-r4_new_f-p03408": 0.3669541870708414,
+            "pointodyssey-r4_new_f-p03247": 1.0800528192300405,
+            "pointodyssey-r4_new_f-p03232": 1.2690968882139948,
+            "pointodyssey-r4_new_f-p03405": 1.4357973884775714,
+            "pointodyssey-r4_new_f-p03251": 0.31148245432853733,
+            "pointodyssey-r4_new_f-p03239": 1.4495141726777003,
+            "pointodyssey-r4_new_f-p03470": 0.3563413598289191,
+            "pointodyssey-r4_new_f-p03328": 0.8993338661371334,
+            "pointodyssey-r4_new_f-p03272": 0.35450449691782143,
+            "pointodyssey-r4_new_f-p03186": 1.250161196306031,
+            "pointodyssey-r4_new_f-p03379": 1.510880600061704,
+            "pointodyssey-r4_new_f-p03480": 1.5258471139672556,
+            "pointodyssey-r4_new_f-p03466": 1.4642848280221081,
+            "pointodyssey-r4_new_f-p03234": 0.32467648362746004,
+            "pointodyssey-r4_new_f-p03433": 0.9086706872112187,
+            "pointodyssey-r4_new_f-p03301": 0.39130028839375136,
+            "pointodyssey-r4_new_f-p03166": 1.9817308665721876,
+            "pointodyssey-r4_new_f-p03172": 0.9210707921786467,
+            "pointodyssey-r4_new_f-p03299": 1.5892514118272294,
+            "pointodyssey-r4_new_f-p03477": 1.5791114588821513,
+            "pointodyssey-r4_new_f-p03164": 0.3813702827721002,
+            "pointodyssey-r4_new_f-p03352": 1.4466064197561717,
+            "pointodyssey-r4_new_f-p03463": 1.996839338971839,
+            "pointodyssey-r4_new_f-p03420": 1.5571045634717247,
+            "pointodyssey-r4_new_f-p03449": 1.8502749178341067,
+            "pointodyssey-r4_new_f-p03443": 0.9842152936712293,
+            "pointodyssey-r4_new_f-p03202": 0.9770368307716846,
+            "pointodyssey-r4_new_f-p03494": 0.8453366381040089,
+            "pointodyssey-r4_new_f-p03453": 0.9047445742626644
+          },
+          "difficult_point_epe": 1.706385943648047,
+          "post_reappearance_epe": 1.0450973406745165,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.45004110824984
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.0861382176660477
+            }
+          }
+        },
+        "48": {
+          "epe": 1.43764065238221,
+          "apd_percent": {
+            "0.1": 0.05580357142857143,
+            "0.3": 1.8694196428571428,
+            "0.5": 23.214285714285715,
+            "1": 42.13169642857143
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.15652901785714288,
+            "1": 0.4076450892857143
+          },
+          "survival_mean": 0.1410435267857143,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 5.755679322224786,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 1.738639739710204,
+            "pointodyssey-r4_new_f-p03475": 1.4420269413827036,
+            "pointodyssey-r4_new_f-p03353": 1.2861347328998651,
+            "pointodyssey-r4_new_f-p03408": 0.9055427054335666,
+            "pointodyssey-r4_new_f-p03247": 1.361795998706235,
+            "pointodyssey-r4_new_f-p03232": 1.627675920344214,
+            "pointodyssey-r4_new_f-p03405": 1.5464649426070285,
+            "pointodyssey-r4_new_f-p03251": 1.74783460716049,
+            "pointodyssey-r4_new_f-p03239": 1.5778248936829107,
+            "pointodyssey-r4_new_f-p03470": 0.8386412373301224,
+            "pointodyssey-r4_new_f-p03328": 1.4307809065002783,
+            "pointodyssey-r4_new_f-p03272": 1.6995719041751463,
+            "pointodyssey-r4_new_f-p03186": 1.7295419670032335,
+            "pointodyssey-r4_new_f-p03379": 1.4719372110799325,
+            "pointodyssey-r4_new_f-p03480": 1.6229123067878177,
+            "pointodyssey-r4_new_f-p03466": 1.5417214257810907,
+            "pointodyssey-r4_new_f-p03234": 0.6164780295601643,
+            "pointodyssey-r4_new_f-p03433": 1.4467414258402964,
+            "pointodyssey-r4_new_f-p03301": 0.5773733345317151,
+            "pointodyssey-r4_new_f-p03166": 1.7242560023040319,
+            "pointodyssey-r4_new_f-p03172": 1.6395614129965466,
+            "pointodyssey-r4_new_f-p03299": 1.4641412828412939,
+            "pointodyssey-r4_new_f-p03477": 1.4875092494359066,
+            "pointodyssey-r4_new_f-p03164": 0.6651591174073989,
+            "pointodyssey-r4_new_f-p03352": 1.5613363599609038,
+            "pointodyssey-r4_new_f-p03463": 1.6781680885826284,
+            "pointodyssey-r4_new_f-p03420": 1.6493090694007992,
+            "pointodyssey-r4_new_f-p03449": 1.6183425829615439,
+            "pointodyssey-r4_new_f-p03443": 1.5868138538991816,
+            "pointodyssey-r4_new_f-p03202": 1.3741143342987585,
+            "pointodyssey-r4_new_f-p03494": 1.7235062692907464,
+            "pointodyssey-r4_new_f-p03453": 1.62264302233397
+          },
+          "difficult_point_epe": 1.71135345595341,
+          "post_reappearance_epe": 1.0907739973664397,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.5440931841940597
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.4305438169280866
+            }
+          }
+        },
+        "64": {
+          "epe": 0.6723733458821185,
+          "apd_percent": {
+            "0.1": 1.0881696428571428,
+            "0.3": 30.831473214285715,
+            "0.5": 62.05357142857143,
+            "1": 75.72544642857143
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.10825892857142858,
+            "0.5": 0.33984375,
+            "1": 0.5513392857142858
+          },
+          "survival_mean": 0.2498604910714286,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 6.268100916392132,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 0.3098067266825602,
+            "pointodyssey-r4_new_f-p03475": 1.2247494661920055,
+            "pointodyssey-r4_new_f-p03353": 1.144720537288303,
+            "pointodyssey-r4_new_f-p03408": 0.2715106099494778,
+            "pointodyssey-r4_new_f-p03247": 0.898991409444762,
+            "pointodyssey-r4_new_f-p03232": 0.4387472220586092,
+            "pointodyssey-r4_new_f-p03405": 1.0823696360724162,
+            "pointodyssey-r4_new_f-p03251": 0.25309696528083503,
+            "pointodyssey-r4_new_f-p03239": 1.1140243322265648,
+            "pointodyssey-r4_new_f-p03470": 0.274340506874964,
+            "pointodyssey-r4_new_f-p03328": 0.8041114443384808,
+            "pointodyssey-r4_new_f-p03272": 0.2663958399801321,
+            "pointodyssey-r4_new_f-p03186": 0.4297727411690376,
+            "pointodyssey-r4_new_f-p03379": 1.199470133677251,
+            "pointodyssey-r4_new_f-p03480": 1.0125743327752394,
+            "pointodyssey-r4_new_f-p03466": 1.113680694262205,
+            "pointodyssey-r4_new_f-p03234": 0.2730496041365614,
+            "pointodyssey-r4_new_f-p03433": 0.49716629125051914,
+            "pointodyssey-r4_new_f-p03301": 0.24162536063098683,
+            "pointodyssey-r4_new_f-p03166": 0.28235604904697664,
+            "pointodyssey-r4_new_f-p03172": 0.30098220013907145,
+            "pointodyssey-r4_new_f-p03299": 1.1706761720352563,
+            "pointodyssey-r4_new_f-p03477": 1.14150333631491,
+            "pointodyssey-r4_new_f-p03164": 0.26066647978707397,
+            "pointodyssey-r4_new_f-p03352": 1.1289123333604851,
+            "pointodyssey-r4_new_f-p03463": 0.6916649078826042,
+            "pointodyssey-r4_new_f-p03420": 1.1136578951194702,
+            "pointodyssey-r4_new_f-p03449": 0.9961363133122811,
+            "pointodyssey-r4_new_f-p03443": 0.3719910579271882,
+            "pointodyssey-r4_new_f-p03202": 0.48539193554998417,
+            "pointodyssey-r4_new_f-p03494": 0.26537334542441743,
+            "pointodyssey-r4_new_f-p03453": 0.45643118803715943
+          },
+          "difficult_point_epe": 1.1547171256696225,
+          "post_reappearance_epe": 0.9280722478470798,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.0980251651673107
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 0.6439965579297725
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 9.398020149000104,
+        "n_passes": 1,
+        "encoded_frames": 48,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.406008176000114,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 17.83782658400014,
+            "n_passes": 4,
+            "encoded_frames": 160,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 21.243834760000254,
+            "n_passes": 5,
+            "encoded_frames": 192,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.363646251999853,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 14.946483713999896,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 20.31012996599975,
+            "n_passes": 4,
+            "encoded_frames": 184,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 7.832895239999971,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 12.54450120200022,
+            "n_passes": 3,
+            "encoded_frames": 120,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 20.37739644200019,
+            "n_passes": 4,
+            "encoded_frames": 184,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 71.3293813170003,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 71.84592546199997,
+      "end_to_end_seconds": 135.8522547110001,
+      "model_loading_seconds": 59.888992188999964,
+      "provenance": [
+        {
+          "path": "triples/r4/boundary-040/run.json",
+          "sha256": "c6603379f5385dea4421ed68a33e634273de2429a2d3b66c8d805cc31d7efdc5"
+        },
+        {
+          "path": "triples/r4/boundary-040/score.json",
+          "sha256": "bbc5dd7c2b8a8c3444c5ad27dec07e2d0c2c7883a5859ea130b5a560d7065c7e"
+        },
+        {
+          "path": "triples/r4/boundary-040/pass_ledger.json",
+          "sha256": "27a254bb8036a0485aeb7c8c14a158b2e82cadf98b8f5182ef35f041acf74be2"
+        },
+        {
+          "path": "triples/r4/boundary-040/triple_record.json",
+          "sha256": "83dcd887b4f10447c920f10305ff33b34a23bfd32bda8bf900a8e07a9355af2d"
+        }
+      ]
+    },
+    {
+      "clip": "r4",
+      "boundary": 80,
+      "triple_id": "r4-boundary-080",
+      "incoming_state_id": "df0ca08daf02cda3b6bb5e20b5e2d5c979e5301946ba6fe57d4cb675b252a09f",
+      "query_ids": [
+        "pointodyssey-r4_new_f-p03170",
+        "pointodyssey-r4_new_f-p03475",
+        "pointodyssey-r4_new_f-p03353",
+        "pointodyssey-r4_new_f-p03408",
+        "pointodyssey-r4_new_f-p03247",
+        "pointodyssey-r4_new_f-p03232",
+        "pointodyssey-r4_new_f-p03405",
+        "pointodyssey-r4_new_f-p03251",
+        "pointodyssey-r4_new_f-p03239",
+        "pointodyssey-r4_new_f-p03470",
+        "pointodyssey-r4_new_f-p03328",
+        "pointodyssey-r4_new_f-p03272",
+        "pointodyssey-r4_new_f-p03186",
+        "pointodyssey-r4_new_f-p03379",
+        "pointodyssey-r4_new_f-p03480",
+        "pointodyssey-r4_new_f-p03466",
+        "pointodyssey-r4_new_f-p03234",
+        "pointodyssey-r4_new_f-p03433",
+        "pointodyssey-r4_new_f-p03301",
+        "pointodyssey-r4_new_f-p03166",
+        "pointodyssey-r4_new_f-p03172",
+        "pointodyssey-r4_new_f-p03299",
+        "pointodyssey-r4_new_f-p03477",
+        "pointodyssey-r4_new_f-p03164",
+        "pointodyssey-r4_new_f-p03352",
+        "pointodyssey-r4_new_f-p03463",
+        "pointodyssey-r4_new_f-p03420",
+        "pointodyssey-r4_new_f-p03449",
+        "pointodyssey-r4_new_f-p03443",
+        "pointodyssey-r4_new_f-p03202",
+        "pointodyssey-r4_new_f-p03494",
+        "pointodyssey-r4_new_f-p03453"
+      ],
+      "scoring_frame_ids": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 1.5587576665061256,
+        "48": 1.6668074568548723,
+        "64": 0.8649397694589199
+      },
+      "scores": {
+        "32": {
+          "epe": 1.5587576665061256,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 4.210069444444445,
+            "1": 27.039930555555557
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 0.0
+          },
+          "survival_mean": 0.0,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 5.496678143984846,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 2.1425327371550487,
+            "pointodyssey-r4_new_f-p03475": 1.7654876018443049,
+            "pointodyssey-r4_new_f-p03353": 0.9550374095013893,
+            "pointodyssey-r4_new_f-p03408": 0.6044590211252538,
+            "pointodyssey-r4_new_f-p03247": 1.7972489560170795,
+            "pointodyssey-r4_new_f-p03232": 1.8373075992179801,
+            "pointodyssey-r4_new_f-p03405": 1.9496486470912293,
+            "pointodyssey-r4_new_f-p03251": 0.8831260007025195,
+            "pointodyssey-r4_new_f-p03239": 2.165876134711757,
+            "pointodyssey-r4_new_f-p03470": 0.7976733754978307,
+            "pointodyssey-r4_new_f-p03328": 1.0416578430085806,
+            "pointodyssey-r4_new_f-p03272": 0.9509305289885196,
+            "pointodyssey-r4_new_f-p03186": 1.6957890607421353,
+            "pointodyssey-r4_new_f-p03379": 1.8011631865645457,
+            "pointodyssey-r4_new_f-p03480": 1.9106611964425027,
+            "pointodyssey-r4_new_f-p03466": 1.7908282273267355,
+            "pointodyssey-r4_new_f-p03234": 0.5516816026651752,
+            "pointodyssey-r4_new_f-p03433": 1.5923550785496392,
+            "pointodyssey-r4_new_f-p03301": 0.6053401171730519,
+            "pointodyssey-r4_new_f-p03166": 2.4641651858111335,
+            "pointodyssey-r4_new_f-p03172": 1.0709099086792828,
+            "pointodyssey-r4_new_f-p03299": 1.7942154571736084,
+            "pointodyssey-r4_new_f-p03477": 1.845382240663766,
+            "pointodyssey-r4_new_f-p03164": 0.693303889824528,
+            "pointodyssey-r4_new_f-p03352": 1.7968901766574246,
+            "pointodyssey-r4_new_f-p03463": 2.3883238187845137,
+            "pointodyssey-r4_new_f-p03420": 2.096423063239081,
+            "pointodyssey-r4_new_f-p03449": 2.0919874550550817,
+            "pointodyssey-r4_new_f-p03443": 1.2946165257464337,
+            "pointodyssey-r4_new_f-p03202": 1.2756581722849805,
+            "pointodyssey-r4_new_f-p03494": 2.114859846795579,
+            "pointodyssey-r4_new_f-p03453": 2.1147052631553245
+          },
+          "difficult_point_epe": 2.19735918808844,
+          "post_reappearance_epe": 1.9243298928179413,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.8702384372089824
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.5379922817926017
+            }
+          }
+        },
+        "48": {
+          "epe": 1.6668074568548723,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 14.973958333333334
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 0.03125
+          },
+          "survival_mean": 0.0078125,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 4.677800245674389,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 2.0601547045724073,
+            "pointodyssey-r4_new_f-p03475": 1.4063805997678531,
+            "pointodyssey-r4_new_f-p03353": 1.5132081975129958,
+            "pointodyssey-r4_new_f-p03408": 1.1418056888231434,
+            "pointodyssey-r4_new_f-p03247": 1.487560862183849,
+            "pointodyssey-r4_new_f-p03232": 1.937114463731328,
+            "pointodyssey-r4_new_f-p03405": 1.761253765593548,
+            "pointodyssey-r4_new_f-p03251": 2.147385158014718,
+            "pointodyssey-r4_new_f-p03239": 1.7658097691203762,
+            "pointodyssey-r4_new_f-p03470": 0.95438126554473,
+            "pointodyssey-r4_new_f-p03328": 1.699267059123331,
+            "pointodyssey-r4_new_f-p03272": 2.0644216408442797,
+            "pointodyssey-r4_new_f-p03186": 2.01646993474646,
+            "pointodyssey-r4_new_f-p03379": 1.5086852671399784,
+            "pointodyssey-r4_new_f-p03480": 1.9176609960756354,
+            "pointodyssey-r4_new_f-p03466": 1.781044016097381,
+            "pointodyssey-r4_new_f-p03234": 0.7579883964319358,
+            "pointodyssey-r4_new_f-p03433": 1.7132589702669117,
+            "pointodyssey-r4_new_f-p03301": 0.7698387569231748,
+            "pointodyssey-r4_new_f-p03166": 2.0799480407223108,
+            "pointodyssey-r4_new_f-p03172": 1.983014730631521,
+            "pointodyssey-r4_new_f-p03299": 1.4610907177472738,
+            "pointodyssey-r4_new_f-p03477": 1.555234063992757,
+            "pointodyssey-r4_new_f-p03164": 0.7921704530217512,
+            "pointodyssey-r4_new_f-p03352": 1.7665709280293949,
+            "pointodyssey-r4_new_f-p03463": 2.0284725079317734,
+            "pointodyssey-r4_new_f-p03420": 1.901679560024676,
+            "pointodyssey-r4_new_f-p03449": 1.8996380385778555,
+            "pointodyssey-r4_new_f-p03443": 1.8944218437350715,
+            "pointodyssey-r4_new_f-p03202": 1.5822474290362105,
+            "pointodyssey-r4_new_f-p03494": 2.0648268750790812,
+            "pointodyssey-r4_new_f-p03453": 1.9248339183122032
+          },
+          "difficult_point_epe": 2.055586699067819,
+          "post_reappearance_epe": 1.8654165995600356,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.7711488908454647
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.6598513612554995
+            }
+          }
+        },
+        "64": {
+          "epe": 0.8649397694589199,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 23.046875,
+            "0.5": 35.677083333333336,
+            "1": 63.62847222222222
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0039062499999999996,
+            "1": 0.22743055555555555
+          },
+          "survival_mean": 0.05783420138888889,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 5.735121310257934,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 0.9873116399049844,
+            "pointodyssey-r4_new_f-p03475": 1.4190802895255155,
+            "pointodyssey-r4_new_f-p03353": 1.1998653600039126,
+            "pointodyssey-r4_new_f-p03408": 0.2876887872032658,
+            "pointodyssey-r4_new_f-p03247": 1.0131775862195416,
+            "pointodyssey-r4_new_f-p03232": 1.1602337052829985,
+            "pointodyssey-r4_new_f-p03405": 1.2590303100795561,
+            "pointodyssey-r4_new_f-p03251": 0.29408467639510155,
+            "pointodyssey-r4_new_f-p03239": 1.3857352715835307,
+            "pointodyssey-r4_new_f-p03470": 0.25032781973146506,
+            "pointodyssey-r4_new_f-p03328": 0.9783755480261177,
+            "pointodyssey-r4_new_f-p03272": 0.21767619482001305,
+            "pointodyssey-r4_new_f-p03186": 0.4401036393766789,
+            "pointodyssey-r4_new_f-p03379": 1.3129056441842362,
+            "pointodyssey-r4_new_f-p03480": 1.2314897382784469,
+            "pointodyssey-r4_new_f-p03466": 1.1819985916782083,
+            "pointodyssey-r4_new_f-p03234": 0.24612771796793537,
+            "pointodyssey-r4_new_f-p03433": 0.5434120452443789,
+            "pointodyssey-r4_new_f-p03301": 0.29588639290357904,
+            "pointodyssey-r4_new_f-p03166": 0.9559894773534131,
+            "pointodyssey-r4_new_f-p03172": 0.24471269847425306,
+            "pointodyssey-r4_new_f-p03299": 1.1798638157167636,
+            "pointodyssey-r4_new_f-p03477": 1.3588210303785357,
+            "pointodyssey-r4_new_f-p03164": 0.25014649420418467,
+            "pointodyssey-r4_new_f-p03352": 1.287833437308854,
+            "pointodyssey-r4_new_f-p03463": 1.1403718112040788,
+            "pointodyssey-r4_new_f-p03420": 1.3702393016593932,
+            "pointodyssey-r4_new_f-p03449": 1.224843046914381,
+            "pointodyssey-r4_new_f-p03443": 0.3489526190993852,
+            "pointodyssey-r4_new_f-p03202": 0.5207474511860952,
+            "pointodyssey-r4_new_f-p03494": 0.8345222990143715,
+            "pointodyssey-r4_new_f-p03453": 1.2565181817622608
+          },
+          "difficult_point_epe": 1.3312704333102352,
+          "post_reappearance_epe": 1.6692096110493417,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.2205144508788823
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 0.841234790697589
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 14.800821074000169,
+        "n_passes": 2,
+        "encoded_frames": 96,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.0984963650000736,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 11.67570366699988,
+            "n_passes": 3,
+            "encoded_frames": 112,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 14.774200031999953,
+            "n_passes": 4,
+            "encoded_frames": 144,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.048172478999959,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 9.1710770520001,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 14.21924953100006,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 7.783873964000122,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 7.423775898000031,
+            "n_passes": 2,
+            "encoded_frames": 72,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 15.207649862000153,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 59.001920499000335,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 59.584317874000135,
+      "end_to_end_seconds": 120.38764474799996,
+      "model_loading_seconds": 56.22869866400015,
+      "provenance": [
+        {
+          "path": "triples/r4/boundary-080/run.json",
+          "sha256": "6863ef712102d83766ff46f26754ac110988c47f53427257839f1e3dd6693ae1"
+        },
+        {
+          "path": "triples/r4/boundary-080/score.json",
+          "sha256": "4e2601481f209a793e5568b57073acef59e3a51b7806f1c813d312665963c581"
+        },
+        {
+          "path": "triples/r4/boundary-080/pass_ledger.json",
+          "sha256": "eadcd546e801f1bf05836b57dba1b3bd3c47a69112b819f65a9b03c191901d98"
+        },
+        {
+          "path": "triples/r4/boundary-080/triple_record.json",
+          "sha256": "2a68d7e31393d106617eb8b18c0832ae5c811ee7d3a24c947b8c994f82774adc"
+        }
+      ]
+    },
+    {
+      "clip": "r4",
+      "boundary": 120,
+      "triple_id": "r4-boundary-120",
+      "incoming_state_id": "dfbfa3e53c1908c8c2c12eeb76d61f76d92ff5c902f324f8007d4a8c5d5a6cc8",
+      "query_ids": [
+        "pointodyssey-r4_new_f-p03170",
+        "pointodyssey-r4_new_f-p03475",
+        "pointodyssey-r4_new_f-p03353",
+        "pointodyssey-r4_new_f-p03408",
+        "pointodyssey-r4_new_f-p03247",
+        "pointodyssey-r4_new_f-p03232",
+        "pointodyssey-r4_new_f-p03405",
+        "pointodyssey-r4_new_f-p03251",
+        "pointodyssey-r4_new_f-p03239",
+        "pointodyssey-r4_new_f-p03470",
+        "pointodyssey-r4_new_f-p03328",
+        "pointodyssey-r4_new_f-p03272",
+        "pointodyssey-r4_new_f-p03186",
+        "pointodyssey-r4_new_f-p03379",
+        "pointodyssey-r4_new_f-p03480",
+        "pointodyssey-r4_new_f-p03466",
+        "pointodyssey-r4_new_f-p03234",
+        "pointodyssey-r4_new_f-p03433",
+        "pointodyssey-r4_new_f-p03301",
+        "pointodyssey-r4_new_f-p03166",
+        "pointodyssey-r4_new_f-p03172",
+        "pointodyssey-r4_new_f-p03299",
+        "pointodyssey-r4_new_f-p03477",
+        "pointodyssey-r4_new_f-p03164",
+        "pointodyssey-r4_new_f-p03352",
+        "pointodyssey-r4_new_f-p03463",
+        "pointodyssey-r4_new_f-p03420",
+        "pointodyssey-r4_new_f-p03449",
+        "pointodyssey-r4_new_f-p03443",
+        "pointodyssey-r4_new_f-p03202",
+        "pointodyssey-r4_new_f-p03494",
+        "pointodyssey-r4_new_f-p03453"
+      ],
+      "scoring_frame_ids": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 1.7907737037973896,
+        "48": 1.6426148850003233,
+        "64": 1.4767621704259621
+      },
+      "scores": {
+        "32": {
+          "epe": 1.7907737037973896,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 6.25
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 0.0625
+          },
+          "survival_mean": 0.015625,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 4.075626205364634,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 2.064777085067315,
+            "pointodyssey-r4_new_f-p03475": 1.3823297163159454,
+            "pointodyssey-r4_new_f-p03353": 0.8470974129059201,
+            "pointodyssey-r4_new_f-p03408": 2.4461002880810714,
+            "pointodyssey-r4_new_f-p03247": 2.1877471198689182,
+            "pointodyssey-r4_new_f-p03232": 1.9192603430770576,
+            "pointodyssey-r4_new_f-p03405": 1.7478197756528304,
+            "pointodyssey-r4_new_f-p03251": 2.087087731140482,
+            "pointodyssey-r4_new_f-p03239": 1.7304230710521589,
+            "pointodyssey-r4_new_f-p03470": 2.2111457670205334,
+            "pointodyssey-r4_new_f-p03328": 1.767291101285704,
+            "pointodyssey-r4_new_f-p03272": 2.1708507021203705,
+            "pointodyssey-r4_new_f-p03186": 2.029114114250907,
+            "pointodyssey-r4_new_f-p03379": 1.522117377259947,
+            "pointodyssey-r4_new_f-p03480": 1.9157783312949395,
+            "pointodyssey-r4_new_f-p03466": 1.7723104342955698,
+            "pointodyssey-r4_new_f-p03234": 1.0953460193131053,
+            "pointodyssey-r4_new_f-p03433": 1.771399637138677,
+            "pointodyssey-r4_new_f-p03301": 1.1608822739506044,
+            "pointodyssey-r4_new_f-p03166": 2.08715092713556,
+            "pointodyssey-r4_new_f-p03172": 2.1857077606190796,
+            "pointodyssey-r4_new_f-p03299": 1.4176205010860286,
+            "pointodyssey-r4_new_f-p03477": 1.5053433428607434,
+            "pointodyssey-r4_new_f-p03164": 0.7784459457961442,
+            "pointodyssey-r4_new_f-p03352": 1.6346772103627265,
+            "pointodyssey-r4_new_f-p03463": 1.964612741365696,
+            "pointodyssey-r4_new_f-p03420": 1.8706241349073047,
+            "pointodyssey-r4_new_f-p03449": 1.9009029425557287,
+            "pointodyssey-r4_new_f-p03443": 2.1410922446213547,
+            "pointodyssey-r4_new_f-p03202": 2.0073350342539342,
+            "pointodyssey-r4_new_f-p03494": 2.070229150930216,
+            "pointodyssey-r4_new_f-p03453": 1.9121382839298937
+          },
+          "difficult_point_epe": 2.189610317575921,
+          "post_reappearance_epe": 2.1278697640138686,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.7600651049742
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.7928209437189357
+            }
+          }
+        },
+        "48": {
+          "epe": 1.6426148850003233,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 12.5
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 0.125
+          },
+          "survival_mean": 0.03125,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 3.958302513887851,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 2.0386347965810625,
+            "pointodyssey-r4_new_f-p03475": 1.198149757539958,
+            "pointodyssey-r4_new_f-p03353": 1.5169538756398362,
+            "pointodyssey-r4_new_f-p03408": 1.1652861865455317,
+            "pointodyssey-r4_new_f-p03247": 1.542517699820724,
+            "pointodyssey-r4_new_f-p03232": 1.9167399512996532,
+            "pointodyssey-r4_new_f-p03405": 1.7202138169579944,
+            "pointodyssey-r4_new_f-p03251": 2.1373161049755427,
+            "pointodyssey-r4_new_f-p03239": 1.7088786253214034,
+            "pointodyssey-r4_new_f-p03470": 0.8855340567053477,
+            "pointodyssey-r4_new_f-p03328": 1.646692220116126,
+            "pointodyssey-r4_new_f-p03272": 2.072488412250274,
+            "pointodyssey-r4_new_f-p03186": 1.9593000273512176,
+            "pointodyssey-r4_new_f-p03379": 1.3489847093810268,
+            "pointodyssey-r4_new_f-p03480": 1.882377559025733,
+            "pointodyssey-r4_new_f-p03466": 1.7568447289623088,
+            "pointodyssey-r4_new_f-p03234": 0.7806600056305955,
+            "pointodyssey-r4_new_f-p03433": 1.6898315534957087,
+            "pointodyssey-r4_new_f-p03301": 0.8168240044273969,
+            "pointodyssey-r4_new_f-p03166": 2.0759936013574363,
+            "pointodyssey-r4_new_f-p03172": 2.071239656551038,
+            "pointodyssey-r4_new_f-p03299": 1.2850983605838895,
+            "pointodyssey-r4_new_f-p03477": 1.4323308367022827,
+            "pointodyssey-r4_new_f-p03164": 0.7917114750806475,
+            "pointodyssey-r4_new_f-p03352": 1.72055445557179,
+            "pointodyssey-r4_new_f-p03463": 2.0287090647996715,
+            "pointodyssey-r4_new_f-p03420": 1.8688014814327285,
+            "pointodyssey-r4_new_f-p03449": 1.8677139079727036,
+            "pointodyssey-r4_new_f-p03443": 2.0057004255253226,
+            "pointodyssey-r4_new_f-p03202": 1.6820898515600988,
+            "pointodyssey-r4_new_f-p03494": 2.0495747870866934,
+            "pointodyssey-r4_new_f-p03453": 1.899930323758607
+          },
+          "difficult_point_epe": 2.05995710614088,
+          "post_reappearance_epe": 2.116223093290778,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.7385292729601516
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.6362205924696687
+            }
+          }
+        },
+        "64": {
+          "epe": 1.4767621704259621,
+          "apd_percent": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 19.04296875
+          },
+          "survival": {
+            "0.1": 0.0,
+            "0.3": 0.0,
+            "0.5": 0.0,
+            "1": 0.1533203125
+          },
+          "survival_mean": 0.038330078125,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 4.1534573542164885,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-r4_new_f-p03170": 2.0559601914894414,
+            "pointodyssey-r4_new_f-p03475": 1.009804837194179,
+            "pointodyssey-r4_new_f-p03353": 1.2810811647867975,
+            "pointodyssey-r4_new_f-p03408": 1.004306986694307,
+            "pointodyssey-r4_new_f-p03247": 1.1829009594391426,
+            "pointodyssey-r4_new_f-p03232": 1.9094559746737387,
+            "pointodyssey-r4_new_f-p03405": 1.7192219085295872,
+            "pointodyssey-r4_new_f-p03251": 2.1455499237519864,
+            "pointodyssey-r4_new_f-p03239": 1.7185954560751084,
+            "pointodyssey-r4_new_f-p03470": 0.9215495766134203,
+            "pointodyssey-r4_new_f-p03328": 1.401184635213073,
+            "pointodyssey-r4_new_f-p03272": 0.9229153177539773,
+            "pointodyssey-r4_new_f-p03186": 1.946240827980338,
+            "pointodyssey-r4_new_f-p03379": 1.121063868533681,
+            "pointodyssey-r4_new_f-p03480": 1.8804975163095348,
+            "pointodyssey-r4_new_f-p03466": 1.7543071486618356,
+            "pointodyssey-r4_new_f-p03234": 0.9976637398628108,
+            "pointodyssey-r4_new_f-p03433": 1.428923097746502,
+            "pointodyssey-r4_new_f-p03301": 1.0533377848385976,
+            "pointodyssey-r4_new_f-p03166": 2.0943915414587737,
+            "pointodyssey-r4_new_f-p03172": 0.8951313974864719,
+            "pointodyssey-r4_new_f-p03299": 1.0708000212300264,
+            "pointodyssey-r4_new_f-p03477": 1.1887489250212142,
+            "pointodyssey-r4_new_f-p03164": 0.9675894580471898,
+            "pointodyssey-r4_new_f-p03352": 1.7267720990111843,
+            "pointodyssey-r4_new_f-p03463": 2.040912302853018,
+            "pointodyssey-r4_new_f-p03420": 1.8845840934272962,
+            "pointodyssey-r4_new_f-p03449": 1.873398743561328,
+            "pointodyssey-r4_new_f-p03443": 1.0350961440141058,
+            "pointodyssey-r4_new_f-p03202": 1.061086195464989,
+            "pointodyssey-r4_new_f-p03494": 2.0666029862502455,
+            "pointodyssey-r4_new_f-p03453": 1.896714629656893
+          },
+          "difficult_point_epe": 2.0194785472643044,
+          "post_reappearance_epe": 2.1444757240238106,
+          "n_reappearance_events": 1600,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "9-32": {
+              "n_queries": 2,
+              "mean_epe": 1.7367645285957114
+            },
+            "33+": {
+              "n_queries": 30,
+              "mean_epe": 1.459428679881312
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 21.85627197200006,
+        "n_passes": 3,
+        "encoded_frames": 144,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.1320258240000385,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 6.661407226000165,
+            "n_passes": 2,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 9.793433050000203,
+            "n_passes": 3,
+            "encoded_frames": 96,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.3246895580000455,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 4.22777325800007,
+            "n_passes": 1,
+            "encoded_frames": 40,
+            "peak_allocated_gib": 13.066712856292725,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 9.552462816000116,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 8.26253633600004,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 2.434927013000106,
+            "n_passes": 1,
+            "encoded_frames": 24,
+            "peak_allocated_gib": 10.135452270507812,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 10.697463349000145,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 51.89963118700052,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 52.60841792699989,
+      "end_to_end_seconds": 118.05696765599987,
+      "model_loading_seconds": 61.3849761460001,
+      "provenance": [
+        {
+          "path": "triples/r4/boundary-120/run.json",
+          "sha256": "02dd9c5dfabdc9c50bdece40a85c1b6320a124c66bed6c48b44cc4259dde086c"
+        },
+        {
+          "path": "triples/r4/boundary-120/score.json",
+          "sha256": "b953160eae90d186d1d8f99f3481506e0effdc9c3797ca0d20e090ae51a775ce"
+        },
+        {
+          "path": "triples/r4/boundary-120/pass_ledger.json",
+          "sha256": "b2a2bd47482c5400a9b3d7470d68aa26abfa76eaf70e0e62b850a46331cc166f"
+        },
+        {
+          "path": "triples/r4/boundary-120/triple_record.json",
+          "sha256": "334ba6613bd0d184ebae2f9b7b766a289693b92d446586a4d641f78bc78006d7"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "boundary": 40,
+      "triple_id": "d78-boundary-040",
+      "incoming_state_id": "0d6ff1e105bf7cdc086145d16d19db20ee136fbc04729f0ba7db06b93ff0f033",
+      "query_ids": [
+        "pointodyssey-scene_d78_0318_3rd-p10147",
+        "pointodyssey-scene_d78_0318_3rd-p17068",
+        "pointodyssey-scene_d78_0318_3rd-p15551",
+        "pointodyssey-scene_d78_0318_3rd-p09079",
+        "pointodyssey-scene_d78_0318_3rd-p20333",
+        "pointodyssey-scene_d78_0318_3rd-p19083",
+        "pointodyssey-scene_d78_0318_3rd-p20650",
+        "pointodyssey-scene_d78_0318_3rd-p13451",
+        "pointodyssey-scene_d78_0318_3rd-p16278",
+        "pointodyssey-scene_d78_0318_3rd-p20399",
+        "pointodyssey-scene_d78_0318_3rd-p22198",
+        "pointodyssey-scene_d78_0318_3rd-p21389",
+        "pointodyssey-scene_d78_0318_3rd-p14311",
+        "pointodyssey-scene_d78_0318_3rd-p17752",
+        "pointodyssey-scene_d78_0318_3rd-p20985",
+        "pointodyssey-scene_d78_0318_3rd-p21834",
+        "pointodyssey-scene_d78_0318_3rd-p19612",
+        "pointodyssey-scene_d78_0318_3rd-p18253",
+        "pointodyssey-scene_d78_0318_3rd-p19988",
+        "pointodyssey-scene_d78_0318_3rd-p08717",
+        "pointodyssey-scene_d78_0318_3rd-p13894",
+        "pointodyssey-scene_d78_0318_3rd-p14808",
+        "pointodyssey-scene_d78_0318_3rd-p15026",
+        "pointodyssey-scene_d78_0318_3rd-p15350",
+        "pointodyssey-scene_d78_0318_3rd-p17920",
+        "pointodyssey-scene_d78_0318_3rd-p23254",
+        "pointodyssey-scene_d78_0318_3rd-p22764",
+        "pointodyssey-scene_d78_0318_3rd-p13402",
+        "pointodyssey-scene_d78_0318_3rd-p15135",
+        "pointodyssey-scene_d78_0318_3rd-p19397",
+        "pointodyssey-scene_d78_0318_3rd-p19499",
+        "pointodyssey-scene_d78_0318_3rd-p12553"
+      ],
+      "scoring_frame_ids": [
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 0.13872350764847602,
+        "48": 0.1345376719044273,
+        "64": 0.12151164599271981
+      },
+      "scores": {
+        "32": {
+          "epe": 0.13872350764847602,
+          "apd_percent": {
+            "0.1": 37.16517857142857,
+            "0.3": 94.83816964285714,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.35630580357142855,
+            "0.3": 0.947265625,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8258928571428572,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 4.836787622429243,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.046079339597487494,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.313049017772913,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.22274939595140317,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.13642224858438498,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.133254138197849,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.08915701701732763,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.10658539024649127,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.23026251340117376,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.09589750789294338,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.1221350463895021,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.1547210012722391,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.18518861411026427,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.2231965847840419,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.067840933429976,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.09588337556372603,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.14843244853982812,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.10525147330130295,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.03552186340759288,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.14853000074796072,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2511956872029355,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.03020716228530599,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.07247918618567939,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.037992233115260794,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.06868269665785368,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.1721984120190871,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.2078296831529249,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.342058661387714,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.042677191548880236,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1493413776457655,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.07262968809541863,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.1604221144903922,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.17128024075560666
+          },
+          "difficult_point_epe": 0.24694126972042132,
+          "post_reappearance_epe": 0.12054048490634751,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.19170824073155085
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.1544524426502561
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.11368062312637224
+            }
+          }
+        },
+        "48": {
+          "epe": 0.1345376719044273,
+          "apd_percent": {
+            "0.1": 40.931919642857146,
+            "0.3": 94.67075892857143,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.3928571428571429,
+            "0.3": 0.9397321428571428,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8331473214285714,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 4.828625962815249,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.039479601407293015,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.31166756884144703,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.23879083176693122,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.13803274874804458,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.13222770522629015,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.07073075237363269,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.12739279992157798,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.22499064423246673,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.10930357744907451,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.10233308602601372,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.15457191659004765,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.13731888258913316,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.23266125330582585,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.03340681452559876,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.07369327723015233,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.15944653295232072,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.0730252700120391,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.03752742471732034,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.14899600266733906,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2466625537839253,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.02607865071565211,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.07129209262078709,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.06535751030602883,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.06327360259871098,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.18617225069286736,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.2149150582634714,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.31518519118703736,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.034204606272065334,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1339787647880349,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.04938411390350119,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.16864323819768204,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.18446117702936116
+          },
+          "difficult_point_epe": 0.24638066900924652,
+          "post_reappearance_epe": 0.12319709114854109,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.18477549244477945
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.15891567524614128
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.1036947142630538
+            }
+          }
+        },
+        "64": {
+          "epe": 0.12151164599271981,
+          "apd_percent": {
+            "0.1": 44.7265625,
+            "0.3": 97.51674107142857,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.4416852678571428,
+            "0.3": 0.9676339285714286,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8523297991071428,
+          "n_valid": 3584,
+          "n_missing_pred": 0,
+          "scale": 4.822609175312319,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.03746267612290615,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.27041849786643035,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.20447168850614778,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.12088043413313622,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.130851724379163,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.0688391983145723,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.10499485965157673,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.2087009614860739,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.10073286932551737,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.10348075270333308,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.1334237451444323,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.11494224282500655,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.19855767781138417,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.025630144897534544,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.06592905551124308,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.12766566490565365,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.0734555828904935,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.044606725635993716,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.14597718815955085,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2275389060333199,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.040833826319099424,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.08207582307374824,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.053891529416922865,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.07228585778827169,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.1530572540695642,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.17313837588716754,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.26079957577892454,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.05085184305189865,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1376384045553513,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.03233404650342327,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.1651665579193218,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.157738981099871
+          },
+          "difficult_point_epe": 0.21359903016109627,
+          "post_reappearance_epe": 0.11600550430009907,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.15865721957338957
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.14440700501966386
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.09505373332734432
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 3584,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 3584,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 9.770386053000038,
+        "n_passes": 1,
+        "encoded_frames": 48,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.4181143189998693,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 18.435360856000216,
+            "n_passes": 4,
+            "encoded_frames": 160,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 21.853475175000085,
+            "n_passes": 5,
+            "encoded_frames": 192,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.321824762999768,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 14.92428790799977,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 20.246112670999537,
+            "n_passes": 4,
+            "encoded_frames": 184,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 7.9337360790000275,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 13.319848181000452,
+            "n_passes": 3,
+            "encoded_frames": 120,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 21.25358426000048,
+            "n_passes": 4,
+            "encoded_frames": 184,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 73.12355815900014,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 73.8760061060002,
+      "end_to_end_seconds": 135.894828576,
+      "model_loading_seconds": 57.29464262800002,
+      "provenance": [
+        {
+          "path": "triples/d78/boundary-040/run.json",
+          "sha256": "d11c30acc3665fd71d19b592e601f7799ae5f03a526ea30c4e2b4ebcbbccaaee"
+        },
+        {
+          "path": "triples/d78/boundary-040/score.json",
+          "sha256": "2a96dff1bc6b299111337153425ca50ac470d02d8ff4208827c363405d489c2c"
+        },
+        {
+          "path": "triples/d78/boundary-040/pass_ledger.json",
+          "sha256": "5a6103f377d207f13f5738007e064473c42afe3d7ed57bd8100df7e0e72a3de2"
+        },
+        {
+          "path": "triples/d78/boundary-040/triple_record.json",
+          "sha256": "0eaa8fe49a79aaa1b967db27b5ebf3bf7d4e6994ba3bd589010fd4b7d037ae00"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "boundary": 80,
+      "triple_id": "d78-boundary-080",
+      "incoming_state_id": "34295ea62a2621aa59334fecf17086abf381cfc0e95f57057450e3981358f917",
+      "query_ids": [
+        "pointodyssey-scene_d78_0318_3rd-p10147",
+        "pointodyssey-scene_d78_0318_3rd-p17068",
+        "pointodyssey-scene_d78_0318_3rd-p15551",
+        "pointodyssey-scene_d78_0318_3rd-p09079",
+        "pointodyssey-scene_d78_0318_3rd-p20333",
+        "pointodyssey-scene_d78_0318_3rd-p19083",
+        "pointodyssey-scene_d78_0318_3rd-p20650",
+        "pointodyssey-scene_d78_0318_3rd-p13451",
+        "pointodyssey-scene_d78_0318_3rd-p16278",
+        "pointodyssey-scene_d78_0318_3rd-p20399",
+        "pointodyssey-scene_d78_0318_3rd-p22198",
+        "pointodyssey-scene_d78_0318_3rd-p21389",
+        "pointodyssey-scene_d78_0318_3rd-p14311",
+        "pointodyssey-scene_d78_0318_3rd-p17752",
+        "pointodyssey-scene_d78_0318_3rd-p20985",
+        "pointodyssey-scene_d78_0318_3rd-p21834",
+        "pointodyssey-scene_d78_0318_3rd-p19612",
+        "pointodyssey-scene_d78_0318_3rd-p18253",
+        "pointodyssey-scene_d78_0318_3rd-p19988",
+        "pointodyssey-scene_d78_0318_3rd-p08717",
+        "pointodyssey-scene_d78_0318_3rd-p13894",
+        "pointodyssey-scene_d78_0318_3rd-p14808",
+        "pointodyssey-scene_d78_0318_3rd-p15026",
+        "pointodyssey-scene_d78_0318_3rd-p15350",
+        "pointodyssey-scene_d78_0318_3rd-p17920",
+        "pointodyssey-scene_d78_0318_3rd-p23254",
+        "pointodyssey-scene_d78_0318_3rd-p22764",
+        "pointodyssey-scene_d78_0318_3rd-p13402",
+        "pointodyssey-scene_d78_0318_3rd-p15135",
+        "pointodyssey-scene_d78_0318_3rd-p19397",
+        "pointodyssey-scene_d78_0318_3rd-p19499",
+        "pointodyssey-scene_d78_0318_3rd-p12553"
+      ],
+      "scoring_frame_ids": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 0.15658566608854846,
+        "48": 0.15228354783479248,
+        "64": 0.13288543476883316
+      },
+      "scores": {
+        "32": {
+          "epe": 0.15658566608854846,
+          "apd_percent": {
+            "0.1": 33.89756944444444,
+            "0.3": 92.14409722222223,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.3324652777777778,
+            "0.3": 0.9214409722222223,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8134765625,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 4.829910529986619,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.035541449557884394,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.3663894384763295,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.26412817845902753,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.1554055574224977,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.15060939313045452,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.07764889565840145,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.14235030329544202,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.28701993881236176,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.12628196960791152,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.10751613796603102,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.19647273012046995,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.16223681995917158,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.2693780101821431,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.03685307082043887,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.07965221327042207,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.17890814001967456,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.07883410083010707,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.041869683861392795,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.17545446207837948,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2900977673563169,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.050717159156831886,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.10129326488420692,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.06623676023361284,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.10053506311869831,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.20300470825227387,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.24348953279624228,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.3694091643248069,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.0330455533712556,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1468088468024106,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.06907129744370638,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.19351712035548457,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.2109645832091631
+          },
+          "difficult_point_epe": 0.2876095767020489,
+          "post_reappearance_epe": 0.14739193558808827,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.2177196731786819
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.1875584913755716
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.11807254535074777
+            }
+          }
+        },
+        "48": {
+          "epe": 0.15228354783479248,
+          "apd_percent": {
+            "0.1": 37.109375,
+            "0.3": 91.88368055555556,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.3489583333333333,
+            "0.3": 0.9079861111111112,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8142361111111112,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 4.834076450956735,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.040698964856730004,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.36510357658456516,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.27400164059906285,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.1515830940678848,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.1354958367765254,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.07714122692989045,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.15179101808919204,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.2508099582477628,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.1269670560625619,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.09812324255528958,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.18351140883145717,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.15031799257128484,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.2759859056675718,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.03039526504950764,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.07398288795219929,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.1807001426903403,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.07153116245768973,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.04292544268185478,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.1655039359442879,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2807118858655389,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.036597127884938116,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.08471846708698355,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.08369475762451585,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.07944776816343527,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.21427877051298877,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.24358911432806163,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.36452063984840133,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.03911143713336592,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1360210589831058,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.06143131355664671,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.18663829665093015,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.21574313445878868
+          },
+          "difficult_point_epe": 0.2838082319499691,
+          "post_reappearance_epe": 0.1430189693969132,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.20918242641080861
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.18424708767404108
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.11408617331135198
+            }
+          }
+        },
+        "64": {
+          "epe": 0.13288543476883316,
+          "apd_percent": {
+            "0.1": 39.10590277777778,
+            "0.3": 94.96527777777777,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.3667534722222222,
+            "0.3": 0.9496527777777778,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8291015625,
+          "n_valid": 2304,
+          "n_missing_pred": 0,
+          "scale": 4.829386167528843,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.03981399430061827,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.3143750146525617,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.225287612877683,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.13705257736705098,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.1291835551269701,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.07665254381282256,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.11296761109499519,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.22231120336975932,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.10572574071552689,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.102019057023688,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.15072309749814325,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.1276085452043059,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.22614490064836218,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.04548911556347542,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.08914567877197183,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.12986209052183925,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.07248227202257544,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.045157517596080735,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.15597233257288007,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.250775840269174,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.03304694847694569,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.08776377904838101,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.05524083921987704,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.06801401950632807,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.1711044409770509,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.18872788954067796,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.3118767243584131,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.043621911000649397,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.14546768576138477,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.038831217977247735,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.17584427053543575,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.17404388518978506
+          },
+          "difficult_point_epe": 0.2394179320315084,
+          "post_reappearance_epe": 0.12407718825896492,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.17596600313765748
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.157663997903684
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.10353137032548893
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 2304,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 2304,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 14.201313905000006,
+        "n_passes": 2,
+        "encoded_frames": 96,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.26303930999984,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 12.57192055700034,
+            "n_passes": 3,
+            "encoded_frames": 112,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 15.83495986700018,
+            "n_passes": 4,
+            "encoded_frames": 144,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.212503017000017,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 9.616822493000655,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 14.829325510000672,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 8.373654260999956,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 7.870462760000009,
+            "n_passes": 2,
+            "encoded_frames": 72,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 16.244117020999965,
+            "n_passes": 3,
+            "encoded_frames": 136,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 61.10971630300082,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 61.76759582800014,
+      "end_to_end_seconds": 121.44736350599987,
+      "model_loading_seconds": 54.67295066399993,
+      "provenance": [
+        {
+          "path": "triples/d78/boundary-080/run.json",
+          "sha256": "3c4ad699be7a5a016f1a21a44def67732b552114824eefa5f6a3fd85d033c9ff"
+        },
+        {
+          "path": "triples/d78/boundary-080/score.json",
+          "sha256": "7505e83edd25cba02022218b27b18e95af44ee87fe9ae9941ad751735db79c61"
+        },
+        {
+          "path": "triples/d78/boundary-080/pass_ledger.json",
+          "sha256": "186f1128793ed8381c8e364016421cc2f43fa1ab29912cf6b2a01703b1d1cc02"
+        },
+        {
+          "path": "triples/d78/boundary-080/triple_record.json",
+          "sha256": "ca1e2a87af5a023c71e9adc7fde76d5b847a1e32debfc573512183c44c0ee3d0"
+        }
+      ]
+    },
+    {
+      "clip": "d78",
+      "boundary": 120,
+      "triple_id": "d78-boundary-120",
+      "incoming_state_id": "1cfd42ef5dea9a9177f6b398f46397ac5cef7c5fd9aaa881dbdbebb2eae8a782",
+      "query_ids": [
+        "pointodyssey-scene_d78_0318_3rd-p10147",
+        "pointodyssey-scene_d78_0318_3rd-p17068",
+        "pointodyssey-scene_d78_0318_3rd-p15551",
+        "pointodyssey-scene_d78_0318_3rd-p09079",
+        "pointodyssey-scene_d78_0318_3rd-p20333",
+        "pointodyssey-scene_d78_0318_3rd-p19083",
+        "pointodyssey-scene_d78_0318_3rd-p20650",
+        "pointodyssey-scene_d78_0318_3rd-p13451",
+        "pointodyssey-scene_d78_0318_3rd-p16278",
+        "pointodyssey-scene_d78_0318_3rd-p20399",
+        "pointodyssey-scene_d78_0318_3rd-p22198",
+        "pointodyssey-scene_d78_0318_3rd-p21389",
+        "pointodyssey-scene_d78_0318_3rd-p14311",
+        "pointodyssey-scene_d78_0318_3rd-p17752",
+        "pointodyssey-scene_d78_0318_3rd-p20985",
+        "pointodyssey-scene_d78_0318_3rd-p21834",
+        "pointodyssey-scene_d78_0318_3rd-p19612",
+        "pointodyssey-scene_d78_0318_3rd-p18253",
+        "pointodyssey-scene_d78_0318_3rd-p19988",
+        "pointodyssey-scene_d78_0318_3rd-p08717",
+        "pointodyssey-scene_d78_0318_3rd-p13894",
+        "pointodyssey-scene_d78_0318_3rd-p14808",
+        "pointodyssey-scene_d78_0318_3rd-p15026",
+        "pointodyssey-scene_d78_0318_3rd-p15350",
+        "pointodyssey-scene_d78_0318_3rd-p17920",
+        "pointodyssey-scene_d78_0318_3rd-p23254",
+        "pointodyssey-scene_d78_0318_3rd-p22764",
+        "pointodyssey-scene_d78_0318_3rd-p13402",
+        "pointodyssey-scene_d78_0318_3rd-p15135",
+        "pointodyssey-scene_d78_0318_3rd-p19397",
+        "pointodyssey-scene_d78_0318_3rd-p19499",
+        "pointodyssey-scene_d78_0318_3rd-p12553"
+      ],
+      "scoring_frame_ids": [
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199
+      ],
+      "endpoint_frame": 199,
+      "errors": {
+        "32": 0.16651548022869303,
+        "48": 0.1626648166749649,
+        "64": 0.15457000404634566
+      },
+      "scores": {
+        "32": {
+          "epe": 0.16651548022869303,
+          "apd_percent": {
+            "0.1": 34.86328125,
+            "0.3": 90.33203125,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.318359375,
+            "0.3": 0.9033203125,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.805419921875,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 4.839889720149867,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.04302450306031879,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.39732074166803805,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.28751447524250834,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.17441201101591558,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.13720098780074158,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.09489933197095915,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.16532640024539838,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.2899893657432925,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.13111342657401853,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.09569029379543818,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.21456657544620547,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.17190405377545417,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.29538646664833973,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.04328915642337374,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.07619440842052734,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.188575014325416,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.06791838769356606,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.04483133341176028,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.17592441559876437,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.29850708032109796,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.05988718757822692,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.09608894991724189,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.09392784785519692,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.1140055207730516,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.21200659192211574,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.2573411834190137,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.40029676309030837,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.04106810045924787,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.13562969294651822,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.09461060292177932,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.19945195007109146,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.2305925471832505
+          },
+          "difficult_point_epe": 0.30711857791448116,
+          "post_reappearance_epe": 0.1621324802314331,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.23047141155483392
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.19945457562887534
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.12582217584702104
+            }
+          }
+        },
+        "48": {
+          "epe": 0.1626648166749649,
+          "apd_percent": {
+            "0.1": 34.66796875,
+            "0.3": 89.94140625,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.3173828125,
+            "0.3": 0.875,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.798095703125,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 4.836961508681717,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.039163807010917914,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.3844463213866133,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.2847529055850235,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.1638027247494941,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.13310507977601554,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.08387971673066885,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.17055851248334564,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.2614484039009657,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.13415032991205297,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.0933259754850791,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.2076899005623308,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.1635395610756465,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.30961242738569733,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.029693341599843024,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.07535730144389369,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.18670449985559998,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.06763243043973749,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.045283909546368545,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.17202912328129039,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.29268699330133086,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.0544622823581556,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.0922549450883044,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.10443228977820906,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.10076722251788747,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.22625220982948613,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.2538964057227553,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.38885950511332157,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.04266088669283033,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1377817973028053,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.07048515530360688,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.197734727597212,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.23682344078238876
+          },
+          "difficult_point_epe": 0.301565800397262,
+          "post_reappearance_epe": 0.15829268349565923,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.2190440539702013
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.19802505668590728
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.12204982734294909
+            }
+          }
+        },
+        "64": {
+          "epe": 0.15457000404634566,
+          "apd_percent": {
+            "0.1": 37.5,
+            "0.3": 93.75,
+            "0.5": 100.0,
+            "1": 100.0
+          },
+          "survival": {
+            "0.1": 0.33984375,
+            "0.3": 0.9375,
+            "0.5": 1.0,
+            "1": 1.0
+          },
+          "survival_mean": 0.8193359375,
+          "n_valid": 1024,
+          "n_missing_pred": 0,
+          "scale": 4.831804985693861,
+          "scale_defined": true,
+          "per_query_epe": {
+            "pointodyssey-scene_d78_0318_3rd-p10147": 0.03946339142145709,
+            "pointodyssey-scene_d78_0318_3rd-p17068": 0.35925038603843373,
+            "pointodyssey-scene_d78_0318_3rd-p15551": 0.2665278715157975,
+            "pointodyssey-scene_d78_0318_3rd-p09079": 0.15706760149611126,
+            "pointodyssey-scene_d78_0318_3rd-p20333": 0.13814037889047864,
+            "pointodyssey-scene_d78_0318_3rd-p19083": 0.07994768234535099,
+            "pointodyssey-scene_d78_0318_3rd-p20650": 0.15233295790031604,
+            "pointodyssey-scene_d78_0318_3rd-p13451": 0.26364832896093227,
+            "pointodyssey-scene_d78_0318_3rd-p16278": 0.1302422034670898,
+            "pointodyssey-scene_d78_0318_3rd-p20399": 0.09804289639749361,
+            "pointodyssey-scene_d78_0318_3rd-p22198": 0.19609492767867098,
+            "pointodyssey-scene_d78_0318_3rd-p21389": 0.15375146925353392,
+            "pointodyssey-scene_d78_0318_3rd-p14311": 0.2666756543777725,
+            "pointodyssey-scene_d78_0318_3rd-p17752": 0.03265231141706454,
+            "pointodyssey-scene_d78_0318_3rd-p20985": 0.08119506344095127,
+            "pointodyssey-scene_d78_0318_3rd-p21834": 0.17500137625481693,
+            "pointodyssey-scene_d78_0318_3rd-p19612": 0.06920421789109743,
+            "pointodyssey-scene_d78_0318_3rd-p18253": 0.04447204309067543,
+            "pointodyssey-scene_d78_0318_3rd-p19988": 0.17319108541419637,
+            "pointodyssey-scene_d78_0318_3rd-p08717": 0.2806591318565922,
+            "pointodyssey-scene_d78_0318_3rd-p13894": 0.054435005980825284,
+            "pointodyssey-scene_d78_0318_3rd-p14808": 0.09559442557004491,
+            "pointodyssey-scene_d78_0318_3rd-p15026": 0.08409476860656463,
+            "pointodyssey-scene_d78_0318_3rd-p15350": 0.09968735877502125,
+            "pointodyssey-scene_d78_0318_3rd-p17920": 0.20855915388611246,
+            "pointodyssey-scene_d78_0318_3rd-p23254": 0.23821428422080718,
+            "pointodyssey-scene_d78_0318_3rd-p22764": 0.35487654478910013,
+            "pointodyssey-scene_d78_0318_3rd-p13402": 0.04190790354765779,
+            "pointodyssey-scene_d78_0318_3rd-p15135": 0.1412804430920027,
+            "pointodyssey-scene_d78_0318_3rd-p19397": 0.05864106316204898,
+            "pointodyssey-scene_d78_0318_3rd-p19499": 0.1971652461348598,
+            "pointodyssey-scene_d78_0318_3rd-p12553": 0.21422295260918364
+          },
+          "difficult_point_epe": 0.2805093942960774,
+          "post_reappearance_epe": 0.1511588792520834,
+          "n_reappearance_events": 2520,
+          "occlusion_bins": {
+            "0": {
+              "n_queries": 0,
+              "mean_epe": null
+            },
+            "1-8": {
+              "n_queries": 4,
+              "mean_epe": 0.20824741035657662
+            },
+            "9-32": {
+              "n_queries": 12,
+              "mean_epe": 0.18679023040950268
+            },
+            "33+": {
+              "n_queries": 16,
+              "mean_epe": 0.11698548269642017
+            }
+          }
+        }
+      },
+      "branch_coverage": {
+        "32": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "48": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        },
+        "64": {
+          "n_valid_annotations": 1024,
+          "n_missing_predictions": 0,
+          "n_present_predictions": 1024,
+          "valid_annotation_coverage": 1.0,
+          "n_nonfinite_scoring_predictions": 0,
+          "hindsight_eligible": true,
+          "ineligibility_reasons": []
+        }
+      },
+      "hindsight_eligible_lengths": [
+        32,
+        48,
+        64
+      ],
+      "hindsight_best_lengths": [
+        64
+      ],
+      "hindsight_choice": "64",
+      "shared_prefix": {
+        "runtime_s": 20.395040823000272,
+        "n_passes": 3,
+        "encoded_frames": 144,
+        "peak_allocated_gib": 14.586904525756836,
+        "peak_reserved_gib": 16.751953125
+      },
+      "branches": {
+        "32": {
+          "candidate": {
+            "runtime_s": 3.1812187149998863,
+            "n_passes": 1,
+            "encoded_frames": 32,
+            "peak_allocated_gib": 11.551196575164795,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 6.776868299999478,
+            "n_passes": 2,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 9.958087014999364,
+            "n_passes": 3,
+            "encoded_frames": 96,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "48": {
+          "candidate": {
+            "runtime_s": 5.305407447000107,
+            "n_passes": 1,
+            "encoded_frames": 48,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          },
+          "continuation": {
+            "runtime_s": 4.345804219999991,
+            "n_passes": 1,
+            "encoded_frames": 40,
+            "peak_allocated_gib": 13.066712856292725,
+            "peak_reserved_gib": 16.751953125
+          },
+          "all_passes": {
+            "runtime_s": 9.651211667000098,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 14.586904525756836,
+            "peak_reserved_gib": 16.751953125
+          }
+        },
+        "64": {
+          "candidate": {
+            "runtime_s": 7.771321630999864,
+            "n_passes": 1,
+            "encoded_frames": 64,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          },
+          "continuation": {
+            "runtime_s": 2.315669665999849,
+            "n_passes": 1,
+            "encoded_frames": 24,
+            "peak_allocated_gib": 10.135452270507812,
+            "peak_reserved_gib": 21.533203125
+          },
+          "all_passes": {
+            "runtime_s": 10.086991296999713,
+            "n_passes": 2,
+            "encoded_frames": 88,
+            "peak_allocated_gib": 17.623838901519775,
+            "peak_reserved_gib": 21.533203125
+          }
+        }
+      },
+      "triple_collection_runtime_s": 50.09133080199945,
+      "collection_wall_seconds_including_snapshot_and_journal_overhead": 50.655421149000176,
+      "end_to_end_seconds": 111.44651360599983,
+      "model_loading_seconds": 56.55693226199992,
+      "provenance": [
+        {
+          "path": "triples/d78/boundary-120/run.json",
+          "sha256": "21914380e9543d4c7c1d571e9c9cdc5ac7041e3069b0e3420213e0fbc16c4e3d"
+        },
+        {
+          "path": "triples/d78/boundary-120/score.json",
+          "sha256": "6308878b9fb006ab451a1cb421f89480b23f7d718b13cbee8cc1e49e59f8c237"
+        },
+        {
+          "path": "triples/d78/boundary-120/pass_ledger.json",
+          "sha256": "087da807b70c6e725033abcde457d6935cbe9a89ee44d4b6dc804afae2aa701c"
+        },
+        {
+          "path": "triples/d78/boundary-120/triple_record.json",
+          "sha256": "c1fbf883e37de0ce16bc822b17d1d1e1addc7e81faba4dbc28a936b165ed6d80"
+        }
+      ]
+    }
+  ],
+  "diagnostic_winner_counts_per_clip": {
+    "r4": {
+      "32": 0,
+      "48": 0,
+      "64": 3,
+      "tie": 0,
+      "unknown": 0
+    },
+    "d78": {
+      "32": 0,
+      "48": 0,
+      "64": 3,
+      "tie": 0,
+      "unknown": 0
+    }
+  },
+  "cost_totals": {
+    "baseline_tracking": {
+      "runtime_s": 156.91623789600044,
+      "n_passes": 34,
+      "encoded_frames": 1424
+    },
+    "baseline_warmup": {
+      "runtime_s": 182.19588412399992,
+      "n_passes": 34,
+      "encoded_frames": 1424
+    },
+    "recomputed_shared_prefixes": {
+      "runtime_s": 90.42185397600065,
+      "n_passes": 12,
+      "encoded_frames": 576
+    },
+    "candidates_by_length": {
+      "32": {
+        "runtime_s": 19.49890270899982,
+        "n_passes": 6,
+        "encoded_frames": 192
+      },
+      "48": {
+        "runtime_s": 31.57624351599975,
+        "n_passes": 6,
+        "encoded_frames": 288
+      },
+      "64": {
+        "runtime_s": 47.95801751099998,
+        "n_passes": 6,
+        "encoded_frames": 384
+      }
+    },
+    "continuations_by_length": {
+      "32": {
+        "runtime_s": 73.95908719000022,
+        "n_passes": 18,
+        "encoded_frames": 672
+      },
+      "48": {
+        "runtime_s": 57.23224864500048,
+        "n_passes": 12,
+        "encoded_frames": 528
+      },
+      "64": {
+        "runtime_s": 45.90918472000067,
+        "n_passes": 12,
+        "encoded_frames": 432
+      }
+    },
+    "comparison_passes_including_warmup": {
+      "runtime_s": 705.6676602870019,
+      "n_passes": 140,
+      "encoded_frames": 5920
+    },
+    "triple_measured_pass_runtime_seconds": 366.55553826700157,
+    "triple_collection_wall_seconds_including_snapshot_and_journal_overhead": 370.3376843460005,
+    "triple_end_to_end_seconds": 743.0855728029996,
+    "model_loading_seconds": 692.6316919750001,
+    "all_gpu_command_wall_seconds_including_correctness_gates": 1878.6750139739997,
+    "correctness_gate_commands": [
+      {
+        "name": "r4-gpu-correctness",
+        "wall_seconds": 206.68880414199998,
+        "log": "logs/012-r4-gpu-correctness.log"
+      },
+      {
+        "name": "d78-gpu-correctness",
+        "wall_seconds": 198.1364379690001,
+        "log": "logs/013-d78-gpu-correctness.log"
+      }
+    ],
+    "flops": null,
+    "flops_status": "unmeasured; frame counts and runtime are not FLOPs",
+    "timing_scope": "Measured comparison passes include every repeated prefix and warmup. Triple collection wall time additionally includes snapshot preparation/copying and pass journaling; triple end-to-end time additionally includes input preparation, model loading, and final output serialization. These timing scopes overlap and must not be added together. Correctness-gate internal pass costs are outside comparison totals; their command wall time is retained separately and in all-GPU command wall time."
+  },
+  "provenance": [
+    {
+      "path": "execution.json",
+      "sha256": "1650eabba8a477053946aeb01dbcdb9dafe8ec88369789041fd3b6a3804984b3"
+    }
+  ]
+}

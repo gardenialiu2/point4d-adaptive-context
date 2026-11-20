@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "raw_archive_manifest_files_verified": 277,
+  "raw_prediction_npz_files_inspected": 122,
+  "numeric_nonfinite_values": 0,
+  "feature_archive_sha256": "6f275b4e4d87570bcf634527229131f1e53e9e1b1495c858ca4a049201e176ae",
+  "feature_files_verified": 36,
+  "direct_rows": 6,
+  "extend_rows": 6,
+  "baselines_missing_predictions": 0,
+  "all_triple_branches_eligible": true,
+  "triple_winners": {
+    "32": 0,
+    "48": 0,
+    "64": 6
+  },
+  "comparison_passes_including_warmup": 140,
+  "cpu_tests_passed": 134,
+  "held_out_evaluation": false,
+  "scheduler_trained": false
+}

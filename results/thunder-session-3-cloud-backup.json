@@ -1,0 +1,18 @@
+{
+  "verified_utc": "2026-11-20T14:26:01.010672+00:00",
+  "cloud_commit": "42a80fe5f22df6819d6d633b36875688f00e72d8",
+  "cloud_commit_verified": true,
+  "branch": "part-a/three-way-prep",
+  "repository": "gardenialiu2/point4d-adaptive-context",
+  "archive_sha256": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+  "archive_repository_path": "results/pointodyssey-two-scenes-threeway-artifacts.tar.gz",
+  "git_blob": "0e51a84cc66dbba4ed70ed7f288dfcc5984ec194",
+  "local_files_checksum_verified": true,
+  "verified_manifest_files": 277,
+  "numeric_nonfinite_values": 0,
+  "source_commits_reachable": {
+    "original_baseline": "746f047",
+    "viv_main": "724133124ab9bef6e90c737a832827675584c691",
+    "gpu_execution": "6604083cbeb0e227a6c129abc00df5cb2d852157"
+  }
+}
