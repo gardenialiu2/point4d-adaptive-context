@@ -81,6 +81,10 @@ Codex fetched and preserved Viv's main commit7241331, then checked its actual sc
 
 At the student's request, Codex prepared a concrete two-sequence development plan with six fixed32/48/64 runs and six same-state triples, declared boundaries, matching scoring intervals, validation gates, artifact requirements and a proposed120minute/$0.70 A6000 limit. Checked public dataset-file sizes and official Thunder pricing. The plan distinguishes development work from a later scene-family-disjoint held-out study. Updated non-robot object metadata naming while preserving historical robot labels. No new GPU was created, no dataset or weights were downloaded locally, and no new result or trained policy was produced.
 
+## Three-way feature handoff during the approved session
+
+After the student approved the new two-hour/$0.70 A6000 batch, Codex prepared a CPU-only triple feature exporter in parallel with remote setup. It reads only the last shared-prefix raw pass for direct features and the first48candidate raw pass for standard-pass features, checks actual state/frame identities, and records raw/config hashes. Tests prove that future32/64/continuation predictions cannot change these exports. All127 local tests passed and an independent read-only review found no actionable issue. This helper does not fit a policy or read annotations. GPU execution remains pinned separately to commit6604083; this entry records the feature-helper implementation, not a completed GPU result.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
