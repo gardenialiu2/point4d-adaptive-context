@@ -85,6 +85,12 @@ At the student's request, Codex prepared a concrete two-sequence development pla
 
 After the student approved the new two-hour/$0.70 A6000 batch, Codex prepared a CPU-only triple feature exporter in parallel with remote setup. It reads only the last shared-prefix raw pass for direct features and the first48candidate raw pass for standard-pass features, checks actual state/frame identities, and records raw/config hashes. Tests prove that future32/64/continuation predictions cannot change these exports. All127 local tests passed and an independent read-only review found no actionable issue. This helper does not fit a policy or read annotations. GPU execution remains pinned separately to commit6604083; this entry records the feature-helper implementation, not a completed GPU result.
 
+## November 20 2026, cost-aware scheduler decision
+
+Tool: Cursor, Grok.
+
+Assistance provided: recorded the decision not to train an accuracy-only scheduler, wrote the two-person cost-aware split in `docs/SCHEDULER_NEXT.md`, and revised the Overleaf report from the two-clip 32/48/64 measurements. No new Point4D run was launched and no penalty weight was fit.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

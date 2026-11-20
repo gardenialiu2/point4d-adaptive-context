@@ -1,5 +1,7 @@
 # Learned scheduler experiment
 
+The accuracy-only gate failed on November 20, 2026. Both development clips and all six same-state triples prefer 64. The current split is [SCHEDULER_NEXT.md](SCHEDULER_NEXT.md). This file keeps the earlier 32, 48, and 64 menu.
+
 Part A runs frozen Point4D. Part B scores runs and owns the decision rules. This document is the next experiment, after a real comparison of chunk length. Point4D stays frozen. Overlap stays at eight frames.
 
 The learned scheduler predicts one of three lengths: 32, 48, or 64. It does not predict an arbitrary length. These are the justified menu: 48 is Point4D's published long-video chunk size, 64 is the longest sequence length in its training and single-chunk evaluation, and 32 is a shorter length included in its runtime measurements. All three lie inside the 16-to-64-frame range used in Point4D training.
