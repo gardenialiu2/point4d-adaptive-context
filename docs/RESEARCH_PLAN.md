@@ -1,180 +1,114 @@
 # Research and implementation plan
 
-## Purpose and ownership
+## Question, scope, and status
 
-Build and evaluate an occlusion-aware scheduling layer around frozen Point4D. The core predicts tracking risk and selects temporal context; the extension uses later observations to investigate recovery from drift. This is a working engineering plan for a two-person CS2883 project with access to a research GPU, not the students' written course submission.
+Can changing temporal context at successive chunk boundaries improve long-range 3D point tracking at comparable total computation?
 
-The student-originated direction is to predict chunk duration or overlap so that points are less likely to be lost. The specific controllers, experiments, and recovery procedure below are AI-assisted brainstorming, subject to student revision and empirical validation. No experiments have been run.
+Keep Point4D frozen. Initially compare 48 and 64 frames with an eight-frame overlap, subject to actual model and GPU feasibility. A shared length can change at every boundary. It is neither one length for an entire video nor a separate schedule for every point.
 
-## Problem and grounding
+Status: planning only. No implementation or experimental results are present. These are engineering notes, not graded submission prose. See [AI_USAGE.md](AI_USAGE.md) for assistance history.
 
-Point4D chains trajectories between overlapping video chunks using 3D queries. Its stated limitations include absence of retained scene-feature memory, unreliable inference when a point remains invisible throughout a chunk, and accumulated depth/alignment errors. Its main long-video evaluation uses length 48 and overlap 8; the repository examples/defaults also include length 64 and overlap 16. Pin and inspect the actual upstream version before reproducing either configuration. [1, 2]
+Start with sparse points on one moving object in annotated synthetic video, then test heterogeneous occlusions. Even points on one object can have different visibility; measure difficult-point behavior as well as averages. Longer context may include a reappearance, but cannot guarantee recovery of a wrong incoming query or an occlusion beyond its reach. Whether longer windows hurt accuracy is an experimental question. If they consistently help, scheduling becomes allocation of computation.
 
-The proposed question is whether tracking-risk signals can select better temporal context at a comparable computational budget. A longer window may contain useful observations across an occlusion. Greater overlap may preserve earlier observations and improve transfer, but also increases repeated work and reduces forward progress. Neither is assumed to improve all sequences.
+Compare two decision timings after the initial diagnostics:
 
-Define "lost" operationally as sustained trajectory error above a chosen threshold, not merely invisibility. Report both accuracy during an annotated occlusion, where ground truth is valid, and accuracy after reappearance. A point can remain tracked while invisible, or be visible but tracked incorrectly.
+- **Direct selection:** choose the next length from previous accepted outputs and run one candidate.
+- **Inspect and extend:** run the standard 48-frame candidate, then accept it or rerun 64 from the same saved incoming state. Count both passes when extending.
 
-## Contributions to investigate
+Neither timing is assumed superior. Processing is offline or buffered. Ground truth is for training labels and evaluation, never deployment decisions. Adaptive overlap, per-point schedules, backward recovery, backbone finetuning, and reinforcement learning are deferred. A 32-frame fixed baseline is optional after 48/64 feasibility is established.
 
-### Core
+## Two parallel parts
 
-1. Characterize the sensitivity of point survival to chunk length, overlap, and occlusion duration.
-2. Predict near-future tracking risk from available outputs of a frozen backbone.
-3. Select chunk length and overlap to reduce tracking error or computation relative to strong fixed policies.
+| Part | Responsibility | Output |
+| --- | --- | --- |
+| [A: Tracking execution](PART_A_EXECUTION.md) | GPU setup, Point4D integration, chunks and state, fixed/paired runs, policy execution, profiling | Predictions, reproducible run manifests, and measured costs |
+| [B: Evaluation and scheduling](PART_B_EVALUATION.md) | Data and splits, controlled conditions, metrics, features, rules, conditional learning, analysis | Scores, extension labels, policies, and figures |
 
-A compelling result is improved accuracy at matched cost, or comparable accuracy at lower cost. A carefully analyzed negative finding is also useful; do not portray parameter adaptation as an improvement without evidence.
+Part A owns how a chosen action runs. Part B owns how actions are selected and results are scored. Both review interfaces, alignment, failures, and cost accounting. Responsibilities are assigned by part, without names.
 
-### Extension
+## First experiments, in order
 
-After obtaining a trustworthy observation following an occlusion, attempt backward tracking toward the last reliable pre-occlusion observation. Compare forward and backward estimates to identify and potentially repair an uncertain interval. Identity verification, reinitialization, backward-query behavior, and correction are research problems rather than available guarantees.
+### 0. One complete real baseline
 
-### Novelty boundary
+A verifies upstream dependencies/checkpoints and actual GPU execution. B establishes annotation/query mappings and an evaluator. Pass one real prediction fixture through both systems before scaling. Synthetic prediction fixtures can validate metric calculations but do not establish that Point4D ran.
 
-The intended distinction is point-risk-conditioned temporal scheduling for dynamic 3D trajectories, not the general invention of adaptive windows. AIM-SLAM already adapts selected geometric context; LASER discusses adaptive window/overlap settings as a future direction. Audit Point4D follow-ups and tracking literature before making novelty claims. [3, 4]
+### 1. Fixed 48 versus fixed 64
 
-## Scope
+Use identical videos, query IDs, resolution, and frame sampling. Include no occlusion, short occlusion with useful evidence in both windows, reappearance available only in the longer extension, and occlusion beyond both windows. Vary boundary phase as well as duration and include multiple motion/scene configurations.
 
-- Offline video processing; the scheduling policy initially uses only already-processed context. Any future-frame scan, lookahead, or retry is an explicitly separate variant with its cost recorded.
-- Start with sparse points on one target object. A shared schedule may not suit every independently moving point; report difficult-point behavior instead of averaging it away.
-- Keep Point4D weights frozen. Train only a small risk predictor or action scorer after establishing useful signals.
-- Begin within supported/trained frame counts. Larger chunks are exploratory and may introduce memory problems or distribution shift.
-- Start with one accessible annotated dataset and held-out sequences. Expand to a second dataset only after the baseline works.
+Begin with an affordable annotated synthetic subset. Selecting examples offers less control than rendering a simple textured object and occluder with valid 3D trajectories, cameras, and visibility. Label selected versus explicitly controlled conditions accurately. Demonstrations without suitable reference annotations are qualitative only.
 
-## Scheduling and transfer specification
+Measure whole-video tracking and post-reappearance error, survival, runtime, FLOPs where measurable, and peak memory. Report whether longer windows help, hurt, or have little effect. Fixed comparisons do not isolate local decisions because the policies accumulate different states.
 
-Use inclusive global frame indices. The current encoded window is [s,e], with L=e-s+1. Select action a=(L_next,O), where O is overlap length. Then:
+### 2. Paired choices from the same predicted state
 
-    h = e - O + 1
-    next window = [h, h + L_next - 1]
-    forward progress = L_next - O
+At prespecified development boundaries, save the incoming predicted state and independently run 48 and 64. Sample easy and difficult intervals, not only known failures. Continue each branch with the same fixed policy to a common global endpoint. Score identical future frames, points, and annotation masks with consistent terminal handling.
 
-Require 0 < O <= L, L_next > O, and a strictly increasing window endpoint. Clip the final window consistently and log its actual length. Do not silently change frame sampling, image resolution, or point count across policies.
+Example with inclusive frame indices: after a common 0–47 prefix, candidates cover 40–87 and 40–103. Reappearance at 91 is initially visible only to the longer candidate; the short branch may see it in its next chunk. Score a common subsequent interval rather than each candidate's own length to measure downstream benefit.
 
-Initially transfer at h, the first shared frame. Use the established upstream chunk-alignment routine and the old prediction at global time h, transformed into the next chunk's coordinate frame. Set the new query's source-time index to the index corresponding to h. Retain the original appearance descriptor. Never assign a position from one timestamp to another timestamp.
+A exports both predictions and costs; B calculates error_48, error_64, and benefit = error_48 - error_64. Keep cost separate from error so penalties can be retuned without rerunning the tracker. A ground-truth local best choice is a hindsight diagnostic, not a globally optimal schedule or deployable policy. Ground-truth visibility can explain gains in analysis, not enter deployment features.
 
-Use upstream trajectory stitching for baseline reproduction. If variable windows require a custom stitching rule, specify it precisely and apply it to all comparable policies. Keep raw per-chunk predictions for debugging. Do not independently align each point/window to ground truth, which would hide accumulated errors.
+Proceed to learning only if extension benefits vary meaningfully and observable features show predictive value. Otherwise investigate the failure mechanism or report limited opportunity.
 
-Changing the handoff frame inside the overlap is an optional later ablation, not part of the first controller. If attempted, both source time and camera-coordinate conversion must be correct.
+### 3. Rules and conditional learning
 
-## Core method
+Compare fixed 48/64, random choices, previous-confidence direct selection, and standard-pass confidence extensions. Include a random comparator for each decision timing to match monitoring overhead. Add predicted visibility or aligned-disagreement rules only when valid signals exist.
 
-### 1. Baseline and instrumented scan
+Tune thresholds and compute operating points on validation scenes. Evaluate full held-out videos with decisions affecting subsequent states. Compare at comparable total compute, not merely equal extension frequency. If justified, train a small benefit regressor/MLP and compare confidence-only with richer features. Separate the features available to the two decision timings. Collect another training round on policy-generated training states only if material state shift warrants it.
 
-Inspect code/checkpoint availability, license terms, decoder query semantics, confidence outputs, visibility access, alignment, and evaluator definitions. Verify the public repository and checkpoints can actually run on the available GPU.
+## Shared interface to agree before parallel implementation
 
-From each processed chunk, calculate candidate features:
+These are proposed contracts, not implemented APIs. Version them together.
 
-- Confidence median, lower quantile, recent slope, and low-confidence fraction.
-- Scale-normalized displacement and acceleration, with camera-motion confounds documented.
-- Fraction of points close to the image boundary using estimated cameras.
-- Visibility history only if a valid predicted signal is accessible; never substitute test ground-truth visibility.
-- Overlap disagreement after coordinate alignment, only when both relevant windows have already been computed. This is unavailable for a not-yet-run candidate unless its extra inference is counted.
+| Object | Required information | Producer / consumer |
+| --- | --- | --- |
+| Sequence manifest | Sequence/scene-family ID, split, frame IDs, sampling, input size, query IDs and pixel mapping, annotation paths and coordinate conventions | B to A and evaluator |
+| Incoming state | Immutable state ID, handoff frame, same-time predicted coordinates, original appearance descriptors, prior geometry/transforms needed to continue, committed-prefix boundary | A to runner |
+| Chunk result | Global frame/query IDs, raw local and aligned global trajectories, confidence, explicitly available optional signals, costs, input-state/config IDs | A to B |
+| Feature record | Values, missingness, version, availability stage (previous accepted outputs or standard pass), matching IDs; no ground truth | B to policy |
+| Paired record | Both branch references, common scoring frames/points/masks, continuation config, per-branch costs | A to B |
+| Label record | error_48, error_64, benefit, costs, split and provenance; separate from deployable features | B to trainer |
+| Policy decision | Direct mode: 48 or 64 before inference; extension mode: accept or extend after standard-pass features | B to A |
+| Run manifest | Upstream commit/checkpoint, hardware/environment, seed, data/config/feature versions, actual windows, complete cost ledger, output references | A with B metadata to analysis |
 
-Aggregate over the target group while preserving a statistic for its difficult points. Check missing-feature cases and verify calibration rather than treating confidence as a probability.
+Ground-truth arrays stay in the evaluation/label path. Benchmark query initialization must follow a documented protocol; never reset to ground truth at branch boundaries. Mock records unblock early work, then one actual baseline fixture verifies integration.
 
-### 2. Fixed-setting sweep and selection headroom
+## State and scheduling correctness
 
-First vary length with overlap fixed, then vary overlap with length fixed. Proposed initial values are lengths {32,48,64} and overlaps {8,16,32}, excluding invalid combinations and respecting measured memory limits. Reproduce the paper setting and repository setting separately.
+For accepted inclusive window [s,e], next start h = e - 8 + 1. Candidate endpoints are h+47 and h+63. Enforce coverage and positive forward progress. Agree on final-window handling; if a truncated length is unsupported, resolve it explicitly rather than silently changing sampling or padding.
 
-Measure outcomes by occlusion duration and distance to a handoff. Test whether errors arise from temporal evidence, geometry alignment, or both. Where valid, a diagnostic using reference cameras/alignment can isolate geometry effects, but it must be labelled as an oracle and not included as a deployable method.
+Transfer the prediction at global h into each candidate's coordinates and use its corresponding local source time. Preserve original appearance descriptors. Each candidate infers its own geometry and alignment from the same incoming information; do not reuse a transform from the rejected alternative.
 
-For development sequences, branch from the same predicted state and try candidate actions. Continue every branch to the same future horizon with a common fixed continuation policy. The ground-truth-selected best branch is a hindsight diagnostic, not an achievable accuracy bound for every learned policy.
+Separate inference from commitment. A rejected pass must not modify accepted coordinates, transforms, descriptors, or output arrays. Define a committed prefix that retries cannot revise and a provisional overlap with one documented stitching convention. Reproduce upstream fixed scheduling first, then use consistent conventions for comparable experimental policies and report departures from upstream.
 
-Proceed to learning when schedules offer meaningful differences across intervals and observable features show predictive value. If they do not, investigate the failure mechanism rather than manufacturing a positive claim.
+Checks cover local/global timestamps, known similarity transforms, branch isolation and restoration without aliasing, forward progress, terminal windows, fixed-policy reproduction, and equal-horizon scoring. Follow these with a small real-model integration run.
 
-### 3. Lightweight policy
+## Evaluation and computation
 
-Start with a simple threshold heuristic as a baseline. Then use a small MLP or another lightweight supervised scorer, taking state features plus a candidate action. Predict future tracking loss and optionally failure probability. Choose the action minimizing:
+- Use one documented benchmark coordinate/scale alignment protocol. Do not fit each window independently to ground truth and hide accumulated drift.
+- Predefine 3D error, threshold accuracy, survival/failure criterion, post-reappearance interval, annotation validity, and failed prediction handling.
+- Report sequence averages, difficult-point statistics, occlusion-duration and boundary-phase bins, and whether the extension adds visible evidence. Include video-level uncertainty where sample size supports it; points are not independent videos.
+- Profile actual calls at the tested lengths, resolution, query counts, and precision. Record FLOP estimates with unsupported operations and limitations. Frame counts alone are not a FLOP measure.
+- Measure runtime on the same hardware with documented warmup and GPU synchronization. Charge alignment, feature computation, monitoring, discarded standard passes, longer retries, and continuation. Separate one-time loading and offline training/label collection from deployment costs.
+- Plot accuracy against total FLOPs and runtime for equal-length complete videos. Select budget operating points on validation data and disclose residual mismatches. If FLOPs cannot be measured reliably, describe the evidence as runtime-matched, not FLOP-normalized.
+- Peak memory is a separate feasibility measure. Record OOMs and failures rather than dropping them from comparisons.
 
-    predicted tracking loss + lambda * predicted computational cost
+Split by sequence/scene family before generating examples; keep related rendered variants in one split. Freeze test data and operating points before final evaluation.
 
-All outcome labels must use the same future horizon and point set. Record measured runtime, including continuation steps, rather than equating frame count with cost. Choose lambda on development data and report an accuracy/runtime tradeoff, not one conveniently selected operating point.
+## Joint checkpoints
 
-Use predicted tracking states, not ground-truth resets, when collecting examples. Split by video/scene before creating overlapping windows. After initial training, collect additional examples along the policy's own trajectories if state-distribution shift is material. Do not introduce reinforcement learning unless supervised action scoring demonstrably cannot support the task.
+1. Agree on manifest, output, policy, scoring, and endpoint contracts.
+2. One real baseline passes through the evaluator.
+3. Fixed 48/64 results and a jointly inspected failure.
+4. Small paired-choice dataset with audited state restoration and costs.
+5. Evidence-based decision about rules and learning.
+6. Held-out whole-video comparisons, figures, and limitations.
 
-At inference the controller chooses one action. Branching over alternatives belongs to label collection or to a separately costed search baseline.
+The original brief records a December 2 presentation and December 4 report deadline. No milestone is marked complete without evidence. Preserve raw results/configs and pin upstream dependencies; keep external source, large data, weights, and media out of Git.
 
-## Recovery extension
+## References and attribution
 
-1. Mark intervals with suspected drift and save the last reliable pre-occlusion state.
-2. Obtain a candidate post-occlusion observation using the predicted track and appearance evidence. Define acceptance checks and compare to a no-recovery fallback. Visibility alone does not establish identity.
-3. Verify on a short known trajectory that backward queries or explicitly reversed-video inference work and that coordinate/time transformations are consistent. API flexibility is not proof of backward-tracking accuracy.
-4. Run backward from an accepted candidate toward the earlier anchor.
-5. Compare forward/backward estimates in a common coordinate system and evaluate a gated trajectory selection or constrained refinement. Begin with selecting the more supported trajectory; do not default to arithmetic blending, which can create an incorrect path between two errors.
-6. If agreement is inadequate, abstain from correction and retain the baseline output with an uncertainty flag. Report failed recovery attempts and false corrections.
+- [Point4D paper](https://arxiv.org/abs/2609.09145) and [upstream code](https://github.com/point-4d/Point4D): verify and pin before execution.
+- [PointOdyssey](https://arxiv.org/abs/2307.15055): candidate annotated synthetic dataset; verify access and annotation/evaluation conventions.
 
-Use oracle post-occlusion anchors only to diagnose whether recovery has potential. The main result must use estimated anchors and include the cost of their acquisition. Inconsistent but plausible trajectories and shared forward/backward mistakes are explicit failure cases.
-
-## Evaluation and acceptance criteria
-
-Use PointOdyssey or Dynamic Replica held-out sequences as initial candidates because they appear in Point4D's evaluation; confirm actual access, annotation validity, licensing, and download size first. Use real videos for demonstrations only unless they have suitable reference annotations. Do not present a development subset as a full benchmark reproduction.
-
-Compare:
-
-- Original fixed policy, with exact code/config recorded.
-- Best fixed policy selected on development data.
-- Always-large-overlap and always-long-window settings.
-- Heuristic adaptive policy.
-- Learned overlap-only, length-only, and joint policies.
-- Core plus recovery, only after the core evaluation works.
-- Hindsight/oracle selection separately labelled as diagnostic.
-
-Metrics:
-
-- Upstream 3D endpoint error and threshold accuracy, with identical scale alignment.
-- Upstream survival definition where available; additionally predefine a sustained-failure measure if needed and distinguish it by name.
-- Error and recovery rate after reappearance; hidden-interval error only where reference trajectories are valid.
-- Per-sequence runtime, peak GPU memory, number of encoded frames, handoff count, retries, and recovery cost.
-- Risk-prediction precision/recall and calibration where appropriate, including a simple confidence-only comparator.
-
-Average across sequences as well as points. Report scene-level uncertainty intervals when sample size permits. Separate dynamic points, occlusion-duration bins, and failure cases. Use a single documented benchmark alignment protocol across methods. Do not count abstained points as successful or remove hard points from the denominator.
-
-The evidence gate for the core is held-out improvement over the best fixed baseline at comparable measured cost, or comparable accuracy for less cost. No numeric improvement target is promised. The extension must improve a predefined recovery metric without unacceptable false corrections; otherwise report it as an exploratory result.
-
-## Implementation organization
-
-Suggested future modules, to create only when their responsibilities are validated:
-
-    src/adaptive_point4d/backbone.py       # adapter to pinned upstream
-    src/adaptive_point4d/scheduling.py     # valid windows and policy interface
-    src/adaptive_point4d/features.py       # decision-time observable features
-    src/adaptive_point4d/handoff.py        # time/frame transforms and stitching
-    src/adaptive_point4d/recovery.py       # optional backward consistency
-    scripts/run_baseline.py
-    scripts/sweep_schedules.py
-    scripts/collect_action_labels.py
-    scripts/train_controller.py
-    scripts/evaluate.py
-    configs/
-    tests/
-    results/                             # small reviewed summaries only
-
-Do not vendor large upstream source, weights, or datasets. Record the upstream commit, checkpoint identifier, environment, random seeds, split manifests, resolution, frame sampling, point selection, actual schedules, and hardware in every run manifest.
-
-Meaningful tests should cover forward progress, overlap endpoints, final-window truncation, same-time query transfer, identity/known similarity transforms, consistent global coordinates, and equal-horizon scoring. Then perform a small real-model smoke test. Do not create an extensive scaffold before validating the dependency.
-
-## Milestones and proposed division
-
-- October 24–27: verify upstream and hardware; reproduce a small baseline; inspect failure cases and closest prior work.
-- October 28–30: initial fixed-setting sweep and plots; students finalize their own research framing, contribution split, and proposal. Proposal due October 30 at 11:59 p.m. America/New_York.
-- October 31–November 8: robust evaluation harness, risk features, and heuristic scheduling.
-- November 9–18: branch labels, learned scorer, held-out core experiments and ablations.
-- November 19–25: recovery extension if the core is stable; otherwise improve core analysis and failure attribution.
-- November 26–December 1: freeze principal experiments, prepare demo and figures, and write student-authored presentation/report material.
-- December 2: in-class presentation.
-- December 3–4: final verification and report completion; report due December 4 at 11:59 p.m. America/New_York.
-
-Proposed responsibility split, subject to the students' choice: one person owns backbone integration, scheduling, and data collection; the other owns risk modelling, evaluation, and recovery. Both inspect failures, review comparisons, and write their own portions of the report.
-
-## Demo and report evidence
-
-Target a side-by-side video with baseline and proposed tracks, a timeline showing actual window choices, risk signals, and an explicitly marked recovery event. Use representative failures as well as successes. Show measured results only; distinguish hypothesized illustrations from data. The course report is four pages excluding references, so prioritize one core method diagram, one failure-setting figure, quantitative comparison, and essential ablations.
-
-## References
-
-1. [Point4D paper](https://arxiv.org/html/2609.09145): method, limitations, and evaluation protocol.
-2. [Point4D repository](https://github.com/point-4d/Point4D): inspect and pin before implementation.
-3. [AIM-SLAM](https://arxiv.org/abs/2603.05097): related adaptive geometric context selection.
-4. [LASER](https://merl.com/publications/docs/TR2026-055.pdf): related streaming reconstruction and discussion of adaptive settings.
-
-These references motivate the plan; they do not establish the proposed method's novelty or efficacy.
+Adaptive tracking resources and windows have prior work. Neither an MLP nor a new backbone application establishes novelty. Further literature verification is required before a method claim. Record actual assistance; course submission drafts remain student-authored under the project instructions.

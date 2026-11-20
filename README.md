@@ -1,21 +1,25 @@
 # Adaptive temporal context for Point4D
 
-CS2883 final project exploring risk-guided chunk scheduling for long-range 3D point tracking, with recovery after occlusion as an extension.
+CS2883 final project studying when changing chunk length improves long-range 3D point tracking at comparable computation.
 
-**Status:** research plan and agent handoff prepared; no implementation or experimental results yet. All proposed improvements are hypotheses.
+**Status:** planning only; no implementation or experimental results yet. All proposed improvements are hypotheses.
 
 ## Start here
 
-- [Research and implementation plan](docs/RESEARCH_PLAN.md): problem, method, evaluation, milestones, and decision gates.
-- [Agent handoff](docs/AGENT_HANDOFF.md): concrete instructions for the next implementation agent.
+- [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
+- [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.
+- [Part B: Evaluation and scheduling](docs/PART_B_EVALUATION.md): data, metrics, extension analysis, rules, and conditional learning.
 - [AI assistance record](docs/AI_USAGE.md): record of assistance for the course acknowledgement.
+
 - [Course proposal](docs/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.
 - [Point4D paper](docs/point4d_paper.pdf): original paper PDF.
 - [Teacher comments](docs/teacher_comments.txt): feedback on the proposal.
 
 ## Project scope
 
-The core keeps Point4D frozen and learns or designs a lightweight policy that selects chunk length and overlap using tracking-risk signals. The extension tests whether later observations can support backward tracking and correction through an uncertain interval. Neither component guarantees recovery of invisible points.
+Keep Point4D frozen and overlap fixed at eight frames. Initially compare 48- and 64-frame chunks. A shared length can change at every boundary; points within a chunk can still have different context needs. Start with points on one moving object in annotated synthetic video, then test heterogeneous occlusions.
+
+First compare fixed settings and paired choices from identical predicted states. Then compare direct length selection with running 48 and optionally rerunning 64, charging every pass. Train a lightweight scheduler only if the diagnostics show useful, predictable extension benefits. Adaptive overlap, per-point scheduling, and backward recovery are deferred.
 
 Start by reproducing fixed scheduling and measuring whether different intervals actually benefit from different schedules. Preserve upstream code as a pinned external dependency; do not upload datasets, model weights, credentials, or generated videos here.
 
