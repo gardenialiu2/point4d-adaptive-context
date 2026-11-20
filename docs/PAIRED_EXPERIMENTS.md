@@ -32,3 +32,9 @@ An extra descriptive field in the initial batch declaration was rejected by the 
 The real GPU runner, immutable branching, same-state collection and scripted direct/extend execution are now verified on this tested input. This is still not a complete held-out policy study. Part B needs to supply scene-family-disjoint real manifests and validation-frozen confidence settings. A learned policy additionally needs a supported inference adapter, frozen model/checkpoint and feature/normalization metadata if the evidence gate justifies training. The current0.5 confidence threshold remains an untuned placeholder; no learned or held-out improvement is claimed.
 
 Future fixed/random/confidence/learned policy rollouts must use the same held-out scenes and queries, charge rejected passes, and include monitoring/state/serialization costs consistently. Current stateful timing includes CPU overlap snapshot work and is not directly interchangeable with the earlier upstream-only tracking timing. FLOPs remain unmeasured.
+
+## Safe feature handoff
+
+`results/pointodyssey-r4-pair-features.json` and its companion archive contain previous-accepted features from ONLY the last shared-prefix raw pass and standard-pass features from ONLY the first48candidate raw pass. Real state IDs are checked against pass-completed events. Future continuation and64candidate confidence are not opened or aggregated. Raw source file hashes and explicit untuned configuration are retained. The0.5 threshold is an uncalibrated placeholder, not validation-selected.
+
+`scripts/export_pair_features.py` reproduces this CPU-only handoff from the saved pair directories. Its tests prove that changing future continuation data cannot change the exported features. All84 combined CPU tests passed after these additions.

@@ -1,0 +1,7 @@
+{
+  "raw_artifacts_sha256": "23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5",
+  "raw_files_verified": 137,
+  "feature_archive_sha256": "65b065b95285599b7c8af801587ec1299fbf22c5473dc56d16846d5069a26a62",
+  "cpu_tests_passed": 84,
+  "raw_gpu_archive_excludes_weights_and_ground_truth": true
+}
