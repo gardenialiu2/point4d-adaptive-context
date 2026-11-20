@@ -1,6 +1,5 @@
 {
   "schema_version": 1,
-  "purpose": "Three predeclared development boundaries, not independent scenes or a held-out scheduler result",
   "pairs": [
     {
       "pair_id": "r4-200-boundary-040",
