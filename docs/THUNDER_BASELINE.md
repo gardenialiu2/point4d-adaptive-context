@@ -1,5 +1,7 @@
 # First Thunder fixed-48 smoke run
 
+Lifecycle update: the later annotated pilot finished and instance0 was deleted with user approval, without a snapshot. The historical connection below is inactive. Source and experiment outputs are on the private `part-a/experiments` branch; see [current results and reconstruction](REAL_EXPERIMENTS.md).
+
 Completed November 19, 2026 America/New_York (November 20 UTC). This is an execution smoke test, with no reference annotations or accuracy score.
 
 ## Connection and source

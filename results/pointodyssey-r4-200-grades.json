@@ -1,0 +1,64 @@
+{
+  "status": "grades_verified_against_latest_viv_evaluator",
+  "viv_main_commit": "53cea39985355ac5ae17aee235854a28d71d9c5c",
+  "scorer_blobs_identical_to_original_scored_run": {
+    "src/adaptive_point4d/metrics.py": {
+      "521bb20": "e8a91d2ac82c09b7d18c87264cc7815a8c10eefb",
+      "origin/main": "e8a91d2ac82c09b7d18c87264cc7815a8c10eefb",
+      "HEAD": "e8a91d2ac82c09b7d18c87264cc7815a8c10eefb"
+    },
+    "scripts/evaluate.py": {
+      "521bb20": "7416f7ca7d0fd10a4c4da863146dbe1262c53692",
+      "origin/main": "7416f7ca7d0fd10a4c4da863146dbe1262c53692",
+      "HEAD": "7416f7ca7d0fd10a4c4da863146dbe1262c53692"
+    }
+  },
+  "contract_difference": "Only one additive accepted condition: mixed_natural_occlusions, needed to truthfully label the real selected clip. Metric constants and scoring semantics unchanged.",
+  "method": "Predictions were evaluated against dataset ground truth on Thunder before shutdown using the same metric implementation and CLI as latest Viv main. This audit verifies score hashes, contract compatibility, exact prediction equality/finite values, common frame/query coverage, and measured costs. Existing ground-truth-derived grades remain valid; no fresh ground-truth evaluation, GPU launch, or dataset download was performed.",
+  "sequence": "PointOdyssey r4_new_f frames 0-199, 32 points on one robot segment",
+  "grades": [
+    {
+      "setting": "fixed_48",
+      "mean_3d_error_m": 1.077912474684665,
+      "mean_APD_percent": 33.64453125,
+      "APD_by_threshold_m": {
+        "0.1": 0.421875,
+        "0.3": 22.796875,
+        "0.5": 48.515625,
+        "1": 62.84375
+      },
+      "post_reappearance_error_m": 0.6457954243910746,
+      "survival_mean": 0.018007812500000005,
+      "tracking_seconds": 24.192856606000078,
+      "peak_allocated_gib": 23.49443292617798,
+      "valid_observations": 6400,
+      "missing_predictions": 0,
+      "scored_run_commit": "521bb20e89da5b5bb62f3f86623dff8191521c1a",
+      "source_score_sha256": "c5ba93b3b4d898eb0b11826e34e3115e6a800ebfc4fef0ed279b5f967ba0023c"
+    },
+    {
+      "setting": "fixed_64",
+      "mean_3d_error_m": 0.562300510234632,
+      "mean_APD_percent": 46.1015625,
+      "APD_by_threshold_m": {
+        "0.1": 0.953125,
+        "0.3": 34.359375,
+        "0.5": 65.875,
+        "1": 83.21875
+      },
+      "post_reappearance_error_m": 0.3655629228214076,
+      "survival_mean": 0.016015625,
+      "tracking_seconds": 24.790235775999918,
+      "peak_allocated_gib": 29.50709295272827,
+      "valid_observations": 6400,
+      "missing_predictions": 0,
+      "scored_run_commit": "521bb20e89da5b5bb62f3f86623dff8191521c1a",
+      "source_score_sha256": "9afaf693aac01b6ae8c03333809a1d6d2b5fbba9ac785e6f2e05a3f90559a234"
+    }
+  ],
+  "error_reduction_percent_64_vs_48": 47.83430719649768,
+  "tracking_time_change_percent_64_vs_48": 2.469237840444538,
+  "interpretation": "Fixed64 has lower 3D and post-reappearance error on this development clip; similar runtime and higher memory. Not a benchmark or held-out generalization result. One repeat per setting, FLOPs not measured.",
+  "scorer_note": "Original n_reappearance_events counts expanded window entries, not transitions. True transitions=200. Original scores are preserved.",
+  "gpu_state": "deleted; zero instances verified; no snapshot created"
+}

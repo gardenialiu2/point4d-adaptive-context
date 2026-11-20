@@ -59,6 +59,10 @@ Tool: Cursor, Grok.
 
 Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`. No model was trained and no Point4D result was produced.
 
+## Latest scorer audit and approved shutdown
+
+At the student's request, fetched Viv's latest main and confirmed the metric implementation and scoring CLI match the original GPU scoring run byte-for-byte. Verified score hashes, raw-prediction/export equality, exact frame/query coverage and measured costs, and saved the grading audit. No new inference or ground-truth evaluation was performed after shutdown. The student explicitly approved deleting instance0 without a snapshot after private GitHub/local backup verification; the console then showed zero instances. No ongoing GPU or snapshot-storage charge was added.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

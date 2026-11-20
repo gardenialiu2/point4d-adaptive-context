@@ -43,3 +43,11 @@ Example after restoring/rebuilding the GPU environment:
 ```
 
 The latter is an explicitly scripted integration check, not a tuned policy. Do not claim GPU equivalence, trained scheduling, or held-out improvement from the CPU tests.
+
+## Latest grading audit and shutdown
+
+Fetched Viv's latest main `53cea39985355ac5ae17aee235854a28d71d9c5c`. Its `metrics.py` and `evaluate.py` are byte-for-byte identical to the versions used to score both runs on Thunder. The only contract difference is the documented additive natural-occlusion condition. `results/pointodyssey-r4-200-grades.json` verifies original score checksums, prediction/export equality, finite values, frame/query IDs and measured cost records. This was an audit of existing real ground-truth scores, not a new inference or ground-truth evaluation. Mean APD is the arithmetic average of the four reported distance-threshold accuracies.
+
+The 64 setting has lower EPE and post-reappearance error and higher mean APD on this clip. The first-failure survival metric is poor for both and slightly lower for64 (0.0160 versus0.0180), so it is not an across-all-metrics improvement.
+
+After explicit user confirmation, instance0 was deleted without a snapshot; the console showed zero total/running instances. No ongoing GPU or snapshot-storage charge remains for this experiment. Cloud source/output backups are on the private `part-a/experiments` GitHub branch. A future GPU session requires a newly approved instance and environment/data reconstruction from the saved instructions.
