@@ -259,8 +259,8 @@ class TrackerSession:
         return self.advance(None, length)
 
     def advance(self, snapshot: TrackerSnapshot | None, length: int) -> TrackerSnapshot:
-        if isinstance(length, bool) or length not in (48, 64):
-            raise ValueError("Chunk length must be 48 or 64")
+        if isinstance(length, bool) or length not in (32, 48, 64):
+            raise ValueError("Chunk length must be 32, 48, or 64")
         if snapshot is not None:
             if snapshot.session_id != self.session_id:
                 raise ValueError("Snapshot belongs to a different tracker session")

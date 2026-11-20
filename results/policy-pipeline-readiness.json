@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "latest_viv_main_commit": "724133124ab9bef6e90c737a832827675584c691",
+  "requested_action_set_in_latest_plan": [
+    32,
+    48,
+    64
+  ],
+  "implemented_action_set": [
+    32,
+    48,
+    64
+  ],
+  "implemented_policies": [
+    "fixed_48",
+    "fixed_64",
+    "random_direct",
+    "random_extend",
+    "confidence_direct",
+    "confidence_extend",
+    "fixed_32",
+    "random_threeway_direct",
+    "random_threeway_extend",
+    "verification_shorten"
+  ],
+  "actual_completed_pipeline_stages": [
+    "Ground-truth scoring of three real48/64same-state pairs on Thunder",
+    "Availability-correct previous_accepted and standard_pass confidence exports",
+    "Measured prefix/branch/continuation costs and real-GPU correctness gates"
+  ],
+  "real_pairs": 3,
+  "real_feature_rows_by_timing": {
+    "direct": 3,
+    "extend": 3
+  },
+  "scene_families": 1,
+  "available_splits": [
+    "development/train"
+  ],
+  "observed_hindsight_choices": [
+    "64",
+    "64",
+    "64"
+  ],
+  "confidence_threshold_tuned": false,
+  "missing_executable_files": [
+    "scripts/train_controller.py",
+    "scripts/plot_results.py"
+  ],
+  "missing_artifacts": [
+    "Real 32-frame baseline and same-state 32/48/64 GPU correctness and collection results",
+    "Scene-family-disjoint real train/validation/test manifests",
+    "Validation-frozen confidence operating point and three-way selector",
+    "Learned-policy adapter/checkpoint and feature metadata only if evidence supports training",
+    "Matched held-out fixed/random/confidence/learned rollouts and comparison plots"
+  ],
+  "training_gate_status": "Insufficient: only3correlated48/64rows from one development scene, all favor64;32branch absent. No valid three-action policy comparison can be inferred from these artifacts.",
+  "gpu_state": "off; no new paid instance created",
+  "existing_data_archives": {
+    "pointodyssey-r4-pairs-artifacts.tar.gz": "23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5",
+    "pointodyssey-r4-pair-features.tar.gz": "65b065b95285599b7c8af801587ec1299fbf22c5473dc56d16846d5069a26a62"
+  },
+  "interpretation": "Approved 48/64 GPU work is complete and backed up. Latest main expands the documented plan to 32/48/64 but does not supply training or plotting executables. Separate CPU preparation adds explicit version 0.2 contracts and execution/collection/scoring support; 32-frame real-GPU behavior remains unverified. No new paid session has started.",
+  "gpu_verified_action_set": [
+    48,
+    64
+  ],
+  "cpu_preparation_branch": "part-a/three-way-prep",
+  "completed_experiment_branch": "part-a/experiments",
+  "implemented_policies_note": "Legacy confidence/random policies still choose only 48/64. Three-way confidence and learned policies require a supplied frozen implementation/configuration.",
+  "cpu_checks": {
+    "tests_passed": 119,
+    "new_three_way_gpu_inference": false,
+    "legacy_defaults_preserved": true,
+    "saved_real_legacy_artifacts_validated": {
+      "chunk_results": 10,
+      "paired_records": 3
+    }
+  },
+  "thunder_recheck": {
+    "verified_utc": "2026-11-20T06:10:57.377299+00:00",
+    "method": "official Thunder instances/list API",
+    "total_instances": 0,
+    "response": {}
+  }
+}

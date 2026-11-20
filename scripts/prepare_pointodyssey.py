@@ -29,8 +29,13 @@ def farthest_indices(points, count):
     return np.asarray(selected)
 
 
-def prepare(source, output, start=0, frames=200, queries=32, color=(38, 217, 66)):
+def prepare(source, output, start=0, frames=200, queries=32, color=(38, 217, 66),
+            *, lengths=(48, 64)):
     source, output = Path(source).resolve(), Path(output).resolve()
+    lengths = tuple(lengths)
+    if lengths not in ((48, 64), (32, 48, 64)):
+        raise ValueError("Declare either legacy lengths 48 64 or three-way lengths 32 48 64")
+    contract_version = "0.2" if lengths == (32, 48, 64) else "0.1"
     if output.exists():
         raise FileExistsError(output)
     with np.load(source / "anno.npz", allow_pickle=False) as z:
@@ -74,14 +79,14 @@ def prepare(source, output, start=0, frames=200, queries=32, color=(38, 217, 66)
         world_to_camera(xyz[:, chosen], E[0]), visible[:, chosen], valid[:, chosen],
     )
     manifest = {
-        "manifest_version": "0.1", "sequence_id": sequence,
+        "manifest_version": contract_version, "sequence_id": sequence,
         "scene_family_id": f"pointodyssey-{source.name}", "split": "train",
         "condition": "mixed_natural_occlusions", "example_origin": "selected_existing",
         "frame_ids": source_frames, "sampling_stride": 1,
         "input_height": 294, "input_width": 518,
         "queries": [{"query_id": i, "pixel_xy": q.tolist(), "object_id": f"r4-segment-bgr-{color}"} for i, q in zip(ids, query_uv)],
         "annotation_path": "ground_truth.json", "coordinate_frame": "frame0_camera",
-        "overlap": 8, "lengths": [48, 64],
+        "overlap": 8, "lengths": list(lengths),
         "development_only": True,
     }
     SequenceManifest.from_dict(manifest)
@@ -95,6 +100,7 @@ def prepare(source, output, start=0, frames=200, queries=32, color=(38, 217, 66)
     vis = visible[:, chosen]
     events = int(np.sum((~vis[:-1]) & vis[1:]))
     report = {
+        "contract_version": contract_version, "declared_lengths": list(lengths),
         "source_sequence": source.name, "source_frame_ids": [start, end - 1],
         "source_image_hw": [h, w], "mask_color_bgr": list(color),
         "queries": queries, "annotation_point_indices": chosen.tolist(),
@@ -123,5 +129,8 @@ if __name__ == "__main__":
     parser.add_argument("--frames", type=int, default=200)
     parser.add_argument("--queries", type=int, default=32)
     parser.add_argument("--color", type=int, nargs=3, default=[38, 217, 66])
+    parser.add_argument("--lengths", type=int, nargs="+", default=[48, 64],
+                        help="Explicit action menu: legacy 48 64 or version 0.2 menu 32 48 64")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.source, args.output, args.start, args.frames, args.queries, tuple(args.color)), indent=2))
+    print(json.dumps(prepare(args.source, args.output, args.start, args.frames, args.queries,
+                             tuple(args.color), lengths=args.lengths), indent=2))

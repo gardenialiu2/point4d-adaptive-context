@@ -17,6 +17,8 @@ def export_fixed_result(run_directory, sequence_manifest, output):
     run = json.loads((directory / "run.json").read_text())
     if run.get("status") != "completed" or run.get("dry_run"):
         raise ValueError("Only completed GPU runs can be exported")
+    if run["chunk_size"] not in manifest.lengths:
+        raise ValueError("Run length is outside the manifest's declared action menu")
     if manifest.sampling_stride != 1:
         raise ValueError("Part B v0.1 windows require contiguous source frames")
     if run["input"]["spec"]["sequence_id"] != manifest.sequence_id:
@@ -42,7 +44,7 @@ def export_fixed_result(run_directory, sequence_manifest, output):
             + run["input"]["query_ids_sha256"]
         ).encode()).hexdigest()
         result = ChunkResult(
-            result_version="0.1", sequence_id=manifest.sequence_id,
+            result_version=manifest.manifest_version, sequence_id=manifest.sequence_id,
             state_id=f"fixed-{run['chunk_size']}-{identity[:16]}",
             config_id=f"fixed_{run['chunk_size']}", length=windows[0].length,
             overlap=run["overlap"], candidate_start=windows[0].start,

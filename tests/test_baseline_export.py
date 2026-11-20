@@ -56,6 +56,25 @@ def test_export_rejects_query_reordering(tmp_path):
         export_fixed_result(tmp_path, p, tmp_path / "shared.json")
 
 
+def test_three_way_baseline_export_requires_explicit_menu_and_version(tmp_path):
+    make_run(tmp_path)
+    p = tmp_path / "run.json"
+    record = json.loads(p.read_text())
+    record["chunk_size"] = 32
+    record["costs"]["encoder_calls"] = fixed_windows(104, 32, 8)
+    p.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="declared action menu"):
+        export_fixed_result(tmp_path, tmp_path / "sequence.json", tmp_path / "legacy.json")
+    p = tmp_path / "sequence.json"
+    manifest = json.loads(p.read_text())
+    manifest.update(manifest_version="0.2", lengths=[32, 48, 64])
+    p.write_text(json.dumps(manifest))
+    result = export_fixed_result(tmp_path, p, tmp_path / "three-way.json")
+    assert result.result_version == "0.2" and result.length == 32
+    assert result.costs.n_passes == 4
+    assert all(w.length == 32 for w in result.windows)
+
+
 def test_annotation_transform_and_initial_pixel_sampling():
     script = Path(__file__).parents[1] / "scripts/prepare_pointodyssey.py"
     spec = importlib.util.spec_from_file_location("prepare_po_test", script)

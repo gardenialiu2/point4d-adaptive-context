@@ -32,6 +32,7 @@ from adaptive_point4d.inputs import array_sha256, fixed_windows, load_inputs  # 
 
 DEFAULT_ATOL = 1e-4
 DEFAULT_RTOL = 1e-3
+DEFAULT_LENGTHS = (48, 64)  # The new 32-frame action requires explicit opt-in.
 MIN_FRAMES = 104  # Initial 0..47, then a full 64-frame candidate at 40..103.
 TOLERANCE_NOTES = (
     "Elementwise |candidate-reference| <= atol + rtol*|reference|, separately "
@@ -127,8 +128,24 @@ def snapshot_arrays(snapshot) -> dict:
     }
 
 
+def validated_lengths(lengths) -> tuple[int, ...]:
+    """Keep the declared menu/order; reject duplicate or unsupported trials."""
+    values = tuple(lengths)
+    if (not values or any(isinstance(value, bool)
+                          or not isinstance(value, (int, np.integer))
+                          or value not in (32, 48, 64) for value in values)
+            or len(set(values)) != len(values)):
+        raise ValueError("lengths must be a nonempty, duplicate-free menu drawn from 32, 48, 64")
+    return tuple(int(value) for value in values)
+
+
+def minimum_frames(lengths) -> int:
+    # Preserve the common predicted 48 prefix for all menus, including 32.
+    return 40 + max(validated_lengths(lengths))
+
+
 def run_checks(model, images, query_uv, *, reset_seed: Callable[[], None],
-               atol=DEFAULT_ATOL, rtol=DEFAULT_RTOL, fixed_runner=run_fixed,
+               atol=DEFAULT_ATOL, rtol=DEFAULT_RTOL, lengths=DEFAULT_LENGTHS, fixed_runner=run_fixed,
                session_factory=TrackerSession, report=None,
                persist: Callable[[], None] | None = None,
                save_arrays: Callable[[str, dict], None] | None = None) -> dict:
@@ -140,11 +157,14 @@ def run_checks(model, images, query_uv, *, reset_seed: Callable[[], None],
     """
     if not np.isfinite([atol, rtol]).all() or min(atol, rtol) < 0:
         raise ValueError("Tolerances must be finite and nonnegative")
-    if len(images) < MIN_FRAMES:
-        raise ValueError("Need at least 104 frames for a full 64-frame candidate after the 48-frame prefix")
+    lengths = validated_lengths(lengths)
+    required = minimum_frames(lengths)
+    if len(images) < required:
+        raise ValueError(f"Need at least {required} frames for full {list(lengths)} candidates after the 48-frame prefix")
     report = {} if report is None else report
     report.update(tolerances={"atol": atol, "rtol": rtol, "notes": TOLERANCE_NOTES},
                   comparison_kind="same-input engineering correctness; no ground truth",
+                  lengths=list(lengths), prefix_length=48,
                   checks=[])
     persist = persist or (lambda: None)
     save_arrays = save_arrays or (lambda name, values: None)
@@ -161,7 +181,7 @@ def run_checks(model, images, query_uv, *, reset_seed: Callable[[], None],
             persist()
             raise RuntimeError(f"{check['name']}: {reason}")
 
-    for length in (48, 64):
+    for length in lengths:
         check = stage(f"upstream_vs_stateful_fixed_{length}")
         expected = fixed_windows(len(images), length, 8)
         check["expected_windows"] = expected
@@ -200,10 +220,11 @@ def run_checks(model, images, query_uv, *, reset_seed: Callable[[], None],
     before = snapshot_fingerprint(incoming)
     save_arrays("branch_incoming", snapshot_arrays(incoming))
     check.update(incoming_state_id=incoming.state_id, incoming_fingerprint=before,
-                 candidate_orders=[[48, 64], [64, 48]], attempts=[])
+                 candidate_orders=[list(lengths), list(reversed(lengths))],
+                 branch_order_exercises_distinct_lengths=len(lengths) > 1, attempts=[])
     persist()
     candidates = {}
-    for order_index, order in enumerate(((48, 64), (64, 48))):
+    for order_index, order in enumerate((lengths, tuple(reversed(lengths)))):
         for length in order:
             attempt = {"order": order_index, "length": length, "status": "started"}
             check["attempts"].append(attempt)
@@ -225,7 +246,7 @@ def run_checks(model, images, query_uv, *, reset_seed: Callable[[], None],
             candidates[order_index, length] = candidate
             persist()
     check["comparisons"] = {}
-    for length in (48, 64):
+    for length in lengths:
         a, b = candidates[0, length], candidates[1, length]
         fields = {"trajectory": (a.traj, b.traj), "confidence": (a.conf, b.conf),
                   "raw_local_trajectory": (a.passes[-1].pred_local, b.passes[-1].pred_local),
@@ -254,6 +275,9 @@ def main(argv=None):
     parser.add_argument("--max-frames", type=int, default=120, help="Cap selected clip; 0 uses all manifest frames")
     parser.add_argument("--max-queries", type=int, help="Optional first-N query cap, fixed before inference")
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--lengths", type=int, nargs="+", choices=[32, 48, 64],
+                        default=list(DEFAULT_LENGTHS),
+                        help="Predeclared fixed/branch menu; default 48 64 preserves legacy checks")
     parser.add_argument("--atol", type=float, default=DEFAULT_ATOL)
     parser.add_argument("--rtol", type=float, default=DEFAULT_RTOL)
     args = parser.parse_args(argv)
@@ -263,6 +287,7 @@ def main(argv=None):
     report = {"schema_version": 1, "status": "started", "execution_kind": "real_cuda_correctness",
               "started_utc": datetime.now(timezone.utc).isoformat(), "python": platform.python_version(),
               "seed": args.seed, "max_frames": args.max_frames, "max_queries": args.max_queries,
+              "lengths": args.lengths, "prefix_length": 48,
               "tolerances": {"atol": args.atol, "rtol": args.rtol, "notes": TOLERANCE_NOTES},
               "model_load_count": 0, "artifacts": {}, "checks": []}
 
@@ -274,6 +299,8 @@ def main(argv=None):
         if (args.max_frames < 0 or (args.max_queries is not None and args.max_queries < 1)
                 or not np.isfinite([args.atol, args.rtol]).all() or min(args.atol, args.rtol) < 0):
             raise ValueError("Invalid input limits or tolerances")
+        lengths = validated_lengths(args.lengths)
+        required = minimum_frames(lengths)
         report["runner_commit"] = subprocess.check_output(
             ["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
         report["runner_dirty"] = bool(subprocess.check_output(
@@ -289,8 +316,8 @@ def main(argv=None):
             images, frame_ids = images[:args.max_frames], frame_ids[:args.max_frames]
         if args.max_queries is not None:
             uv, query_ids = uv[:args.max_queries], query_ids[:args.max_queries]
-        if len(images) < MIN_FRAMES:
-            raise ValueError("Need at least 104 selected frames; the 88-frame corridor smoke manifest is too short for full branching verification")
+        if len(images) < required:
+            raise ValueError(f"Need at least {required} selected frames for full {list(lengths)} candidates after the 48-frame prefix")
         report.update(frame_count=len(images), query_count=len(uv), source_frame_ids=frame_ids.tolist(),
                       processed_images_sha256=array_sha256(images), query_uv_sha256=array_sha256(uv),
                       query_ids_sha256=array_sha256(query_ids),
@@ -330,6 +357,7 @@ def main(argv=None):
             persist()
 
         run_checks(model, images, uv, reset_seed=reset_seed, atol=args.atol, rtol=args.rtol,
+                   lengths=lengths,
                    report=report, persist=persist, save_arrays=save_arrays)
         report.update(status="passed", elapsed_seconds_including_loading=time.perf_counter() - began,
                       finished_utc=datetime.now(timezone.utc).isoformat())

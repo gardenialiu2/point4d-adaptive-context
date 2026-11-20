@@ -29,7 +29,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="Must not already exist")
     parser.add_argument("--upstream-root", type=Path, default=ROOT / "third_party/Point4D")
     parser.add_argument("--checkpoint", type=Path, default=ROOT / "checkpoints/point4d_final.pt")
-    parser.add_argument("--chunk-size", type=int, choices=[48, 64], default=48)
+    parser.add_argument("--chunk-size", type=int, choices=[32, 48, 64], default=48)
     parser.add_argument("--overlap", type=int, choices=[8], default=8)
     parser.add_argument("--warmup-runs", type=int, choices=[0, 1], default=0)
     parser.add_argument("--seed", type=int, default=0)

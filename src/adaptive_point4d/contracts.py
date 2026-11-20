@@ -1,6 +1,8 @@
 """Shared records for Part A (runs Point4D) and Part B (scores and chooses).
 
 Version 0.1. Part A should read and write these objects rather than a second format.
+Explicit version 0.2 adds a 32-frame action and three-way candidate records;
+legacy defaults and menus remain version 0.1.
 
 Files Part B writes
   sequence manifest: which clip, split, frames, queries, and where ground truth lives.
@@ -36,8 +38,18 @@ LABEL_VERSION = "0.1"
 POLICY_VERSION = "0.1"
 GROUND_TRUTH_VERSION = "0.1"
 
+# Legacy defaults remain 0.1: old artifacts must never silently gain a new action.
+THREE_WAY_VERSION = "0.2"
+TRIPLE_VERSION = THREE_WAY_VERSION
+SUPPORTED_MANIFEST_VERSIONS = (MANIFEST_VERSION, THREE_WAY_VERSION)
+SUPPORTED_RESULT_VERSIONS = (RESULT_VERSION, THREE_WAY_VERSION)
+SUPPORTED_POLICY_VERSIONS = (POLICY_VERSION, THREE_WAY_VERSION)
+SUPPORTED_VERSIONS = SUPPORTED_MANIFEST_VERSIONS
+
 OVERLAP = 8
 LENGTHS = (48, 64)
+THREE_WAY_LENGTHS = (32, 48, 64)
+SUPPORTED_LENGTHS = THREE_WAY_LENGTHS
 DISTANCE_THRESHOLDS_M = (0.1, 0.3, 0.5, 1.0)
 COORDINATE_FRAME = "frame0_camera"
 INPUT_HEIGHT = 294
@@ -56,6 +68,7 @@ AVAILABILITY = ("previous_accepted", "standard_pass")
 POLICY_MODES = ("direct", "extend")
 DIRECT_ACTIONS = (48, 64)
 EXTEND_ACTIONS = ("accept", "extend")
+THREE_WAY_EXTEND_ACTIONS = ("shorten", "accept", "extend")
 
 FORBIDDEN_FEATURE_KEYS = {
     "ground_truth",
@@ -67,11 +80,21 @@ FORBIDDEN_FEATURE_KEYS = {
     "error",
     "error_48",
     "error_64",
+    "error_32",
     "benefit",
     "hindsight",
     "hindsight_choice",
     "occlusion",
 }
+
+
+def lengths_for_version(version: str) -> tuple[int, ...]:
+    """Return an explicit action menu without changing any legacy defaults."""
+    if version == "0.1":
+        return LENGTHS
+    if version == THREE_WAY_VERSION:
+        return THREE_WAY_LENGTHS
+    raise ValueError(f"unsupported contract version {version}")
 
 
 @dataclass
@@ -189,7 +212,7 @@ class ChunkWindow:
         return asdict(self)
 
     @classmethod
-    def from_dict(cls, raw: dict[str, Any]) -> ChunkWindow:
+    def from_dict(cls, raw: dict[str, Any], *, version: str = RESULT_VERSION) -> ChunkWindow:
         window = cls(
             start=int(raw["start"]),
             end=int(raw["end"]),
@@ -197,7 +220,7 @@ class ChunkWindow:
             role=str(raw["role"]),
             terminal=bool(raw.get("terminal", False)),
         )
-        validate_window(window)
+        validate_window(window, version=version)
         return window
 
 
@@ -262,7 +285,8 @@ class ChunkResult:
             query_ids=[str(query_id) for query_id in raw["query_ids"]],
             trajectories_global=_json_to_array(raw["trajectories_global"], dtype=float),
             confidence=_json_to_array(raw["confidence"], dtype=float),
-            windows=[ChunkWindow.from_dict(window) for window in raw["windows"]],
+            windows=[ChunkWindow.from_dict(window, version=str(raw["result_version"]))
+                     for window in raw["windows"]],
             costs=CostRecord.from_dict(raw["costs"]),
             coordinate_frame=str(raw["coordinate_frame"]),
             input_state_id=str(raw["input_state_id"]),
@@ -362,6 +386,48 @@ class PairedRecord:
         )
         validate_paired_record(paired)
         return paired
+
+
+@dataclass
+class TripleRecord:
+    """Version 0.2 candidates from one actual predicted incoming snapshot."""
+
+    triple_version: str
+    triple_id: str
+    sequence_id: str
+    incoming_state_id: str
+    scoring_frame_ids: list[int]
+    query_ids: list[str]
+    endpoint_frame: int
+    continuation_policy: str
+    branch_32: ChunkResult
+    branch_48: ChunkResult
+    branch_64: ChunkResult
+
+    @property
+    def branches(self) -> dict[int, ChunkResult]:
+        return {32: self.branch_32, 48: self.branch_48, 64: self.branch_64}
+
+    def to_dict(self) -> dict[str, Any]:
+        return {"triple_version": self.triple_version, "triple_id": self.triple_id,
+                "sequence_id": self.sequence_id, "incoming_state_id": self.incoming_state_id,
+                "scoring_frame_ids": list(self.scoring_frame_ids), "query_ids": list(self.query_ids),
+                "endpoint_frame": self.endpoint_frame, "continuation_policy": self.continuation_policy,
+                **{f"branch_{length}": branch.to_dict() for length, branch in self.branches.items()}}
+
+    @classmethod
+    def from_dict(cls, raw: dict[str, Any]) -> TripleRecord:
+        result = cls(
+            triple_version=str(raw["triple_version"]), triple_id=str(raw["triple_id"]),
+            sequence_id=str(raw["sequence_id"]), incoming_state_id=str(raw["incoming_state_id"]),
+            scoring_frame_ids=[int(frame) for frame in raw["scoring_frame_ids"]],
+            query_ids=[str(query) for query in raw["query_ids"]], endpoint_frame=int(raw["endpoint_frame"]),
+            continuation_policy=str(raw["continuation_policy"]),
+            branch_32=_load_branch(raw["branch_32"]), branch_48=_load_branch(raw["branch_48"]),
+            branch_64=_load_branch(raw["branch_64"]),
+        )
+        validate_triple_record(result)
+        return result
 
 
 @dataclass
@@ -498,7 +564,8 @@ def assert_forward_progress(previous_end: int, new_end: int) -> None:
         )
 
 
-def validate_window(window: ChunkWindow) -> None:
+def validate_window(window: ChunkWindow, *, version: str = RESULT_VERSION) -> None:
+    lengths = lengths_for_version(version)
     if window.role not in {"candidate", "continuation", "fixed"}:
         raise ValueError(f"unknown window role {window.role}")
     if window.end < window.start:
@@ -510,14 +577,14 @@ def validate_window(window: ChunkWindow) -> None:
         )
     if window.terminal:
         return
-    if window.length not in LENGTHS:
+    if window.length not in lengths:
         raise ValueError(
-            f"a non-terminal window must have length {LENGTHS}; got {window.length}"
+            f"a non-terminal window must have length {lengths}; got {window.length}"
         )
 
 
 def validate_manifest(manifest: SequenceManifest) -> None:
-    if manifest.manifest_version != MANIFEST_VERSION:
+    if manifest.manifest_version not in SUPPORTED_MANIFEST_VERSIONS:
         raise ValueError(f"unsupported manifest version {manifest.manifest_version}")
     if manifest.split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}")
@@ -527,8 +594,9 @@ def validate_manifest(manifest: SequenceManifest) -> None:
         raise ValueError(f"example_origin must be one of {EXAMPLE_ORIGINS}")
     if manifest.overlap != OVERLAP:
         raise ValueError(f"this experiment fixes overlap at {OVERLAP}")
-    if list(manifest.lengths) != list(LENGTHS):
-        raise ValueError(f"lengths must be {list(LENGTHS)}")
+    lengths = lengths_for_version(manifest.manifest_version)
+    if list(manifest.lengths) != list(lengths):
+        raise ValueError(f"lengths must be {list(lengths)} for manifest {manifest.manifest_version}")
     if manifest.sampling_stride < 1:
         raise ValueError("sampling_stride must be positive")
     if not manifest.frame_ids:
@@ -563,7 +631,7 @@ def validate_split_isolation(manifests: list[SequenceManifest]) -> None:
 
 
 def validate_chunk_result(result: ChunkResult) -> None:
-    if result.result_version != RESULT_VERSION:
+    if result.result_version not in SUPPORTED_RESULT_VERSIONS:
         raise ValueError(f"unsupported result version {result.result_version}")
     if result.overlap != OVERLAP:
         raise ValueError(f"overlap must be {OVERLAP}")
@@ -572,8 +640,8 @@ def validate_chunk_result(result: ChunkResult) -> None:
     if result.terminal:
         if result.length < 1:
             raise ValueError("terminal length must be positive")
-    elif result.length not in LENGTHS:
-        raise ValueError(f"candidate length must be one of {LENGTHS}")
+    elif result.length not in lengths_for_version(result.result_version):
+        raise ValueError(f"candidate length must be one of {lengths_for_version(result.result_version)}")
     span = result.candidate_end - result.candidate_start + 1
     if span != result.length:
         raise ValueError(
@@ -603,6 +671,7 @@ def validate_chunk_result(result: ChunkResult) -> None:
         raise ValueError("windows are one candidate plus continuation, or a fixed schedule")
     frame_set = set(result.frame_ids)
     for window in result.windows:
+        validate_window(window, version=result.result_version)
         missing = [frame for frame in range(window.start, window.end + 1) if frame not in frame_set]
         if missing:
             raise ValueError(f"{window.role} window {window.start}-{window.end} is not fully exported")
@@ -639,7 +708,56 @@ def validate_paired_record(paired: PairedRecord) -> None:
             raise ValueError("paired branches must share the sequence id")
 
 
+def validate_triple_record(triple: TripleRecord) -> None:
+    if triple.triple_version != TRIPLE_VERSION:
+        raise ValueError(f"unsupported triple version {triple.triple_version}")
+    if not triple.incoming_state_id or not triple.triple_id:
+        raise ValueError("triple and incoming state IDs must be nonempty")
+    if not triple.scoring_frame_ids or triple.scoring_frame_ids != sorted(set(triple.scoring_frame_ids)):
+        raise ValueError("triple scoring frames must be nonempty and strictly increasing")
+    if triple.endpoint_frame != triple.scoring_frame_ids[-1]:
+        raise ValueError("triple common endpoint must be the final scoring frame")
+    if not triple.query_ids or len(triple.query_ids) != len(set(triple.query_ids)):
+        raise ValueError("triple query IDs must be nonempty and unique")
+    if triple.continuation_policy != "fixed_48_overlap_8":
+        raise ValueError("three-way diagnostic uses the same fixed-48 continuation")
+    starts = set()
+    for length, branch in triple.branches.items():
+        validate_chunk_result(branch)
+        if branch.result_version != THREE_WAY_VERSION or branch.length != length or branch.terminal:
+            raise ValueError(f"branch_{length} must be an explicit full 0.2 candidate")
+        if branch.input_state_id != triple.incoming_state_id:
+            raise ValueError("all three candidates must name the actual shared incoming state")
+        if branch.sequence_id != triple.sequence_id or branch.query_ids != triple.query_ids:
+            raise ValueError("all three branches must use matching sequence/query identities and order")
+        if not branch.frame_ids or branch.frame_ids[-1] != triple.endpoint_frame:
+            raise ValueError("every branch must end at the common endpoint")
+        if any(frame not in set(branch.frame_ids) for frame in triple.scoring_frame_ids):
+            raise ValueError("every branch must cover the common scoring frames")
+        if (branch.windows[0].role != "candidate"
+                or any(window.role != "continuation" for window in branch.windows[1:])):
+            raise ValueError("three-way branches contain one candidate followed by continuation")
+        if any(window.terminal for window in branch.windows[:-1]):
+            raise ValueError("a terminal window may appear only at the end of a three-way branch")
+        if any(window.length > 48 for window in branch.windows[1:]):
+            raise ValueError("fixed-48 continuation passes cannot exceed length 48, including terminal passes")
+        if any(window.length != 48 and not window.terminal for window in branch.windows[1:]):
+            raise ValueError("all nonterminal continuation passes must use length 48")
+        for previous, current in zip(branch.windows, branch.windows[1:]):
+            if current.start != previous.end - OVERLAP + 1 or current.end <= previous.end:
+                raise ValueError("three-way continuation must preserve overlap and forward progress")
+        if branch.windows[-1].end != triple.endpoint_frame or branch.frame_ids[0] != branch.candidate_start:
+            raise ValueError("branch windows/exports must span candidate start through the endpoint")
+        if branch.costs.n_passes != len(branch.windows):
+            raise ValueError("three-way branch costs must count every candidate/continuation pass")
+        starts.add(branch.candidate_start)
+    if len(starts) != 1:
+        raise ValueError("all three candidates must start at the same source frame")
+
+
 def validate_decision(decision: PolicyDecision) -> None:
+    if decision.policy_version not in SUPPORTED_POLICY_VERSIONS:
+        raise ValueError(f"unsupported policy version {decision.policy_version}")
     if decision.mode not in POLICY_MODES:
         raise ValueError(f"mode must be one of {POLICY_MODES}")
     if decision.availability not in AVAILABILITY:
@@ -647,13 +765,14 @@ def validate_decision(decision: PolicyDecision) -> None:
     if decision.mode == "direct":
         if decision.availability != "previous_accepted":
             raise ValueError("direct selection uses the previously accepted output")
-        if int(decision.action) not in DIRECT_ACTIONS:
-            raise ValueError("direct action is 48 or 64")
+        if int(decision.action) not in lengths_for_version(decision.policy_version):
+            raise ValueError(f"direct action must be one of {lengths_for_version(decision.policy_version)}")
         return
     if decision.availability != "standard_pass":
         raise ValueError("inspect-and-extend uses features from the 48-frame pass")
-    if decision.action not in EXTEND_ACTIONS:
-        raise ValueError("extend action is accept or extend")
+    actions = THREE_WAY_EXTEND_ACTIONS if decision.policy_version == THREE_WAY_VERSION else EXTEND_ACTIONS
+    if decision.action not in actions:
+        raise ValueError(f"extend action must be one of {actions}")
 
 
 def reject_feature_keys(raw: dict[str, Any]) -> None:
@@ -747,6 +866,15 @@ def load_paired_record(path: Path | str) -> PairedRecord:
     payload["branch_48"] = _resolve_branch(raw["branch_48"], source.parent)
     payload["branch_64"] = _resolve_branch(raw["branch_64"], source.parent)
     return PairedRecord.from_dict(payload)
+
+
+def load_triple_record(path: Path | str) -> TripleRecord:
+    """Load three branch objects/paths, resolving paths relative to this file."""
+    source = Path(path)
+    payload = dict(load_json(source))
+    for length in THREE_WAY_LENGTHS:
+        payload[f"branch_{length}"] = _resolve_branch(payload[f"branch_{length}"], source.parent)
+    return TripleRecord.from_dict(payload)
 
 
 def _resolve_branch(raw: Any, base: Path) -> Any:

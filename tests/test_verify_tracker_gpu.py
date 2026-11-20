@@ -3,6 +3,8 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 from types import SimpleNamespace
 
 import numpy as np
@@ -187,3 +189,72 @@ def test_cli_refuses_overwrite_and_preserves_failed_run_before_any_model_load(tm
     assert record["status"] == "failed" and record["model_load_count"] == 0
     assert record["error_type"] == "ValueError" and not called
     assert not record["artifacts"]
+
+
+def test_explicit_three_way_menu_checks_fixed32_and_both_three_way_branch_orders():
+    images, uv = inputs()
+    resets = []
+    report = verify.run_checks(None, images, uv, reset_seed=lambda: resets.append(0),
+                               lengths=(32, 48, 64), fixed_runner=fixed_runner,
+                               session_factory=AnalyticSession)
+    assert report["lengths"] == [32, 48, 64]
+    assert [c["name"] for c in report["checks"]] == [
+        "upstream_vs_stateful_fixed_32", "upstream_vs_stateful_fixed_48",
+        "upstream_vs_stateful_fixed_64", "branch_order_from_same_predicted_snapshot"]
+    assert all(c["status"] == "passed" for c in report["checks"])
+    branch = report["checks"][-1]
+    assert branch["candidate_orders"] == [[32, 48, 64], [64, 48, 32]]
+    assert [a["length"] for a in branch["attempts"]] == [32, 48, 64, 64, 48, 32]
+    assert branch["attempts"][0]["windows"] == [
+        {"start": 0, "end": 47, "length": 48}, {"start": 40, "end": 71, "length": 32}]
+    assert branch["incoming_unchanged"] and set(branch["comparisons"]) == {"32", "48", "64"}
+    assert len(resets) == 13
+    assert report["tolerances"]["atol"] == verify.DEFAULT_ATOL
+    assert report["tolerances"]["rtol"] == verify.DEFAULT_RTOL
+
+
+def test_menu_specific_minimum_keeps_legacy104_and_allows32_48_at88():
+    assert verify.minimum_frames((48, 64)) == verify.MIN_FRAMES == 104
+    assert verify.minimum_frames((32, 48, 64)) == 104
+    assert verify.minimum_frames((32, 48)) == 88
+    images, uv = inputs(88)
+    report = verify.run_checks(None, images, uv, reset_seed=lambda: None,
+                               lengths=(32, 48), fixed_runner=fixed_runner,
+                               session_factory=AnalyticSession)
+    assert all(c["status"] == "passed" for c in report["checks"])
+    with pytest.raises(ValueError, match="104 frames"):
+        verify.run_checks(None, images, uv, reset_seed=lambda: None,
+                          fixed_runner=fixed_runner, session_factory=AnalyticSession)
+
+
+@pytest.mark.parametrize("menu", [(), (32, 32), (16, 48), (True, 48), (32.0, 48)])
+def test_invalid_menus_are_rejected_before_any_inference(menu):
+    images, uv = inputs()
+    calls = []
+    with pytest.raises(ValueError, match="duplicate-free menu"):
+        verify.run_checks(None, images, uv, reset_seed=lambda: calls.append(1), lengths=menu,
+                          fixed_runner=fixed_runner, session_factory=AnalyticSession)
+    assert not calls
+
+
+def test_baseline_cli_accepts32_with_correct_windows_without_loading_a_model(tmp_path):
+    import cv2
+
+    frames = tmp_path / "frames"
+    frames.mkdir()
+    for index in range(41):
+        assert cv2.imwrite(str(frames / f"{index:03}.png"), np.full((4, 6, 3), index, np.uint8))
+    manifest = tmp_path / "input.json"
+    manifest.write_text(json.dumps({
+        "schema_version": 1, "sequence_id": "cpu-cli-32", "input": "frames",
+        "image_hw": [4, 6], "max_frames": 41,
+        "queries": {"type": "explicit", "uv": [[1, 1]], "ids": ["p0"]}}))
+    out = tmp_path / "dry32"
+    script = SCRIPT.with_name("run_baseline.py")
+    subprocess.run([sys.executable, str(script), "--manifest", str(manifest), "--output", str(out),
+                    "--chunk-size", "32", "--dry-run"], check=True, capture_output=True, text=True)
+    record = json.loads((out / "run.json").read_text())
+    assert record["status"] == "inputs_validated_no_inference" and record["chunk_size"] == 32
+    assert record["planned_windows"] == [
+        {"start": 0, "end": 31, "length": 32}, {"start": 24, "end": 40, "length": 17}]
+    assert not (out / "tracks.npz").exists()

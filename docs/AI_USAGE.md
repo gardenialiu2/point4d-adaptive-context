@@ -73,6 +73,10 @@ Subagents prepared bounded verification/batch code and a raw-pass-only confidenc
 
 Published code, raw paired/correctness artifacts, scores, and stage-scoped confidence features to the private part-a/experiments branch. Verified the remote Git ref and all137 local file hashes. Deleted the approved d3pbh4un instance through Thunder's API and verified zero total/running instances. No snapshot was created. Estimated compute cost was$0.1633 against the explicitly approved$0.70 cap. The final combined CPU suite passed84 tests. Held-out/frozen-policy requirements remain documented; no claim that the entire research study is complete.
 
+## CPU preparation for the expanded three-length plan
+
+Codex fetched and preserved Viv's main commit7241331, then checked its actual scoring/label CLI on the supplied constructed fixture. No new real data was scored in this check. At the student's request for continued parallel work, subagents prepared explicit version0.2 contracts,32/48/64 branching/scoring, fixed32 and three-way random execution, and an expanded GPU correctness harness on a separate `part-a/three-way-prep` branch. All119 local tests passed; legacy48/64 defaults and artifacts remain compatible. The32frame path has not run on a GPU. No confidence thresholds were tuned, no learned policy was trained, and no new paid instance was created. This is code and handoff documentation, not a student report draft. Remaining data, validation and model requirements are recorded in `THREE_WAY_PREP.md`.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

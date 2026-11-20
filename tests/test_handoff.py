@@ -177,8 +177,8 @@ def test_terminal_span_and_progress_cross_session_rejection():
     other = session(frames=105)
     with pytest.raises(ValueError, match="different tracker session"):
         other.advance(tracker.initial(48), 48)
-    with pytest.raises(ValueError, match="48 or 64"):
-        tracker.initial(32)
+    with pytest.raises(ValueError, match="32, 48, or 64"):
+        tracker.initial(16)
     full = session(frames=48).initial(48)
     assert full.is_complete and not full.passes[0].terminal
 
@@ -191,3 +191,61 @@ def test_prefer_last_overlap_matches_upstream_strategy():
     second = tracker.advance(first, 48)
     np.testing.assert_allclose(second.traj[40:88], second.passes[-1].traj_global)
     np.testing.assert_array_equal(second.traj[:40], first.traj[:40])
+
+
+def test_fixed32_and_mixed_lengths_keep_the_exact_handoff_timestamp():
+    backend = SceneBackend()
+    tracker = session(backend=backend)
+    first = tracker.initial(32)
+    second = tracker.advance(first, 32)
+    assert (first.end_frame, first.committed_until) == (31, 23)
+    assert (second.start_frame, second.end_frame, second.committed_until) == (24, 55, 47)
+    np.testing.assert_allclose(backend.calls[1]["anchor"], first.traj[24], atol=1e-6)
+    np.testing.assert_array_equal(backend.calls[1]["appearance"].values, first.appearance.values)
+    third = tracker.advance(second, 48)
+    assert (third.start_frame, third.end_frame) == (48, 95)
+    expected = inverse(second.passes[-1].pred_local[24], second.transform)
+    np.testing.assert_allclose(backend.calls[2]["anchor"], expected, atol=1e-6)
+    fourth = tracker.advance(third, 64)
+    assert (fourth.start_frame, fourth.end_frame) == (88, 151)
+    expected = first.traj[0][None] + np.arange(152)[:, None, None] * backend.velocity
+    np.testing.assert_allclose(fourth.traj, expected, atol=3e-6)
+    assert second.passes[-1].costs["encoded_frames"] == 32
+    assert second.passes[-1].requested_length == 32
+    assert not second.passes[-1].costs["measured"]
+
+
+def test_32_retry_discards_48_peek_without_committing_its_extra_frames():
+    tracker = session(backend=SceneBackend(bias=0.001))
+    incoming = tracker.initial(48)
+    before = incoming.traj.copy()
+    peek48 = tracker.advance(incoming, 48)
+    short = tracker.advance(incoming, 32)
+    long = tracker.advance(incoming, 64)
+    short_again = tracker.advance(incoming, 32)
+    assert (short.start_frame, short.end_frame, short.committed_until) == (40, 71, 63)
+    assert (peek48.end_frame, long.end_frame) == (87, 103)
+    assert short.state_id == short_again.state_id
+    np.testing.assert_array_equal(short.traj, short_again.traj)
+    np.testing.assert_array_equal(incoming.traj, before)
+    np.testing.assert_array_equal(short.traj[:40], incoming.traj[:40])
+    continuation = tracker.advance(short, 32)
+    assert (continuation.start_frame, continuation.end_frame) == (64, 95)
+    np.testing.assert_array_equal(continuation.traj[:64], short.traj[:64])
+    assert len(continuation.passes) == 3  # The discarded 48/64 passes never enter accepted state.
+    assert continuation.passes[-1].input_state_id == short.state_id
+    assert not np.shares_memory(short.traj, long.traj)
+
+
+def test_fixed32_terminal_window_and_completion_keep_forward_progress():
+    tracker = session(frames=65)
+    state = tracker.initial(32)
+    state = tracker.advance(state, 32)
+    state = tracker.advance(state, 32)
+    assert [(p.start, p.end, p.length) for p in state.passes] == [(0, 31, 32), (24, 55, 32), (48, 64, 17)]
+    assert state.passes[-1].terminal and state.passes[-1].requested_length == 32
+    assert state.is_complete and state.committed_until == 64
+    with pytest.raises(ValueError, match="completed"):
+        tracker.advance(state, 32)
+    full = session(frames=32).initial(32)
+    assert full.is_complete and not full.passes[-1].terminal

@@ -15,15 +15,53 @@ from typing import Any, Callable
 import numpy as np
 
 from adaptive_point4d.contracts import (
-    ChunkResult, ChunkWindow, CostRecord, SequenceManifest, validate_chunk_result,
-    validate_manifest,
+    ChunkResult, ChunkWindow, CostRecord, PolicyDecision, SequenceManifest, validate_chunk_result,
+    validate_decision, validate_manifest,
 )
 from adaptive_point4d.features import extract_confidence_features
 from adaptive_point4d.policies import POLICY_NAMES, decide, load_policy_config
 
 # Scripted integration checks, not tuned/confidence policies or learned models.
-VERIFICATION_POLICIES = ('verification_accept', 'verification_extend')
-EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES
+VERIFICATION_POLICIES = ('verification_accept', 'verification_extend', 'verification_shorten')
+THREE_WAY_POLICY_NAMES = ('fixed_32', 'random_threeway_direct', 'random_threeway_extend',
+                          'verification_shorten')
+EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES + (
+    'fixed_32', 'random_threeway_direct', 'random_threeway_extend')
+
+
+def policy_contract(policy_name: str, manifest: SequenceManifest) -> dict:
+    """Keep legacy selectors two-way; new menus require an explicit v0.2 clip."""
+    if policy_name not in EXECUTION_POLICY_NAMES:
+        if 'learned' in policy_name or ('threeway' in policy_name and 'confidence' in policy_name):
+            raise ValueError('Requested frozen policy is unavailable: Part B must supply its '
+                             'inference loader, feature contract, and frozen configuration; '
+                             'no three-way confidence thresholds or learned loader are inferred')
+        raise ValueError(f'Unknown policy {policy_name}')
+    three_way = policy_name in THREE_WAY_POLICY_NAMES
+    if three_way and (manifest.manifest_version != '0.2' or list(manifest.lengths) != [32, 48, 64]):
+        raise ValueError('Three-way policy execution requires manifest_version=0.2 and lengths=[32,48,64]')
+    return {'policy_version': '0.2' if three_way else '0.1',
+            'result_version': manifest.manifest_version,
+            'candidate_lengths': [32, 48, 64] if three_way else [48, 64],
+            'three_way': three_way}
+
+
+def _three_way_decision(policy_name: str, *, sequence_id: str, state_id: str,
+                        availability: str, seed: int) -> dict:
+    generator = np.random.default_rng(seed)
+    if policy_name == 'fixed_32':
+        action, mode, used_seed = 32, 'direct', None
+    elif policy_name == 'random_threeway_direct':
+        action, mode, used_seed = int(generator.choice([32, 48, 64])), 'direct', seed
+    elif policy_name == 'random_threeway_extend':
+        action = str(generator.choice(['shorten', 'accept', 'extend']))
+        mode, used_seed = 'extend', seed
+    else:
+        raise ValueError('No frozen three-way confidence or learned selector is installed')
+    decision = PolicyDecision('0.2', policy_name, mode, action, 'confidence-v1',
+                              sequence_id, state_id, availability, used_seed)
+    validate_decision(decision)
+    return decision.to_dict()
 
 
 @dataclass
@@ -70,7 +108,7 @@ def _candidate_view(snapshot: Any, chunk: Any, manifest: SequenceManifest,
                     source_ids: np.ndarray, input_state_id: str, config_id: str) -> ChunkResult:
     frames = source_ids[chunk.start:chunk.end + 1].tolist()
     result = ChunkResult(
-        result_version='0.1', sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
+        result_version=manifest.manifest_version, sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
         config_id=config_id, length=chunk.length, overlap=manifest.overlap,
         candidate_start=frames[0], candidate_end=frames[-1], terminal=chunk.terminal,
         frame_ids=frames, query_ids=[q.query_id for q in manifest.queries],
@@ -98,14 +136,15 @@ def run_policy_session(
     """Run one complete policy rollout with source-frame IDs retained in exports.
 
     Confidence-direct bootstraps with a fixed 48-frame pass because no previous
-    confidence exists at frame zero. Extend mode accepts a terminal standard pass
-    when no longer context remains, avoiding a redundant identical retry.
+    confidence exists at frame zero. Legacy extend mode accepts a terminal
+    standard pass when no longer context remains. Three-way extend can still
+    shorten a terminal 48-frame peek when more than 32 frames remain. Its
+    observation frontier is retained even when the accepted span ends earlier.
     ``config_path`` is a frozen validation-selected config (or Part B's explicitly
     untuned placeholder); this executor never tunes thresholds or reads labels.
     """
     validate_manifest(manifest)
-    if policy_name not in EXECUTION_POLICY_NAMES:
-        raise ValueError(f'Unknown policy {policy_name}')
+    contract = policy_contract(policy_name, manifest)
     if seed < 0:
         raise ValueError('seed must be nonnegative')
     source_ids = np.asarray(source_frame_ids)
@@ -114,7 +153,7 @@ def run_policy_session(
     if len(source_ids) != session.frame_count or source_ids.tolist() != manifest.frame_ids:
         raise ValueError('session, source frame IDs, and Part B manifest must agree')
     if len(source_ids) < 1 or (len(source_ids) > 1 and not np.all(np.diff(source_ids) == 1)):
-        raise ValueError('Part B 0.1 windows require contiguous source frames (stride 1)')
+        raise ValueError('Part B windows require contiguous source frames (stride 1)')
     if len(manifest.queries) != session.query_count:
         raise ValueError('session and manifest query counts differ')
     if manifest.overlap != 8:
@@ -134,11 +173,23 @@ def run_policy_session(
     raw_passes: list[Any] = []
     decisions: list[dict[str, Any]] = []
     overhead = 0.0
-    verification_action = {'verification_accept': 'accept', 'verification_extend': 'extend'}.get(policy_name)
+    verification_action = {'verification_accept': 'accept', 'verification_extend': 'extend',
+                           'verification_shorten': 'shorten'}.get(policy_name)
     mode = 'extend' if policy_name.endswith('_extend') or verification_action else 'direct'
+    furthest_observed = -1
     execution_started = time.perf_counter()
 
+    def complete_decision(detail, input_id):
+        detail = dict(detail)
+        for key, value in {'policy_version': contract['policy_version'], 'policy_name': policy_name,
+                           'feature_version': 'confidence-v1', 'sequence_id': manifest.sequence_id,
+                           'state_id': input_id, 'seed': None}.items():
+            detail.setdefault(key, value)
+        PolicyDecision.from_dict(detail)
+        return detail
+
     def infer(incoming: Any, requested: int, stage: str) -> tuple[Any, ChunkResult, int]:
+        nonlocal furthest_observed
         before = _fingerprint(incoming)
         emit({'event': 'pass_started', 'pass_index': len(ledger), 'stage': stage,
               'requested_length': requested,
@@ -167,6 +218,7 @@ def run_policy_session(
                     and np.array_equal(candidate.conf[:committed], incoming.conf[:committed], equal_nan=True)):
                 raise RuntimeError('Tracker revised the committed prediction prefix')
         number = len(ledger)
+        furthest_observed = max(furthest_observed, chunk.end)
         input_id = initial_state_id if incoming is None else incoming.state_id
         view = _candidate_view(candidate, chunk, manifest, source_ids, input_id,
                                f'{policy_name}:pass-{number:04d}')
@@ -176,7 +228,9 @@ def run_policy_session(
                             'source_start': int(source_ids[chunk.start]),
                             'source_end': int(source_ids[chunk.end]),
                             'length': chunk.length, 'terminal': chunk.terminal},
-                 'accepted': False, 'costs': dict(chunk.costs)}
+                 'accepted': False, 'costs': dict(chunk.costs),
+                 'furthest_observed_model_frame': furthest_observed,
+                 'furthest_observed_source_frame': int(source_ids[furthest_observed])}
         raw_passes.append(chunk)
         ledger.append(entry)
         if on_pass:
@@ -196,6 +250,11 @@ def run_policy_session(
                 choice = 48
                 detail = {'mode': 'direct', 'action': choice, 'availability': 'previous_accepted',
                           'reason': 'bootstrap_fixed_48_no_previous_confidence'}
+            elif policy_name in THREE_WAY_POLICY_NAMES:
+                detail = _three_way_decision(policy_name, sequence_id=manifest.sequence_id,
+                                             state_id=incoming_id, availability='previous_accepted',
+                                             seed=step_seed)
+                choice = int(detail['action'])
             else:
                 if previous_view is not None and policy_name == 'confidence_direct':
                     features = extract_confidence_features(previous_view, 'previous_accepted',
@@ -205,6 +264,7 @@ def run_policy_session(
                                 availability='previous_accepted', result=previous_view,
                                 threshold=threshold, seed=step_seed, config_path=config_path).to_dict()
                 choice = int(detail['action'])
+            detail = complete_decision(detail, incoming_id)
             elapsed = time.perf_counter() - decision_started
             overhead += elapsed
             chosen, view, chosen_index = infer(incoming, choice, 'direct')
@@ -214,13 +274,21 @@ def run_policy_session(
             standard, standard_view, standard_index = infer(incoming, 48, 'standard')
             decision_started = time.perf_counter()
             features = None
-            if standard.end_frame == session.frame_count - 1:
+            remaining = session.frame_count - (0 if incoming is None else incoming.end_frame - manifest.overlap + 1)
+            no_meaningful_retry = (remaining <= 32 if contract['three_way']
+                                   else standard.end_frame == session.frame_count - 1)
+            if no_meaningful_retry:
                 detail = {'mode': 'extend', 'action': 'accept', 'availability': 'standard_pass',
-                          'reason': 'terminal_standard_pass_has_no_additional_context'}
+                          'reason': ('all_terminal_actions_have_identical_context' if contract['three_way']
+                                     else 'terminal_standard_pass_has_no_additional_context')}
             elif verification_action:
                 detail = {'mode': 'extend', 'action': verification_action,
                           'availability': 'standard_pass', 'policy_name': policy_name,
                           'reason': 'scripted_integration_verification_only'}
+            elif policy_name == 'random_threeway_extend':
+                detail = _three_way_decision(policy_name, sequence_id=manifest.sequence_id,
+                                             state_id=incoming_id, availability='standard_pass',
+                                             seed=step_seed)
             else:
                 if policy_name == 'confidence_extend':
                     features = extract_confidence_features(standard_view, 'standard_pass',
@@ -229,16 +297,24 @@ def run_policy_session(
                 detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
                                 availability='standard_pass', result=standard_view,
                                 threshold=threshold, seed=step_seed, config_path=config_path).to_dict()
+            detail = complete_decision(detail, incoming_id)
             elapsed = time.perf_counter() - decision_started
             overhead += elapsed
             if detail['action'] == 'extend':
                 chosen, view, chosen_index = infer(incoming, 64, 'extension')
+            elif detail['action'] == 'shorten':
+                chosen, view, chosen_index = infer(incoming, 32, 'shortening')
             else:
                 chosen, view, chosen_index = standard, standard_view, standard_index
         ledger[chosen_index]['accepted'] = True
         record = {'decision_index': step, 'input_state_id': incoming_id,
                   'decision': detail, 'features': features, 'decision_seconds': elapsed,
-                  'standard_pass_index': standard_index, 'accepted_pass_index': chosen_index}
+                  'standard_pass_index': standard_index, 'accepted_pass_index': chosen_index,
+                  'furthest_observed_model_frame': furthest_observed,
+                  'furthest_observed_source_frame': int(source_ids[furthest_observed]),
+                  'accepted_model_endpoint': chosen.end_frame,
+                  'accepted_source_endpoint': int(source_ids[chosen.end_frame]),
+                  'observed_beyond_accepted_frames': max(0, furthest_observed - chosen.end_frame)}
         decisions.append(record)
         emit({'event': 'decision_committed', **record})
         snapshot, previous_view = chosen, view
@@ -259,7 +335,7 @@ def run_policy_session(
                    'Model loading and final export serialization excluded. '
                    'Peak memory uses MiB; FLOPs unmeasured.')
     result = ChunkResult(
-        result_version='0.1', sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
+        result_version=contract['result_version'], sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
         config_id=policy_name, length=chosen_passes[0].length, overlap=manifest.overlap,
         candidate_start=windows[0].start, candidate_end=windows[0].end,
         terminal=windows[-1].terminal, frame_ids=source_ids.tolist(),
@@ -267,9 +343,12 @@ def run_policy_session(
         confidence=np.asarray(snapshot.conf), windows=windows, costs=total,
         coordinate_frame=manifest.coordinate_frame, input_state_id=initial_state_id,
         optional_signals={'policy_execution': {'mode': mode, 'seed': seed,
-                          'threshold_tuned': threshold_tuned,
-                          'low_confidence_threshold': None if verification_action else low_threshold,
+                          'threshold_tuned': threshold_tuned if policy_name.startswith('confidence_') else False,
+                          'low_confidence_threshold': low_threshold if policy_name.startswith('confidence_') else None,
                           'verification_only': bool(verification_action),
+                          'policy_version': contract['policy_version'],
+                          'candidate_lengths': contract['candidate_lengths'],
+                          'decision_timing': 'after_48_peek' if mode == 'extend' else 'before_candidate',
                           'source_frame_mapping': 'source IDs retained; engine uses clip-local indices'}},
     )
     validate_chunk_result(result)
@@ -289,5 +368,6 @@ def run_policy_session(
              'peak_cuda_allocated_bytes': peak('peak_cuda_allocated_bytes'),
              'peak_cuda_reserved_bytes': peak('peak_cuda_reserved_bytes'),
              'encoded_frames_all_passes': sum(p.length for p in raw_passes),
+             'max_observed_beyond_accepted_frames': max(d['observed_beyond_accepted_frames'] for d in decisions),
              'measured': total.measured, 'flops': None}
     return PolicyRun(snapshot, result, ledger, decisions, costs)

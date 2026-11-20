@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "viv_main_commit": "724133124ab9bef6e90c737a832827675584c691",
+  "scope": "CPU end-to-end math/CLI check on Viv constructed fixture only; NOT new measured tracking results or a trained policy",
+  "steps": [
+    "prepare_manifests.py",
+    "evaluate.py fixed48",
+    "evaluate.py fixed64",
+    "build_labels.py paired",
+    "expected rejection of unmeasured fixture with --require-costs"
+  ],
+  "fixture_only": true,
+  "measured_gpu_results": false,
+  "unmeasured_data_rejected": true,
+  "trainer_executed": false,
+  "learned_policy_comparison_executed": false,
+  "source_sha256": {
+    "scripts/prepare_manifests.py": "15400a401868965b4b9c2fe979535a69861d7da2b8ba0c3152f4dad3cd85dfdc",
+    "scripts/evaluate.py": "d35469a63a9ab76469caf0dd16e2a8a391e919c65a06bf0ff8f4ac4b835a3285",
+    "scripts/build_labels.py": "d452a735d7de5b4c8f599cc861864f06aee14b03a2b13099069354c2c2db17d6",
+    "src/adaptive_point4d/metrics.py": "9c4bc43e0af93c7b7c96d9ff11d1c74e826cde8135264a4c1ae4383a2038c433"
+  },
+  "actual_real_results_location": "results/pointodyssey-r4-pairs-summary.json",
+  "actual_real_results_note": "Previously scored against original ground truth on Thunder with identical metrics implementation; all3existing real48/64cases favor64."
+}

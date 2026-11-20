@@ -29,7 +29,7 @@ def main() -> None:
     from adaptive_point4d.inputs import load_inputs
     from adaptive_point4d.paired_runner import validate_execution_inputs
     from adaptive_point4d.policies import load_policy_config
-    from adaptive_point4d.runner import EXECUTION_POLICY_NAMES, VERIFICATION_POLICIES, run_policy_session
+    from adaptive_point4d.runner import EXECUTION_POLICY_NAMES, VERIFICATION_POLICIES, policy_contract, run_policy_session
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--manifest', type=Path, required=True, help='Part A input manifest')
@@ -73,6 +73,10 @@ def main() -> None:
             record['evaluation_status'] = 'exploratory untuned policy; not a validation-selected held-out result'
         prepared = time.perf_counter()
         manifest = SequenceManifest.from_dict(json.loads(args.sequence_manifest.read_text()))
+        record['policy_contract'] = policy_contract(args.policy, manifest)
+        if not args.policy.startswith('confidence_'):
+            record['effective_threshold_tuned'] = False
+            record['threshold_usage'] = 'none; fixed/random/scripted execution does not use a confidence threshold'
         images, uv, query_ids, frame_ids, input_info = load_inputs(args.manifest)
         validate_execution_inputs(images, uv, query_ids, frame_ids, manifest)
         record.update(sequence_id=manifest.sequence_id, split=manifest.split, frame_count=len(images),
