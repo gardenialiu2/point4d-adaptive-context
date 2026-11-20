@@ -4,6 +4,18 @@
 
 The system that runs frozen Point4D with a chosen chunk schedule and saves reliable predictions and computation measurements. Part A owns execution and state; [Part B](PART_B_EVALUATION.md) owns scoring and action selection. Shared interfaces are in [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 
+## Current completion status, November 20, 2026
+
+The original tasks below describe the initial 48/64 scope; the implemented development study now also includes 32. The [CPU completion review](../results/part-a-completion-review.json) rechecked the saved evidence without starting a GPU or changing scores.
+
+- **Tasks 1–5: complete for the tested development batch.** Pinned setup, real inference, indexed exports, state handoff, immutable branching and six fixed baselines/six scored triples across two scenes are backed up. Three-length tracker correctness passed on both tested 120-frame inputs. This is development coverage, not general held-out completion.
+- **Task 6: partial.** The legacy fixed 48 / fixed 64 / accept / extend policy paths passed real-GPU checks. The newer fixed 32 / random / shortening execution has CPU tests, but the policy GPU harness still covers only its four legacy cases. Extend that harness and verify the expanded paths in a future approved session. Integrate the agreed frozen three-way confidence selector; a learned adapter/model is needed only if learning is justified.
+- **Task 7: outstanding.** Run the final fixed/random/confidence policies on complete, scene-family-disjoint held-out videos with identical queries and instrumentation. Include learned policies only if the evidence gate supports them. Export actual schedules, every attempted pass and failure, full costs, and representative tracking visualizations.
+
+For the final timing comparison, run fixed comparators through `run_policy.py` as well. Its full execution wall time includes state handling/monitoring/raw-pass callbacks; the earlier upstream-only tracking times have a different scope. Keep loading/warmup separate and charge inspect/retry work consistently. FLOPs remain unmeasured.
+
+What can be prepared on CPU now: expand the policy verification harness, review the frozen selector interface, validate future manifests and declare the common timing/quality budget. The final real-GPU gates and held-out rollouts require new compute approval. The current pure-error labels are all 64, so a learned classifier is not required or justified by this batch. See [Viv's handoff](VIV_HANDOFF.md) for the review inputs.
+
 ## Tasks in order
 
 1. Verify GPU/VRAM, upstream dependencies and checkpoint; pin versions and run a real tiny baseline. Confirm 48/64 feasibility and record runtime, precision, memory, and outputs.

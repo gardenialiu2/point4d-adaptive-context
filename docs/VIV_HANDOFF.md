@@ -6,6 +6,8 @@ Updated November 20, 2026. Everything below is on **`part-a/three-way-prep`**, i
 
 **What needs your review:** the scoring protocol, what these pilot results establish, and the objective/data plan for any next policy comparison. No GPU setup or new paid run is needed to review this handoff.
 
+Review update: the [CPU completion audit](../results/part-a-completion-review.json) has revalidated the six saved triple contracts, both three-length tracker gates and the earlier four-case real-GPU policy verification. It found no stored-result integrity blocker. The [Part A checklist](PART_A_EXECUTION.md#current-completion-status-november-20-2026) now separates completed development work from the expanded policy gate and held-out runs that remain.
+
 ## Open these first
 
 1. [Fixed-baseline accuracy, tracking time and memory figure](../results/development-figures/fixed_baseline_tradeoffs.png) ([PDF](../results/development-figures/fixed_baseline_tradeoffs.pdf)). Relative to 48, 64 reduces EPE by 47.83% on the robot but 4.53% on the person. It used 25.59% more peak allocated memory and took 6.41%/6.06% more tracking time in these single measured repeats.
@@ -51,6 +53,10 @@ python3 scripts/summarize_session3.py --session-output NEW_REVIEW/outputs/sessio
 ## What to hand back to Part A
 
 First, a brief decision on the evaluation/objective and whether another data batch is justified. If proceeding, provide the scene-family-disjoint manifest/protocol and collection declaration. Before final held-out rollouts, provide validation-frozen policy settings, decision timing (`previous_accepted` or `standard_pass`), feature/preprocessing versions and a runnable inference loader/checkpoint if learning is supported. Policy inference must not read ground truth; rejected 48 passes remain charged.
+
+Proposed next objective, still awaiting agreement: compare quality at validation-selected measured-runtime budgets, with every fixed comparator executed through the same policy runner and logging callbacks. Current upstream-only baseline times must not be compared directly with future full-policy wall time. A fixed/random/confidence comparison does not require a learned model.
+
+Scoring cross-check: the [Point4D paper, §4.1 and Appendix A](https://arxiv.org/html/2609.09145), uses median-scale alignment and a single global scale for long-video evaluation. This supports the broad global-scale convention. Our median norm-ratio estimator, selected point sets and per-diagnostic scoring intervals remain explicitly documented choices; exact published-benchmark parity is not certified. The pinned public release has inference/demo code but no benchmark evaluator to compare directly. Existing scores were preserved.
 
 Part A's current tracker integration and development collection are complete. The remaining execution step is the matched held-out policy comparison after those inputs are ready and a new compute budget is approved.
 

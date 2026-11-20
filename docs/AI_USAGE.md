@@ -99,6 +99,10 @@ At the student's request for next steps, Codex generated and visually checked de
 
 At the student's explicit request, Codex prepared and published `docs/VIV_HANDOFF.md` with links to the measured results, figures, raw/feature archives and validation/shutdown records. The handoff identifies the scoring-protocol, evidence-gate and next-objective decisions; separates completed development collection from remaining held-out policy execution; and gives a safe separate-worktree review path. Updated branch README/agent-handoff navigation. No collaborator message was sent, no GPU started, and no new experiment, tuning or report draft was produced.
 
+## CPU review of completion and evaluation scope
+
+At the student's request, Codex reviewed saved triple contracts, tracker GPU reports, the earlier policy GPU report and current source against the Part A task list. Confirmed development tasks 1–5 on tested inputs and identified expanded policy verification and whole-video held-out execution/visualizations as remaining. Cross-checked the paper's broad global-scale convention and the pinned upstream tree; exact benchmark parity remains unverified. Added the same-runner timing requirement and clarified that a fixed/random/confidence comparison need not wait for a learned model. No GPU, rescoring, threshold fitting or report drafting occurred; original scores remain unchanged.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

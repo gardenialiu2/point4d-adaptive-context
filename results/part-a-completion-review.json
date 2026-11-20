@@ -1,0 +1,114 @@
+{
+  "review_version": 1,
+  "reviewed_utc": "2026-11-20T15:06:34.014013+00:00",
+  "review_kind": "CPU audit of stored evidence and implementation scope; no new inference",
+  "source_summary_sha256": "16f90ba9569f73c121c357fdd567555dabef17c69132edc54ce951beba269aee",
+  "latest_executed_gpu_source": "6604083cbeb0e227a6c129abc00df5cb2d852157",
+  "integrity_review": "passed",
+  "triples_revalidated": [
+    {
+      "clip": "r4",
+      "boundary": 40,
+      "triple_id": "r4-boundary-040",
+      "same_state_and_coverage_validated": true
+    },
+    {
+      "clip": "r4",
+      "boundary": 80,
+      "triple_id": "r4-boundary-080",
+      "same_state_and_coverage_validated": true
+    },
+    {
+      "clip": "r4",
+      "boundary": 120,
+      "triple_id": "r4-boundary-120",
+      "same_state_and_coverage_validated": true
+    },
+    {
+      "clip": "d78",
+      "boundary": 40,
+      "triple_id": "d78-boundary-040",
+      "same_state_and_coverage_validated": true
+    },
+    {
+      "clip": "d78",
+      "boundary": 80,
+      "triple_id": "d78-boundary-080",
+      "same_state_and_coverage_validated": true
+    },
+    {
+      "clip": "d78",
+      "boundary": 120,
+      "triple_id": "d78-boundary-120",
+      "same_state_and_coverage_validated": true
+    }
+  ],
+  "legacy_policy_gpu_cases_verified": [
+    "fixed_48",
+    "fixed_64",
+    "verification_accept",
+    "verification_extend"
+  ],
+  "three_way_policy_gpu_cases_verified": false,
+  "part_a_tasks": [
+    {
+      "task": 1,
+      "name": "GPU setup, pins, feasibility and real smoke",
+      "status": "complete_for_development_batch"
+    },
+    {
+      "task": 2,
+      "name": "Shared manifests and real indexed prediction/confidence exports",
+      "status": "complete_for_development_batch"
+    },
+    {
+      "task": 3,
+      "name": "State handoff and upstream fixed-schedule reproduction",
+      "status": "complete_on_tested_inputs"
+    },
+    {
+      "task": 4,
+      "name": "Immutable snapshots, independent branches and terminal handling",
+      "status": "complete_on_tested_inputs"
+    },
+    {
+      "task": 5,
+      "name": "Fixed baselines and same-state collection",
+      "status": "complete_for_two_development_scenes"
+    },
+    {
+      "task": 6,
+      "name": "Full three-way policy execution",
+      "status": "partial",
+      "remaining": "Extend real-GPU policy harness beyond its fixed48/fixed64/accept/extend cases; verify fixed32, shortening and random execution. Integrate only supplied frozen confidence/learned selectors."
+    },
+    {
+      "task": 7,
+      "name": "Matched whole-video held-out policy execution and tracking visualizations",
+      "status": "not_run",
+      "requires": [
+        "Scene-family-disjoint evaluation manifests",
+        "Predeclared quality/cost objective and timing scope",
+        "Validation-frozen confidence policy; learned policy only if justified",
+        "New approved GPU session"
+      ]
+    }
+  ],
+  "evaluation_review": {
+    "global_scale_convention": "Broadly consistent with paper long-video protocol; exact published benchmark parity is not certified. Local scorer fits median norm-ratio once per selected scoring set/branch.",
+    "paper_source": "https://arxiv.org/html/2609.09145",
+    "pinned_upstream_tree": "https://github.com/point-4d/Point4D/tree/4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+    "pinned_release_evaluator_available": false,
+    "held_out": false,
+    "action_variation_gate_passed": false,
+    "flops_measured": false,
+    "timing_note": "Rerun fixed baselines through the same policy runner and callbacks for final policy comparisons; do not compare upstream-only baseline timing directly with full policy wall time.",
+    "existing_results_changed": false
+  },
+  "proposed_next_objective": {
+    "status": "proposal_not_frozen",
+    "proposal": "Evaluate quality at validation-selected measured-runtime budgets, using fixed policies through the same runner as references. Keep FLOPs unclaimed until measured; choose operating points before held-out evaluation."
+  },
+  "learned_model_required_for_basic_policy_comparison": false,
+  "new_gpu_started": false
+}
