@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import random
 import subprocess
 import sys
 import time
@@ -119,26 +120,49 @@ def load_saved_reference(path: Path, inputs: VerificationInputs, hardware: dict,
                          length: int, seed: int):
     """Reject cached reference reuse unless identity/provenance matches exactly."""
     record = json.loads((path / 'run.json').read_text())
-    if (record.get('status') != 'completed' or record.get('chunk_size') != length
-            or record.get('overlap') != 8):
-        raise ValueError('Saved reference must be a completed matching fixed-length baseline')
+    tracker_reference = record.get('execution_kind') == 'real_cuda_correctness'
+    if tracker_reference:
+        if record.get('status') != 'passed':
+            raise ValueError('Saved tracker verification must have passed all its gates')
+        reference_check = next((x for x in record.get('checks', [])
+                                if x.get('name') == f'upstream_vs_stateful_fixed_{length}'), None)
+        if reference_check is None or reference_check.get('status') != 'passed':
+            raise ValueError('Saved tracker reference gate is absent or failed')
+        artifact = record.get('artifacts', {}).get(f'fixed_reference_{length}')
+        if not artifact:
+            raise ValueError('Saved tracker reference artifact is absent')
+        tracks_path = path / artifact['file']
+        if hashlib.sha256(tracks_path.read_bytes()).hexdigest() != artifact.get('sha256'):
+            raise ValueError('Saved tracker reference artifact checksum differs')
+        recorded_input = record
+        frame_key = 'source_frame_ids'
+        previous_costs = reference_check.get('reference_costs')
+    else:
+        if (record.get('status') != 'completed' or record.get('chunk_size') != length
+                or record.get('overlap') != 8):
+            raise ValueError('Saved reference must be a completed matching fixed-length baseline')
+        tracks_path = path / 'tracks.npz'
+        recorded_input = record.get('input', {})
+        frame_key = 'frame_ids'
+        previous_costs = record.get('costs')
     if record.get('seed') != seed:
         raise ValueError('Saved reference seed differs')
     for key in ('processed_images_sha256', 'query_uv_sha256', 'query_ids_sha256'):
-        current, recorded = inputs.input_info.get(key), record.get('input', {}).get(key)
+        current, recorded = inputs.input_info.get(key), recorded_input.get(key)
         if not current or current != recorded:
             raise ValueError(f'Saved reference input hash differs: {key}')
     for key in ('checkpoint_sha256', 'upstream_commit', 'torch_version', 'cuda_version', 'precision'):
         if not hardware.get(key) or record.get('hardware', {}).get(key) != hardware[key]:
             raise ValueError(f'Saved reference hardware/provenance differs: {key}')
-    with np.load(path / 'tracks.npz', allow_pickle=False) as saved:
-        for name, expected in [('frame_ids', inputs.frame_ids), ('query_ids', inputs.query_ids),
+    with np.load(tracks_path, allow_pickle=False) as saved:
+        for name, expected in [(frame_key, inputs.frame_ids), ('query_ids', inputs.query_ids),
                                ('query_uv', inputs.query_uv)]:
             if not np.array_equal(saved[name], expected):
                 raise ValueError(f'Saved reference identity differs: {name}')
         traj, conf = np.array(saved['traj'], copy=True), np.array(saved['conf'], copy=True)
     return traj, conf, {'source': 'saved_reference', 'path': str(path.resolve()),
-                        'previous_run_costs': record.get('costs'), 'current_execution_passes': 0}
+                        'format': 'tracker_verification' if tracker_reference else 'baseline',
+                        'previous_run_costs': previous_costs, 'current_execution_passes': 0}
 
 
 def verify_extension_ledger(outcome) -> dict:
@@ -188,6 +212,8 @@ def verify_policy_run(output: Path, *, input_loader: Callable, model_loader: Cal
                                        'frozen_before_execution': True, 'automatic_relaxation': False},
               'bounds': {'required_frames': 120, 'max_frames': MAX_FRAMES, 'max_queries': MAX_QUERIES},
               'require_real_backend': require_real, 'annotations_loaded': False,
+              'rng_reset_before_each_trial': reset_rng is not None,
+              'bitwise_gpu_determinism_assumed': False,
               'model_load_count': 0, 'execution_order': []}
     manifest_path = output / 'run.json'
     write_json(manifest_path, record)
@@ -338,6 +364,7 @@ def main():
 
     def model_loader():
         from adaptive_point4d.backbone import load_frozen
+        seed_rng(args.seed)
         return load_frozen(args.upstream_root, args.checkpoint, json.loads((ROOT / 'configs/upstream.json').read_text()))
 
     def reference(model, data, length):
@@ -350,8 +377,12 @@ def main():
 
     def seed_rng(value):
         import torch
+        torch.backends.cudnn.benchmark = False
+        torch.backends.cudnn.deterministic = True
+        random.seed(value)
         np.random.seed(value)
         torch.manual_seed(value)
+        torch.cuda.manual_seed_all(value)
 
     saved = {length: path for length, path in [(48, args.reference_48), (64, args.reference_64)] if path}
     result = verify_policy_run(args.output, input_loader=inputs, model_loader=model_loader,

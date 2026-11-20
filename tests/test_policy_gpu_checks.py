@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -220,6 +221,28 @@ class PolicyGPUChecks(unittest.TestCase):
                                          reference_runner=reference,
                                          session_factory=lambda m, d: FakeSession(), require_real=True)
             self.assertEqual(json.loads((output / 'run.json').read_text())['status'], 'failed')
+
+    def test_tracker_verification_reference_reuses_only_checked_hashes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            data = inputs()
+            traj, conf, costs = reference(None, data, 48)
+            artifact = path / 'fixed_reference_48.npz'
+            np.savez_compressed(artifact, traj=traj, conf=conf, source_frame_ids=data.frame_ids,
+                                query_ids=data.query_ids, query_uv=data.query_uv)
+            record = {'status': 'passed', 'execution_kind': 'real_cuda_correctness', 'seed': 0,
+                      'hardware': HARDWARE, **data.input_info,
+                      'artifacts': {'fixed_reference_48': {'file': artifact.name,
+                                    'sha256': hashlib.sha256(artifact.read_bytes()).hexdigest()}},
+                      'checks': [{'name': 'upstream_vs_stateful_fixed_48', 'status': 'passed',
+                                  'reference_costs': costs}]}
+            CHECKS.write_json(path / 'run.json', record)
+            _, _, metadata = CHECKS.load_saved_reference(path, data, HARDWARE, 48, 0)
+            self.assertEqual(metadata['format'], 'tracker_verification')
+            record['artifacts']['fixed_reference_48']['sha256'] = 'wrong'
+            CHECKS.write_json(path / 'run.json', record)
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                CHECKS.load_saved_reference(path, data, HARDWARE, 48, 0)
 
 
 if __name__ == '__main__':
