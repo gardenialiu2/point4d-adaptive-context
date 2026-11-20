@@ -45,6 +45,7 @@ INPUT_WIDTH = 518
 
 SPLITS = ("train", "val", "test")
 CONDITIONS = (
+    "mixed_natural_occlusions",
     "no_occlusion",
     "short_occlusion",
     "reappearance_only_in_64",
