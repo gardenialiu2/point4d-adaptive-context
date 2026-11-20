@@ -1,0 +1,72 @@
+{
+  "source_summary_sha256": "16f90ba9569f73c121c357fdd567555dabef17c69132edc54ce951beba269aee",
+  "executed_gpu_commit": "6604083cbeb0e227a6c129abc00df5cb2d852157",
+  "plot_script_sha256": "a31d28a5f3ac451388bf5cf4e26fe9e1424ca49ab2b2447421cf26b7f4e0ed6a",
+  "python": "3.12.3",
+  "matplotlib": "3.8.2",
+  "scope": {
+    "development_scene_count": 2,
+    "development_clips": [
+      "r4",
+      "d78"
+    ],
+    "overlapping_diagnostic_rows": 6,
+    "held_out_evaluation": false,
+    "scheduler_trained": false,
+    "policy_fitted": false,
+    "independence_note": "Three temporal rows per scene overlap and share the same scene; six rows are not six independent videos."
+  },
+  "fixed64_vs_fixed48": {
+    "r4": {
+      "epe_reduction_percent_64_vs_48": 47.83430719649768,
+      "tracking_time_increase_percent_64_vs_48": 6.40822329129187,
+      "allocated_memory_increase_percent_64_vs_48": 25.591849973322244,
+      "allocated_memory_increase_gib_64_vs_48": 6.012660026550293
+    },
+    "d78": {
+      "epe_reduction_percent_64_vs_48": 4.5332628931707974,
+      "tracking_time_increase_percent_64_vs_48": 6.061337394567534,
+      "allocated_memory_increase_percent_64_vs_48": 25.591849973322244,
+      "allocated_memory_increase_gib_64_vs_48": 6.012660026550293
+    }
+  },
+  "lowest_epe_baseline_per_clip": {
+    "r4": 64,
+    "d78": 64
+  },
+  "observed_diagnostic_choices": [
+    "64"
+  ],
+  "constant_diagnostic_action_labels": true,
+  "diagnostic_winner_counts_per_clip": {
+    "r4": {
+      "32": 0,
+      "48": 0,
+      "64": 3,
+      "tie": 0,
+      "unknown": 0
+    },
+    "d78": {
+      "32": 0,
+      "48": 0,
+      "64": 3,
+      "tie": 0,
+      "unknown": 0
+    }
+  },
+  "interpretation": "Descriptive development comparisons only. Winning actions are derived from the saved scores. No scheduler, confidence threshold or cost penalty was fitted; no held-out policy result is available.",
+  "limitations": [
+    "Two development scenes; overlapping temporal rows",
+    "One measured baseline repeat; latency differences have no uncertainty estimate",
+    "FLOPs unmeasured; no compute-matched adaptive comparison",
+    "No held-out policy rollouts",
+    "The person clip has much lower object motion than the robot clip",
+    "An adaptive rollout that uses64still needs its peak memory capacity; fixed-policy memory bars do not establish adaptive peak-memory savings"
+  ],
+  "files": {
+    "fixed_baseline_tradeoffs.pdf": "f83b964fb6f2a61405976856284d8f1ef355bc111829cb0129a154dab0fbccaa",
+    "fixed_baseline_tradeoffs.png": "d5f2e2ca66645cb06b780999d38f79cbd968c21ba7d3cc88f9f78831892aaa74",
+    "same_state_diagnostics.pdf": "6ae8eb913d15d592160b2f86d28a8546366b86a3983fc9883471711f3b3a9f43",
+    "same_state_diagnostics.png": "10d3d8dad009696a24c71e6e468e5a994e1c9b1f6ee2e0b8ff86e87f774e6d01"
+  }
+}

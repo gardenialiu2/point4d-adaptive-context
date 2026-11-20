@@ -114,5 +114,12 @@
     "queries_per_clip": 32,
     "scored_frames_per_clip": 200,
     "three_way_policy_rollout_verified": false
+  },
+  "development_figures": {
+    "status": "completed",
+    "directory": "results/development-figures",
+    "source_summary_sha256": "16f90ba9569f73c121c357fdd567555dabef17c69132edc54ce951beba269aee",
+    "gpu_used": false,
+    "adaptive_policy_claim": false
   }
 }

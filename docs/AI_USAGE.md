@@ -91,6 +91,10 @@ With explicit student approval of one new A6000 session capped at2hours/$0.70, C
 
 Subagents prepared a CPU result audit and availability-correct feature exporter; all134local tests passed. All277experiment files were checksum-verified,122prediction NPZ files were finite, and robot48/64predictions reproduced the earlier files byte-for-byte. Full raw results and both students' reachable source histories were verified on private GitHub before deleting only the approvedtex976dh instance without a snapshot. Thunder returned zero instances; estimated compute cost$0.245/42billable minutes. The summary and12feature rows were generated locally without additional GPU inference; feature export completed after shutdown. Weights and real datasets remained off the laptop and out of GitHub. Outputs are engineering records, not graded report prose; no held-out policy improvement is claimed.
 
+## Local development figures and descriptive tradeoffs
+
+At the student's request for next steps, Codex generated and visually checked descriptive PNG/PDF figures using only the audited saved summary. Recorded source/script/figure hashes and relative fixed64-versus48 error, runtime and allocated-memory differences. The plots distinguish baseline measurements from same-state hindsight diagnostics, retain the two-development-scene limitation and single-repeat timing scope, and make no adaptive-policy claim. No threshold, cost penalty or learned model was fitted, no new GPU was created, and no student report draft was written. The next protocol decision is a predeclared accuracy/cost objective and independent validation/test data if continuing the adaptive comparison.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
