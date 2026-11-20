@@ -1,0 +1,293 @@
+"""Execute Part B policies without exposing annotations or hiding rejected passes.
+
+The session is the immutable ``handoff.TrackerSession`` interface. A policy sees
+only the latest already inferred chunk. Every attempted pass has its own ledger
+entry; selecting a 64-frame retry never erases the 48-frame pass that requested it.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+from pathlib import Path
+import time
+from typing import Any, Callable
+
+import numpy as np
+
+from adaptive_point4d.contracts import (
+    ChunkResult, ChunkWindow, CostRecord, SequenceManifest, validate_chunk_result,
+    validate_manifest,
+)
+from adaptive_point4d.features import extract_confidence_features
+from adaptive_point4d.policies import POLICY_NAMES, decide, load_policy_config
+
+# Scripted integration checks, not tuned/confidence policies or learned models.
+VERIFICATION_POLICIES = ('verification_accept', 'verification_extend')
+EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES
+
+
+@dataclass
+class PolicyRun:
+    snapshot: Any
+    result: ChunkResult
+    passes: list[dict[str, Any]]
+    decisions: list[dict[str, Any]]
+    costs: dict[str, Any]
+
+
+def _fingerprint(snapshot: Any) -> str | None:
+    if snapshot is None:
+        return None
+    digest = hashlib.sha256()
+    digest.update(str(snapshot.state_id).encode())
+    digest.update(str((snapshot.start_frame, snapshot.end_frame)).encode())
+    for array in (snapshot.traj, snapshot.conf):
+        value = np.ascontiguousarray(array)
+        digest.update(str((value.shape, value.dtype.str)).encode())
+        digest.update(value.tobytes())
+    return digest.hexdigest()
+
+
+def _costs(passes: list[Any], overhead: float = 0.0) -> CostRecord:
+    runtimes = [p.costs.get('runtime_s') for p in passes]
+    peaks = [p.costs.get('peak_cuda_allocated_bytes') for p in passes]
+    if any(x is not None and (not np.isfinite(x) or x < 0) for x in runtimes + peaks):
+        raise ValueError('Pass costs must be finite and nonnegative')
+    if any(p.costs.get('n_passes', 1) != 1 for p in passes):
+        raise ValueError('Each ledger entry must describe exactly one tracker pass')
+    measured = (all(p.costs.get('measured') is True for p in passes)
+                and all(x is not None for x in runtimes + peaks))
+    runtime = None if any(x is None for x in runtimes) else sum(runtimes) + overhead
+    peak = None if any(x is None for x in peaks) else max(peaks, default=0) / 2**20
+    return CostRecord(runtime_s=runtime, flops=None, peak_memory_mb=peak,
+                      n_passes=len(passes), measured=measured,
+                      notes='Includes every attempted pass, including rejected 48-frame passes, '
+                            'plus measured feature/decision wall time. Peak memory uses MiB. '
+                            'FLOPs unmeasured; loading and serialization excluded.')
+
+
+def _candidate_view(snapshot: Any, chunk: Any, manifest: SequenceManifest,
+                    source_ids: np.ndarray, input_state_id: str, config_id: str) -> ChunkResult:
+    frames = source_ids[chunk.start:chunk.end + 1].tolist()
+    result = ChunkResult(
+        result_version='0.1', sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
+        config_id=config_id, length=chunk.length, overlap=manifest.overlap,
+        candidate_start=frames[0], candidate_end=frames[-1], terminal=chunk.terminal,
+        frame_ids=frames, query_ids=[q.query_id for q in manifest.queries],
+        trajectories_global=np.asarray(chunk.traj_global), confidence=np.asarray(chunk.confidence),
+        windows=[ChunkWindow(frames[0], frames[-1], chunk.length, 'candidate', chunk.terminal)],
+        costs=_costs([chunk]), coordinate_frame=manifest.coordinate_frame,
+        input_state_id=input_state_id,
+    )
+    validate_chunk_result(result)
+    return result
+
+
+def run_policy_session(
+    session: Any,
+    manifest: SequenceManifest,
+    source_frame_ids: np.ndarray | list[int],
+    policy_name: str,
+    *,
+    seed: int = 0,
+    threshold: float | None = None,
+    config_path: str | Path | None = None,
+    on_event: Callable[[dict[str, Any]], None] | None = None,
+    on_pass: Callable[[int, Any, dict[str, Any]], None] | None = None,
+) -> PolicyRun:
+    """Run one complete policy rollout with source-frame IDs retained in exports.
+
+    Confidence-direct bootstraps with a fixed 48-frame pass because no previous
+    confidence exists at frame zero. Extend mode accepts a terminal standard pass
+    when no longer context remains, avoiding a redundant identical retry.
+    ``config_path`` is a frozen validation-selected config (or Part B's explicitly
+    untuned placeholder); this executor never tunes thresholds or reads labels.
+    """
+    validate_manifest(manifest)
+    if policy_name not in EXECUTION_POLICY_NAMES:
+        raise ValueError(f'Unknown policy {policy_name}')
+    if seed < 0:
+        raise ValueError('seed must be nonnegative')
+    source_ids = np.asarray(source_frame_ids)
+    if source_ids.ndim != 1 or source_ids.dtype.kind not in 'iu':
+        raise ValueError('source_frame_ids must be an integer vector')
+    if len(source_ids) != session.frame_count or source_ids.tolist() != manifest.frame_ids:
+        raise ValueError('session, source frame IDs, and Part B manifest must agree')
+    if len(source_ids) < 1 or (len(source_ids) > 1 and not np.all(np.diff(source_ids) == 1)):
+        raise ValueError('Part B 0.1 windows require contiguous source frames (stride 1)')
+    if len(manifest.queries) != session.query_count:
+        raise ValueError('session and manifest query counts differ')
+    if manifest.overlap != 8:
+        raise ValueError('this executor fixes overlap at 8')
+    config = load_policy_config(config_path)
+    low_threshold = float(config['low_confidence_threshold'] if threshold is None else threshold)
+    threshold_tuned = bool(config.get('threshold_tuned', False)) and (
+        threshold is None or threshold == float(config['low_confidence_threshold']))
+    lower_quantile = float(config['lower_quantile'])
+    if not np.isfinite(low_threshold) or not 0 <= lower_quantile <= 1:
+        raise ValueError('policy threshold must be finite and lower_quantile in [0,1]')
+    emit = on_event or (lambda event: None)
+    initial_state_id = f'{manifest.sequence_id}:initial:seed-{seed}'
+    snapshot = None
+    previous_view = None
+    ledger: list[dict[str, Any]] = []
+    raw_passes: list[Any] = []
+    decisions: list[dict[str, Any]] = []
+    overhead = 0.0
+    verification_action = {'verification_accept': 'accept', 'verification_extend': 'extend'}.get(policy_name)
+    mode = 'extend' if policy_name.endswith('_extend') or verification_action else 'direct'
+    execution_started = time.perf_counter()
+
+    def infer(incoming: Any, requested: int, stage: str) -> tuple[Any, ChunkResult, int]:
+        before = _fingerprint(incoming)
+        emit({'event': 'pass_started', 'pass_index': len(ledger), 'stage': stage,
+              'requested_length': requested,
+              'input_state_id': initial_state_id if incoming is None else incoming.state_id})
+        attempted = time.perf_counter()
+        try:
+            candidate = session.initial(requested) if incoming is None else session.advance(incoming, requested)
+        except Exception as error:
+            emit({'event': 'pass_failed', 'pass_index': len(ledger), 'stage': stage,
+                  'requested_length': requested, 'wall_seconds': time.perf_counter() - attempted,
+                  'partial_costs': dict(getattr(error, 'partial_costs', {})),
+                  'error_type': type(error).__name__, 'error': str(error)})
+            raise
+        if _fingerprint(incoming) != before:
+            raise RuntimeError('Tracker session mutated the incoming snapshot')
+        chunk = candidate.passes[-1]
+        expected_start = 0 if incoming is None else incoming.end_frame - manifest.overlap + 1
+        expected_end = min(expected_start + requested - 1, session.frame_count - 1)
+        if (chunk.start, chunk.end, chunk.length) != (expected_start, expected_end, expected_end - expected_start + 1):
+            raise RuntimeError('Tracker returned a window inconsistent with the requested action')
+        if incoming is not None:
+            if candidate.end_frame <= incoming.end_frame:
+                raise RuntimeError('Tracker window did not advance')
+            committed = incoming.committed_until + 1
+            if not (np.array_equal(candidate.traj[:committed], incoming.traj[:committed], equal_nan=True)
+                    and np.array_equal(candidate.conf[:committed], incoming.conf[:committed], equal_nan=True)):
+                raise RuntimeError('Tracker revised the committed prediction prefix')
+        number = len(ledger)
+        input_id = initial_state_id if incoming is None else incoming.state_id
+        view = _candidate_view(candidate, chunk, manifest, source_ids, input_id,
+                               f'{policy_name}:pass-{number:04d}')
+        entry = {'pass_index': number, 'stage': stage, 'input_state_id': input_id,
+                 'output_state_id': candidate.state_id, 'requested_length': requested,
+                 'window': {'model_start': chunk.start, 'model_end': chunk.end,
+                            'source_start': int(source_ids[chunk.start]),
+                            'source_end': int(source_ids[chunk.end]),
+                            'length': chunk.length, 'terminal': chunk.terminal},
+                 'accepted': False, 'costs': dict(chunk.costs)}
+        raw_passes.append(chunk)
+        ledger.append(entry)
+        if on_pass:
+            on_pass(number, chunk, entry)
+        emit({'event': 'pass_inferred', **entry})
+        return candidate, view, number
+
+    while snapshot is None or snapshot.end_frame < session.frame_count - 1:
+        step = len(decisions)
+        step_seed = int(np.random.SeedSequence([seed, step]).generate_state(1)[0])
+        incoming = snapshot
+        incoming_id = initial_state_id if incoming is None else incoming.state_id
+        decision_started = time.perf_counter()
+        if mode == 'direct':
+            features = None
+            if policy_name == 'confidence_direct' and previous_view is None:
+                choice = 48
+                detail = {'mode': 'direct', 'action': choice, 'availability': 'previous_accepted',
+                          'reason': 'bootstrap_fixed_48_no_previous_confidence'}
+            else:
+                if previous_view is not None and policy_name == 'confidence_direct':
+                    features = extract_confidence_features(previous_view, 'previous_accepted',
+                                                           low_threshold=low_threshold,
+                                                           lower_quantile=lower_quantile).to_dict()
+                detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
+                                availability='previous_accepted', result=previous_view,
+                                threshold=threshold, seed=step_seed, config_path=config_path).to_dict()
+                choice = int(detail['action'])
+            elapsed = time.perf_counter() - decision_started
+            overhead += elapsed
+            chosen, view, chosen_index = infer(incoming, choice, 'direct')
+            standard_index = None
+        else:
+            # No candidate data is available before this pass; infer from exactly incoming.
+            standard, standard_view, standard_index = infer(incoming, 48, 'standard')
+            decision_started = time.perf_counter()
+            features = None
+            if standard.end_frame == session.frame_count - 1:
+                detail = {'mode': 'extend', 'action': 'accept', 'availability': 'standard_pass',
+                          'reason': 'terminal_standard_pass_has_no_additional_context'}
+            elif verification_action:
+                detail = {'mode': 'extend', 'action': verification_action,
+                          'availability': 'standard_pass', 'policy_name': policy_name,
+                          'reason': 'scripted_integration_verification_only'}
+            else:
+                if policy_name == 'confidence_extend':
+                    features = extract_confidence_features(standard_view, 'standard_pass',
+                                                           low_threshold=low_threshold,
+                                                           lower_quantile=lower_quantile).to_dict()
+                detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
+                                availability='standard_pass', result=standard_view,
+                                threshold=threshold, seed=step_seed, config_path=config_path).to_dict()
+            elapsed = time.perf_counter() - decision_started
+            overhead += elapsed
+            if detail['action'] == 'extend':
+                chosen, view, chosen_index = infer(incoming, 64, 'extension')
+            else:
+                chosen, view, chosen_index = standard, standard_view, standard_index
+        ledger[chosen_index]['accepted'] = True
+        record = {'decision_index': step, 'input_state_id': incoming_id,
+                  'decision': detail, 'features': features, 'decision_seconds': elapsed,
+                  'standard_pass_index': standard_index, 'accepted_pass_index': chosen_index}
+        decisions.append(record)
+        emit({'event': 'decision_committed', **record})
+        snapshot, previous_view = chosen, view
+
+    assert snapshot is not None
+    chosen_passes = list(snapshot.passes)
+    windows = [ChunkWindow(int(source_ids[p.start]), int(source_ids[p.end]), p.length,
+                           'fixed', p.terminal) for p in chosen_passes]
+    total = _costs(raw_passes, overhead)
+    pass_runtime = total.runtime_s - overhead if total.runtime_s is not None else None
+    execution_wall = time.perf_counter() - execution_started
+    # Charge actual orchestration, immutable-state copies, monitoring, and raw-pass
+    # serialization as well as model work. Loading happens before this function.
+    if total.runtime_s is not None:
+        total.runtime_s = execution_wall
+    total.notes = ('Full policy execution wall time, including all attempted passes, '
+                   'state handling, feature/decision overhead, and raw-pass callbacks. '
+                   'Model loading and final export serialization excluded. '
+                   'Peak memory uses MiB; FLOPs unmeasured.')
+    result = ChunkResult(
+        result_version='0.1', sequence_id=manifest.sequence_id, state_id=snapshot.state_id,
+        config_id=policy_name, length=chosen_passes[0].length, overlap=manifest.overlap,
+        candidate_start=windows[0].start, candidate_end=windows[0].end,
+        terminal=windows[-1].terminal, frame_ids=source_ids.tolist(),
+        query_ids=[q.query_id for q in manifest.queries], trajectories_global=np.asarray(snapshot.traj),
+        confidence=np.asarray(snapshot.conf), windows=windows, costs=total,
+        coordinate_frame=manifest.coordinate_frame, input_state_id=initial_state_id,
+        optional_signals={'policy_execution': {'mode': mode, 'seed': seed,
+                          'threshold_tuned': threshold_tuned,
+                          'low_confidence_threshold': None if verification_action else low_threshold,
+                          'verification_only': bool(verification_action),
+                          'source_frame_mapping': 'source IDs retained; engine uses clip-local indices'}},
+    )
+    validate_chunk_result(result)
+    def peak(key):
+        values = [p.costs.get(key) for p in raw_passes]
+        if any(x is None for x in values):
+            return None
+        if any(not np.isfinite(x) or x < 0 for x in values):
+            raise ValueError('Pass memory must be finite and nonnegative')
+        return max(values, default=0)
+
+    costs = {'runtime_s': total.runtime_s, 'inference_pass_seconds': pass_runtime,
+             'feature_decision_seconds': overhead,
+             'orchestration_wall_seconds': execution_wall,
+             'n_passes': total.n_passes, 'n_accepted_passes': len(chosen_passes),
+             'n_rejected_passes': sum(not p['accepted'] for p in ledger),
+             'peak_cuda_allocated_bytes': peak('peak_cuda_allocated_bytes'),
+             'peak_cuda_reserved_bytes': peak('peak_cuda_reserved_bytes'),
+             'encoded_frames_all_passes': sum(p.length for p in raw_passes),
+             'measured': total.measured, 'flops': None}
+    return PolicyRun(snapshot, result, ledger, decisions, costs)

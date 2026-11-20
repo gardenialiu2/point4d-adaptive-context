@@ -1,0 +1,193 @@
+"""State-boundary checks with an independent, deterministic moving 3D scene."""
+
+import numpy as np
+import pytest
+
+from adaptive_point4d.handoff import Appearance, TrackerSession
+
+
+def apply(points, transform):
+    scale, rotation, translation = transform
+    return scale * (points @ rotation.T) + translation
+
+
+def inverse(points, transform):
+    scale, rotation, translation = transform
+    return ((points - translation) @ rotation) / scale
+
+
+class SceneBackend:
+    measured = False
+    overlap_strategy = "smooth"
+
+    def __init__(self, bias=0.0):
+        self.bias = bias
+        self.calls = []
+        self.velocity = np.array([[0.002, 0.003, -0.001], [-0.003, 0.002, 0.001]])
+
+    def synchronize(self):
+        pass
+
+    def reset_peak_memory(self):
+        pass
+
+    def memory(self):
+        return {"peak_cuda_allocated_bytes": None, "peak_cuda_reserved_bytes": None}
+
+    @staticmethod
+    def transform(start):
+        angle = start * 0.005
+        rotation = np.array([[np.cos(angle), -np.sin(angle), 0],
+                             [np.sin(angle), np.cos(angle), 0], [0, 0, 1]])
+        return 1 + start * 0.005, rotation, np.array([start * 0.01, -0.03 * start, start * 0.001])
+
+    def encode(self, frames):
+        return {"frames": tuple(frames), "transform": self.transform(frames[0])}
+
+    def lift(self, cache, uv):
+        world = np.column_stack([uv * 0.01, np.full(len(uv), 2.0)])
+        return apply(world, cache["transform"])
+
+    def geometry(self, cache, local_frames):
+        # Non-coplanar reference points, moving identically in the two chunk views.
+        grid = np.random.default_rng(12).normal(size=(20, 3))
+        grid[:, 2] += 4
+        return np.concatenate([apply(grid + 0.001 * cache["frames"][i], cache["transform"])
+                               for i in local_frames])
+
+    def align(self, old, new):
+        old_mean, new_mean = old.mean(0), new.mean(0)
+        x, y = old - old_mean, new - new_mean
+        u, singular, vt = np.linalg.svd(y.T @ x / len(x))
+        sign = np.eye(3)
+        sign[-1, -1] = np.linalg.det(u @ vt)
+        rotation = u @ sign @ vt
+        scale = np.sum(singular * np.diag(sign)) / np.mean(np.sum(x * x, axis=1))
+        return scale, rotation, new_mean - scale * rotation @ old_mean
+
+    def project(self, xyz, cache):
+        return xyz[:, :2] / xyz[:, 2:] * 100
+
+    def decode(self, cache, xyz, uv, n_local, appearance):
+        start = cache["frames"][0]
+        anchor = inverse(xyz, cache["transform"])
+        # Every pass is anchored to the supplied same-time query, not an oracle.
+        world = anchor[None] + np.arange(n_local)[:, None, None] * self.velocity[None]
+        world[..., 0] += self.bias * start
+        descriptor = Appearance(np.arange(6).reshape(1, 2, 3).astype(np.float32))
+        if appearance is not None:
+            np.testing.assert_array_equal(appearance.values, descriptor.values)
+        self.calls.append({"start": start, "xyz": xyz.copy(),
+                           "appearance": appearance, "anchor": anchor.copy()})
+        return apply(world, cache["transform"]), np.full((n_local, len(xyz)), start + 1), descriptor
+
+    def release(self, cache):
+        pass
+
+
+def session(frames=160, backend=None):
+    return TrackerSession(None, np.zeros((frames, 4, 6, 3), dtype=np.uint8),
+                          np.array([[1, 1], [3, 2]], dtype=np.float32),
+                          backend=backend or SceneBackend())
+
+
+def test_same_time_handoff_transform_original_appearance_and_stitching():
+    backend = SceneBackend()
+    tracker = session(backend=backend)
+    prefix = tracker.initial(48)
+    advanced = tracker.advance(prefix, 64)
+    assert (advanced.start_frame, advanced.end_frame) == (40, 103)
+    assert prefix.committed_until == 39
+    assert advanced.committed_until == 95
+    assert backend.calls[1]["start"] == 40
+    np.testing.assert_allclose(backend.calls[1]["anchor"], prefix.traj[40], atol=1e-6)
+    np.testing.assert_array_equal(backend.calls[1]["appearance"].values, prefix.appearance.values)
+    expected = prefix.traj[0][None] + np.arange(104)[:, None, None] * backend.velocity
+    np.testing.assert_allclose(advanced.traj, expected, atol=2e-6)
+    # The cumulative transform maps global values to this chunk's frame-0 coords.
+    np.testing.assert_allclose(apply(advanced.passes[-1].traj_global, advanced.transform),
+                               advanced.passes[-1].pred_local, atol=2e-6)
+    assert advanced.passes[-1].input_state_id == prefix.state_id
+    assert not advanced.passes[-1].costs["measured"]
+
+
+def test_branch_order_independence_and_strong_array_immutability():
+    tracker = session(backend=SceneBackend(bias=0.0002))
+    incoming = tracker.initial(48)
+    before = incoming.traj.copy()
+    a = tracker.advance(incoming, 48)
+    b = tracker.advance(incoming, 64)
+    b_again = tracker.advance(incoming, 64)
+    a_again = tracker.advance(incoming, 48)
+    assert a.state_id == a_again.state_id
+    assert b.state_id == b_again.state_id
+    np.testing.assert_array_equal(a.traj, a_again.traj)
+    np.testing.assert_array_equal(b.traj, b_again.traj)
+    np.testing.assert_array_equal(incoming.traj, before)
+    for array in (incoming.traj, incoming.conf, incoming.overlap_geometry,
+                  incoming.appearance.values, incoming.passes[-1].pred_local,
+                  incoming.transform[1]):
+        with pytest.raises(ValueError):
+            array.setflags(write=True)
+        with pytest.raises(ValueError):
+            array.flat[0] = 10
+    with pytest.raises(TypeError):
+        incoming.passes[-1].costs["runtime_s"] = 0
+    assert not np.shares_memory(incoming.traj, a.traj)
+    assert not np.shares_memory(a.traj, b.traj)
+
+
+def test_overlap_remains_provisional_and_committed_prefix_never_changes():
+    tracker = session(backend=SceneBackend(bias=0.001))
+    first = tracker.initial(48)
+    second = tracker.advance(first, 48)
+    np.testing.assert_array_equal(first.traj[:40], second.traj[:40])
+    # First overlap frame gets weight zero; the last gets weight one.
+    np.testing.assert_allclose(second.traj[40], first.traj[40])
+    np.testing.assert_allclose(second.traj[47], second.passes[-1].traj_global[7])
+    weight = 3 / 7
+    expected = (1 - weight) * first.traj[43] + weight * second.passes[-1].traj_global[3]
+    np.testing.assert_allclose(second.traj[43], expected, atol=1e-7)
+    assert not np.array_equal(first.traj[47], second.traj[47])
+
+
+def test_handoff_uses_raw_old_prediction_not_smoothed_global_overlap():
+    backend = SceneBackend(bias=0.001)
+    tracker = session(backend=backend)
+    first = tracker.initial(48)
+    second = tracker.advance(first, 48)
+    third = tracker.advance(second, 48)
+    # New start 80 is old chunk local frame 40. This catches timestamp and
+    # coordinate-frame substitutions, even after nontrivial accumulated Sim(3).
+    expected_global = inverse(second.passes[-1].pred_local[40], second.transform)
+    np.testing.assert_allclose(backend.calls[-1]["anchor"], expected_global, atol=2e-6)
+    assert third.start_frame == 80
+
+
+def test_terminal_span_and_progress_cross_session_rejection():
+    tracker = session(frames=105)
+    state = tracker.initial(48)
+    state = tracker.advance(state, 48)
+    state = tracker.advance(state, 64)
+    assert state.is_complete and state.committed_until == 104
+    assert (state.passes[-1].start, state.passes[-1].end, state.passes[-1].length) == (80, 104, 25)
+    assert state.passes[-1].terminal
+    with pytest.raises(ValueError, match="completed"):
+        tracker.advance(state, 48)
+    other = session(frames=105)
+    with pytest.raises(ValueError, match="different tracker session"):
+        other.advance(tracker.initial(48), 48)
+    with pytest.raises(ValueError, match="48 or 64"):
+        tracker.initial(32)
+    full = session(frames=48).initial(48)
+    assert full.is_complete and not full.passes[0].terminal
+
+
+def test_prefer_last_overlap_matches_upstream_strategy():
+    backend = SceneBackend(bias=0.001)
+    backend.overlap_strategy = "prefer_last"
+    tracker = session(backend=backend)
+    first = tracker.initial(48)
+    second = tracker.advance(first, 48)
+    np.testing.assert_allclose(second.traj[40:88], second.passes[-1].traj_global)
+    np.testing.assert_array_equal(second.traj[:40], first.traj[:40])
