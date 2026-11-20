@@ -9,6 +9,9 @@ CS2883 final project exploring risk-guided chunk scheduling for long-range 3D po
 - [Research and implementation plan](docs/RESEARCH_PLAN.md): problem, method, evaluation, milestones, and decision gates.
 - [Agent handoff](docs/AGENT_HANDOFF.md): concrete instructions for the next implementation agent.
 - [AI assistance record](docs/AI_USAGE.md): record of assistance for the course acknowledgement.
+- [Course proposal](docs/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.
+- [Point4D paper](docs/point4d_paper.pdf): original paper PDF.
+- [Teacher comments](docs/teacher_comments.txt): feedback on the proposal.
 
 ## Project scope
 
