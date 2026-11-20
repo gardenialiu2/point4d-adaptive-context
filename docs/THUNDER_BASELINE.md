@@ -16,7 +16,7 @@ Remote preflight found an idle A6000 with 49,140 MiB reported by nvidia-smi, abo
 
 Two install corrections were required: upstream pins nonexistent `opencv-python==4.10.0.86`; the published 4.10 build is `4.10.0.84`. The remote image also lacks libGL, so the matching `opencv-python-headless==4.10.0.84` build was installed instead. Pinned upstream source was not edited. Editable installation used `--no-deps` to retain this explicit headless substitution; package metadata still names the desktop OpenCV distribution. Setup logs, corrected requirements, and a full environment freeze are retained under `outputs/setup/` remotely.
 
-The console-linked and documentation-linked Mac CLI installers failed signature verification and were not run. The saved CLI credential was not usable; an explicitly approved named API token and dedicated SSH key enabled direct SSH without a localhost OAuth callback. HTTP API requests use bearer authentication and a standard HTTP-client User-Agent.
+The console-linked and documentation-linked Mac CLI installers failed signature verification and were not run. The saved CLI access credential was expired. Its refresh attempt received a gateway rejection, so refresh-token validity was not established. An explicitly approved named API token and dedicated SSH key enabled direct SSH without a localhost OAuth callback. HTTP API requests use bearer authentication and a standard HTTP-client User-Agent.
 
 ## Commands and results
 
