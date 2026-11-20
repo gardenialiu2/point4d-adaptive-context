@@ -53,6 +53,11 @@ Assistance provided: finished the Part B measurement code. Added the shared reco
 OpenAI Codex integrated the collaborator's Part B contracts/scorer while preserving both Git histories, prepared a development-only PointOdyssey robot clip, validated world-to-camera projection and exact point/frame identities, and executed/scored fixed48 and fixed64 with one warmup each on the approved A6000. Actual measurements and limitations are in REAL_EXPERIMENTS.md and results/pointodyssey-r4-200-pilot.json. Original Part B scoring semantics were retained; the post-event count-field caveat is documented.
 
 At the student's explicit request, three subagents implemented immutable tracker snapshots, paired collection, and policy execution. The combined 52 CPU tests pass; those new execution paths remain GPU-unverified. No scheduler was trained and no held-out policy experiment was claimed. Results and source were backed up with checksums before the requested GPU shutdown. No graded report prose was produced. The student later explicitly requested a cloud copy, authorizing publication of code and the small predicted-result archive to the existing private GitHub repository on a separate branch. Weights, datasets, and credentials were excluded.
+## November 20 2026, scheduler plan
+
+Tool: Cursor, Grok.
+
+Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`. No model was trained and no Point4D result was produced.
 
 ## Future entries
 
