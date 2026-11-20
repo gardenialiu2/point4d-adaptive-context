@@ -38,3 +38,7 @@ Future fixed/random/confidence/learned policy rollouts must use the same held-ou
 `results/pointodyssey-r4-pair-features.json` and its companion archive contain previous-accepted features from ONLY the last shared-prefix raw pass and standard-pass features from ONLY the first48candidate raw pass. Real state IDs are checked against pass-completed events. Future continuation and64candidate confidence are not opened or aggregated. Raw source file hashes and explicit untuned configuration are retained. The0.5 threshold is an uncalibrated placeholder, not validation-selected.
 
 `scripts/export_pair_features.py` reproduces this CPU-only handoff from the saved pair directories. Its tests prove that changing future continuation data cannot change the exported features. All84 combined CPU tests passed after these additions.
+
+## Verified shutdown
+
+After the private GitHub backup ref was checked against the local commit, the approved instance `d3pbh4un` was deleted without a snapshot. The API then returned zero total/running instances. The session lasted approximately28 billable minutes, estimated at$0.1633 at the displayed$0.35/hour rate, below the approved$0.70 limit. This is an estimate, not an invoice. No ongoing GPU or snapshot-storage charge remains. The exact receipt is `results/thunder-session-2-shutdown.json`.

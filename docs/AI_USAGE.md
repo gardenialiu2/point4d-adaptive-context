@@ -69,6 +69,10 @@ With explicit student approval for one A6000 session capped at2hours/$0.70, Code
 
 Subagents prepared bounded verification/batch code and a raw-pass-only confidence handoff to avoid future-continuation feature leakage. Codex corrected an initial plan-schema metadata mismatch before paired inference and retained the log. All137 experiment files were checksum-verified locally before private GitHub publication and the approved no-snapshot GPU shutdown. Weights and datasets stayed off the laptop and out of GitHub. These are engineering records, not graded report prose.
 
+## Paired-batch backup and shutdown confirmation
+
+Published code, raw paired/correctness artifacts, scores, and stage-scoped confidence features to the private part-a/experiments branch. Verified the remote Git ref and all137 local file hashes. Deleted the approved d3pbh4un instance through Thunder's API and verified zero total/running instances. No snapshot was created. Estimated compute cost was$0.1633 against the explicitly approved$0.70 cap. The final combined CPU suite passed84 tests. Held-out/frozen-policy requirements remain documented; no claim that the entire research study is complete.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
