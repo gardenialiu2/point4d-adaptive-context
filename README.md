@@ -2,10 +2,11 @@
 
 CS2883 final project studying when changing chunk length improves long-range 3D point tracking at comparable computation.
 
-**Status:** Fixed48/fixed64 baselines and the first three same-state pairs are scored. Tracker branching and scripted policy execution passed real-GPU correctness gates; see [paired results and remaining requirements](docs/PAIRED_EXPERIMENTS.md). No held-out adaptive-policy improvement is established.
+**Status:** The current Part A development batch is complete: six fixed 32/48/64 baselines and six same-state triples across two clips are scored. 64 has the lowest mean 3D error in every comparison, so the current action-variation training gate does not pass. Outputs and source are backed up; the GPU is deleted. Start with the [Part A → Viv handoff](docs/VIV_HANDOFF.md) for results, artifacts and review decisions. No held-out adaptive-policy improvement is established.
 
 ## Start here
 
+- [Part A → Viv: results and review handoff](docs/VIV_HANDOFF.md): the completed two-sequence batch, plots, CPU review inputs and what is needed next.
 - [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
 - [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.
 - [Part B: Evaluation and scheduling](docs/PART_B_EVALUATION.md): data, metrics, extension analysis, rules, and conditional learning.

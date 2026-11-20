@@ -95,6 +95,10 @@ Subagents prepared a CPU result audit and availability-correct feature exporter;
 
 At the student's request for next steps, Codex generated and visually checked descriptive PNG/PDF figures using only the audited saved summary. Recorded source/script/figure hashes and relative fixed64-versus48 error, runtime and allocated-memory differences. The plots distinguish baseline measurements from same-state hindsight diagnostics, retain the two-development-scene limitation and single-repeat timing scope, and make no adaptive-policy claim. No threshold, cost penalty or learned model was fitted, no new GPU was created, and no student report draft was written. The next protocol decision is a predeclared accuracy/cost objective and independent validation/test data if continuing the adaptive comparison.
 
+## Part A to Part B review handoff
+
+At the student's explicit request, Codex prepared and published `docs/VIV_HANDOFF.md` with links to the measured results, figures, raw/feature archives and validation/shutdown records. The handoff identifies the scoring-protocol, evidence-gate and next-objective decisions; separates completed development collection from remaining held-out policy execution; and gives a safe separate-worktree review path. Updated branch README/agent-handoff navigation. No collaborator message was sent, no GPU started, and no new experiment, tuning or report draft was produced.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

@@ -11,4 +11,4 @@ Agree on a small manifest and output format. Part A verifies real-model executio
 
 Preserve provenance, keep large dependencies/data/weights out of Git, and record actual assistance in [AI_USAGE.md](AI_USAGE.md). The proposal/report first drafts remain student-authored under the project instructions. Do not assume the current environment has research GPU access. Repository work does not authorize messaging collaborators or publishing changes without the user's instruction.
 
-Latest execution status: [the real GPU correctness gates and first three same-state pairs](PAIRED_EXPERIMENTS.md) are complete. Final policy evaluation still needs Part B's frozen scene splits/configurations and any learned inference adapter.
+Latest execution status: [Part A → Viv: results and review handoff](VIV_HANDOFF.md) covers the completed two-sequence 32/48/64 batch, six scored same-state triples, saved features/figures and verified GPU shutdown. 64 has lowest EPE in every current case; the action-variation gate does not pass. Final policy evaluation still needs the agreed objective, independent splits and Part B's validation-frozen settings/loader if justified.
