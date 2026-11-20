@@ -18,6 +18,14 @@ Human-originated direction: the student proposed addressing Point4D's limitation
 
 No model implementation, experiments, numerical results, or course submission drafts were produced in this preparation stage. Claims of novelty and feasibility remain to be validated.
 
+## November 19 2026
+
+Tool: OpenAI Codex, in the desktop application.
+
+Assistance provided: revised engineering documentation into two unnamed parallel parts, shared interfaces, and baseline/paired-choice experiments. Incorporated instructor feedback supplied by the student about heterogeneous occlusions, synthetic control, and compute-normalized comparisons. The plan compares direct length selection with standard-pass extension rather than assuming either is superior.
+
+The student requested the work split and documentation commit. No tracker code, training, experiments, numerical results, or graded submission drafts were produced in this revision.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
