@@ -2,7 +2,7 @@
 
 CS2883 final project studying when changing chunk length improves long-range 3D point tracking at comparable computation.
 
-**Status:** planning only; no implementation or experimental results yet. All proposed improvements are hypotheses.
+**Status:** Part A fixed-baseline runner implemented and locally checked; no GPU inference or tracking results verified yet. All proposed improvements remain hypotheses.
 
 ## Start here
 
@@ -16,6 +16,8 @@ CS2883 final project studying when changing chunk length improves long-range 3D 
 - [Teacher comments](docs/teacher_comments.txt): feedback on the proposal.
 
 ## Project scope
+
+Part A implementation has started: [first baseline commands and current verification status](docs/PART_A_START.md). A fixed-schedule runner is prepared; no GPU inference or experiment results have been verified yet.
 
 Keep Point4D frozen and overlap fixed at eight frames. Initially compare 48- and 64-frame chunks. A shared length can change at every boundary; points within a chunk can still have different context needs. Start with points on one moving object in annotated synthetic video, then test heterogeneous occlusions.
 

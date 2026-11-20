@@ -26,6 +26,10 @@ Assistance provided: revised engineering documentation into two unnamed parallel
 
 The student requested the work split and documentation commit. No tracker code, training, experiments, numerical results, or graded submission drafts were produced in this revision.
 
+## Part A implementation start (November 19 2026)
+
+OpenAI Codex inspected the execution environment and upstream Point4D source, pinned the upstream revision, and implemented hardware preflight, input validation, a frozen fixed-schedule adapter, baseline export, and a checkpoint-download helper. Added local input/CLI checks and setup notes. The student supplied Thunder GPU availability and selected SSH access. No Thunder connection, checkpoint download, Point4D inference, tracking accuracy, or compute improvement has been verified in this session. Local checks exercise input handling and command behavior, not model performance.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

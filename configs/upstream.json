@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/point-4d/Point4D.git",
+  "commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+  "license": "MIT; bundled dependency licenses also apply",
+  "model_config": "configs/point4d_vitg_3door.yaml",
+  "checkpoint_repository": "minsikj/point4d",
+  "checkpoint_file": "point4d_final.pt",
+  "checkpoint_identity": "Resolve an immutable hub revision at download time; record it and the local SHA256."
+}

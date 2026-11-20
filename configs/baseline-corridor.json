@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "sequence_id": "upstream-corridor-smoke",
+  "split": "smoke",
+  "purpose": "qualitative smoke test; no ground-truth accuracy claim",
+  "input": "../third_party/Point4D/examples/corridor.mp4",
+  "start_frame": 0,
+  "frame_step": 1,
+  "max_frames": 88,
+  "image_hw": [294, 518],
+  "queries": {
+    "type": "grid",
+    "stride": 64,
+    "margin": 8,
+    "mask": "../third_party/Point4D/examples/corridor_mask.png"
+  }
+}
