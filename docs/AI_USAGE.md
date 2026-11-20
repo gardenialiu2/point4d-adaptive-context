@@ -38,6 +38,12 @@ Tool: Cursor, Grok.
 
 Assistance provided: finished the Part B measurement code. Added the shared record format, synthetic manifest, 3D error and survival metrics, confidence features, fixed and confidence policies, command-line scripts, and tests. No Point4D run was executed. No scheduler was trained. The fixture numbers are constructed examples, not measured tracking results.
 
+## November 20 2026, scheduler plan
+
+Tool: Cursor, Grok.
+
+Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`. No model was trained and no Point4D result was produced.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
