@@ -197,6 +197,10 @@ def summarize(session_output):
             _check_cost(total, score["costs"][str(length)])
             branches[str(length)] = {"candidate": _pass_cost(passes[:1]),
                                      "continuation": _pass_cost(passes[1:]), "all_passes": total}
+        pass_runtime = prefix["runtime_s"] + sum(branch["all_passes"]["runtime_s"] for branch in branches.values())
+        declared_runtime = _number(run["triple_collection_runtime_s"], "triple_collection_runtime_s")
+        if not math.isclose(pass_runtime, declared_runtime, abs_tol=1e-6):
+            raise ValueError("measured pass runtime sum differs from triple_collection_runtime_s")
         winners[entry["clip"]][choice] += 1
         triples.append({"clip": entry["clip"], "boundary": entry["boundary"], "triple_id": score["triple_id"],
             "incoming_state_id": score["incoming_state_id"], "query_ids": score["query_ids"],
@@ -205,6 +209,10 @@ def summarize(session_output):
             "branch_coverage": score["branch_coverage"], "hindsight_eligible_lengths": score["hindsight_eligible_lengths"],
             "hindsight_best_lengths": score["hindsight_best_lengths"], "hindsight_choice": choice,
             "shared_prefix": prefix, "branches": branches,
+            "triple_collection_runtime_s": declared_runtime,
+            "collection_wall_seconds_including_snapshot_and_journal_overhead": _number(
+                run["collection_wall_seconds_including_snapshot_and_journal_overhead"], "collection wall seconds"),
+            "end_to_end_seconds": _number(run["end_to_end_seconds"], "end-to-end seconds"),
             "model_loading_seconds": _number(run["model_loading_seconds"], "model loading"),
             "provenance": _provenance(root, *paths)})
     if any(len(value) != 1 for value in families.values()) or len(set.union(*families.values())) != 2:
@@ -227,11 +235,15 @@ def summarize(session_output):
             "candidates_by_length": {key: totals(rows) for key, rows in candidates.items()},
             "continuations_by_length": {key: totals(rows) for key, rows in continuations.items()},
             "comparison_passes_including_warmup": totals(all_passes),
+            "triple_measured_pass_runtime_seconds": sum(row["triple_collection_runtime_s"] for row in triples),
+            "triple_collection_wall_seconds_including_snapshot_and_journal_overhead": sum(
+                row["collection_wall_seconds_including_snapshot_and_journal_overhead"] for row in triples),
+            "triple_end_to_end_seconds": sum(row["end_to_end_seconds"] for row in triples),
             "model_loading_seconds": sum(row["model_loading_seconds"] for row in baselines + triples),
             "all_gpu_command_wall_seconds_including_correctness_gates": sum(_number(command["wall_seconds"], "command wall") for command in commands if command["gpu_inference"]),
             "correctness_gate_commands": [{key: command[key] for key in ("name", "wall_seconds", "log")} for command in commands if command["gpu_inference"] and command["name"].endswith("gpu-correctness")],
             "flops": None, "flops_status": "unmeasured; frame counts and runtime are not FLOPs",
-            "timing_scope": "Measured comparison passes include every repeated prefix and warmup. Correctness-gate internal pass costs are outside comparison totals; their command wall time is retained separately and in all-GPU command wall time."},
+            "timing_scope": "Measured comparison passes include every repeated prefix and warmup. Triple collection wall time additionally includes snapshot preparation/copying and pass journaling; triple end-to-end time additionally includes input preparation, model loading, and final output serialization. These timing scopes overlap and must not be added together. Correctness-gate internal pass costs are outside comparison totals; their command wall time is retained separately and in all-GPU command wall time."},
         "provenance": _provenance(root, execution_path)}
 
 

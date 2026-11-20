@@ -108,6 +108,11 @@ def fixture(root):
                     "n_nonfinite_scoring_predictions": missing, "valid_annotation_coverage": (valid - missing) / valid,
                     "hindsight_eligible": bool(eligible), "ineligibility_reasons": [] if eligible else ["incomplete"]}
                 score["scores"][str(length)] = {"epe": errors[str(length)], "n_valid": valid, "n_missing_pred": missing}
+            run["triple_collection_runtime_s"] = run["shared_prefix_costs"]["runtime_s"] + sum(
+                run[f"branch_{length}_costs"]["runtime_s"] for length in (32, 48, 64))
+            # Distinct real timing scopes: journal/snapshot overhead, then loading/preparation/serialization.
+            run["collection_wall_seconds_including_snapshot_and_journal_overhead"] = run["triple_collection_runtime_s"] + .5
+            run["end_to_end_seconds"] = run["collection_wall_seconds_including_snapshot_and_journal_overhead"] + run["model_loading_seconds"] + .25
             record = {key: score[key] for key in ("triple_id", "incoming_state_id", "query_ids", "scoring_frame_ids", "endpoint_frame")}
             for name, value in (("run.json", run), ("score.json", score), ("pass_ledger.json", ledger), ("triple_record.json", record)):
                 write(folder / name, value)
@@ -135,6 +140,12 @@ class SessionSummaryTest(unittest.TestCase):
             self.assertEqual(totals["recomputed_shared_prefixes"]["n_passes"], 12)
             self.assertEqual(totals["comparison_passes_including_warmup"]["n_passes"], 140)
             self.assertEqual(totals["all_gpu_command_wall_seconds_including_correctness_gates"], 240.)
+            self.assertEqual(totals["triple_measured_pass_runtime_seconds"], 72.)
+            self.assertEqual(totals["triple_collection_wall_seconds_including_snapshot_and_journal_overhead"], 75.)
+            self.assertEqual(totals["triple_end_to_end_seconds"], 88.5)
+            self.assertEqual(result["triples"][0]["triple_collection_runtime_s"], 14.)
+            self.assertEqual(result["triples"][0]["collection_wall_seconds_including_snapshot_and_journal_overhead"], 14.5)
+            self.assertEqual(result["triples"][0]["end_to_end_seconds"], 16.75)
             self.assertIsNone(totals["flops"])
             self.assertEqual(result["triples"][0]["scoring_frame_ids"], list(range(88, 200)))
             self.assertEqual(result["triples"][1]["scoring_frame_ids"], list(range(128, 200)))
@@ -157,6 +168,15 @@ class SessionSummaryTest(unittest.TestCase):
             ledger = json.loads(path.read_text()); ledger["shared_prefix"][0]["costs"]["runtime_s"] = 100.
             write(path, ledger)
             with self.assertRaisesRegex(ValueError, "costs differ"): summary.summarize(root)
+
+    def test_declared_collection_pass_runtime_must_equal_prefix_and_all_branches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory); fixture(root)
+            path = root / "triples/robot/boundary-040/run.json"
+            run = json.loads(path.read_text()); run["triple_collection_runtime_s"] += 1.
+            write(path, run)
+            with self.assertRaisesRegex(ValueError, "pass runtime sum differs"):
+                summary.summarize(root)
 
     def test_incomplete_branch_cannot_be_repeated_as_a_hindsight_winner(self):
         with tempfile.TemporaryDirectory() as directory:
