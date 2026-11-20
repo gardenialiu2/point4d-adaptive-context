@@ -1,0 +1,52 @@
+{
+  "sequence_id": "box_reappear_v1",
+  "config_id": "fixed_64",
+  "split": "train",
+  "example_origin": "synthetic_fixture",
+  "measured_costs": false,
+  "score": {
+    "epe": 0.0,
+    "apd_percent": {
+      "0.1": 100.0,
+      "0.3": 100.0,
+      "0.5": 100.0,
+      "1": 100.0
+    },
+    "survival": {
+      "0.1": 1.0,
+      "0.3": 1.0,
+      "0.5": 1.0,
+      "1": 1.0
+    },
+    "survival_mean": 1.0,
+    "n_valid": 208,
+    "n_missing_pred": 0,
+    "scale": 1.0,
+    "scale_defined": true,
+    "per_query_epe": {
+      "p0": 0.0,
+      "p1": 0.0
+    },
+    "difficult_point_epe": 0.0,
+    "post_reappearance_epe": 0.0,
+    "n_reappearance_events": 8,
+    "occlusion_bins": {
+      "0": {
+        "n_queries": 1,
+        "mean_epe": 0.0
+      },
+      "1-8": {
+        "n_queries": 0,
+        "mean_epe": null
+      },
+      "9-32": {
+        "n_queries": 1,
+        "mean_epe": 0.0
+      },
+      "33+": {
+        "n_queries": 0,
+        "mean_epe": null
+      }
+    }
+  }
+}

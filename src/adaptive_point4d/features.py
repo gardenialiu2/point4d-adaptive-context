@@ -1,0 +1,66 @@
+"""Confidence features available at a decision, without ground truth."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from adaptive_point4d.contracts import (
+    FEATURE_VERSION,
+    AVAILABILITY,
+    ChunkResult,
+    FeatureRecord,
+    reject_feature_keys,
+)
+
+
+def extract_confidence_features(
+    result: ChunkResult,
+    availability: str,
+    low_threshold: float = 0.5,
+    lower_quantile: float = 0.25,
+) -> FeatureRecord:
+    """Summarize confidence from frames that have already been run.
+
+    A candidate window contributes only its own frames. Continuation frames are
+    excluded so a later rerun cannot leak into the decision that would request it.
+    A fixed schedule has no candidate window, so every exported frame is used.
+    """
+
+    if availability not in AVAILABILITY:
+        raise ValueError(f"availability must be one of {AVAILABILITY}")
+    if availability == "standard_pass" and result.length != 48:
+        raise ValueError("the standard pass is the 48-frame candidate")
+    reject_feature_keys(result.optional_signals)
+    confidence = _decision_confidence(result)
+    finite = confidence[np.isfinite(confidence)]
+    missing = finite.size == 0
+    per_query = []
+    for column in range(confidence.shape[1]):
+        column_values = confidence[:, column]
+        column_values = column_values[np.isfinite(column_values)]
+        per_query.append(None if column_values.size == 0 else float(np.median(column_values)))
+    return FeatureRecord(
+        feature_version=FEATURE_VERSION,
+        sequence_id=result.sequence_id,
+        state_id=result.state_id,
+        availability=availability,
+        query_ids=list(result.query_ids),
+        confidence_median=None if missing else float(np.median(finite)),
+        confidence_lower_quantile=None if missing else float(np.quantile(finite, lower_quantile)),
+        low_confidence_fraction=None if missing else float(np.mean(finite < low_threshold)),
+        per_query_confidence_median=per_query,
+        missing=missing,
+    )
+
+
+def _decision_confidence(result: ChunkResult) -> np.ndarray:
+    candidates = [window for window in result.windows if window.role == "candidate"]
+    if not candidates:
+        return np.asarray(result.confidence, dtype=float)
+    window = candidates[0]
+    rows = [
+        row
+        for row, frame in enumerate(result.frame_ids)
+        if window.start <= frame <= window.end
+    ]
+    return np.asarray(result.confidence, dtype=float)[rows]
