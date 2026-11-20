@@ -1,0 +1,110 @@
+\documentclass[sigconf,nonacm]{acmart}
+
+% CS2883 final report. ACM conference layout (sigconf).
+% The body, from the abstract through the conclusion, is the four-page limit.
+% References, contributions, and the AI acknowledgement come after that limit.
+% Each italic paragraph is a prompt. Delete it and write that section yourselves.
+% Add your emails. Do not fill the results table until a run has been measured.
+
+\title{Robust 3D Point Tracking: Learning Dynamic Chunk Sizes for Occlusion}
+
+\author{Gardenia Liu}
+\email{add-email@domain.edu}
+\affiliation{%
+  \institution{CS2883}
+  \country{}
+}
+
+\author{Vivian Hui}
+\email{add-email@domain.edu}
+\affiliation{%
+  \institution{CS2883}
+  \country{}
+}
+
+\renewcommand{\shortauthors}{Liu and Hui}
+
+\begin{abstract}
+Replace this paragraph with a short summary. A reader should be able to see the motivation and the main idea without reading the rest of the paper.
+\end{abstract}
+
+\keywords{3D point tracking, chunk length, occlusion}
+
+\begin{document}
+
+\maketitle
+
+\section{Research Goal and Problem Statement}
+Long-range 3D point tracking follows a physical point through a video after it is occluded or leaves the camera view. Point4D does this with 3D queries rather than 2D pixels~\cite{jeon2026point4d}. It splits the video into overlapping chunks, aligns neighboring reconstructions, and carries each point into the next chunk as a 3D query together with an appearance descriptor taken from a frame where the point was visible. A track can therefore continue when the point is hidden at a boundary.
+
+The encoder still represents only the current chunk. If a point stays occluded or out of frame for that entire chunk, the chunk has no observation of the point, and the predicted 3D position can become unreliable. Error in depth and in the alignment between chunks can also accumulate. A longer chunk can place the last visible observation and the reappearance inside one window, so a single forward pass sees evidence on both sides of the gap. The extra frames cost memory and computation. Where the point stays visible and easy to follow, that extra context may add little.
+
+The question from our proposal is whether a learned scheduler can improve tracking through occlusion by choosing the chunk length, without paying the cost of always using a long chunk. The experiment we will run first holds Point4D frozen. The overlap stays at eight frames, the overlap used in Point4D's published long-video protocol. The first comparison runs the same videos and the same points at a fixed 48-frame chunk and a fixed 64-frame chunk, beginning with points on one moving object, and scores both on the same frames. We will record 3D error, accuracy at the distance thresholds used by Point4D, survival, error after a point becomes visible again, runtime, and memory. The outcome of interest is whether 64 helps, hurts, or changes little, and what it costs. A learned scheduler is a later step, and only if that comparison shows that the benefit of 64 varies across intervals. No number in this report is a measured improvement.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
+    Problem figure\\[0.4em]
+    \small Replace this box.\vspace{1.15in}}}
+  \caption{Add a figure that shows the problem setting, where a fixed chunk fails, or the intuition for using a longer chunk. Suggested content: a point hidden for part of a 48-frame window and visible again inside a 64-frame window.}
+  \Description{Placeholder box for the problem-setting figure.}
+  \label{fig:problem}
+\end{figure}
+
+\section{Relationship to Prior Work}
+Long-term point tracking has usually fixed the temporal window and trained the tracker. PointOdyssey supplies long synthetic videos with ground-truth 3D trajectories and visibility, and PIPs++, introduced there, widens the temporal window of PIPs and keeps the wider window fixed~\cite{zheng2023pointodyssey}. CoTracker keeps a short causal window, passes tracks from one window into the next, and trains that recurrence so a point can be followed through an occlusion longer than one window~\cite{karaev2024cotracker}. In both cases the window length belongs to the trained model.
+
+3D point tracking changes the space in which those updates run. SpatialTracker lifts pixels with a monocular depth estimate, stores each frame as a triplane, and iteratively updates 3D trajectories~\cite{xiao2024spatialtracker}. TAPIP3D lifts video features into a camera-stabilized 3D feature cloud and refines trajectories inside a fixed-length sliding window~\cite{zhang2025tapip3d}. SpatialTrackerV2 estimates depth, camera motion, and point motion together, and separates camera ego-motion from object motion~\cite{xiao2025spatialtrackerv2}. These models can follow a point that is temporarily hidden by reasoning in 3D. Each one is a trained tracker, and each one uses a temporal window set with the architecture.
+
+Feed-forward 4D reconstruction predicts dense geometry and motion on a short clip, then has to be extended to a long video. V-DPM carries dynamic point maps from image pairs to a video window, so one short clip yields depth and scene motion together~\cite{sucar2026vdpm}. Point4D is built for the long video. A shared encoder produces a scene representation, depth, and camera pose for an overlapping chunk. A decoder takes a 3D query, a target time, and a visual descriptor, and predicts the query's 3D position at that time. The predicted endpoint is aligned into the next chunk and queried again, so the handoff does not need a visible pixel~\cite{jeon2026point4d}. The published long-video protocol uses 48-frame chunks with an 8-frame overlap. The same paper evaluates single chunks of up to 64 frames and measures how runtime grows with the frame count. That leaves open whether, on chained tracks, 64 recovers an occluded point more accurately than 48. The limitation stated for the handoff is the one this project starts from: a point hidden for an entire chunk has no supporting evidence in that chunk, so its predicted position can be unreliable. LongDPM also cuts a long monocular video into overlapping chunks and keeps a frozen short-window reconstructor. Its contribution is confidence-weighted registration of the overlap and association of dynamic identities across boundaries. The long-sequence setting it reports uses 16-frame chunks and a 4-frame overlap~\cite{xu2026longdpm}. Both methods run with one chosen chunk length.
+
+Other work adapts temporal context inside a model that is trained for that purpose. TAPTRv3 attends over past frames and reweights the attention by predicted visibility, so frames where the point is hidden contribute less to a long 2D track~\cite{qu2026taptrv3}. LoGeR reconstructs very long video by running a short bidirectional geometry model on chunks and passing a hybrid memory across the boundaries. Its formulation allows a chunk to hold a variable number of frames, and its measurements show that runtime and memory scale with that length. The length is a setting for geometric consistency and compute. LoGeR is a geometry model, and it does not choose a chunk length at each boundary in order to recover an occluded 3D point with a frozen tracker~\cite{zhang2026loger}.
+
+This project asks whether the chunk length passed to a frozen Point4D should change. The weights stay frozen, and the overlap stays at eight frames. The first experiment compares a fixed 48-frame chunk with a fixed 64-frame chunk on the same points and the same later frames. A learned scheduler is the next step only if the benefit of 64 varies. A new tracker, a new alignment method, or a new memory would answer a different question.
+
+\section{Method}
+\textit{Explain the idea in your own words. Point4D stays frozen. Overlap stays at eight frames. Describe the two decision times: choose 48 or 64 before a run, or run 48 and then accept it or rerun 64 from the same saved state. A learned scheduler is a later step, and only if the 48-versus-64 comparison shows that the longer chunk sometimes helps and sometimes does not. Say what you expect to measure: 3D error, accuracy within the Point4D distance thresholds, survival, error after a point becomes visible again, runtime, and memory. Do not describe an unmeasured change as an improvement.}
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
+    Method figure\\[0.4em]
+    \small Replace this box.\vspace{1.15in}}}
+  \caption{Add a figure of the method. Suggested content: a video split into overlapping chunks, a saved state at the boundary, and the two choices of 48 and 64 frames scored on the same later frames.}
+  \Description{Placeholder box for the method figure.}
+  \label{fig:method}
+\end{figure}
+
+\section{Experimental Results}
+\textit{Put early measurements here when they exist. Until then, describe the first experiment and leave the numbers blank. The first comparison is the same videos and the same points, run at a fixed 48 and a fixed 64. Score both on the same frames. Report whether the longer chunk helps, hurts, or changes little, and report the cost. A learned scheduler does not belong in this section yet.}
+
+\begin{table}[t]
+  \caption{Fixed chunk length on the same videos. Enter a number only after that run has been measured.}
+  \label{tab:fixed}
+  \begin{tabular}{lccc}
+    \toprule
+    Schedule & EPE (m) & APD (\%) & Runtime (s) \\
+    \midrule
+    Fixed 48 & -- & -- & -- \\
+    Fixed 64 & -- & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Conclusion}
+\textit{Summarize the project, its limits, and what should happen next. Name what is deferred: a learned scheduler, adaptive overlap, a separate schedule for every point, and backward repair.}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\section*{Contributions}
+This section is outside the four-page limit. Say what each person did.
+\begin{itemize}
+  \item Gardenia Liu:
+  \item Vivian Hui:
+\end{itemize}
+
+\section*{AI Usage Acknowledgement}
+This section is outside the four-page limit. Cursor, using Grok, drafted the Research Goal and Problem Statement and the Relationship to Prior Work from the students' proposal, the current experiment plan, and a literature search. The citations were checked against paper titles, abstracts, and venues during that search. Gardenia Liu and Vivian Hui still need to revise both sections, confirm every citation, and decide which claims they will stand behind. The tool did not run Point4D and did not measure any result. The method, experimental results, and conclusion are still prompts for the students to write.
+
+\end{document}
