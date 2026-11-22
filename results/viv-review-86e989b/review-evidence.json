@@ -1,0 +1,52 @@
+{
+  "reviewed_utc": "2026-11-22T01:39:30.629427+00:00",
+  "branch": "part-b/evaluate-baselines",
+  "head": "86e989bb9af0eba1313b580887edcc5db8a016e6",
+  "new_commits": [
+    "01d1d944fcccba0cd545caffbcc34f51f4f51392",
+    "86e989bb9af0eba1313b580887edcc5db8a016e6"
+  ],
+  "shared_base": "c5e8c28030400dc225fc4047d0ab365f38892da3",
+  "local_review_scope": "Isolated detached checkout; original and collaborator branches unchanged",
+  "existing_branch_tests": {
+    "passed": 128,
+    "elapsed_seconds": 6.46,
+    "command": "python3 -m pytest -q"
+  },
+  "importer_reproduction_sha256": "c7032dbe7b1ab68b16b0a5af1bd3c59a506f70155585e4222e13189edb1ea2f4",
+  "reproduction_uses": "tiny synthetic NPZ files in temporary directories only; no real dataset downloaded",
+  "source_summary_sha256": "16f90ba9569f73c121c357fdd567555dabef17c69132edc54ce951beba269aee",
+  "example_actual_stateful_memory": {
+    "clip": "r4",
+    "boundary": 40,
+    "prefix_peak_gib": 14.586904525756836,
+    "branches": {
+      "32": {
+        "candidate_peak_gib": 11.551196575164795,
+        "continuation_peak_gib": 14.586904525756836,
+        "branch_peak_gib": 14.586904525756836
+      },
+      "48": {
+        "candidate_peak_gib": 14.586904525756836,
+        "continuation_peak_gib": 14.586904525756836,
+        "branch_peak_gib": 14.586904525756836
+      },
+      "64": {
+        "candidate_peak_gib": 17.623838901519775,
+        "continuation_peak_gib": 14.586904525756836,
+        "branch_peak_gib": 17.623838901519775
+      }
+    }
+  },
+  "findings": [
+    "Raw world tracks declared frame0_camera without using extrinsics",
+    "Original-resolution or future-frame query pixels declared initial model-resolution pixels",
+    "Existing output directories are silently overwritten",
+    "No explicit0.2/[32,48,64] importer opt-in",
+    "Per-boundary peak-memory penalty lacks whole-video composition and cost scope",
+    "Evaluation branch lacks later Part A artifacts/handoff; GitHub report still has placeholders"
+  ],
+  "new_gpu_started": false,
+  "source_files_modified_on_viv_branch": false,
+  "penalty_or_policy_fitted": false
+}

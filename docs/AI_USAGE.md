@@ -103,6 +103,10 @@ At the student's explicit request, Codex prepared and published `docs/VIV_HANDOF
 
 At the student's request, Codex reviewed saved triple contracts, tracker GPU reports, the earlier policy GPU report and current source against the Part A task list. Confirmed development tasks 1–5 on tested inputs and identified expanded policy verification and whole-video held-out execution/visualizations as remaining. Cross-checked the paper's broad global-scale convention and the pinned upstream tree; exact benchmark parity remains unverified. Added the same-runner timing requirement and clarified that a fixed/random/confidence comparison need not wait for a learned model. No GPU, rescoring, threshold fitting or report drafting occurred; original scores remain unchanged.
 
+## November 21 review of collaborator changes
+
+At the student's request, Codex fetched Vivian's new evaluation branch into an isolated detached worktree. Its 128 existing tests passed. Read-only subagents independently reviewed the importer and cost-aware plan; tiny synthetic local reproductions confirmed coordinate/query/overwrite issues, and saved ledgers exposed the difference between candidate, continuation and deployed peak-memory scopes. Recorded exact source links, reproduction outputs and integration/report status in `VIV_PUSH_REVIEW.md`. No collaborator source or report text was changed, no branch was merged, no penalty/policy was fitted, and no GPU or real-data download occurred.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

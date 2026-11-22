@@ -2,6 +2,8 @@
 
 Updated November 20, 2026. Everything below is on **`part-a/three-way-prep`**, including the latest `main` revision used for this work (`7241331`). Main and the older `part-a/experiments` branch were preserved.
 
+November 21 update: Vivian pushed a new cost-aware plan and PointOdyssey importer on `part-b/evaluate-baselines`. The [review of that push](VIV_PUSH_REVIEW.md) records passing branch tests, reproduced importer issues, the peak-memory objective decision and branch-integration steps. Neither branch was merged or overwritten by the review.
+
 **The current development batch is complete.** We ran fixed 32/48/64 on two clips and collected six same-state triples. 64 has the lowest mean 3D error on both full clips and all six triples. The current plan's action-variation gate therefore does not pass. No scheduler was trained, no confidence threshold was tuned, and no held-out policy result is claimed.
 
 **What needs your review:** the scoring protocol, what these pilot results establish, and the objective/data plan for any next policy comparison. No GPU setup or new paid run is needed to review this handoff.

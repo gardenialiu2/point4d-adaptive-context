@@ -1,0 +1,44 @@
+{
+  "camera_and_pixels": {
+    "coordinate_label": "frame0_camera",
+    "returned_first_3d": [
+      10.0,
+      0.0,
+      2.0
+    ],
+    "expected_first_3d": [
+      0.0,
+      0.0,
+      2.0
+    ],
+    "returned_first_pixel": [
+      300.0,
+      200.0
+    ],
+    "expected_resized_pixel": [
+      161.875,
+      108.88888888888889
+    ],
+    "manifest_validation": "passes",
+    "action_menu": [
+      48,
+      64
+    ],
+    "manifest_version": "0.1"
+  },
+  "overwrite": {
+    "first_sequence": "one",
+    "result_after_second_call": "two"
+  },
+  "future_initialization": {
+    "manifest_start_frame": 0,
+    "initial_visible": false,
+    "initial_valid": false,
+    "returned_pixel": [
+      325.0,
+      200.0
+    ],
+    "pixel_source_frame": 1,
+    "manifest_validation": "passes"
+  }
+}
