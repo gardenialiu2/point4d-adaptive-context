@@ -230,6 +230,44 @@ class PolicyTest(unittest.TestCase):
             self.assertEqual(label.hindsight_choice, "64")
 
 
+class PointOdysseyImportTest(unittest.TestCase):
+    def test_visibility_labels_choose_the_condition(self) -> None:
+        frames = 80
+        points = 3
+        trajectories = np.zeros((frames, points, 3), dtype=float)
+        for frame in range(frames):
+            trajectories[frame, 0] = (0.0, 0.0, 2.0)
+            trajectories[frame, 1] = (0.05 * frame, 0.0, 2.0)
+            trajectories[frame, 2] = (0.0, 0.02 * frame, 2.0)
+        visibility = np.ones((frames, points), dtype=bool)
+        visibility[10:55, 1] = False
+        valid = np.ones_like(visibility)
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            np.savez(
+                folder / "annotations.npz",
+                trajs_3d=trajectories,
+                visibilities=visibility,
+                valids=valid,
+            )
+            from adaptive_point4d.pointodyssey import write_manifest_dir
+
+            write_manifest_dir(
+                folder / "annotations.npz",
+                folder / "out",
+                sequence_id="sample_clip",
+                scene_family_id="sample_clip",
+                split="train",
+                max_frames=80,
+            )
+            note = load_json(folder / "out" / "occlusion_note.json")
+            manifest = load_json(folder / "out" / "sequence_manifest.json")
+        self.assertEqual(note["longest_occlusion_frames"], 45)
+        self.assertEqual(note["condition"], "reappearance_only_in_64")
+        self.assertEqual(manifest["condition"], "reappearance_only_in_64")
+        self.assertNotIn("p0", [query["query_id"] for query in manifest["queries"]])
+
+
 def _single_query_truth(frames: list[int], z: float) -> GroundTruth:
     trajectories = np.zeros((len(frames), 1, 3), dtype=float)
     trajectories[:, 0, 2] = z

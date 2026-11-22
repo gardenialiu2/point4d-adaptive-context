@@ -10,7 +10,8 @@ CS2883 final project studying when changing chunk length improves long-range 3D 
 - [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
 - [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.
 - [Part B: Evaluation and scheduling](docs/PART_B_EVALUATION.md): data, metrics, extension analysis, rules, and conditional learning.
-- [Learned scheduler experiment](docs/SCHEDULER_EXPERIMENT.md): the next two-person split. The scheduler chooses 32, 48, or 64.
+- [Cost-aware scheduler split](docs/SCHEDULER_NEXT.md): the current two-person plan. A memory penalty is chosen on future validation scenes.
+- [Learned scheduler experiment](docs/SCHEDULER_EXPERIMENT.md): the earlier accuracy-only plan. Its gate did not pass.
 - [AI assistance record](docs/AI_USAGE.md): record of assistance for the course acknowledgement.
 
 - [Course proposal](docs/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.

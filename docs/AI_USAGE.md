@@ -107,6 +107,12 @@ At the student's request, Codex reviewed saved triple contracts, tracker GPU rep
 
 At the student's request, Codex fetched Vivian's new evaluation branch into an isolated detached worktree. Its 128 existing tests passed. Read-only subagents independently reviewed the importer and cost-aware plan; tiny synthetic local reproductions confirmed coordinate/query/overwrite issues, and saved ledgers exposed the difference between candidate, continuation and deployed peak-memory scopes. Recorded exact source links, reproduction outputs and integration/report status in `VIV_PUSH_REVIEW.md`. No collaborator source or report text was changed, no branch was merged, no penalty/policy was fitted, and no GPU or real-data download occurred.
 
+## November 20 2026, cost-aware scheduler decision
+
+Tool: Cursor, Grok.
+
+Assistance provided: recorded the decision not to train an accuracy-only scheduler, wrote the two-person cost-aware split in `docs/SCHEDULER_NEXT.md`, and revised the Overleaf report from the two-clip 32/48/64 measurements. No new Point4D run was launched and no penalty weight was fit.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
