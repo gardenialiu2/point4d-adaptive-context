@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "kind": "policy_measurement_protocol_v1",
+  "repeat_seeds": [0, 0, 0],
+  "warmup_runs": 1
+}

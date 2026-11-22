@@ -1,0 +1,116 @@
+{
+  "record_version": 1,
+  "date": "2026-11-22",
+  "branch": "integration/cost-aware-importer",
+  "base_commit": "d10ed9f27c1c021ff82241490a4bf817f2e68dae",
+  "status": "remaining_cpu_engineering_complete; real_new_study_execution_pending",
+  "tests": {
+    "command": "python3 -m pytest -q",
+    "passed": 244,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 17.06,
+    "python": "3.12.3",
+    "warnings": "3 third-party matplotlib/dateutil/Pillow deprecation warnings"
+  },
+  "cli_help_checks_passed": [
+    "scripts/freeze_study.py",
+    "scripts/prepare_policy_batch.py",
+    "scripts/prepare_pointodyssey_inputs.py",
+    "scripts/audit_validation_records.py",
+    "scripts/run_policy.py",
+    "scripts/verify_policy_gpu.py",
+    "scripts/visualize_tracks.py"
+  ],
+  "completed_tools": {
+    "input_bridge": "Registration/GT/hash/RGB/frame/query validation and actual load_inputs roundtrip",
+    "study_freezer": "Actual hash references; all train/val/test families disjoint; inspected pilots and diagnostic/synthetic contracts rejected",
+    "expanded_policy_gate": "Explicit0.2 fixed32/48/64,accept/extend/shorten,seededrandomdirect/inspect,replaybypassingpolicyrunner,deterministicreruns,snapshotimmutability,rejectedcostjournals; legacy0.1default preserved",
+    "measurement_producer": "Frozen effective config/tracker/source/checkpoint/hardware/input identities, same-policy warmups and separate three measured repeats, retained measurement failures",
+    "actual_artifact_adapter": "Actual source/RGB/query/tracks/rawselectedpass stitching and score recomputation, warmup and decision identity checks, complete val grid, failures infeasible/reference fatal",
+    "batch_preparer": "Validates actual validation inputs; writes prefix-gate inputs, config copies, frozen plans, ordered command argv lists and run index; executes nothing",
+    "tracking_visualizer": "Saved predicted3Dtracks/nativeconfidence/allattemptedwindows PNG/PDF with hashes; no GT/RGB/scaling/accuracy claim"
+  },
+  "synthetic_end_to_end_proof": {
+    "actual_producer_warmups_callbacks_immutable_tracker_exports_and_scorer_used": true,
+    "cuda_hardware_and_git_boundaries_mocked_only_in_tests": true,
+    "production_synthetic_measurement_bypass": false,
+    "actual_gpu_runs_performed": 0,
+    "actual_validation_policies_selected": 0
+  },
+  "independent_review": {
+    "status": "complete_no_remaining_actionable_blocker",
+    "fixed_findings": [
+      "Planner confidence override differed from frozen config",
+      "Visualizer custom configuration/policy identity mismatch",
+      "Original output symlinks checked before resolution",
+      "Auditor binds decisions policy/sequence/version/menu/seed to actual run, including warmups"
+    ],
+    "independently_passed_counts": {
+      "planner_and_visual": 15,
+      "artifact_adapter": 11,
+      "expanded_policy_gate": 13
+    }
+  },
+  "code_sha256": {
+    "configs/policy_batch_candidates.json": "4624f1ef96ac9286160fdb35f97637afad3a722232a3b08d75ab2315f339b745",
+    "configs/policy_measurement_protocol.json": "6e6b0c66676a3f5472c83372aaf90e5540bbd3d52f90914ac6d21bcdcf0304d1",
+    "pyproject.toml": "78bc959ac2611c6ef3c7dec1a00a86e9fb6ae950476217a58765e1394ad6182e",
+    "scripts/audit_validation_records.py": "cd2c2175c77ebb6c793f2250e9727fd887bab3a51d59b5d1da1d6bb2c41adeb0",
+    "scripts/freeze_study.py": "c4e9941fa23ed4e54dd5342a99b5f4218e2165d9ab7d0b693c3e6798b9fe8fc6",
+    "scripts/prepare_pointodyssey_inputs.py": "aace36581405af5cafebd7ec2bae7dc73d01e89f8eb4835531c5389c2e0288cb",
+    "scripts/prepare_policy_batch.py": "82d22c1e2460f42ace45a5c83a8a678e120fe02301e34610ccbc0d26ce22463a",
+    "scripts/run_policy.py": "b8725b8b24f315e69c05b52858d2f873b2bc31270d43b76d70c978ddab8c4113",
+    "scripts/verify_policy_gpu.py": "13726d4dd13174ed16eec6a0c74c706245163e70b8d3a9b282d0a5f100db1fa5",
+    "scripts/visualize_tracks.py": "44c4c88e6083f21f935e5e5903d5d59907091eada1669d7bdc0aa7b3e45f4b50",
+    "src/adaptive_point4d/backbone.py": "f31e5b1dcf39087a4964395db54702b84eba525ab8210b12c385b88f2bbccbfc",
+    "src/adaptive_point4d/input_bridge.py": "bcb8b634d09c5606d7f5044f78ddd66c6a19c76cc93c0c7cf74246785142a548",
+    "src/adaptive_point4d/measurement_provenance.py": "b74d9f7457c759a1de63372f1dcb17dcec4aeec1ac721c4446d96823ef7e0eaf",
+    "src/adaptive_point4d/policy_batch.py": "dd3b02c41d8f621a40840d622905cd43df33732e552127ff184cd63021addaee",
+    "src/adaptive_point4d/tracking_visualization.py": "9b68b7f21a31687c5e698fbb6e200a7321f70b0d5fc57a66eb663f350e592dc4",
+    "src/adaptive_point4d/validation_artifacts.py": "bf65783945d3063fa2d8516a96673d629778d4b1406637ce164010550eff882f"
+  },
+  "preserved_archives": {
+    "results/pointodyssey-two-scenes-threeway-artifacts.tar.gz": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+    "results/pointodyssey-two-scenes-threeway-features.tar.gz": "6f275b4e4d87570bcf634527229131f1e53e9e1b1495c858ca4a049201e176ae"
+  },
+  "unchanged": [
+    "Vivian report files",
+    "Part B scorer formulas",
+    "original tested PointOdyssey preparation script",
+    "corrected annotation importer",
+    "pinned upstream revision",
+    "all existing measured experiment scores/predictions"
+  ],
+  "preserved_history_ancestors": [
+    "746f047",
+    "43039ce",
+    "86e989b"
+  ],
+  "tracking_diagnostics": {
+    "directories": [
+      "results/tracking-inspection/r4",
+      "results/tracking-inspection/d78"
+    ],
+    "source_files_checked_against_original_archive": true,
+    "visually_checked": true,
+    "new_tracking_inference": false
+  },
+  "cloud_status": {
+    "checked_utc": "2026-11-22T22:35:11.247857+00:00",
+    "method": "Thunder read-only instances/list API",
+    "total_instances": 0,
+    "instances": [],
+    "created_or_modified_any_instance": false
+  },
+  "new_paid_compute_usd": 0,
+  "real_datasets_or_weights_downloaded": false,
+  "remaining_requirements": [
+    "Human-reviewed independent real scenes/splits and point/object/frame selection plus pinned retrieval provenance",
+    "Runnable Part B three-way confidence candidate/configuration; learned model optional",
+    "Representative remote importer check and passing expanded real-GPU policy gate",
+    "Fresh compute budget approval before any new paid session",
+    "Actual validation selection/freeze and final held-out rollouts"
+  ],
+  "runbook": "docs/PART_A_READY_TO_RUN.md"
+}

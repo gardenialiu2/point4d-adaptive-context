@@ -54,15 +54,13 @@
     "scripts/plot_results.py"
   ],
   "missing_artifacts": [
-    "Audited complete policy-run/score to canonical validation-record adapter; independent real manifests and remote importer check",
-    "Additional scene-family-disjoint real train/validation/test manifests and varied training labels if continuing the learned-policy study",
-    "Validation-frozen three-way confidence operating point/selector",
-    "Learned-policy adapter/checkpoint and feature metadata only if the evidence gate supports training",
-    "Real three-way direct/inspect-and-shorten policy execution gates and matched held-out policy rollouts",
-    "Held-out policy-comparison figures; FLOPs remain unmeasured"
+    "New scene-family-disjoint real train/validation/test declarations with reviewed frames/points/object grouping and pinned data provenance",
+    "Runnable three-way confidence candidate settings/implementation; optional learned model only if justified",
+    "Representative remote-data importer/loader verification and real expanded three-way policy execution gate",
+    "Validation-frozen policies and matched whole-video held-out rollouts with final scored comparisons"
   ],
   "training_gate_status": "Not passed: all6correlateddevelopment triples across2scenes choose64. No action-label variation; no trained scheduler or held-out adaptive benefit can be inferred.",
-  "gpu_state": "off; approved instance tex976dh deleted and verified; zero instances",
+  "gpu_state": "zero instances verified by read-only Thunder API; no instance created in CPU-completion work",
   "existing_data_archives": {
     "pointodyssey-r4-pairs-artifacts.tar.gz": "23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5",
     "pointodyssey-r4-pair-features.tar.gz": "65b065b95285599b7c8af801587ec1299fbf22c5473dc56d16846d5069a26a62",
@@ -79,7 +77,7 @@
   "completed_experiment_branch": "part-a/experiments",
   "implemented_policies_note": "Legacy confidence/random policies still choose only 48/64. Three-way confidence and learned policies require a supplied frozen implementation/configuration.",
   "cpu_checks": {
-    "tests_passed": 199,
+    "tests_passed": 244,
     "legacy_defaults_preserved": true,
     "saved_real_legacy_artifacts_validated": {
       "chunk_results": 10,
@@ -91,7 +89,7 @@
       "feature_rows": 12,
       "comparison_passes_including_warmup": 140
     },
-    "latest_validation_record": "results/importer-cost-protocol-validation.json"
+    "latest_validation_record": "results/part-a-engineering-completion.json"
   },
   "thunder_recheck": {
     "verified_utc": "2026-11-20T14:26:20.910102+00:00",
@@ -127,8 +125,8 @@
   "completion_review": {
     "record": "results/part-a-completion-review.json",
     "development_tasks_1_to_5": "complete_on_tested_inputs",
-    "task_6_three_way_policy_execution": "partial",
-    "task_7_held_out_rollouts_and_tracking_visualizations": "not_run",
+    "task_6_three_way_policy_execution": "CPU tooling complete; expanded real-GPU gate and supplied frozen confidence policy pending",
+    "task_7_held_out_rollouts_and_tracking_visualizations": "Tools and existing-development diagnostics complete; held-out experiments not run",
     "learned_model_required_for_basic_policy_comparison": false,
     "fixed_and_adaptive_timing_must_share_runner": true,
     "cost_protocol_declared": true,
@@ -153,9 +151,41 @@
     ],
     "measurement_repeats_per_video_config": 3,
     "memory_role": "capacity feasibility and reporting, no additive peak penalty",
-    "canonical_run_score_adapter_supplied": false,
+    "canonical_run_score_adapter_supplied": true,
     "validation_selection_performed": false,
     "new_gpu_used": false,
-    "validation_record": "results/importer-cost-protocol-validation.json"
+    "validation_record": "results/importer-cost-protocol-validation.json",
+    "runbook": "docs/PART_A_READY_TO_RUN.md",
+    "runtime_measurement_producer": "scripts/run_policy.py --measurement-protocol configs/policy_measurement_protocol.json",
+    "actual_artifact_adapter": "scripts/audit_validation_records.py",
+    "batch_preparer": "scripts/prepare_policy_batch.py",
+    "input_bridge": "scripts/prepare_pointodyssey_inputs.py",
+    "study_freezer": "scripts/freeze_study.py",
+    "tracking_visualizer": "scripts/visualize_tracks.py",
+    "latest_engineering_validation_record": "results/part-a-engineering-completion.json",
+    "source_branches_preserved": true
+  },
+  "missing_executable_files_note": "These legacy Part B filenames remain absent; the trainer is conditional and new tracking/development plotting tools use different names. Neither blocks the completed Part A CPU engineering.",
+  "part_a_engineering": {
+    "status": "CPU engineering complete and independently reviewed; real new-study execution pending",
+    "expanded_policy_gate_implemented": true,
+    "expanded_policy_gate_real_gpu_passed": false,
+    "actual_artifact_auditor_implemented": true,
+    "independent_study_manifests_supplied": false,
+    "three_way_confidence_supplied": false,
+    "new_real_tracking_or_training_performed": false,
+    "representative_existing_tracks_visualized": [
+      "results/tracking-inspection/r4",
+      "results/tracking-inspection/d78"
+    ],
+    "cloud_status_record": "results/part-a-cpu-completion-cloud-status.json",
+    "tests_passed": 244
+  },
+  "thunder_latest_recheck": {
+    "checked_utc": "2026-11-22T22:35:11.247857+00:00",
+    "method": "Thunder read-only instances/list API",
+    "total_instances": 0,
+    "instances": [],
+    "created_or_modified_any_instance": false
   }
 }

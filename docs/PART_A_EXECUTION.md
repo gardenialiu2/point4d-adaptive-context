@@ -4,17 +4,17 @@
 
 The system that runs frozen Point4D with a chosen chunk schedule and saves reliable predictions and computation measurements. Part A owns execution and state; [Part B](PART_B_EVALUATION.md) owns scoring and action selection. Shared interfaces are in [RESEARCH_PLAN.md](RESEARCH_PLAN.md).
 
-## Current completion status, November 20, 2026
+## Current completion status, November 22, 2026
 
 The original tasks below describe the initial 48/64 scope; the implemented development study now also includes 32. The [CPU completion review](../results/part-a-completion-review.json) rechecked the saved evidence without starting a GPU or changing scores.
 
 - **Tasks 1–5: complete for the tested development batch.** Pinned setup, real inference, indexed exports, state handoff, immutable branching and six fixed baselines/six scored triples across two scenes are backed up. Three-length tracker correctness passed on both tested 120-frame inputs. This is development coverage, not general held-out completion.
-- **Task 6: partial.** The legacy fixed 48 / fixed 64 / accept / extend policy paths passed real-GPU checks. The newer fixed 32 / random / shortening execution has CPU tests, but the policy GPU harness still covers only its four legacy cases. Extend that harness and verify the expanded paths in a future approved session. Integrate the agreed frozen three-way confidence selector; a learned adapter/model is needed only if learning is justified.
-- **Task 7: outstanding.** Run the final fixed/random/confidence policies on complete, scene-family-disjoint held-out videos with identical queries and instrumentation. Include learned policies only if the evidence gate supports them. Export actual schedules, every attempted pass and failure, full costs, and representative tracking visualizations.
+- **Task 6: CPU execution tooling complete; real expanded checks pending.** The harness now adds fixed32, scripted shortening, seeded three-way direct/inspect random, independent predicted-state schedule replay and fresh deterministic reruns. It preserves the four-case legacy default. The old legacy paths passed a real-GPU check; the expanded harness has only CPU control-flow verification so far. A runnable three-way confidence selector/settings still needs to come from Part B. A learned model is optional.
+- **Task 7: execution preparation complete; final held-out experiment outstanding.** The input bridge, frozen split validator, command planner, warmup/repeat provenance, raw-artifact-to-budget-selector audit and track/schedule visualizer are implemented and CPU-tested. Representative diagnostics from saved development predictions are available. Complete independent-scene held-out rollouts still require Part B candidate settings/manifests and a fresh approved GPU session. Keep actual schedules, rejected passes, failures, costs and visualizations; include learned policies only if justified.
 
 For the final timing comparison, run fixed comparators through `run_policy.py` as well. Its full execution wall time includes state handling/monitoring/raw-pass callbacks; the earlier upstream-only tracking times have a different scope. Keep loading/warmup separate and charge inspect/retry work consistently. FLOPs remain unmeasured.
 
-What can be prepared on CPU now: expand the policy verification harness, review the frozen selector interface, validate future manifests and declare the common timing/quality budget. The final real-GPU gates and held-out rollouts require new compute approval. The current pure-error labels are all 64, so a learned classifier is not required or justified by this batch. See [Viv's handoff](VIV_HANDOFF.md) for the review inputs.
+The remaining CPU engineering has been implemented; see [PART_A_READY_TO_RUN.md](PART_A_READY_TO_RUN.md) for executable commands and remaining data/policy inputs. The final real-GPU gates and held-out rollouts require new compute approval. The current pure-error labels are all 64, so a learned classifier is not required or justified by this batch. See [Viv's handoff](VIV_HANDOFF.md) for the review inputs.
 
 ## Tasks in order
 

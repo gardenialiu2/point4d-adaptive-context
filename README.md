@@ -6,6 +6,7 @@ CS2883 final project studying when changing chunk length improves long-range 3D 
 
 ## Start here
 
+- [Part A ready-to-run handoff](docs/PART_A_READY_TO_RUN.md): completed CPU execution tools, remaining Part B inputs and the remote validation runbook.
 - [Part A → Viv: results and review handoff](docs/VIV_HANDOFF.md): the completed two-sequence batch, plots, CPU review inputs and what is needed next.
 - [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
 - [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.

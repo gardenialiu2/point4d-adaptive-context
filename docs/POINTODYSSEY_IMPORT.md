@@ -1,6 +1,6 @@
 # Registering new PointOdyssey annotations
 
-Use this on the remote data machine. Do not download real annotations/images or weights to the space-constrained laptop. This importer writes the Part B sequence/ground-truth contracts and an auditable preparation note; it does not download data, create scene splits or produce the separate RGB input manifest required by the GPU runner.
+Use this on the remote data machine. Do not download real annotations/images or weights to the space-constrained laptop. This importer writes the Part B sequence/ground-truth contracts and an auditable preparation note; it does not download data or assign scene splits. The new RGB bridge now produces the separate input manifest required by the GPU runner; use [PART_A_READY_TO_RUN.md](PART_A_READY_TO_RUN.md) for that step and the global study freeze.
 
 Example for a predeclared validation scene, using a new output directory:
 

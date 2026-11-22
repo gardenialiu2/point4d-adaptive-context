@@ -119,6 +119,12 @@ At the student’s request to fix the importer and settle the protocol, Codex co
 
 Root reviewed the combined changes and documented the exact timing scope, split/freeze rules and remaining work. Existing raw archives and the tested preparation script were preserved. No real dataset/weights were downloaded, GPU started, validation policy selected, learned scheduler trained or report prose drafted. Final test and integrity evidence is recorded in `results/importer-cost-protocol-validation.json`.
 
+## November 22 remaining Part A CPU engineering
+
+At the student's request to finish Part A, Codex fetched current collaborator references and completed the remaining local execution tools in parallel. Expanded the policy GPU harness with explicit three-way fixed/shorten/random cases, independently declared schedules and accepted-state replay, repeated-run checks and full discarded-pass accounting while retaining legacy defaults/tolerances. Added a corrected-importer-to-RGB loader bridge, whole-study family/split/hash validation, study freezer and deterministic batch-command planner. Added actual producer measurement provenance, same-policy warmups and repeated-run identities, plus an artifact auditor that reconstructs/checks saved outputs and recomputes the existing Part B score before canonical budget selection. No scoring formula or tracking math was changed.
+
+Generated and visually checked 3D-track/native-confidence/window diagnostics from the existing robot/person fixed48 predictions; no ground truth/images were loaded or new accuracy calculated for these figures. Read-only peer review caught planner threshold-override, visual configuration-identity and output-symlink issues, all repaired with regressions. Updated the execution handoff with the actual commands and remaining Part B inputs. Final tests and source/archive checks are recorded in `results/part-a-engineering-completion.json`. A read-only Thunder check returned zero instances. No paid compute, real datasets/weights, training, policy tuning or student report prose was produced; final expanded real-GPU gates and held-out experiments remain unrun.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

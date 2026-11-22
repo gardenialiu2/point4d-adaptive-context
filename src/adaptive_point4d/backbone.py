@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import uuid
 from unittest.mock import patch
 
 
@@ -15,6 +16,20 @@ def file_sha256(path):
         for block in iter(lambda: stream.read(4 * 1024 * 1024), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def actual_gpu_uuid(properties):
+    """Normalize a UUID reported by CUDA; absence remains unknown, never invented."""
+    value = getattr(properties, 'uuid', None)
+    if isinstance(value, bytes) and len(value) == 16:
+        return 'GPU-' + str(uuid.UUID(bytes=value))
+    if value is None:
+        return None
+    text = str(value)
+    try:
+        return 'GPU-' + str(uuid.UUID(text[4:] if text.startswith('GPU-') else text))
+    except (ValueError, AttributeError):
+        return None
 
 
 def load_frozen(upstream_root, checkpoint_path, lock):
@@ -65,6 +80,8 @@ def load_frozen(upstream_root, checkpoint_path, lock):
         "cuda_version": torch.version.cuda, "gpu": torch.cuda.get_device_name(),
         "gpu_total_memory_bytes": torch.cuda.get_device_properties(0).total_memory,
         "precision": "upstream bf16 autocast", "frozen": True,
+        "gpu_uuid": actual_gpu_uuid(torch.cuda.get_device_properties(0)),
+        "backend_kind": "point4d_cuda",
     }
     return model, metadata
 

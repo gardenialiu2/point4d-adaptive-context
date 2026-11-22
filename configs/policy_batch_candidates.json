@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "kind": "policy_batch_candidates_v1",
+  "status": "baseline_and_random_blueprint_only; Part B confidence settings remain to be supplied",
+  "configs": [
+    {"config_id": "fixed_32", "policy_name": "fixed_32"},
+    {"config_id": "fixed_48", "policy_name": "fixed_48"},
+    {"config_id": "fixed_64", "policy_name": "fixed_64"},
+    {"config_id": "random_threeway_direct", "policy_name": "random_threeway_direct"},
+    {"config_id": "random_threeway_extend", "policy_name": "random_threeway_extend"}
+  ]
+}
