@@ -1,12 +1,12 @@
 # Part A → Viv: results and review handoff
 
-Updated November 20, 2026. Everything below is on **`part-a/three-way-prep`**, including the latest `main` revision used for this work (`7241331`). Main and the older `part-a/experiments` branch were preserved.
+Updated November 21, 2026. The combined implementation is on **`integration/cost-aware-importer`**, preserving Part A `43039ce` and Vivian’s `86e989b` as ancestors. Main (`7241331`), both source branches, the original baseline checkout and the older experiment branch are preserved.
 
-November 21 update: Vivian pushed a new cost-aware plan and PointOdyssey importer on `part-b/evaluate-baselines`. The [review of that push](VIV_PUSH_REVIEW.md) records passing branch tests, reproduced importer issues, the peak-memory objective decision and branch-integration steps. Neither branch was merged or overwritten by the review.
+November 21 implementation update: the [historical review](VIV_PUSH_REVIEW.md) captures the original importer failures. The integration branch fixes world-to-first-camera conversion, initial query eligibility/pixel scaling, new-only output creation and explicit 32/48/64 opt-in. The [cost protocol](COST_OBJECTIVE.md) settles runtime-budget selection with memory reported separately; the CPU selector enforces its validation-record contract. These changes still need a representative remote-data importer check and the later policy execution gates. Vivian’s report files are unchanged.
 
 **The current development batch is complete.** We ran fixed 32/48/64 on two clips and collected six same-state triples. 64 has the lowest mean 3D error on both full clips and all six triples. The current plan's action-variation gate therefore does not pass. No scheduler was trained, no confidence threshold was tuned, and no held-out policy result is claimed.
 
-**What needs your review:** the scoring protocol, what these pilot results establish, and the objective/data plan for any next policy comparison. No GPU setup or new paid run is needed to review this handoff.
+**What needs your review:** the scoring protocol, what these pilot results establish, the corrected importer and the independent-data/policy plan for the declared runtime-budget comparison. No GPU setup or new paid run is needed to review this handoff.
 
 Review update: the [CPU completion audit](../results/part-a-completion-review.json) has revalidated the six saved triple contracts, both three-length tracker gates and the earlier four-case real-GPU policy verification. It found no stored-result integrity blocker. The [Part A checklist](PART_A_EXECUTION.md#current-completion-status-november-20-2026) now separates completed development work from the expanded policy gate and held-out runs that remain.
 
@@ -28,7 +28,7 @@ Review update: the [CPU completion audit](../results/part-a-completion-review.js
 
 - [ ] **Confirm the evaluation protocol.** Existing Part B metrics were reused. World tracks are transformed once into the first camera frame; the scorer fits one median norm-ratio scale per scoring set/branch. Confirm that this alignment and the EPE/APD/survival/post-reappearance metrics match the intended benchmark. The existing `n_reappearance_events` field counts expanded scoring samples, not unique transitions. Incomplete/nonfinite branches are explicitly ineligible for hindsight selection; all branches in this batch are eligible.
 - [ ] **Record the evidence-gate outcome.** All six pure-error labels are 64. Do not fit an accuracy-only selector to these constant labels and present it as a useful learned policy. There are two scenes with overlapping temporal rows. The earlier three robot 48/64 pairs overlap these same robot boundaries; they are not three additional independent examples. Direct and standard-pass feature rows are separate decision timings for the same six states.
-- [ ] **Choose the next protocol before more runs.** Retain the current gate and report this development finding, or propose a cost-aware objective consistent with the original compute-normalization goal. Any revised objective, acceptable accuracy tradeoff and validation procedure should be declared before the next validation/test batch. No cost penalty or threshold has been selected from these pilot results. An adaptive rollout that ever uses64 still needs its peak memory capacity; these figures do not demonstrate adaptive peak-memory savings. FLOPs remain unmeasured.
+- [x] **Declare the cost protocol before more runs.** Minimize per-video mean EPE at runtime budgets 1.0× (primary), 1.25× and 1.5× fixed-48 through the same runner, with three repetitions. Peak memory is reported separately; no additive peak penalty is fit. See [COST_OBJECTIVE.md](COST_OBJECTIVE.md). Independent validation has not yet selected a policy or operating point; these pilot clips remain excluded. FLOPs remain unmeasured.
 
 If continuing the adaptive comparison, the next data plan needs independent scene families for train/validation/test and predeclared motion/occlusion conditions and point selection. Current clips stay in development. Frozen confidence settings or a justified learned policy come after that evidence/validation step.
 
@@ -43,7 +43,7 @@ For a local read-only checkout without changing current work:
 
 ```sh
 git fetch origin
-git worktree add --detach ../point4d-part-a-review origin/part-a/three-way-prep
+git worktree add --detach ../point4d-part-a-review origin/integration/cost-aware-importer
 ```
 
 After extracting the raw archive into a new directory, the summary audit is CPU-only:
@@ -54,9 +54,9 @@ python3 scripts/summarize_session3.py --session-output NEW_REVIEW/outputs/sessio
 
 ## What to hand back to Part A
 
-First, a brief decision on the evaluation/objective and whether another data batch is justified. If proceeding, provide the scene-family-disjoint manifest/protocol and collection declaration. Before final held-out rollouts, provide validation-frozen policy settings, decision timing (`previous_accepted` or `standard_pass`), feature/preprocessing versions and a runnable inference loader/checkpoint if learning is supported. Policy inference must not read ground truth; rejected 48 passes remain charged.
+First, a review of the scoring protocol and the independent-data/candidate-policy declaration for the settled cost objective. If proceeding, provide the scene-family-disjoint manifest/protocol and collection declaration. Before final held-out rollouts, provide validation-frozen policy settings, decision timing (`previous_accepted` or `standard_pass`), feature/preprocessing versions and a runnable inference loader/checkpoint if learning is supported. Policy inference must not read ground truth; rejected 48 passes remain charged.
 
-Proposed next objective, still awaiting agreement: compare quality at validation-selected measured-runtime budgets, with every fixed comparator executed through the same policy runner and logging callbacks. Current upstream-only baseline times must not be compared directly with future full-policy wall time. A fixed/random/confidence comparison does not require a learned model.
+The next objective is declared in [COST_OBJECTIVE.md](COST_OBJECTIVE.md) and enforced by `scripts/select_validation_policy.py` on canonical validation records. A raw run/score adapter remains to be implemented and audited. Current upstream-only baseline times cannot serve as the future policy-execution reference. A fixed/random/confidence comparison does not require a learned model. See [SCHEDULER_NEXT.md](SCHEDULER_NEXT.md) for the concrete remaining work split.
 
 Scoring cross-check: the [Point4D paper, §4.1 and Appendix A](https://arxiv.org/html/2609.09145), uses median-scale alignment and a single global scale for long-video evaluation. This supports the broad global-scale convention. Our median norm-ratio estimator, selected point sets and per-diagnostic scoring intervals remain explicitly documented choices; exact published-benchmark parity is not certified. The pinned public release has inference/demo code but no benchmark evaluator to compare directly. Existing scores were preserved.
 

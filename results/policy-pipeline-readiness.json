@@ -54,6 +54,7 @@
     "scripts/plot_results.py"
   ],
   "missing_artifacts": [
+    "Audited complete policy-run/score to canonical validation-record adapter; independent real manifests and remote importer check",
     "Additional scene-family-disjoint real train/validation/test manifests and varied training labels if continuing the learned-policy study",
     "Validation-frozen three-way confidence operating point/selector",
     "Learned-policy adapter/checkpoint and feature metadata only if the evidence gate supports training",
@@ -74,11 +75,11 @@
     48,
     64
   ],
-  "cpu_preparation_branch": "part-a/three-way-prep",
+  "cpu_preparation_branch": "integration/cost-aware-importer",
   "completed_experiment_branch": "part-a/experiments",
   "implemented_policies_note": "Legacy confidence/random policies still choose only 48/64. Three-way confidence and learned policies require a supplied frozen implementation/configuration.",
   "cpu_checks": {
-    "tests_passed": 134,
+    "tests_passed": 199,
     "legacy_defaults_preserved": true,
     "saved_real_legacy_artifacts_validated": {
       "chunk_results": 10,
@@ -89,7 +90,8 @@
       "triples": 6,
       "feature_rows": 12,
       "comparison_passes_including_warmup": 140
-    }
+    },
+    "latest_validation_record": "results/importer-cost-protocol-validation.json"
   },
   "thunder_recheck": {
     "verified_utc": "2026-11-20T14:26:20.910102+00:00",
@@ -128,6 +130,32 @@
     "task_6_three_way_policy_execution": "partial",
     "task_7_held_out_rollouts_and_tracking_visualizations": "not_run",
     "learned_model_required_for_basic_policy_comparison": false,
-    "fixed_and_adaptive_timing_must_share_runner": true
+    "fixed_and_adaptive_timing_must_share_runner": true,
+    "cost_protocol_declared": true,
+    "cost_protocol_selected_on_real_validation": false
+  },
+  "integration": {
+    "branch": "integration/cost-aware-importer",
+    "merge_commit": "080edba",
+    "part_a_parent": "43039cef8b9403454455e4dd7c77893e47e0a8bc",
+    "vivian_parent": "86e989bb9af0eba1313b580887edcc5db8a016e6",
+    "original_branches_preserved": true,
+    "report_files_changed": false,
+    "importer_status": "corrected; synthetic regression tested; representative remote-data verification pending",
+    "importer_guide": "docs/POINTODYSSEY_IMPORT.md",
+    "cost_protocol": "docs/COST_OBJECTIVE.md",
+    "cost_declaration": "configs/cost_objective.json",
+    "cost_selector": "scripts/select_validation_policy.py",
+    "primary_runtime_budget_ratio": 1.0,
+    "secondary_runtime_budget_ratios": [
+      1.25,
+      1.5
+    ],
+    "measurement_repeats_per_video_config": 3,
+    "memory_role": "capacity feasibility and reporting, no additive peak penalty",
+    "canonical_run_score_adapter_supplied": false,
+    "validation_selection_performed": false,
+    "new_gpu_used": false,
+    "validation_record": "results/importer-cost-protocol-validation.json"
   }
 }

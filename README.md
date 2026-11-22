@@ -10,7 +10,9 @@ CS2883 final project studying when changing chunk length improves long-range 3D 
 - [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
 - [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.
 - [Part B: Evaluation and scheduling](docs/PART_B_EVALUATION.md): data, metrics, extension analysis, rules, and conditional learning.
-- [Cost-aware scheduler split](docs/SCHEDULER_NEXT.md): the current two-person plan. A memory penalty is chosen on future validation scenes.
+- [Cost-aware scheduler split](docs/SCHEDULER_NEXT.md): the current two-person plan and remaining execution gates.
+- [Executable cost protocol](docs/COST_OBJECTIVE.md): validation-selected quality under declared runtime budgets, matched policy-runner timing and separately reported peak memory.
+- [PointOdyssey importer](docs/POINTODYSSEY_IMPORT.md): coordinate registration, initial-query checks and explicit three-way manifests; remote-data verification remains required.
 - [Learned scheduler experiment](docs/SCHEDULER_EXPERIMENT.md): the earlier accuracy-only plan. Its gate did not pass.
 - [AI assistance record](docs/AI_USAGE.md): record of assistance for the course acknowledgement.
 

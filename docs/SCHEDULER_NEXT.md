@@ -1,29 +1,21 @@
-# Cost-aware scheduler split
+# Cost-aware scheduler: next work
 
-Updated November 20, 2026. This replaces accuracy-only training in [SCHEDULER_EXPERIMENT.md](SCHEDULER_EXPERIMENT.md). Point4D stays frozen. The overlap stays at eight frames. The only lengths are 32, 48, and 64.
+Updated November 21, 2026. Both students’ histories are preserved on `integration/cost-aware-importer`. The [executable cost protocol](COST_OBJECTIVE.md) supersedes the earlier additive peak-memory proposal in commit `86e989b`; Vivian’s report files are preserved unchanged.
 
-## Decision
+## Settled decision
 
-Do not train a scheduler to predict the most accurate length. On both development clips, and on all six same-state triples, 64 has the lowest 3D error. A model fit to that label would always output 64.
+Choose lowest mean EPE under a primary runtime budget of 1.0× fixed-48, with predeclared secondary budgets 1.25× and 1.5×. Run all comparators through the same policy runner and callbacks, with three measured repetitions per video/configuration. Report allocated/reserved peak memory and failures separately. Do not sum per-step peaks or fit a memory penalty to the pilot clips. Exact aggregation, timing exclusions, provenance and freeze rules are in [COST_OBJECTIVE.md](COST_OBJECTIVE.md) and [cost_objective.json](../configs/cost_objective.json).
 
-The next objective is cost-aware. The hindsight label is the length with the best accuracy after a penalty on peak memory. Tracking time is not the main cost: it stays between 25.2 and 26.8 seconds, while memory is 17.5 GiB at 32 frames, 23.5 GiB at 48, and 29.5 GiB at 64. FLOPs were not measured.
+Point4D stays frozen, overlap stays eight, and actions stay 32/48/64. All six development triples favor 64 under pure EPE; no accuracy-only classifier is justified by those labels. No operating point or policy has been selected from independent validation data.
 
-The two clips show why a penalty could change the label. From 48 to 64, the robot error falls by 0.516 m and the person error falls by 0.004 m, for the same memory increase. A penalty that refuses a 0.004 m gain and still accepts a 0.516 m gain would pick different lengths. Do not choose that penalty from these two clips. Choose it on validation scenes, freeze it, and only then look at test scenes. The robot clip and the person clip stay development data.
+## Work split and order
 
-## What each person does
+1. **Preparation, CPU only:** Gardenia maintains tracker integration, the corrected importer and source/output integrity. Vivian reviews the scorer and policy configuration requirements. The new validation selector tests the budget rule on synthetic records; it is not a trained scheduler.
+2. **Independent data declaration:** agree on scene-family-disjoint train/validation/test manifests, point/frame selection and condition labels. Exclude both pilot families. Freeze candidate policy configurations, random seeds, input signatures and measurement protocol before collection. The importer still needs a representative real-data check remotely.
+3. **Runnable policies and records:** Vivian supplies any three-way confidence selector or optional learned inference implementation; fit preprocessing/model only on train. Gardenia extends the three-way policy execution gate and prepares the run/score-to-canonical-record adapter. Learning is optional for the fixed/random/confidence comparison.
+4. **New paid session only after approval:** Gardenia runs correctness gates and declared training/validation collection, retaining full pass journals and failures. Both review measurement integrity; Vivian selects validation configurations with the budget selector and freezes hashes/receipt. Do not select from same-state branch costs as if they were complete rollouts.
+5. **Held-out execution:** Gardenia runs frozen policies plus fixed-32/48/64 and seeded three-way random through the same runner, backs up tracks/manifests/costs/scores, then deletes the approved instance. Vivian reviews held-out results and produces student-written analysis/report. Report actual test cost ratios without retuning.
 
-Gardenia runs Point4D. Vivian owns the decision rule, the labels, and the paper. Neither starts a new GPU session until the validation scene list and the penalty rule are written down.
+## Still missing
 
-| Order | Gardenia | Vivian | Waits on |
-| --- | --- | --- | --- |
-| 1 | Nothing new on the GPU | Write the penalty rule: score equals 3D error plus a weight times peak memory. The weight is a validation choice, not a number fit on the two development clips | The measured batch, which is done |
-| 2 | Propose held-out scene families that do not include these two clips. Freeze the point and frame selection before any run | Review that list and mark train, validation, and test by scene family | Step 1 |
-| 3 | Run fixed 32, 48, and 64 from the same saved states on the training and validation scenes. Record runtime and peak memory for every pass | Score the three branches on the same frames. Apply the frozen rule and record the hindsight length. Stop if every validation boundary still prefers one length | Step 2 |
-| 4 | Run the saved policy on the test scenes. Also run fixed 32, fixed 48, fixed 64, and a random choice among the three, through the same runner | Train only if step 3 shows more than one hindsight length. The model sees confidence features only, and it may output only 32, 48, or 64. Fit preprocessing on train. The test scenes stay untouched until the model is frozen | Step 3 |
-| 5 | Return the test rollouts, the window list, and the full cost ledger, including any discarded pass | Plot accuracy against peak memory. Mark the hindsight choice as a diagnostic | Step 4 |
-
-Ground truth is used to build labels and to score held-out video. It is never a model input.
-
-## Still out
-
-An accuracy-only model trained on the current six triples, a length other than 32, 48, or 64, a change of overlap, a separate schedule for every point, backward repair, and any update of Point4D's weights.
+Independent real split manifests, frozen three-way confidence settings/implementation, a run/score record adapter, expanded real-GPU policy gate and matched held-out rollouts. An optional learned checkpoint depends on adequate training data; it is not required for fixed/random/confidence comparison. The two-scene development batch remains complete and unchanged. No GPU is running and these changes start no paid run.

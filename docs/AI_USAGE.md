@@ -113,6 +113,12 @@ Tool: Cursor, Grok.
 
 Assistance provided: recorded the decision not to train an accuracy-only scheduler, wrote the two-person cost-aware split in `docs/SCHEDULER_NEXT.md`, and revised the Overleaf report from the two-clip 32/48/64 measurements. No new Point4D run was launched and no penalty weight was fit.
 
+## November 21 importer repair and executable cost protocol
+
+At the student’s request to fix the importer and settle the protocol, Codex combined Part A and Vivian’s evaluation branch on a separate integration branch, preserving both histories and report files. Parallel agents repaired the importer and implemented a validation-only runtime-budget selector with synthetic regression tests. The declared primary budget is 1.0 times matched fixed-48 policy-execution wall time, with secondary budgets 1.25 and 1.5, three measured repetitions, equal-video EPE weighting and separately reported peak memory/failures. No cost penalty was fit to the pilots. The selector consumes canonical records; a real run/score adapter, independent manifests and real policy execution gates remain future work.
+
+Root reviewed the combined changes and documented the exact timing scope, split/freeze rules and remaining work. Existing raw archives and the tested preparation script were preserved. No real dataset/weights were downloaded, GPU started, validation policy selected, learned scheduler trained or report prose drafted. Final test and integrity evidence is recorded in `results/importer-cost-protocol-validation.json`.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

@@ -1,0 +1,29 @@
+{
+  "objective_version": "1.0",
+  "objective_id": "validation_runtime_budget_epe_v1",
+  "status": "predeclared_unfitted",
+  "selection_split": "val",
+  "reference_policy_name": "fixed_48",
+  "runtime_scope": "full_policy_execution_wall",
+  "runtime_scope_definition": "All attempted passes and rejections, state copies, feature/decision computation, and on_pass/on_event journaling; excludes input preparation, model loading, warmup, and final validation/export serialization.",
+  "measurement_repeats": [0, 1, 2],
+  "runtime_aggregation": "median_per_video_then_sum_videos",
+  "quality_metric": "video_mean_epe_m",
+  "quality_aggregation": "mean_repeats_per_video_then_unweighted_mean_videos",
+  "budgets": [
+    {"budget_id": "primary", "runtime_ratio": 1.0},
+    {"budget_id": "secondary_1_25", "runtime_ratio": 1.25},
+    {"budget_id": "secondary_1_50", "runtime_ratio": 1.5}
+  ],
+  "budget_comparison": "candidate_total_runtime_s <= ratio * reference_total_runtime_s; no tolerance relaxation",
+  "tie_break": ["lower_mean_video_epe_m", "lower_total_median_runtime_s", "lexicographic_config_id"],
+  "memory_role": "feasibility_and_reporting_only",
+  "memory_summary": "maximum allocated and reserved CUDA peak over every video and repeat; never add peaks across passes",
+  "oom_policy": "configuration_infeasible_on_any_failure_or_oom; invalid_reference_is_fatal",
+  "forbidden_development_families": [
+    "pointodyssey-r4_new_f",
+    "pointodyssey-scene_d78_0318_3rd"
+  ],
+  "input_format": "canonical_validation_records_v1",
+  "integration_status": "Selector only. A future audited adapter must produce canonical records from matching policy-runner and scorer artifacts. No validation measurements, frozen learned policies, or raw-run-file adapter are supplied here."
+}

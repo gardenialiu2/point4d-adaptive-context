@@ -343,6 +343,7 @@ def run_policy_session(
         confidence=np.asarray(snapshot.conf), windows=windows, costs=total,
         coordinate_frame=manifest.coordinate_frame, input_state_id=initial_state_id,
         optional_signals={'policy_execution': {'mode': mode, 'seed': seed,
+                          'runtime_scope': 'full_policy_execution_wall',
                           'threshold_tuned': threshold_tuned if policy_name.startswith('confidence_') else False,
                           'low_confidence_threshold': low_threshold if policy_name.startswith('confidence_') else None,
                           'verification_only': bool(verification_action),
@@ -360,7 +361,8 @@ def run_policy_session(
             raise ValueError('Pass memory must be finite and nonnegative')
         return max(values, default=0)
 
-    costs = {'runtime_s': total.runtime_s, 'inference_pass_seconds': pass_runtime,
+    costs = {'runtime_s': total.runtime_s, 'runtime_scope': 'full_policy_execution_wall',
+             'inference_pass_seconds': pass_runtime,
              'feature_decision_seconds': overhead,
              'orchestration_wall_seconds': execution_wall,
              'n_passes': total.n_passes, 'n_accepted_passes': len(chosen_passes),

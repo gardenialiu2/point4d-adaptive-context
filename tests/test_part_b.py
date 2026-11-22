@@ -231,7 +231,7 @@ class PolicyTest(unittest.TestCase):
 
 
 class PointOdysseyImportTest(unittest.TestCase):
-    def test_visibility_labels_choose_the_condition(self) -> None:
+    def test_visibility_duration_does_not_claim_a_chunk_action(self) -> None:
         frames = 80
         points = 3
         trajectories = np.zeros((frames, points, 3), dtype=float)
@@ -249,6 +249,7 @@ class PointOdysseyImportTest(unittest.TestCase):
                 trajs_3d=trajectories,
                 visibilities=visibility,
                 valids=valid,
+                trajs_2d=np.broadcast_to(np.array([[20., 30.], [50., 60.], [80., 90.]]), (frames, points, 2)),
             )
             from adaptive_point4d.pointodyssey import write_manifest_dir
 
@@ -259,12 +260,14 @@ class PointOdysseyImportTest(unittest.TestCase):
                 scene_family_id="sample_clip",
                 split="train",
                 max_frames=80,
+                source_coordinates="frame0_camera",
+                source_image_hw=(294, 518),
             )
             note = load_json(folder / "out" / "occlusion_note.json")
             manifest = load_json(folder / "out" / "sequence_manifest.json")
         self.assertEqual(note["longest_occlusion_frames"], 45)
-        self.assertEqual(note["condition"], "reappearance_only_in_64")
-        self.assertEqual(manifest["condition"], "reappearance_only_in_64")
+        self.assertEqual(note["condition"], "mixed_natural_occlusions")
+        self.assertEqual(manifest["condition"], "mixed_natural_occlusions")
         self.assertNotIn("p0", [query["query_id"] for query in manifest["queries"]])
 
 

@@ -1,0 +1,75 @@
+{
+  "record_version": 1,
+  "date": "2026-11-21",
+  "branch": "integration/cost-aware-importer",
+  "merge_commit": "080edba",
+  "preserved_ancestors": [
+    "43039cef8b9403454455e4dd7c77893e47e0a8bc",
+    "86e989bb9af0eba1313b580887edcc5db8a016e6"
+  ],
+  "tests": {
+    "command": "python3 -m pytest -q",
+    "passed": 199,
+    "failed": 0,
+    "elapsed_seconds": 8.59,
+    "python_version": "3.12.3",
+    "integrated_pre_fix_passed": 135
+  },
+  "cli_help_checks": [
+    "scripts/import_pointodyssey.py",
+    "scripts/select_validation_policy.py"
+  ],
+  "regressions": [
+    "Analytic rotating/translating-camera world-to-first-camera conversion",
+    "Every calibrated initial query independently satisfies projection tolerance; long-clip/many-query p95 cannot hide a bad starting pixel",
+    "No query recovery from future pixels; visible/valid/finite/in-bounds initial filtering precedes motion ranking",
+    "Source pixel scaling and initial RGB dimensions",
+    "Calibration/flags/layout/pickle rejection before new-only writes",
+    "Legacy manifest0.1 and explicit three-way0.2; GroundTruth0.1 preserved",
+    "No boundary-specific action label inferred from occlusion duration",
+    "Runtime median/video then sum; EPE mean repeats then equal-weight videos",
+    "Exact primary1.0 and secondary1.25/1.5 budget boundaries and deterministic ties",
+    "Failure/OOM/incomplete coverage invalidates candidate; invalid reference fatal",
+    "Reject mixed splits/scopes/hardware/seeds/signatures/provenance and reused repeat artifacts",
+    "Existing CLI outputs preserved on rerun"
+  ],
+  "source_hashes": {
+    "src/adaptive_point4d/pointodyssey.py": "c17a84b980e4f50d15426b6628d8d295953663c920b9ed792fa956304f70a689",
+    "scripts/import_pointodyssey.py": "1fe2206a2bf8ff3b1e9737c7b033118cfe73da9b79ec2c82868f97ed1368882e",
+    "src/adaptive_point4d/cost_objective.py": "f595f56754e9f7b805cc9dcd6cb91e6bf159f93493a27248da4bd6e525b3db91",
+    "scripts/select_validation_policy.py": "500e88720657d90936256fa3b2173d6326d55856a13ef0e6121d9421e0a6d6db",
+    "configs/cost_objective.json": "fc688eb984f906c99f0021172f29b333de59b91cbe2380f2737311c608440e9a",
+    "src/adaptive_point4d/runner.py": "9e42aa5ba8a5a4a6a4c9d99c6af6909c37363becc9bbee67d35e1a3293cabc20",
+    "tests/test_pointodyssey_importer.py": "9eea443467a5189b6cffa87df9c22d5e5f4cdcaca133dd13e78e4519fb3d9bec",
+    "tests/test_cost_objective.py": "dd3898f727ffeac1c75ff6c1774e7f12fe92b30f0ed2fa4ae4614ad09f420a1f",
+    "tests/test_part_b.py": "e9d57cb624e16baf26c3e3e05ee9973e569b23f9f8c61fb27c5c8f8f2b610c53",
+    "docs/COST_OBJECTIVE.md": "437b2624dfbd5e9b26e0e12e4694538d2ffa92927d53e8223eb0cb22afbee109",
+    "docs/POINTODYSSEY_IMPORT.md": "4bde7e321a52d68fa84a5a5b4c3fde70f0076ce5126fdc9d443a5fa0413bd07f",
+    "docs/SCHEDULER_NEXT.md": "af7ca1afeb5aabb5e317390fbebe3f7ba592c66c7893bb31264db798d535c505"
+  },
+  "preserved_archives": {
+    "results/pointodyssey-two-scenes-threeway-artifacts.tar.gz": "bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84",
+    "results/pointodyssey-two-scenes-threeway-features.tar.gz": "6f275b4e4d87570bcf634527229131f1e53e9e1b1495c858ca4a049201e176ae"
+  },
+  "unchanged_vs_part_a": [
+    "scripts/prepare_pointodyssey.py",
+    "results/pointodyssey-two-scenes-threeway-summary.json"
+  ],
+  "vivian_report_files_unchanged": true,
+  "gpu_used": false,
+  "real_dataset_downloaded": false,
+  "weights_downloaded": false,
+  "real_validation_selection_performed": false,
+  "limits": [
+    "Synthetic importer checks only; representative remote annotation/projection check pending",
+    "Canonical selector validates declarations; audited raw run/score adapter pending",
+    "Independent train/validation/test declarations, runnable three-way confidence policy and actual expanded GPU policy gate/held-out comparison remain"
+  ],
+  "independent_review_status": "complete; sole actionable blocker fixed and independently reproduced as rejected",
+  "independent_review": {
+    "finding": "Global all-frame projection p95 could dilute a bad initialization",
+    "fix": "Require every selected initial query independently finite and within same predeclared tolerance before all-frame p95",
+    "cost_selector": "No additional actionable blockers found",
+    "confirmation": "Original200frame30px-bad-initial-query reproduction now rejected;1.5px initialerror control passes and records initialstatistics."
+  }
+}
