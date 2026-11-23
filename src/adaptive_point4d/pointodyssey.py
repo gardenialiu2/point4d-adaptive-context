@@ -222,7 +222,7 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
                                    frame_stride=1, max_frames=200, max_points=MAX_POINTS, *,
                                    source_coordinates='world', source_image_hw=None,
                                    initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0,
-                                   initial_projection_filter=False):
+                                   initial_projection_filter=False, point_selection_strategy='motion'):
     """Register one annotation archive; default world inputs need extrinsics.
 
     source_image_hw is [height,width] in ORIGINAL pixels. Alternatively provide
@@ -280,7 +280,22 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
         registered_initial = np.isfinite(registration_error) & (registration_error <= projection_tolerance_px)
         initial_projection_rejected = int(np.sum(initial & ~registered_initial))
         initial = initial & registered_initial
-    columns = select_dynamic_points(selected_xyz, selected_valid, max_points, eligible=initial)
+    if point_selection_strategy == 'motion':
+        columns = select_dynamic_points(selected_xyz, selected_valid, max_points, eligible=initial)
+    elif point_selection_strategy == 'initial_spatial':
+        candidates = np.flatnonzero(initial)
+        if len(candidates) < max_points:
+            raise ValueError('Too few initially registered candidates for spatial selection')
+        pixels = pixels0[candidates]
+        chosen = [int(np.argmin(np.sum((pixels - pixels.mean(0)) ** 2, axis=1)))]
+        distance = np.sum((pixels - pixels[chosen[0]]) ** 2, axis=1)
+        for _ in range(max_points - 1):
+            distance[chosen] = -1
+            chosen.append(int(np.argmax(distance)))
+            distance = np.minimum(distance, np.sum((pixels - pixels[chosen[-1]]) ** 2, axis=1))
+        columns = candidates[chosen]
+    else:
+        raise ValueError('Unknown point selection strategy')
     raw_xyz, raw_uv = selected_xyz[:, columns], selected_uv[:, columns]
     selected_visible, selected_valid = selected_visible[:, columns], selected_valid[:, columns]
     projection = _projection_check(raw_xyz, raw_uv, selected_visible, selected_valid,
@@ -312,10 +327,13 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
             'n_frames_used': len(frame_ids), 'n_points': len(query_ids),
             'point_selection': 'Initially visible/valid/finite/in-bounds points before offline motion ranking. Original annotation column IDs retained. Motion group is not a verified single object.',
             'coordinate_note': 'World input transformed once by first selected extrinsic; explicit frame0_camera input retained. First-selected-frame source pixels scaled to canonical model resolution; no future-pixel fallback.'}
+    if point_selection_strategy != 'motion':
+        note['point_selection_strategy'] = point_selection_strategy
+        note['point_selection'] = 'Deterministic farthest-pixel spatial sampling among initially visible/valid/finite/in-bounds registered points; no future motion ranking or model-score selection.'
     if initial_projection_filter:
         note['initial_projection_filter'] = True
         note['initial_projection_rejected_count'] = initial_projection_rejected
-        note['point_selection'] += ' Initial reprojection eligibility (same declared tolerance) applied before motion ranking.'
+        note['point_selection'] += ' Initial reprojection eligibility (same declared tolerance) applied before point selection.'
     return manifest, truth, note
 
 

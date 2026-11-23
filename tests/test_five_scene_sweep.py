@@ -100,3 +100,22 @@ def test_initial_projection_filter_is_opt_in_and_bridge_recomputes_it(tmp_path):
     (imported/'occlusion_note.json').write_text(json.dumps(note))
     with pytest.raises(ValueError,match='initial eligibility'):
         prepare_rgb_inputs(imported,rgb,annotation,tmp_path/'tampered')
+
+
+def test_initial_spatial_selection_does_not_rank_future_motion(tmp_path):
+    from adaptive_point4d.pointodyssey import build_manifest_from_annotation
+    xyz=np.zeros((3,9,3));xyz[...,2]=2
+    xyz[:,:,0]=np.linspace(-.8,.8,9)
+    K=np.array([[20.,0,15],[0,20,10],[0,0,1]])
+    def build(name, positions):
+        projected=positions@K.T;uv=projected[...,:2]/projected[...,2:]
+        p=tmp_path/name
+        np.savez(p,trajs_3d=positions,trajs_2d=uv,visibs=np.ones((3,9),bool),
+                 valids=np.ones((3,9),bool),extrinsics=np.broadcast_to(np.eye(4),(3,4,4)),intrinsics=K)
+        return build_manifest_from_annotation(p,'new','family','val',max_points=3,
+            source_image_hw=(20,30),lengths=(32,48,64),initial_projection_filter=True,
+            point_selection_strategy='initial_spatial')[2]['annotation_point_indices']
+    before=build('before.npz',xyz)
+    xyz[1:,1,0]=1000
+    assert build('after.npz',xyz)==before
+    assert before==[4,0,8]

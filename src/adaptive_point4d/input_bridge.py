@@ -156,7 +156,8 @@ def prepare_rgb_inputs(imported_directory, rgb_directory, annotation_path, desti
         source_coordinates=note.get('annotation_coordinates'), source_image_hw=note.get('source_image_hw'),
         initial_rgb=rgb / 'rgb_00000.jpg' if (rgb / 'rgb_00000.jpg').is_file() else None,
         lengths=manifest.lengths, projection_tolerance_px=float(tolerance),
-        initial_projection_filter=note.get('initial_projection_filter', False))
+        initial_projection_filter=note.get('initial_projection_filter', False),
+        point_selection_strategy=note.get('point_selection_strategy', 'motion'))
     if manifest.to_dict() != expected.to_dict():
         raise ValueError('imported manifest query pixels/IDs/frames differ from the corrected source registration')
     _same_truth(truth, expected_truth)
@@ -164,7 +165,7 @@ def prepare_rgb_inputs(imported_directory, rgb_directory, annotation_path, desti
                 'annotation_point_indices', 'n_frames_used', 'n_points'):
         if note.get(key) != expected_note.get(key):
             raise ValueError(f'importer note {key} differs from recomputed registration')
-    for key in ('initial_projection_filter', 'initial_projection_rejected_count'):
+    for key in ('initial_projection_filter', 'initial_projection_rejected_count', 'point_selection_strategy'):
         if note.get(key) != expected_note.get(key):
             raise ValueError(f'importer note {key} differs from recomputed initial eligibility')
     rgb, listing, selected = _rgb_listing(rgb, frames, note['source_image_hw'])

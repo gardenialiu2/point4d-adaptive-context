@@ -21,6 +21,8 @@ def summarize(root):
         plan = json.loads((shard / 'sweep.json').read_text())
         if plan['status'] in ('running', 'planned_not_executed'):
             raise ValueError('Shard is unfinished')
+        if not (shard / 'SHA256SUMS.json').is_file():
+            raise ValueError('Missing finalized shard checksums')
         cohort_hashes.add(plan['cohort_sha256'])
         for manifest in shard.rglob('SHA256SUMS.json'):
             for name, expected in json.loads(manifest.read_text()).items():
@@ -35,6 +37,8 @@ def summarize(root):
             row = {**job, 'shard': shard.name}
             if 'directory' in job:
                 folder = shard / job['directory']
+                if not (folder / 'SHA256SUMS.json').is_file():
+                    raise ValueError('Missing finalized worker checksums')
                 record = json.loads((folder / 'run.json').read_text())
                 assert record['status'] == job['status']
                 if job['status'] == 'completed':

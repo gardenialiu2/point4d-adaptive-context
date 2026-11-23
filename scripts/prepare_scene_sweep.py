@@ -32,7 +32,7 @@ def main():
               'frames_per_scene': args.frames, 'queries': 32, 'resolution': [294, 518],
               'overlap': 8, 'seed': 0, 'warmups': 1, 'measurements': 3,
               'selection_sha256': sha(args.selection), 'clips': [],
-              'point_selection': 'Existing corrected importer with explicit initial reprojection eligibility, then offline motion ranking; not a single-object claim',
+              'point_selection': 'Initial-frame deterministic spatial sampling with explicit initial reprojection eligibility; no future motion ranking; not a single-object claim',
               'scope': 'Five validation scenes; no held-out or adaptive-policy claim'}
     def ref(path):
         return {'path': os.path.relpath(path.resolve(), args.output.resolve()), 'sha256': sha(path)}
@@ -50,14 +50,15 @@ def main():
                     or receipt['sequence_manifest_sha256'] != sha(imported / 'sequence_manifest.json')
                     or receipt['runner_manifest_sha256'] != sha(bridge / 'runner_manifest.json')
                     or manifest['sequence_id'] != scene['key']
-                    or manifest['scene_family_id'] != scene['scene_family']):
+                    or manifest['scene_family_id'] != scene['scene_family']
+                    or json.loads((imported / 'occlusion_note.json').read_text()).get('point_selection_strategy') != 'initial_spatial'):
                 raise ValueError('Reused prepared scene identities differ')
         else:
             imported, bridge = prepared / 'imported', prepared / 'inputs'
             write_manifest_dir(source / 'anno.npz', imported, scene['key'], scene['scene_family'],
                                'val', max_frames=args.frames, max_points=32, lengths=(32, 48, 64),
                                source_coordinates='world', initial_rgb=source / 'rgbs/rgb_00000.jpg',
-                               initial_projection_filter=True)
+                               initial_projection_filter=True, point_selection_strategy='initial_spatial')
             prepare_rgb_inputs(imported, source / 'rgbs', source / 'anno.npz', bridge)
         gt = json.loads((imported / 'ground_truth.json').read_text())
         if len(gt['frame_ids']) != args.frames or len(gt['query_ids']) != 32:
