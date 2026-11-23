@@ -2,34 +2,33 @@
 
 CS2883 final project studying when changing chunk length improves long-range 3D point tracking at comparable computation.
 
-**Status:** The current Part A development batch is complete: six fixed 32/48/64 baselines and six same-state triples across two clips are scored. 64 has the lowest mean 3D error in every comparison, so the current action-variation training gate does not pass. Outputs and source are backed up; the GPU is deleted. Start with the [Part A → Viv handoff](docs/VIV_HANDOFF.md) for results, artifacts and review decisions. No held-out adaptive-policy improvement is established.
+**Status:** Everything is on `main`. The development batch is scored, the GPU is off, and no held-out policy has been selected. On two PointOdyssey clips, fixed 32, 48, and 64 and six same-state triples all give 64 the lowest 3D error, so an accuracy-only scheduler is not justified. The agreed next comparison is lowest validation error under a runtime budget of 1.0× fixed 48, with 1.25× and 1.5× declared in advance. Peak memory is reported separately.
 
 ## Start here
 
-- [Part A ready-to-run handoff](docs/PART_A_READY_TO_RUN.md): completed CPU execution tools, remaining Part B inputs and the remote validation runbook.
-- [Part A → Viv: results and review handoff](docs/VIV_HANDOFF.md): the completed two-sequence batch, plots, CPU review inputs and what is needed next.
-- [Research and implementation plan](docs/RESEARCH_PLAN.md): shared interfaces, experiments, and decision gates.
-- [Part A: Tracking execution](docs/PART_A_EXECUTION.md): Point4D integration, safe branching, experiment runs, and instrumentation.
-- [Part B: Evaluation and scheduling](docs/PART_B_EVALUATION.md): data, metrics, extension analysis, rules, and conditional learning.
-- [Cost-aware scheduler split](docs/SCHEDULER_NEXT.md): the current two-person plan and remaining execution gates.
-- [Executable cost protocol](docs/COST_OBJECTIVE.md): validation-selected quality under declared runtime budgets, matched policy-runner timing and separately reported peak memory.
-- [PointOdyssey importer](docs/POINTODYSSEY_IMPORT.md): coordinate registration, initial-query checks and explicit three-way manifests; remote-data verification remains required.
-- [Learned scheduler experiment](docs/SCHEDULER_EXPERIMENT.md): the earlier accuracy-only plan. Its gate did not pass.
-- [AI assistance record](docs/AI_USAGE.md): record of assistance for the course acknowledgement.
+- [Results handoff](docs/VIV_HANDOFF.md): the two-clip 32/48/64 scores, plots, and what is still missing.
+- [Cost protocol](docs/COST_OBJECTIVE.md): how a validation policy is chosen. Runtime is the budget. Memory is reported, not added into the score.
+- [Next split](docs/SCHEDULER_NEXT.md): who runs Point4D, who scores, and what has to be frozen before a new GPU session.
+- [Scheduler label file](docs/SCHEDULER_LABELS.md): the JSON table `scripts/train_scheduler.py` reads. One row is one boundary.
+- [PointOdyssey importer](docs/POINTODYSSEY_IMPORT.md): how a clip becomes a manifest. A real remote check is still required.
+- [Ready-to-run tracker notes](docs/PART_A_READY_TO_RUN.md): CPU execution tools and the remote validation runbook.
+- [Longer-context sweep](docs/LONG_CONTEXT_SWEEP.md): a prepared, not-yet-run check of fixed 80, 96, and 128 on the same two clips.
+- [Research plan](docs/RESEARCH_PLAN.md): the original interfaces and decision gates.
+- [AI assistance record](docs/AI_USAGE.md): assistance log for the course acknowledgement.
 
 - [Course proposal](docs/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.
 - [Point4D paper](docs/point4d_paper.pdf): original paper PDF.
 - [Teacher comments](docs/teacher_comments.txt): feedback on the proposal.
 
-## Project scope
+## What is on main
 
-Part A implementation has started: [first baseline commands and current verification status](docs/PART_A_START.md). The [first Thunder smoke run](docs/THUNDER_BASELINE.md) completed; it is an execution check without ground-truth scoring.
+Point4D stays frozen. Overlap stays at eight frames. The scheduler may choose only 32, 48, or 64. The first chunk of a video is fixed. Later boundaries can change length. Adaptive overlap, a separate length for every point, and backward repair stay out.
 
-Keep Point4D frozen and overlap fixed at eight frames. Initially compare 48- and 64-frame chunks. A shared length can change at every boundary; points within a chunk can still have different context needs. Start with points on one moving object in annotated synthetic video, then test heterogeneous occlusions.
+The tracker can save an incoming state, run 32, 48, and 64 from that state, and continue each branch to the same endpoint. `scripts/run_policy.py` can replay a fixed, random, or confidence policy and keep rejected passes in the cost ledger. Scored development outputs are in `results/`, including `pointodyssey-two-scenes-threeway-summary.json`. The two clips, `r4_new_f` and `scene_d78_0318_3rd`, stay development data.
 
-First compare fixed settings and paired choices from identical predicted states. Then compare direct length selection with running 48 and optionally rerunning 64, charging every pass. Train a lightweight scheduler only if the diagnostics show useful, predictable extension benefits. Adaptive overlap, per-point scheduling, and backward recovery are deferred.
+`scripts/train_scheduler.py` fits four CPU models once a label file exists: a linear regressor, a small network, the same network with the previous two chunks, and a depth-3 decision tree on that history. They predict the 3D error of each length. No real label file has been trained, and the fit does not need a GPU. The earlier accuracy-only plan is in [SCHEDULER_EXPERIMENT.md](docs/SCHEDULER_EXPERIMENT.md). Its gate did not pass.
 
-Start by reproducing fixed scheduling and measuring whether different intervals actually benefit from different schedules. Preserve upstream code as a pinned external dependency; do not upload datasets, model weights, credentials, or generated videos here.
+Datasets, weights, credentials, and generated videos stay out of git. Upstream Point4D stays a pinned external dependency.
 
 ## Dates
 

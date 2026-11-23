@@ -1,6 +1,6 @@
 # Part A → Viv: results and review handoff
 
-Updated November 22, 2026. The combined implementation is on **`integration/cost-aware-importer`**, preserving Part A `43039ce` and Vivian’s `86e989b` as ancestors. Main (`7241331`), both source branches, the original baseline checkout and the older experiment branch are preserved.
+Updated November 23, 2026. The combined implementation is on `main`, preserving Part A `43039ce` and Vivian’s `86e989b` as ancestors.
 
 November 21 implementation update: the [historical review](VIV_PUSH_REVIEW.md) captures the original importer failures. The integration branch fixes world-to-first-camera conversion, initial query eligibility/pixel scaling, new-only output creation and explicit 32/48/64 opt-in. The [cost protocol](COST_OBJECTIVE.md) settles runtime-budget selection with memory reported separately; the CPU selector enforces its validation-record contract. These changes still need a representative remote-data importer check and the later policy execution gates. Vivian’s report files are unchanged.
 
@@ -41,12 +41,7 @@ If continuing the adaptive comparison, the next data plan needs independent scen
 - Version 0.2 `SequenceManifest`/`ChunkResult`/`TripleRecord` and three-way collection/scoring are implemented. Legacy 0.1 artifacts remain supported. Existing confidence selectors still choose 48/64; new three-way random execution is CPU-tested. Three-way confidence/learned selectors are not supplied, and the expanded three-way policy harness is implemented but still needs a real-GPU pass.
 - [Validation record](../results/pointodyssey-two-scenes-threeway-validation.json):134 CPU tests passed;122 prediction NPZ files are finite; all 277 payload hashes and 36 feature-file hashes verified. Robot 48/64 predictions reproduce the earlier saved files byte-for-byte.
 
-For a local read-only checkout without changing current work:
-
-```sh
-git fetch origin
-git worktree add --detach ../point4d-part-a-review origin/integration/cost-aware-importer
-```
+This file describes `main`. No separate integration branch remains.
 
 After extracting the raw archive into a new directory, the summary audit is CPU-only:
 

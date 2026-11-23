@@ -1,6 +1,6 @@
 # Scheduler label file
 
-Handoff for the agent that builds the training table. The trainer is `scripts/train_scheduler.py` on `part-b/scheduler-models`. It reads one JSON file and fits four CPU models. It does not run Point4D and does not read ground truth except through the three error fields in this file.
+Handoff for the agent that builds the training table. The trainer is `scripts/train_scheduler.py` on `main`. It reads one JSON file and fits four CPU models. It does not run Point4D and does not read ground truth except through the three error fields in this file.
 
 A constructed example is `fixtures/scheduler/synthetic_rows.json`. That file has `"measured": false`. A real Point4D table sets `"measured": true`.
 

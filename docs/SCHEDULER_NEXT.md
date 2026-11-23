@@ -1,6 +1,6 @@
 # Cost-aware scheduler: next work
 
-Updated November 22, 2026. Both students’ histories are preserved on `integration/cost-aware-importer`. The [executable cost protocol](COST_OBJECTIVE.md) supersedes the earlier additive peak-memory proposal in commit `86e989b`; Vivian’s report files are preserved unchanged.
+Updated November 23, 2026. This work is on `main`. The [executable cost protocol](COST_OBJECTIVE.md) supersedes the earlier additive peak-memory proposal in commit `86e989b`; Vivian’s report files are preserved unchanged.
 
 ## Settled decision
 
