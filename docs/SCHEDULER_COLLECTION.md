@@ -47,7 +47,9 @@ python scripts/run_scheduler_collection.py --plan /remote/plan.json --gpus 0 1 2
 
 The executor validates frozen hashes before launching, records commands/logs,
 audits each completed boundary, retains failed passes, and stops scheduling new
-jobs after a failure. Already-running jobs finish; there are no automatic retries.
+jobs after a failure. Already-running jobs finish; there are no automatic retries. `--resume-verified`
+re-audits complete existing boundaries before skipping them, and refuses partial
+or failed directories. Incremental batches retain earlier frozen input hashes.
 Export the combined plan with export_scheduler_labels.py after collection.
 
 The dedicated four-A10080GB instance is separate from every other agent's instance.

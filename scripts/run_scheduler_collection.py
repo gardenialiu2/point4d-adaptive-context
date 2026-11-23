@@ -13,22 +13,30 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from adaptive_point4d.scheduler_labels import validate_declaration, sha, export_boundary
 
 
-def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint):
+def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=False):
     manifests = validate_declaration(plan)
     receipt_dir = Path(receipt_dir)
     receipt_dir.mkdir(parents=True, exist_ok=False)
     if not gpu_ids or len(set(gpu_ids)) != len(gpu_ids):
         raise ValueError('unique GPU IDs required')
     # Validate every frozen input before launching any GPU job.
-    for job in plan['jobs']:
+    completed=set()
+    for index, (job, manifest) in enumerate(zip(plan['jobs'], manifests)):
         for key in ('input_manifest', 'sequence_manifest', 'ground_truth'):
             if sha(job[key]) != job['input_hashes'][key]:
                 raise ValueError('frozen input changed: ' + key)
         if Path(job['output']).exists():
-            raise FileExistsError(job['output'])
+            if not resume_verified:
+                raise FileExistsError(job['output'])
+            run=json.loads((Path(job['output'])/'run.json').read_text())
+            if run.get('input',{}).get('spec') != json.loads(Path(job['input_manifest']).read_text()):
+                raise ValueError('existing job used a different input manifest')
+            export_boundary(job['output'],manifest,job['ground_truth'],job['prefix_chunks'])
+            completed.add(index)
     pending=queue.Queue()
     for index, pair in enumerate(zip(plan['jobs'], manifests)):
-        pending.put((index, *pair))
+        if index not in completed:
+            pending.put((index, *pair))
     failed=threading.Event()
     def worker(gpu):
         while not failed.is_set():
@@ -59,7 +67,7 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint):
     with ThreadPoolExecutor(max_workers=len(gpu_ids)) as pool:
         list(pool.map(worker,gpu_ids))
     result={'status':'failed' if failed.is_set() else 'completed','not_started':pending.qsize(),
-            'attempted':len(list(receipt_dir.glob('job-???.json'))),'automatic_retries':0}
+            'verified_existing':len(completed),'attempted':len(list(receipt_dir.glob('job-???.json'))),'automatic_retries':0}
     (receipt_dir/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
 
@@ -71,6 +79,7 @@ if __name__=='__main__':
     p.add_argument('--receipts',type=Path,required=True)
     p.add_argument('--upstream-root',type=Path,required=True)
     p.add_argument('--checkpoint',type=Path,required=True)
+    p.add_argument('--resume-verified',action='store_true',help='Audit and skip completed boundaries; incomplete outputs still fail')
     a=p.parse_args()
-    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint)
+    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint,a.resume_verified)
     print(json.dumps(result));sys.exit(2 if result['status']=='failed' else 0)
