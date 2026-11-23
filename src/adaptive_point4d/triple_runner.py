@@ -119,10 +119,11 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
             raise RuntimeError("tracker pass differs from requested window/history")
         if incoming is not None and getattr(chunk, "input_state_id", incoming.state_id) != incoming.state_id:
             raise RuntimeError("tracker pass names a different incoming state")
-        if on_pass:
-            on_pass(stage, indices[stage], chunk, snapshot)
+        # Persist measured cost before raw-output serialization can fail.
         emit({"event": "pass_completed", **event, "output_state_id": snapshot.state_id,
               "start": frames[start], "end": frames[end], "costs": dict(chunk.costs)})
+        if on_pass:
+            on_pass(stage, indices[stage], chunk, snapshot)
         indices[stage] += 1
         return snapshot
 
@@ -214,3 +215,28 @@ def _write_json(path, value):
     temporary = path.with_suffix(path.suffix + ".tmp")
     temporary.write_text(text)
     temporary.replace(path)
+
+
+def save_incoming_state(output, snapshot):
+    """Persist complete predicted handoff state before any candidate is attempted.
+
+    Raw prefix passes are retained separately. No ground truth or pickle.
+    """
+    import hashlib
+    output = Path(output)
+    path = output / 'incoming_state.npz'
+    if path.exists():
+        raise FileExistsError(path)
+    np.savez_compressed(path, traj=snapshot.traj, conf=snapshot.conf,
+                        appearance=snapshot.appearance.values,
+                        overlap_geometry=snapshot.overlap_geometry,
+                        transform_scale=np.asarray(snapshot.transform[0]),
+                        transform_rotation=snapshot.transform[1],
+                        transform_translation=snapshot.transform[2])
+    _write_json(output / 'incoming_state.json', {
+        'state_id': snapshot.state_id, 'session_id': snapshot.session_id,
+        'start_frame': snapshot.start_frame, 'end_frame': snapshot.end_frame,
+        'frame_count': snapshot.frame_count, 'overlap': snapshot.overlap,
+        'appearance_dtype': snapshot.appearance.dtype,
+        'sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+        'prefix_passes': len(snapshot.passes), 'ground_truth_initialized': False})

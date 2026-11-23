@@ -1,0 +1,27 @@
+{
+  "status": "cpu_preparation_complete",
+  "measured": false,
+  "synthetic_checks_only": true,
+  "tests": {
+    "full_suite_passed": 279,
+    "final_journaling_focused_passed": 19
+  },
+  "real_point4d_calls": 0,
+  "gpu_instances_created": 0,
+  "training_completed": false,
+  "objective_status": "awaiting_user_choice",
+  "remaining": [
+    "verify independent real scene families and retrieval paths",
+    "approve separate compute cap and task-only cleanup",
+    "real importer and GPU correctness gates",
+    "real label collection and export audit",
+    "scientific fitting and full-rollout validation after objective choice"
+  ],
+  "planned_initial_calls": 144,
+  "planned_families": {
+    "train": 2,
+    "val": 2
+  },
+  "planned_boundaries_per_clip": 3,
+  "existing_instances_modified": false
+}

@@ -21,7 +21,7 @@ from adaptive_point4d.contracts import SequenceManifest  # noqa: E402
 from adaptive_point4d.inputs import array_sha256, load_inputs  # noqa: E402
 from adaptive_point4d.paired_runner import validate_execution_inputs  # noqa: E402
 from adaptive_point4d.triple_runner import (  # noqa: E402
-    collect_triple, save_triple_pass, write_triple_outputs,
+    collect_triple, save_triple_pass, write_triple_outputs, save_incoming_state,
 )
 
 
@@ -124,6 +124,8 @@ def main(argv=None) -> None:
 
         def journal_pass(stage, index, chunk, snapshot):
             save_triple_pass(args.output, stage, index, chunk, frames)
+            if stage == "shared_prefix" and index == args.prefix_chunks - 1:
+                save_incoming_state(args.output, snapshot)
 
         execution_started = time.perf_counter()
         collection = collect_triple(TrackerSession(model, images, uv, overlap=8), manifest, frames,

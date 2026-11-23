@@ -512,6 +512,10 @@ def train_payload(
     rows = payload.get("rows")
     if not isinstance(rows, list) or not rows:
         raise SchedulerError("the training file needs a non-empty rows list")
+    if payload.get("automatic_lambda_selection_allowed") is False and penalty is None:
+        raise SchedulerError("audited labels forbid automatic lambda selection; resolve the objective and pass an explicit penalty")
+    if payload.get("failures"):
+        raise SchedulerError("collection has failed boundaries; review failures before training")
     measured = bool(payload.get("measured", False))
     grouped: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
