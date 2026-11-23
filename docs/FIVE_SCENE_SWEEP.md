@@ -1,0 +1,24 @@
+# Five-scene fixed-context validation sweep
+
+Execution preparation, November 23, 2026. The earlier two-clip results remain unchanged. This new comparison is not complete until the actual GPU records and verified shutdown receipt are written.
+
+User requested five scenes and all fixed lengths, then authorized four GPUs and a $15 total spending cap. Interpret the cap cumulatively, including the earlier conservative $0.392 session estimate. Use 1,000 consecutive frames from the start of each of five newly declared validation sequences, 32 queries, 294×518 input, overlap 8, seed 0, frozen weights and the existing scorer. Contexts are 32, 48, 64, 80, 96 and 128. Each of the 30 settings gets one warmup and three measured repetitions: 90 measured runs if all succeed.
+
+Scene selection is frozen before any prediction error is observed, after archive inventory and scene metadata inspection. Exclude the two pilot families. Preserve all selection, registration and source-byte identities. The existing corrected importer selects initially eligible points using offline motion ranking; these are a motion group, not a verified single object or the pilot's torso/robot mask protocol. Do not pool these scores with the pilot as a matched cohort. The real-data bridge must pass its unchanged initial/all-applicable 2px projection checks before inference.
+
+Run on one separate four-A10080GB Thunder host, base36vCPU/100GB. Price rechecked at $5.96/hour; conservatively budget $5.99/hour including100GB storage. Target deletion within140minutes of creation, including at least20minutes for verified backup and cleanup. At140minutes, the new session plus prior $0.392 is approximately$14.37, below the$15cap. Stop launching work in time to preserve that reserve. No snapshots. Never operate on any pre-existing instance.
+
+Each scene is assigned to one GPU for all six lengths. Four GPU workers run concurrently; one handles two scenes. Set OMP/MKL/OpenBLAS threads to4 per worker to limit CPU contention. Record concurrency and physical GPU UUIDs. Compare each scene against its own same-GPU controls; do not claim the absolute times are isolated single-GPU measurements or pool them with the prior host's times.
+
+The direct frozen upstream tracker is the measurement scope, matching the longer-context diagnostic. This does not replace the separate full-policy runtime-budget protocol. Report equal-scene mean error, summed per-scene median tracking time ratios against fixed48 and fixed64, and maximum peak allocated/reserved memory. Also retain every scene and repetition. An incomplete cohort cannot yield a complete five-scene aggregate. Preserve OOMs/failures and skip larger contexts for only the failed scene. Never shrink the input or replace a failed scene based on its score.
+
+## Workflow
+
+1. `restore_five_scene.sh`: pinned Python3.10/Torch2.6+cu124, upstream and checkpoint only.
+2. `discover_pointodyssey_validation.py`: pinned `val.tar.gz` download/hash check, archive inventory and initial RGB/scene-info inspection. No dataset or model files on the laptop/GitHub.
+3. Declare five distinct source scene families before inference; extract only the required RGB prefix and annotation/metadata files.
+4. `prepare_scene_sweep.py`: corrected registration, source/processed RGB and query hashes, new-only five-scene cohort freeze. Failure stops preparation without silent scene substitution.
+5. `run_five_scene_sweep.py --cohort ... --clips ... --execute`: one process per setting, independent failure tracking, saved warmup and all measured costs/predictions. GPU assignment is via `CUDA_VISIBLE_DEVICES`.
+6. Back up predictions, logs, metrics, source and provenance; verify archive and file hashes locally before deleting only the recorded task instance. Upload only scripts/tests/docs and small summaries to the authorized branch.
+
+CPU orchestration tests are preparation only. They verify the30-setting grid,90measurement declaration, fixed GPU scene subsets, per-scene failure stopping, duplicate-family rejection and1,000frame output/schedule validation. They are not GPU validation.
