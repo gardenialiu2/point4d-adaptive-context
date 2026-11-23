@@ -1,4 +1,4 @@
-"""CPU checks for the three learned schedulers. The rows are constructed."""
+"""CPU checks for the six-length schedulers. The rows are constructed."""
 
 from __future__ import annotations
 
@@ -48,7 +48,17 @@ def _row(
         "error_32": error_32,
         "error_48": error_48,
         "error_64": error_64,
-        "memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5},
+        "error_80": 2.0,
+        "error_96": 2.0,
+        "error_128": 2.0,
+        "memory_gib": {
+            "32": 17.5,
+            "48": 23.5,
+            "64": 29.5,
+            "80": 35.5,
+            "96": 41.5,
+            "128": 44.4,
+        },
     }
 
 
@@ -197,8 +207,10 @@ class SchedulerTests(unittest.TestCase):
             train_payload({"rows": rows}, penalty=0.0)
 
     def test_penalty_can_change_the_hindsight_length(self) -> None:
-        errors = np.array([[0.20, 0.10, 0.096]])
-        memory = row_memory([{"memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5}}])
+        errors = np.array([[0.20, 0.10, 0.096, 0.50, 0.50, 0.50]])
+        memory = row_memory([{
+            "memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5, "80": 35.5, "96": 41.5, "128": 44.4},
+        }])
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.0)[0]), 64)
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.01)[0]), 48)
 

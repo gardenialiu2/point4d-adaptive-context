@@ -1,8 +1,9 @@
 """Shared records for Part A (runs Point4D) and Part B (scores and chooses).
 
 Version 0.1. Part A should read and write these objects rather than a second format.
-Explicit version 0.2 adds a 32-frame action and three-way candidate records;
-legacy defaults and menus remain version 0.1.
+Explicit version 0.2 adds a 32-frame action and three-way candidate records.
+Explicit version 0.3 adds 80, 96, and 128 for the learned direct scheduler.
+Legacy defaults and menus remain version 0.1. Version 0.2 stays 32, 48, and 64.
 
 Files Part B writes
   sequence manifest: which clip, split, frames, queries, and where ground truth lives.
@@ -40,15 +41,17 @@ GROUND_TRUTH_VERSION = "0.1"
 
 # Legacy defaults remain 0.1: old artifacts must never silently gain a new action.
 THREE_WAY_VERSION = "0.2"
+SIX_WAY_VERSION = "0.3"
 TRIPLE_VERSION = THREE_WAY_VERSION
-SUPPORTED_MANIFEST_VERSIONS = (MANIFEST_VERSION, THREE_WAY_VERSION)
-SUPPORTED_RESULT_VERSIONS = (RESULT_VERSION, THREE_WAY_VERSION)
-SUPPORTED_POLICY_VERSIONS = (POLICY_VERSION, THREE_WAY_VERSION)
+SUPPORTED_MANIFEST_VERSIONS = (MANIFEST_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
+SUPPORTED_RESULT_VERSIONS = (RESULT_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
+SUPPORTED_POLICY_VERSIONS = (POLICY_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
 SUPPORTED_VERSIONS = SUPPORTED_MANIFEST_VERSIONS
 
 OVERLAP = 8
 LENGTHS = (48, 64)
 THREE_WAY_LENGTHS = (32, 48, 64)
+SIX_WAY_LENGTHS = (32, 48, 64, 80, 96, 128)
 SUPPORTED_LENGTHS = THREE_WAY_LENGTHS
 DISTANCE_THRESHOLDS_M = (0.1, 0.3, 0.5, 1.0)
 COORDINATE_FRAME = "frame0_camera"
@@ -78,9 +81,12 @@ FORBIDDEN_FEATURE_KEYS = {
     "annotations",
     "valid",
     "error",
+    "error_32",
     "error_48",
     "error_64",
-    "error_32",
+    "error_80",
+    "error_96",
+    "error_128",
     "benefit",
     "hindsight",
     "hindsight_choice",
@@ -94,6 +100,8 @@ def lengths_for_version(version: str) -> tuple[int, ...]:
         return LENGTHS
     if version == THREE_WAY_VERSION:
         return THREE_WAY_LENGTHS
+    if version == SIX_WAY_VERSION:
+        return SIX_WAY_LENGTHS
     raise ValueError(f"unsupported contract version {version}")
 
 
@@ -770,6 +778,8 @@ def validate_decision(decision: PolicyDecision) -> None:
         return
     if decision.availability != "standard_pass":
         raise ValueError("inspect-and-extend uses features from the 48-frame pass")
+    if decision.policy_version == SIX_WAY_VERSION:
+        raise ValueError("version 0.3 chooses a length directly and has no extend action")
     actions = THREE_WAY_EXTEND_ACTIONS if decision.policy_version == THREE_WAY_VERSION else EXTEND_ACTIONS
     if decision.action not in actions:
         raise ValueError(f"extend action must be one of {actions}")

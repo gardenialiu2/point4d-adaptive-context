@@ -2,13 +2,13 @@
 
 The models are a linear regressor, a one-hidden-layer network, that same
 network with the two previous chunks appended, and a depth-3 decision tree on
-those same history features. Each predicts the 3D error of a 32-frame,
-48-frame, and 64-frame chunk. The frozen penalty then picks
+those same history features. Each predicts the 3D error of a 32, 48, 64, 80,
+96, and 128-frame chunk. The frozen penalty then picks
 
     length = argmin (predicted error + lambda * peak memory in GiB).
 
 Training uses NumPy on the CPU. Point4D stays frozen, and ground truth enters
-only as the three error targets.
+only as the six error targets. The number of videos does not change this code.
 """
 
 from __future__ import annotations
@@ -19,8 +19,8 @@ from typing import Any
 
 import numpy as np
 
-SCHEDULER_VERSION = "0.1"
-LENGTHS = (32, 48, 64)
+SCHEDULER_VERSION = "0.3"
+LENGTHS = (32, 48, 64, 80, 96, 128)
 CURRENT_FEATURES = (
     "confidence_median",
     "confidence_lower_quantile",
@@ -33,6 +33,10 @@ DEFAULT_MEMORY_GIB = {
     32: 17.488483905792236,
     48: 23.49443292617798,
     64: 29.50709295272827,
+    # Same two development clips, A100 longer-context sweep, 294x518, 32 queries.
+    80: 35.492900371551514,
+    96: 41.51117563247681,
+    128: 44.38924741744995,
 }
 AVAILABILITIES = ("previous_accepted", "standard_pass")
 
@@ -76,7 +80,7 @@ def _history_block(chunk: dict[str, Any] | None) -> np.ndarray:
     length = int(chunk["chosen_length"])
     if length not in LENGTHS:
         raise SchedulerError(f"previous chosen length must be one of {LENGTHS}")
-    return np.concatenate([features, np.array([length / 64.0, 1.0], dtype=float)])
+    return np.concatenate([features, np.array([length / float(max(LENGTHS)), 1.0], dtype=float)])
 
 
 def feature_matrix(rows: list[dict[str, Any]], history: bool) -> np.ndarray:
@@ -140,13 +144,13 @@ class _Scale:
 
 
 class LinearErrorModel:
-    """Least squares from confidence summaries to the three errors."""
+    """Least squares from confidence summaries to the six errors."""
 
     name = "linear"
 
     def __init__(self) -> None:
         self.x_scale = _Scale()
-        self.coef = np.zeros((1, 3))
+        self.coef = np.zeros((1, len(LENGTHS)))
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> LinearErrorModel:
         self.x_scale = _Scale().fit(features)
@@ -198,8 +202,8 @@ class MlpErrorModel:
         self.y_scale = _Scale()
         self.w1 = np.zeros((1, hidden))
         self.b1 = np.zeros(hidden)
-        self.w2 = np.zeros((hidden, 3))
-        self.b2 = np.zeros(3)
+        self.w2 = np.zeros((hidden, len(LENGTHS)))
+        self.b2 = np.zeros(len(LENGTHS))
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> MlpErrorModel:
         self.x_scale = _Scale().fit(features)
@@ -210,8 +214,8 @@ class MlpErrorModel:
         generator = np.random.default_rng(self.seed)
         self.w1 = generator.normal(0.0, np.sqrt(2.0 / width), size=(width, self.hidden))
         self.b1 = np.zeros(self.hidden)
-        self.w2 = generator.normal(0.0, np.sqrt(1.0 / self.hidden), size=(self.hidden, 3))
-        self.b2 = np.zeros(3)
+        self.w2 = generator.normal(0.0, np.sqrt(1.0 / self.hidden), size=(self.hidden, targets.shape[1]))
+        self.b2 = np.zeros(targets.shape[1])
         rate = self.learning_rate
         for _ in range(self.steps):
             hidden_in = scaled_x @ self.w1 + self.b1
@@ -274,7 +278,7 @@ class DecisionTreeErrorModel:
     """Shallow regression tree on the current chunk and the two before it.
 
     Each leaf stores the mean 3D error of the rows that reach it. Splits
-    minimize the sum of squared errors across the three lengths. Depth 3 keeps
+    minimize the sum of squared errors across the six lengths. Depth 3 keeps
     the rule readable on a small table.
     """
 
@@ -284,7 +288,11 @@ class DecisionTreeErrorModel:
         self.history = True
         self.max_depth = max_depth
         self.min_leaf = min_leaf
-        self.root: dict[str, Any] = {"leaf": True, "value": [0.0, 0.0, 0.0], "count": 0}
+        self.root: dict[str, Any] = {
+            "leaf": True,
+            "value": [0.0] * len(LENGTHS),
+            "count": 0,
+        }
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> DecisionTreeErrorModel:
         if self.max_depth < 1:
@@ -564,7 +572,7 @@ def choose_length(
     row: dict[str, Any],
     model_name: str | None = None,
 ) -> int:
-    """Pick 32, 48, or 64. Raises when the evidence gate did not pass."""
+    """Pick one of the six lengths. Raises when the evidence gate did not pass."""
 
     if saved.get("evidence_gate") != "passed":
         raise SchedulerError("this fit failed the evidence gate and cannot choose a length")
