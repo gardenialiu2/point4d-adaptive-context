@@ -1,6 +1,7 @@
 # Longer-context development diagnostic
 
-Prepared November 23, 2026. **Not executed on a GPU.** Existing 32/48/64
+Completed November 23, 2026. **All 8 GPU jobs and 24 measurements completed.**
+See [actual results and shutdown](LONG_CONTEXT_RESULTS.md). Existing 32/48/64
 results, contracts, scheduler menu and validation protocol are unchanged.
 
 Question: do fixed 80/96/128-frame chunks improve on fixed64 on the original
@@ -45,7 +46,7 @@ hardware/environment/source/checkpoint identities, and failed attempts. Compare
 runtime only to the new same-hardware64 control. Existing A6000 runtimes are
 historical measurements and are not a matched A100 reference.
 
-## November 23 continuation preflight
+## Historical preflight (resolved during execution)
 
 Thunder MCP successfully listed instances, specs, prices, availability and
 quotas. A100 80GB (`a100xl_x1`) is available at $1.09/hour; A6000 is unavailable.
@@ -65,8 +66,9 @@ protected other-project instance afterwards.
 MCP exposes `run_command`, but actual remote execution cannot be tested before
 creation without an accessible permitted instance. The user was asked whether
 to supply a test host or permit immediate access testing on the new separate
-instance, with deletion if that test fails. Creation remains pending that
-answer; listing access is not remote execution validation.
+instance, with deletion if that test fails. The user subsequently authorized immediate access testing on a new separate
+instance. MCP execution passed, both inputs were restored, and the complete
+sweep ran. The instance was deleted after verified backup; see the results.
 
 Review retained checkpoint verification before model loading and the timeout/
 hard-exit handling that preserves partial records and blocks only the failed

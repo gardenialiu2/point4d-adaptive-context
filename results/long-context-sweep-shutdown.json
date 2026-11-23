@@ -1,0 +1,30 @@
+{
+  "instance_id": "1",
+  "uuid": "uaxltnur",
+  "created_utc": "2026-11-23T20:57:45+00:00",
+  "deletion_accepted_utc": "2026-11-23T21:18:16+00:00",
+  "verified_absent_after_deletion": true,
+  "remaining_instances": [
+    {
+      "id": "0",
+      "name": "sw4jeb5t",
+      "status": "RUNNING",
+      "protected_other_project": true
+    }
+  ],
+  "snapshot_created": false,
+  "task_resources_remaining": 0,
+  "rounded_billable_minutes_estimate": 21,
+  "gpu_rate_usd_hour": 1.09,
+  "conservative_rate_including_100gb_storage": 1.12,
+  "estimated_cost_usd": 0.392,
+  "cost_is_invoice": false,
+  "approved_total_cap_usd": 5,
+  "backup_verified_before_deletion": true,
+  "backup_archive": "outputs/context-lifecycle/context-sweep-uaxltnur.tar.gz",
+  "backup_sha256": "918dcfe875397b2ddd94f1261b320f581e4cece0cd574fb30e1fb055d7aa96de",
+  "backup_size_bytes": 2288542,
+  "verified_payload_files": 63,
+  "verified_predictions": 24,
+  "first_delete_request_cancelled_then_user_reauthorized": true
+}

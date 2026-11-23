@@ -1,0 +1,329 @@
+{
+  "kind": "downloaded_real_gpu_artifact_audit",
+  "checksum_files_verified": 42,
+  "dataset_or_checkpoint_loaded_locally": false,
+  "rescored_against_ground_truth": false,
+  "note": "Checks saved GPU scores, repeat summaries, provenance, prediction shapes/finiteness and hashes; does not rerun the scorer.",
+  "results": [
+    {
+      "clip": "r4",
+      "length": 64,
+      "status": "completed",
+      "directory": "r4-fixed64",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "e56a3de1822e0a27f4e567941bcd612e37ce5b5b6ea170175004aae40bb74b5e"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "e56a3de1822e0a27f4e567941bcd612e37ce5b5b6ea170175004aae40bb74b5e"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "e56a3de1822e0a27f4e567941bcd612e37ce5b5b6ea170175004aae40bb74b5e"
+        }
+      ],
+      "epe_per_repeat": [
+        0.5585290129155221,
+        0.5585290129155221,
+        0.5585290129155221
+      ],
+      "tracking_seconds_per_repeat": [
+        14.688458296000022,
+        14.55552278600004,
+        14.38722366799999
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.5585290129155221,
+        "median_tracking_seconds": 14.55552278600004,
+        "max_peak_allocated_bytes": 31682999808,
+        "max_peak_reserved_bytes": 36295409664
+      }
+    },
+    {
+      "clip": "d78",
+      "length": 64,
+      "status": "completed",
+      "directory": "d78-fixed64",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "a3563fc9ed7a87f9df6bd01461db3547b0b579f80cee16ef44455e40a82736a1"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "a3563fc9ed7a87f9df6bd01461db3547b0b579f80cee16ef44455e40a82736a1"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "a3563fc9ed7a87f9df6bd01461db3547b0b579f80cee16ef44455e40a82736a1"
+        }
+      ],
+      "epe_per_repeat": [
+        0.0928999727281975,
+        0.0928999727281975,
+        0.0928999727281975
+      ],
+      "tracking_seconds_per_repeat": [
+        14.737043551999989,
+        14.71945147599996,
+        14.599711925999998
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.0928999727281975,
+        "median_tracking_seconds": 14.71945147599996,
+        "max_peak_allocated_bytes": 31682999808,
+        "max_peak_reserved_bytes": 36295409664
+      }
+    },
+    {
+      "clip": "r4",
+      "length": 80,
+      "status": "completed",
+      "directory": "r4-fixed80",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "4efb21d13d9426f0313424cf800ab59bed934ced3b3c995f59c4ba0806ecdf3b"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "4efb21d13d9426f0313424cf800ab59bed934ced3b3c995f59c4ba0806ecdf3b"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "4efb21d13d9426f0313424cf800ab59bed934ced3b3c995f59c4ba0806ecdf3b"
+        }
+      ],
+      "epe_per_repeat": [
+        0.5265212901921098,
+        0.5265212901921098,
+        0.5265212901921098
+      ],
+      "tracking_seconds_per_repeat": [
+        15.231913845999998,
+        14.79279553699996,
+        15.131527262999953
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.5265212901921098,
+        "median_tracking_seconds": 15.131527262999953,
+        "max_peak_allocated_bytes": 38110211584,
+        "max_peak_reserved_bytes": 45847937024
+      }
+    },
+    {
+      "clip": "d78",
+      "length": 80,
+      "status": "completed",
+      "directory": "d78-fixed80",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "7b09acd960956bcda1154bb5990df48b902fd95e0793b5086482e023eb5c3ded"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "7b09acd960956bcda1154bb5990df48b902fd95e0793b5086482e023eb5c3ded"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "7b09acd960956bcda1154bb5990df48b902fd95e0793b5086482e023eb5c3ded"
+        }
+      ],
+      "epe_per_repeat": [
+        0.07071086238712997,
+        0.07071086238712997,
+        0.07071086238712997
+      ],
+      "tracking_seconds_per_repeat": [
+        15.064648156999965,
+        15.084297269999979,
+        15.121398355999986
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.07071086238712997,
+        "median_tracking_seconds": 15.084297269999979,
+        "max_peak_allocated_bytes": 38110211584,
+        "max_peak_reserved_bytes": 45847937024
+      }
+    },
+    {
+      "clip": "r4",
+      "length": 96,
+      "status": "completed",
+      "directory": "r4-fixed96",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "651e36f8ef9a1b9dcf1007199c02240ff74853e72d337995aad3937b77e84e36"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "651e36f8ef9a1b9dcf1007199c02240ff74853e72d337995aad3937b77e84e36"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "651e36f8ef9a1b9dcf1007199c02240ff74853e72d337995aad3937b77e84e36"
+        }
+      ],
+      "epe_per_repeat": [
+        0.4440859487794363,
+        0.4440859487794363,
+        0.4440859487794363
+      ],
+      "tracking_seconds_per_repeat": [
+        16.248920505,
+        17.095299189000002,
+        16.299095010999963
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.4440859487794363,
+        "median_tracking_seconds": 16.299095010999963,
+        "max_peak_allocated_bytes": 44572285440,
+        "max_peak_reserved_bytes": 49333403648
+      }
+    },
+    {
+      "clip": "d78",
+      "length": 96,
+      "status": "completed",
+      "directory": "d78-fixed96",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "2fd29280e4d63f760e7cba783479a05a7ba89f74bf1dc3ce6a250d4536c9c7f8"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "2fd29280e4d63f760e7cba783479a05a7ba89f74bf1dc3ce6a250d4536c9c7f8"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "2fd29280e4d63f760e7cba783479a05a7ba89f74bf1dc3ce6a250d4536c9c7f8"
+        }
+      ],
+      "epe_per_repeat": [
+        0.06287332282135527,
+        0.06287332282135527,
+        0.06287332282135527
+      ],
+      "tracking_seconds_per_repeat": [
+        16.381013072999963,
+        16.31263689900004,
+        16.49184663999995
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.06287332282135527,
+        "median_tracking_seconds": 16.381013072999963,
+        "max_peak_allocated_bytes": 44572285440,
+        "max_peak_reserved_bytes": 49333403648
+      }
+    },
+    {
+      "clip": "r4",
+      "length": 128,
+      "status": "completed",
+      "directory": "r4-fixed128",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "e8331d65ed476c8313216377caaed1887212c727510e614154b5b2c095b8d234"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "e8331d65ed476c8313216377caaed1887212c727510e614154b5b2c095b8d234"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "e8331d65ed476c8313216377caaed1887212c727510e614154b5b2c095b8d234"
+        }
+      ],
+      "epe_per_repeat": [
+        0.5271505338288762,
+        0.5271505338288762,
+        0.5271505338288762
+      ],
+      "tracking_seconds_per_repeat": [
+        17.54590266799994,
+        16.801045123999984,
+        16.832809990999976
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.5271505338288762,
+        "median_tracking_seconds": 16.832809990999976,
+        "max_peak_allocated_bytes": 47662591488,
+        "max_peak_reserved_bytes": 51810140160
+      }
+    },
+    {
+      "clip": "d78",
+      "length": 128,
+      "status": "completed",
+      "directory": "d78-fixed128",
+      "predictions": [
+        {
+          "file": "tracks-0.npz",
+          "finite": true,
+          "sha256": "2cbe081d3363611c047301927eea824fd311a84adea23759aab28819a5a43290"
+        },
+        {
+          "file": "tracks-1.npz",
+          "finite": true,
+          "sha256": "2cbe081d3363611c047301927eea824fd311a84adea23759aab28819a5a43290"
+        },
+        {
+          "file": "tracks-2.npz",
+          "finite": true,
+          "sha256": "2cbe081d3363611c047301927eea824fd311a84adea23759aab28819a5a43290"
+        }
+      ],
+      "epe_per_repeat": [
+        0.0627893285298223,
+        0.0627893285298223,
+        0.0627893285298223
+      ],
+      "tracking_seconds_per_repeat": [
+        17.01301165299992,
+        16.8251469490001,
+        16.816882048000025
+      ],
+      "gpu_uuid": "GPU-c039d1f4-3386-5bf9-af21-5b9a023be535",
+      "summary": {
+        "mean_epe": 0.0627893285298223,
+        "median_tracking_seconds": 16.8251469490001,
+        "max_peak_allocated_bytes": 47662591488,
+        "max_peak_reserved_bytes": 51810140160
+      }
+    }
+  ]
+}
