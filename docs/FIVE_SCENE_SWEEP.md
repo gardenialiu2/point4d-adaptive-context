@@ -22,3 +22,9 @@ The direct frozen upstream tracker is the measurement scope, matching the longer
 6. Back up predictions, logs, metrics, source and provenance; verify archive and file hashes locally before deleting only the recorded task instance. Upload only scripts/tests/docs and small summaries to the authorized branch.
 
 CPU orchestration tests are preparation only. They verify the30-setting grid,90measurement declaration, fixed GPU scene subsets, per-scene failure stopping, duplicate-family rejection and1,000frame output/schedule validation. They are not GPU validation.
+
+## Frozen scene selection
+
+`configs/five-scene-sweep-selection.json` fixes five sequences before inference: `ani14_new_f`, `r1_new_f`, `egobody_3rd`, `cnb_dlab_0215_ego2`, and `scene_recording_20210910_S05_S06_0_ego1`. Every sequence has at least1,000frames in the pinned archive. Initial RGB and available scene metadata were inspected. Alternate `r1` and `d78` viewpoints are excluded; all `d78` variants remain outside this cohort. The family grouping is documented from names/metadata/initial images, not claimed as an official dataset family annotation.
+
+The animal and robot run on GPU0; egobody on GPU1; cnb0215 on GPU2; recording on GPU3. CPU concurrency is explicitly recorded. This assignment is frozen before scoring.
