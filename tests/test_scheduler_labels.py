@@ -211,3 +211,9 @@ def test_six_way_missing_branch_rejected(tmp_path):
     value=json.loads(path.read_text()); del value['branch_128']; write(path,value)
     with pytest.raises((ValueError, KeyError)):
         export_boundary(job['output'], spec, job['ground_truth'], 3, synthetic=True)
+
+
+@pytest.mark.parametrize('alias',['r4_new_f','robot4','character4','scene_d78','scene_d78_ego1'])
+def test_pilot_aliases_cannot_enter_declaration(alias):
+    with pytest.raises(ValueError,match='pilot'):
+        validate_declaration({'families':{'train':[alias],'val':['independent']},'jobs':[]})

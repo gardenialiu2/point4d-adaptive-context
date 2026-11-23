@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import hashlib
+import re
 import numpy as np
 
 from .contracts import SequenceManifest, GroundTruth, load_triple_record, validate_split_isolation
@@ -13,6 +14,12 @@ from .triple_features import _scoped_result, _completion
 
 FEATURES = ('confidence_median', 'confidence_lower_quantile', 'low_confidence_fraction')
 PILOTS = ('r4_new_f', 'scene_d78_0318_3rd')
+
+
+def is_pilot(value):
+    normalized = re.sub('[^a-z0-9]', '', value.lower())
+    return ('scened78' in normalized or 'r4newf' in normalized or
+            re.fullmatch(r'(?:r4|robot4|character4)(?:newf|f)?', normalized) is not None)
 
 
 def read(path):
@@ -31,7 +38,7 @@ def validate_declaration(declaration):
     if set(families['train']) & set(families['val']):
         raise ValueError('scene family overlap')
     for family in families['train'] + families['val']:
-        if any(pilot in family for pilot in PILOTS):
+        if is_pilot(family):
             raise ValueError('pilot family excluded')
     manifests = []
     sequences = {}
@@ -43,7 +50,7 @@ def validate_declaration(declaration):
             raise ValueError('need version 0.2 and contiguous source frames')
         if manifest.split not in families or manifest.scene_family_id not in families[manifest.split]:
             raise ValueError('undeclared family or test split')
-        if any(p in manifest.sequence_id or p in manifest.scene_family_id for p in PILOTS):
+        if is_pilot(manifest.sequence_id) or is_pilot(manifest.scene_family_id):
             raise ValueError('pilot excluded')
         if type(job['prefix_chunks']) is not int or job['prefix_chunks'] < 1:
             raise ValueError('positive prefix_chunks required')
