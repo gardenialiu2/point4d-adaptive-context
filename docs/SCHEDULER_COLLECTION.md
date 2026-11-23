@@ -245,3 +245,20 @@ Before paid execution: verify four real family assignments and retrieval paths,
 resolve objective, complete representative importer/correctness checks, and obtain
 an explicit task-specific cap plus backup/shutdown plan. CPU preparation does not
 require a rental. A failed real gate stops collection; all costs still count.
+
+## Initial annotation eligibility failures
+
+Real preparation found initial-query reprojection outliers in ani6_new_ and
+ani15_new_: respectively5563/5633 and7424/7462 initially visible valid front-facing
+points were within2px. No Point4D scores informed this diagnosis. The explicit
+`--initial-registration-filter` option excludes initially misregistered points
+before the existing motion ranking, preserves original annotation IDs/pixels,
+requires the declared point count, and retains the unchanged per-query2px and
+all-frame p95 checks. The bridge recomputes the same eligibility rule. All earlier
+failed preparation logs remain. Passing legacy selections are unchanged by this
+filter because their highest-ranked selected points already satisfy it.
+
+The scene_recording_20210910_S05_S06_0_ego1 matrices instead have orthogonality
+error up to0.276; these are rejected by the existing rigid-camera guard. Do not
+normalize these matrices, loosen tolerance or call that clip successfully prepared.
+A second independently declared usable validation family is still required.

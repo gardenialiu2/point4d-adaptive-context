@@ -31,11 +31,14 @@ def main(argv=None):
                         help='48 64 preserves v0.1; explicit 32 48 64 emits v0.2')
     parser.add_argument('--projection-tolerance-px', type=float, default=2.0,
                         help='Predeclared bound for every initial query and all-frame p95 reprojection error')
+    parser.add_argument('--initial-registration-filter', action='store_true',
+                        help='Exclude initially misregistered points before ranking; retain strict 2px checks')
     args = parser.parse_args(argv)
     destination = write_manifest_dir(args.annotation, args.out, args.sequence_id, args.scene_family,
         args.split, frame_stride=args.frame_stride, max_frames=args.max_frames, max_points=args.max_points,
         source_coordinates=args.source_coordinates, source_image_hw=args.source_image_hw,
-        initial_rgb=args.initial_rgb, lengths=args.lengths, projection_tolerance_px=args.projection_tolerance_px)
+        initial_rgb=args.initial_rgb, lengths=args.lengths, projection_tolerance_px=args.projection_tolerance_px,
+        initial_registration_filter=args.initial_registration_filter)
     print(f'Wrote {destination}')
 
 
