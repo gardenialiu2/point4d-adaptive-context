@@ -1,0 +1,24 @@
+{
+  "status": "task_instance_deleted_and_absent",
+  "instance_id": "2",
+  "uuid": "cznk3ypw",
+  "created_utc": "2026-11-23T21:31:11+00:00",
+  "deletion_accepted_utc": "2026-11-23T23:15:07Z",
+  "absence_verified_by_utc": "2026-11-23T23:15:19+00:00",
+  "backup_verified_before_deletion": true,
+  "task_resources_remaining": 0,
+  "other_instances_untouched": [
+    "cdfi2zxv",
+    "vuvhb64s",
+    "598bag8k",
+    "xdd0aoyb"
+  ],
+  "total_cap_usd": 15,
+  "conservative_billable_minutes": 105,
+  "hourly_gpu_rate_usd": 5.96,
+  "conservative_hourly_including_storage_usd": 5.99,
+  "estimated_current_sweep_usd": 10.4825,
+  "earlier_sweep_estimate_usd": 0.392,
+  "estimated_cumulative_usd": 10.8745,
+  "billing_note": "Conservative elapsed-time estimate rounded up to a minute, not a provider invoice; includes setup, interrupted attempt, final sweep, backup, and deletion."
+}

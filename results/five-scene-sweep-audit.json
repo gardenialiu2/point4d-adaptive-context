@@ -1,0 +1,13 @@
+{
+  "status": "verified_locally_before_instance_deletion",
+  "archive_sha256": "c25571fa0c00d0e4239b04d520b39882a77d0cd544e47b2531392ec4d6973c14",
+  "archive_bytes": 48528779,
+  "archive_payload_files_verified": 429,
+  "final_sweep_checksum_entries_verified": 158,
+  "completed_settings": 30,
+  "measured_repetitions": 90,
+  "all_prediction_arrays_finite": true,
+  "remote_and_local_summary_match": true,
+  "datasets_or_weights_downloaded": false,
+  "old_interrupted_attempt_preserved": true
+}

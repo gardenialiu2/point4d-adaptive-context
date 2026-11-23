@@ -48,3 +48,17 @@ The first four fixed32settings completed with finite outputs. The `ani14` motion
 Stop all four recorded GPU process groups and verify they are idle. Revise query selection uniformly for all five scenes to deterministic initial-frame farthest-pixel spatial sampling after initial visibility/validity/bounds/2pxregistration eligibility. No future-motion ranking, no score-based point removal, no new scene substitutions, no tolerance/point-count/resolution/scorer change. Preserve the old source snapshots. Prepare a new `five-scene-spatial` cohort, then rerun all30settings and90measured repetitions into a separate output root.
 
 This amendment followed a diagnostic model result and is explicitly exploratory validation, not a pristine preregistered or held-out benchmark. The final spatial cohort must be frozen before its measurements. The sampling rule remains fixed thereafter; adverse results are retained. A regression test verifies future-motion changes cannot change the selected point IDs.
+
+## Frozen spatial execution
+
+The final spatial cohort passed all five input verifications before launch. Its SHA-256 is `2360fc2e6e24300c3c0b5960bb91009a4b124637927fde854674f0f503cdd7a9`. The spatial protocol is saved in commit `3a02a0cd19b7838a8a1a247a0690ff1a63f99b6a`. All 267 local CPU tests passed; this is not GPU validation.
+
+The final four-GPU launch began at 22:01:23 UTC with an 80-minute execution cap, leaving backup/shutdown time before the 23:51 UTC lifecycle deadline. The execution output root is `outputs/five-scene-spatial-sweep`; the interrupted motion-ranked attempt remains in `outputs/five-scene-sweep`. Per-run source hashes, rather than the dirty checkout's base commit alone, identify the executed implementation.
+
+Before this launch, source-coordinate diagnostics still found an extreme later-frame coordinate in `r1` (maximum absolute magnitude about 929.65; 90th percentile about 4.58). The fixed initial-frame sampler is retained without further tuning. Per-scene results must accompany the pooled error because annotation scale and trajectories can strongly influence an equal-scene mean.
+
+Three single-scene GPU workers finished before GPU0, which handles two scenes. Later GPU0 settings therefore run with less concurrent host activity. Same-GPU controls reduce hardware variation but do not eliminate this timing confound; report tracking runtime as an observed shared-host measurement, not a controlled isolated latency benchmark.
+
+## Completion
+
+All30settings and90measured runs completed. See [final results](FIVE_SCENE_RESULTS.md) and the verified backup/shutdown receipts. Instance2/cznk3ypw is deleted; no resources created by this task remain running.

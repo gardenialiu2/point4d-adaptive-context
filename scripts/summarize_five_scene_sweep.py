@@ -101,7 +101,7 @@ def summarize(root):
         'checksum_files_verified':checked, 'completed_jobs':len(records), 'measured_repetitions':len(records)*3,
         'all_30_settings_completed':len(records)==30,'scene_gpu_assignments':assignments,
         'dataset_or_weights_loaded_by_audit':False,'rescored_locally':False,
-        'timing_scope':'upstream tracking with synchronization; four concurrent GPU workers on a shared host; loading/warmup/export excluded',
+        'timing_scope':'upstream tracking with synchronization; up to four concurrent GPU workers on a shared host; three workers finish earlier; loading/warmup/export excluded',
         'interpretation':'Five validation scenes, equal scene weights; no held-out or adaptive-policy claim',
         'aggregates':aggregates,'results':jobs}
 
