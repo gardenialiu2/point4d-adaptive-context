@@ -125,6 +125,12 @@ At the student's request to finish Part A, Codex fetched current collaborator re
 
 Generated and visually checked 3D-track/native-confidence/window diagnostics from the existing robot/person fixed48 predictions; no ground truth/images were loaded or new accuracy calculated for these figures. Read-only peer review caught planner threshold-override, visual configuration-identity and output-symlink issues, all repaired with regressions. Updated the execution handoff with the actual commands and remaining Part B inputs. Final tests and source/archive checks are recorded in `results/part-a-engineering-completion.json`. A read-only Thunder check returned zero instances. No paid compute, real datasets/weights, training, policy tuning or student report prose was produced; final expanded real-GPU gates and held-out experiments remain unrun.
 
+## November 23 2026, sample-clip occlusion and motion scores
+
+Tool: Cursor, Grok.
+
+At the student's request, scored the two PointOdyssey sample clips on a new A6000 and then deleted that instance with no snapshot. The existing two-A100 machine was left running. Only `sample.tar.gz` was downloaded, on that instance. The laptop did not receive the archive or the annotations. The small score file is `results/pointodyssey-sample-video-scores.json`. These are full-annotation analysis records for `r4_new_f` and `scene_d78_0318_3rd`, not the 200-frame experiment slices and not scheduler inputs. No scheduler was trained and no report prose was written.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

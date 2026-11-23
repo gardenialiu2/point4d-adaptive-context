@@ -1,0 +1,37 @@
+{
+  "device": "cpu",
+  "dataset": "pointodyssey",
+  "scope": "sample archive only: r4_new_f and scene_d78_0318_3rd",
+  "archive_revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+  "note": "Full sample annotations, not the 200-frame experiment slices. Occlusion is the mean, over points, of hidden valid frames divided by valid frames. Motion is the mean, over points, of the mean valid step length in world meters per frame. Longest occlusion is the longest single hidden run, so one nearly always-hidden track sets it near the video length. Bins use the predeclared cuts: occlusion 0.05 and 0.25, motion 0.005 and 0.02 meters per frame. These scores are analysis records, not scheduler inputs.",
+  "videos": [
+    {
+      "sequence_id": "r4_new_f",
+      "occlusion_fraction": 0.5623345753981603,
+      "occlusion_bin": "high",
+      "longest_occlusion_frames": 849,
+      "motion_m_per_frame": 0.02793419191611088,
+      "motion_bin": "high",
+      "n_frames": 849,
+      "n_points": 11721,
+      "source": "pointodyssey sample.tar.gz anno.npz",
+      "device": "cpu",
+      "analysis_only": true,
+      "model_input": false
+    },
+    {
+      "sequence_id": "scene_d78_0318_3rd",
+      "occlusion_fraction": 0.6437719661032484,
+      "occlusion_bin": "high",
+      "longest_occlusion_frames": 2749,
+      "motion_m_per_frame": 0.001821813197198963,
+      "motion_bin": "low",
+      "n_frames": 2750,
+      "n_points": 23602,
+      "source": "pointodyssey sample.tar.gz anno.npz",
+      "device": "cpu",
+      "analysis_only": true,
+      "model_input": false
+    }
+  ]
+}
