@@ -62,7 +62,7 @@ class ThreeWayContractsTest(unittest.TestCase):
         self.assertEqual(lengths_for_version("0.2"), THREE_WAY_LENGTHS)
         with self.assertRaises(ValueError): validate_manifest(replace(manifest, manifest_version="0.1"))
         with self.assertRaises(ValueError): validate_manifest(replace(manifest, lengths=[48, 64]))
-        with self.assertRaises(ValueError): lengths_for_version("0.3")
+        with self.assertRaises(ValueError): lengths_for_version("0.4")
 
     def test_32_nonterminal_result_and_window_need_explicit_v02(self):
         _, triple, _ = triple_fixture()

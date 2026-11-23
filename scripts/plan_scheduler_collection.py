@@ -16,10 +16,10 @@ def plan(declaration):
         prefix = job['prefix_chunks']
         start = 40 * prefix
         count = len(manifest.frame_ids)
-        if count <= start + 64:
+        if count <= start + max(manifest.lengths):
             raise ValueError('need later scoring frames after full 64 candidate')
         calls = prefix
-        for length in (32, 48, 64):
+        for length in manifest.lengths:
             end = start + length - 1
             calls += 1
             while end < count - 1:
@@ -31,7 +31,7 @@ def plan(declaration):
         jobs.append({**frozen, 'sequence_id': manifest.sequence_id, 'boundary_index': prefix, 'point4d_calls': calls,
                      'command': [sys.executable, 'scripts/collect_triples.py', '--manifest', job['input_manifest'],
                                  '--sequence-manifest', job['sequence_manifest'], '--prefix-chunks', str(prefix),
-                                 '--scoring-start-frame', str(manifest.frame_ids[start + 64]), '--output', job['output']]})
+                                 '--scoring-start-frame', str(manifest.frame_ids[start + max(manifest.lengths)]), '--output', job['output']]})
     return {'families': declaration['families'], 'jobs': jobs, 'point4d_calls': sum(j['point4d_calls'] for j in jobs),
             'retries': 0, 'continuation_policy': 'fixed_48_overlap_8', 'executes_gpu': False}
 

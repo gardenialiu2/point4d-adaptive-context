@@ -39,7 +39,7 @@ def validate_declaration(declaration):
     identities = set()
     for job in declaration['jobs']:
         manifest = SequenceManifest.from_dict(read(job['sequence_manifest']))
-        if manifest.manifest_version != '0.2' or manifest.frame_ids != list(range(manifest.frame_ids[0], manifest.frame_ids[0]+len(manifest.frame_ids))):
+        if manifest.manifest_version not in ('0.2', '0.3') or manifest.frame_ids != list(range(manifest.frame_ids[0], manifest.frame_ids[0]+len(manifest.frame_ids))):
             raise ValueError('need version 0.2 and contiguous source frames')
         if manifest.split not in families or manifest.scene_family_id not in families[manifest.split]:
             raise ValueError('undeclared family or test split')
@@ -81,7 +81,7 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
         raise ValueError('run/triple state or scoring mismatch')
     if triple.sequence_id != manifest.sequence_id or triple.query_ids != [q.query_id for q in manifest.queries]:
         raise ValueError('sequence/query mismatch')
-    if min(triple.scoring_frame_ids) <= triple.branch_64.candidate_end:
+    if min(triple.scoring_frame_ids) <= max(b.candidate_end for b in triple.branches.values()):
         raise ValueError('score only common later frames after every candidate')
     ledger = read(folder / 'pass_ledger.json')
     events = [json.loads(line) for line in (folder / 'events.jsonl').read_text().splitlines()]
@@ -94,7 +94,7 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
     expected = [(stage, i) for stage, entries in ledger.items() for i in range(len(entries))]
     if sorted(starts) != sorted(expected):
         raise ValueError('attempt ledger incomplete')
-    if set(ledger) != {'shared_prefix', 'branch_32', 'branch_48', 'branch_64'}:
+    if set(ledger) != {'shared_prefix', *(f'branch_{n}' for n in manifest.lengths)}:
         raise ValueError('unexpected pass stages')
     completed = [(e['stage'], e['pass_index']) for e in events if e['event'] == 'pass_completed']
     if sorted(completed) != sorted(expected):
@@ -212,7 +212,7 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
         branch_costs[str(length)] = branch.costs.to_dict()
     files = [p for p in folder.rglob('*') if p.is_file()]
     hashes = {str(p.relative_to(folder)): sha(p) for p in files}
-    base = dict(sequence_id=manifest.sequence_id, scene_family_id=manifest.scene_family_id,
+    base = dict(candidate_lengths=list(manifest.lengths), sequence_id=manifest.sequence_id, scene_family_id=manifest.scene_family_id,
                 split=manifest.split, boundary_index=prefix_chunks, state_id=triple.incoming_state_id,
                 query_ids=triple.query_ids, frame_ids=manifest.frame_ids,
                 scoring_frame_ids=triple.scoring_frame_ids, continuation_policy=triple.continuation_policy,

@@ -177,7 +177,7 @@ def test_terminal_span_and_progress_cross_session_rejection():
     other = session(frames=105)
     with pytest.raises(ValueError, match="different tracker session"):
         other.advance(tracker.initial(48), 48)
-    with pytest.raises(ValueError, match="32, 48, or 64"):
+    with pytest.raises(ValueError, match="Chunk length must be"):
         tracker.initial(16)
     full = session(frames=48).initial(48)
     assert full.is_complete and not full.passes[0].terminal

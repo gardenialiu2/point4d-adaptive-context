@@ -69,7 +69,7 @@ def main(argv=None) -> None:
             ["git", "-C", str(ROOT), "status", "--porcelain"], text=True).strip())
         images, uv, query_ids, source_ids, input_info = load_inputs(args.manifest)
         manifest = SequenceManifest.from_dict(json.loads(args.sequence_manifest.read_text()))
-        if manifest.manifest_version != "0.2":
+        if manifest.manifest_version not in ("0.2", "0.3"):
             raise ValueError("collect_triples requires an explicit version 0.2 sequence manifest")
         frames = validate_execution_inputs(images, uv, query_ids, source_ids, manifest)
         endpoint = frames[-1] if args.endpoint_frame is None else args.endpoint_frame
@@ -79,11 +79,12 @@ def main(argv=None) -> None:
         images, source_ids = images[:count], source_ids[:count]
         frames = frames[:count]
         manifest = replace(manifest, frame_ids=frames)
+        record["candidate_lengths"] = list(manifest.lengths)
         prefix_end = 47 + 40 * (args.prefix_chunks - 1)
         candidate_start = prefix_end - 8 + 1
-        if candidate_start + 64 > count:
+        if candidate_start + max(manifest.lengths) > count:
             raise ValueError("common endpoint must contain full 32,48,64 candidates after the prefix")
-        scoring_start = (frames[candidate_start + 32] if args.scoring_start_frame is None
+        scoring_start = (frames[candidate_start + (32 if manifest.manifest_version == "0.2" else max(manifest.lengths))] if args.scoring_start_frame is None
                          else args.scoring_start_frame)
         if scoring_start not in frames[candidate_start:]:
             raise ValueError("scoring-start-frame must lie in the exported candidate/continuation interval")
@@ -147,7 +148,8 @@ def main(argv=None) -> None:
             triple_collection_runtime_s=(collection.prefix_costs.runtime_s
                                          + collection.triple.branch_32.costs.runtime_s
                                          + collection.triple.branch_48.costs.runtime_s
-                                         + collection.triple.branch_64.costs.runtime_s),
+                                         + collection.triple.branch_64.costs.runtime_s
+                                         + sum(b.costs.runtime_s for n,b in collection.triple.branches.items() if n > 64)),
             outputs={"triple": "triple_record.json", "passes": "pass_ledger.json"},
             end_to_end_seconds=time.perf_counter() - started,
             finished_utc=datetime.now(timezone.utc).isoformat(),

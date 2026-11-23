@@ -27,7 +27,7 @@ def main(argv=None):
                         help='Original-image dimensions, before resizing to 294x518')
     parser.add_argument('--initial-rgb', type=Path,
                         help='Initial source image; default sibling rgbs/rgb_00000.jpg if available')
-    parser.add_argument('--lengths', type=int, nargs='+', choices=(32, 48, 64), default=[48, 64],
+    parser.add_argument('--lengths', type=int, nargs='+', choices=(32, 48, 64, 80, 96, 128), default=[48, 64],
                         help='48 64 preserves v0.1; explicit 32 48 64 emits v0.2')
     parser.add_argument('--projection-tolerance-px', type=float, default=2.0,
                         help='Predeclared bound for every initial query and all-frame p95 reprojection error')

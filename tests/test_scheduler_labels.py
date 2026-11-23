@@ -24,16 +24,18 @@ class SyntheticBackend(SceneBackend):
         return {'peak_cuda_allocated_bytes': 123456, 'peak_cuda_reserved_bytes': 234567}
 
 
-def fixture(root, prefix=3, split='train', family='synthetic-train'):
+def fixture(root, prefix=3, split='train', family='synthetic-train', lengths=(32,48,64)):
     root.mkdir()
-    spec = replace(make_manifest(240), split=split, scene_family_id=family, sequence_id=family)
+    count = max(240, 40*prefix+max(lengths)+32)
+    spec = replace(make_manifest(count), split=split, scene_family_id=family, sequence_id=family,
+                   manifest_version="0.3" if len(lengths)==6 else "0.2", lengths=list(lengths))
     events = []
     def save(stage, index, chunk, snapshot):
         save_triple_pass(root, stage, index, chunk, spec.frame_ids)
         if stage == 'shared_prefix' and index == prefix - 1:
             save_incoming_state(root, snapshot)
-    collection = collect_triple(session(240, SyntheticBackend()), spec, spec.frame_ids,
-                                prefix_chunks=prefix, scoring_frame_ids=spec.frame_ids[40*prefix+64:],
+    collection = collect_triple(session(count, SyntheticBackend()), spec, spec.frame_ids,
+                                prefix_chunks=prefix, scoring_frame_ids=spec.frame_ids[40*prefix+max(lengths):],
                                 on_pass=save, on_event=events.append)
     write_triple_outputs(root, collection, spec.frame_ids)
     (root / 'events.jsonl').write_text(''.join(json.dumps(e)+'\n' for e in events))
@@ -44,7 +46,7 @@ def fixture(root, prefix=3, split='train', family='synthetic-train'):
     write(root / 'manifest.json', spec.to_dict())
     gt = GroundTruth('0.1', spec.sequence_id, spec.coordinate_frame, spec.frame_ids,
                      [q.query_id for q in spec.queries], collection.final_snapshots[48].traj,
-                     np.ones((240, 2), dtype=bool), np.ones((240, 2), dtype=bool))
+                     np.ones((count, 2), dtype=bool), np.ones((count, 2), dtype=bool))
     write(root / 'gt.json', gt.to_dict())
     return spec, {'sequence_manifest': str(root/'manifest.json'), 'ground_truth': str(root/'gt.json'),
                   'input_manifest': 'synthetic-not-for-gpu.json', 'output': str(root), 'prefix_chunks': prefix}
@@ -176,4 +178,36 @@ def test_stale_branch_contract_is_rejected(tmp_path):
     raw['trajectories_global'][-1][0][0] += 1
     write(path, raw)
     with pytest.raises(ValueError, match='executed raw passes'):
+        export_boundary(job['output'], spec, job['ground_truth'], 3, synthetic=True)
+
+
+def test_six_way_export_and_causal_history(tmp_path):
+    lengths = (32,48,64,80,96,128)
+    spec, job = fixture(tmp_path/'six', lengths=lengths)
+    rows = export_boundary(job['output'], spec, job['ground_truth'], 3, synthetic=True)
+    assert len(rows) == 2
+    for row in rows:
+        assert row['candidate_lengths'] == list(lengths)
+        assert all(f'error_{n}' in row for n in lengths)
+        assert set(row['memory_gib']) == set(map(str,lengths))
+        assert min(row['scoring_frame_ids']) == spec.frame_ids[120+128]
+        assert all(c['chosen_length']==48 for c in row['previous_chunks'])
+        assert not row['measured']
+    saved=train_payload({'rows':rows*2}, penalty=0, allow_constant_label=True, steps=2)
+    from adaptive_point4d.scheduler import load_model
+    for group in saved.values():
+        assert group['lengths'] == list(lengths)
+        for raw in group['models'].values():
+            model=load_model(raw)
+            assert model.predict(feature_matrix(rows, raw['history'])).shape == (2,6)
+    bad=[dict(row, candidate_lengths=[32,48,64]) for row in rows]
+    with pytest.raises(SchedulerError, match='undeclared'):
+        train_payload({'rows':bad*2}, penalty=0, allow_constant_label=True, steps=2)
+
+
+def test_six_way_missing_branch_rejected(tmp_path):
+    spec, job = fixture(tmp_path/'six', lengths=(32,48,64,80,96,128))
+    path=Path(job['output'])/'triple_record.json'
+    value=json.loads(path.read_text()); del value['branch_128']; write(path,value)
+    with pytest.raises((ValueError, KeyError)):
         export_boundary(job['output'], spec, job['ground_truth'], 3, synthetic=True)

@@ -1,3 +1,66 @@
+# Six-length collection update — November 23, 2026
+
+This update supersedes the three-length/200-frame proposal below. The authorized
+cohort is 10 official training videos, 2 official validation videos, and 3 held-out
+test videos. Collect only train/validation labels. Use the first 1000 contiguous
+frames, 32 registered queries, 294x518 input, overlap 8, seed 0. Ten boundaries
+start at model frames 80,160,...,800 (prefix_chunks 2,4,...,20). Each saved predicted
+fixed48 prefix forks independently into **32/48/64/80/96/128**, and each branch
+then follows fixed48 to frame 999. Score source frames boundary+128 through999,
+with exactly the same query identities for all six branches.
+
+Version0.3 explicitly declares all six actions. Legacy0.1/0.2 artifacts keep their
+original menus. Existing collector and exporter names retain `triple` for backward
+compatibility;0.3 records require all six branch objects. Rows include explicit
+`candidate_lengths`, six error fields, measured candidate memory and all pass costs.
+The same four CPU model implementations now accept six target columns; the MLP
+output width follows the declared target width. Mixed/undeclared action menus are
+rejected. Historical presence masks and chosen_length/64 scaling are unchanged.
+Synthetic fits are diagnostics only; no real scientific training has been run.
+
+Source cohort selection is frozen by archive order, score-blind first eligible
+canonical family, with test families reserved first, then val, then train.
+Aliases characterN/rN and animalN/aniN map to one family. Exclude robot4 and scene_d78
+(pilots), plus animal14/robot1/egobody/cnb_dlab_0215/animal10 already used by the
+other development sweep. Keep retrieval hashes and rejection reasons. Canonical
+name separation is enforceable; it is not proof that backgrounds/assets are unrelated.
+Inspect scene metadata before asserting semantic independence.
+
+The importer uses initially visible/valid in-bounds queries and offline motion
+ranking. This is an annotation-based point-sampling protocol, not an inference
+feature or a verified single-object segmentation. No future confidence or GT
+visibility enters the scheduler feature vector. All candidates share those points.
+
+Expected collection:120 boundaries,720 branch rollouts,240 rows divided into two
+separate timing groups. There are100 training and20 validation boundaries, not240
+independent examples. Replayed prefixes plus continuations total920 Point4D calls
+per video,11040 calls for12 videos. GPU correctness checks and model loading are
+additional. Four separate worker processes use CUDA_VISIBLE_DEVICES0/1/2/3.
+
+After preparation and the six-action real-GPU gate, execute a frozen plan:
+
+```sh
+python scripts/run_scheduler_collection.py --plan /remote/plan.json --gpus 0 1 2 3 \
+  --receipts /remote/receipts --upstream-root /remote/Point4D \
+  --checkpoint /remote/point4d_final.pt
+```
+
+The executor validates frozen hashes before launching, records commands/logs,
+audits each completed boundary, retains failed passes, and stops scheduling new
+jobs after a failure. Already-running jobs finish; there are no automatic retries.
+Export the combined plan with export_scheduler_labels.py after collection.
+
+The dedicated four-A10080GB instance is separate from every other agent's instance.
+Current quoted four-GPU rate is $5.96/hour plus200GB disk ($0.06/hour); data staging
+is separate. The earlier2–4hour estimate excludes download/setup and is extrapolated
+from fixed48 timing, not a measured six-way throughput claim. Preserve200GB on the
+worker and monitor free space; datasets/weights remain remote. No new spend cap was
+requested after the user explicitly removed it. Do not select lambda to manufacture
+mixed labels: collect raw outcomes now; resolve the scientific objective before
+training or model selection. Test predictions/scores remain unused.
+
+---
+
 # Same-state scheduler collection
 
 This pipeline extends the existing triple runner; it does not rebuild Vivian's

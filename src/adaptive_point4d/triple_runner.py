@@ -15,7 +15,7 @@ from typing import Any
 import numpy as np
 
 from adaptive_point4d.contracts import (
-    THREE_WAY_LENGTHS, THREE_WAY_VERSION, ChunkResult, ChunkWindow, CostRecord,
+    THREE_WAY_LENGTHS, THREE_WAY_VERSION, SIX_WAY_LENGTHS, SIX_WAY_VERSION, lengths_for_version, ChunkResult, ChunkWindow, CostRecord,
     TripleRecord, SequenceManifest, validate_chunk_result, validate_manifest, validate_triple_record,
 )
 from adaptive_point4d.paired_runner import _source_frames, _snapshot_fingerprint, aggregate_pass_costs
@@ -34,7 +34,7 @@ def snapshot_to_three_way_result(snapshot, manifest, source_frame_ids, *, config
                                  input_state_id, pass_start=0, roles=None):
     """Export a stateful snapshot explicitly as v0.2; never relabel v0.1 input."""
     validate_manifest(manifest)
-    if manifest.manifest_version != THREE_WAY_VERSION:
+    if manifest.manifest_version not in (THREE_WAY_VERSION, SIX_WAY_VERSION):
         raise ValueError("three-way exports require an explicit version 0.2 manifest")
     frames = _source_frames(source_frame_ids)
     if frames != manifest.frame_ids or not 0 <= pass_start < len(snapshot.passes):
@@ -45,7 +45,7 @@ def snapshot_to_three_way_result(snapshot, manifest, source_frame_ids, *, config
         raise ValueError("pass roles/source mapping do not cover the snapshot")
     start, end = passes[0].start, snapshot.end_frame
     result = ChunkResult(
-        result_version=THREE_WAY_VERSION, sequence_id=manifest.sequence_id,
+        result_version=manifest.manifest_version, sequence_id=manifest.sequence_id,
         state_id=snapshot.state_id, config_id=config_id, length=passes[0].length,
         overlap=8, candidate_start=frames[start], candidate_end=frames[passes[0].end],
         terminal=passes[0].terminal if "candidate" in roles else passes[-1].terminal,
@@ -56,14 +56,14 @@ def snapshot_to_three_way_result(snapshot, manifest, source_frame_ids, *, config
                  for p, role in zip(passes, roles)], costs=aggregate_pass_costs(passes),
         coordinate_frame=manifest.coordinate_frame, input_state_id=input_state_id,
         optional_signals={"model_frame_ids": list(range(start, end + 1)),
-                          "source_frame_offset": frames[0], "action_menu": list(THREE_WAY_LENGTHS)},
+                          "source_frame_offset": frames[0], "action_menu": list(manifest.lengths)},
     )
     validate_chunk_result(result)
     return result
 
 
 def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, prefix_chunks=1,
-                   scoring_frame_ids=None, branch_order=THREE_WAY_LENGTHS, triple_id=None,
+                   scoring_frame_ids=None, branch_order=None, triple_id=None,
                    on_event=None, on_pass=None):
     """Fork all three candidates from a fixed-48 predicted prefix, then fixed 48.
 
@@ -72,7 +72,7 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
     after the 32-frame candidate, on a shared interval ending at the endpoint.
     """
     validate_manifest(manifest)
-    if manifest.manifest_version != THREE_WAY_VERSION:
+    if manifest.manifest_version not in (THREE_WAY_VERSION, SIX_WAY_VERSION):
         raise ValueError("collect_triple requires manifest_version 0.2 and lengths [32,48,64]")
     frames = _source_frames(source_frame_ids)
     if len(frames) != session.frame_count or frames != manifest.frame_ids:
@@ -81,19 +81,21 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
         raise ValueError("session and manifest query counts differ")
     if type(prefix_chunks) is not int or prefix_chunks < 1:
         raise ValueError("prefix_chunks must be positive")
-    if tuple(sorted(branch_order)) != THREE_WAY_LENGTHS:
+    lengths = lengths_for_version(manifest.manifest_version)
+    branch_order = lengths if branch_order is None else tuple(branch_order)
+    if tuple(sorted(branch_order)) != lengths:
         raise ValueError("branch_order must contain 32,48,64 exactly once")
     prefix_end = 47 + 40 * (prefix_chunks - 1)
     candidate_start = prefix_end - 7
-    if candidate_start + 64 > len(frames):
+    if candidate_start + max(lengths) > len(frames):
         raise ValueError("common endpoint must contain full 32,48,64 candidates")
-    scoring_frame_ids = frames[candidate_start + 32:] if scoring_frame_ids is None else list(scoring_frame_ids)
+    scoring_frame_ids = frames[candidate_start + (32 if manifest.manifest_version == "0.2" else max(lengths)):] if scoring_frame_ids is None else list(scoring_frame_ids)
     if (not scoring_frame_ids or any(isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)) for x in scoring_frame_ids)
             or scoring_frame_ids != sorted(set(scoring_frame_ids)) or scoring_frame_ids[-1] != frames[-1]
             or any(x not in frames[candidate_start:] for x in scoring_frame_ids)):
         raise ValueError("scoring frames must be shared, ordered, covered, and end at the common endpoint")
     emit = on_event or (lambda event: None)
-    indices = {stage: 0 for stage in ("shared_prefix", "branch_32", "branch_48", "branch_64")}
+    indices = {stage: 0 for stage in ["shared_prefix"] + [f"branch_{n}" for n in lengths]}
 
     def advance(incoming, length, stage):
         event = {"stage": stage, "pass_index": indices[stage], "requested_length": length,
@@ -153,17 +155,18 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
             roles=["candidate"] + ["continuation"] * (len(selected) - 1))
         finals[length] = snapshot
     triple = TripleRecord(
-        triple_version=THREE_WAY_VERSION, triple_id=triple_id or f"{manifest.sequence_id}-{prefix.state_id[:16]}",
+        triple_version=manifest.manifest_version, triple_id=triple_id or f"{manifest.sequence_id}-{prefix.state_id[:16]}",
         sequence_id=manifest.sequence_id, incoming_state_id=prefix.state_id,
         scoring_frame_ids=[int(frame) for frame in scoring_frame_ids],
         query_ids=[query.query_id for query in manifest.queries], endpoint_frame=frames[-1],
-        continuation_policy="fixed_48_overlap_8", branch_32=branches[32], branch_48=branches[48], branch_64=branches[64])
+        continuation_policy="fixed_48_overlap_8", branch_32=branches[32], branch_48=branches[48], branch_64=branches[64],
+        **{f"branch_{n}": branches[n] for n in lengths if n > 64})
     validate_triple_record(triple)
     return TripleCollection(triple, prefix, finals, aggregate_pass_costs(prefix.passes), pass_start)
 
 
 def save_triple_pass(output, stage, index, chunk, source_frame_ids):
-    if stage not in {"shared_prefix", "branch_32", "branch_48", "branch_64"} or type(index) is not int or index < 0:
+    if stage not in {"shared_prefix", *(f"branch_{n}" for n in SIX_WAY_LENGTHS)} or type(index) is not int or index < 0:
         raise ValueError("invalid triple pass stage/index")
     frames = _source_frames(source_frame_ids)
     folder = Path(output) / stage
@@ -189,7 +192,7 @@ def write_triple_outputs(output, collection, source_frame_ids):
     ledger = {}
     selections = [("shared_prefix", collection.prefix, 0)] + [
         (f"branch_{length}", collection.final_snapshots[length], collection.branch_pass_start)
-        for length in THREE_WAY_LENGTHS]
+        for length in collection.triple.branches]
     for stage, snapshot, first in selections:
         ledger[stage] = []
         for index, chunk in enumerate(snapshot.passes[first:]):
