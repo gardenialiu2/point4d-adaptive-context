@@ -23,7 +23,7 @@ The direct frozen upstream tracker is the measurement scope, matching the longer
 
 CPU orchestration tests are preparation only. They verify the30-setting grid,90measurement declaration, fixed GPU scene subsets, per-scene failure stopping, duplicate-family rejection and1,000frame output/schedule validation. They are not GPU validation.
 
-## Frozen scene selection
+## Initial scene selection (one candidate subsequently rejected)
 
 `configs/five-scene-sweep-selection.json` fixes five sequences before inference: `ani14_new_f`, `r1_new_f`, `egobody_3rd`, `cnb_dlab_0215_ego2`, and `scene_recording_20210910_S05_S06_0_ego1`. Every sequence has at least1,000frames in the pinned archive. Initial RGB and available scene metadata were inspected. Alternate `r1` and `d78` viewpoints are excluded; all `d78` variants remain outside this cohort. The family grouping is documented from names/metadata/initial images, not claimed as an official dataset family annotation.
 
@@ -34,3 +34,9 @@ The animal and robot run on GPU0; egobody on GPU1; cnb0215 on GPU2; recording on
 The first preparation attempt failed on `ani14_new_f`:3of the32motion-ranked initial candidates exceeded the unchanged2px initial reprojection bound (maximum2.396px). No predictions had been generated. Inspection found5,937initial candidates within2px, out of5,980otherwise eligible points. The other four scenes' top32initial errors were below0.43px.
 
 Added an explicit, default-off `initial_projection_filter` option to the corrected importer. This sweep enables it uniformly across all five scenes: require initial reprojection within the existing2px bound before motion ranking, retain exactly32points, and still require the unchanged all-frame p95projection check. No tolerance, resolution, point count, scene identity, or scorer changes. The RGB bridge independently recomputes this eligibility and its rejected count. Original defaults and historical artifacts remain unchanged. The failed log and original attempted output directory are retained; successful preparation must use a new `five-scene-v2` directory and freeze its identities before inference.
+
+## Final pre-inference scene list
+
+The recording candidate failed the unchanged rigid-camera check: the maximum rotation orthogonality residual over the first 1,000 frames was 0.276351, versus the existing 0.005 tolerance. This is not a tracking failure; no predictions had been generated. Its initial selection and failed preparation logs are retained.
+
+Before inference, replace only that rejected input with already visually inspected `ani10_new_f` (1,669 available frames, indoor animal scene). The final five are `ani14_new_f`, `r1_new_f`, `egobody_3rd`, `cnb_dlab_0215_ego2`, and `ani10_new_f`. The replacement uses GPU3; all other assignments stay fixed. The same first 1,000 frames, 32 points, initial 2px registration eligibility and full projection checks apply. Reuse the four previously verified preparations by exact source/GT/manifest hashes and recheck their RGB/query identities. Freeze the final cohort in a new `five-scene-v3` directory. This preflight-based substitution is explicit and does not use model scores.

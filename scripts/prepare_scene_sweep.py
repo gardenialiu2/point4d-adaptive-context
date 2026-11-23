@@ -19,6 +19,7 @@ def main():
     p.add_argument('--selection', type=Path, required=True,
                    help='Pre-inference JSON: scenes [{key, source_sequence, scene_family}]')
     p.add_argument('--frames', type=int, required=True)
+    p.add_argument('--reuse-prepared', type=Path, help='Reuse already verified per-scene folders; all hashes are rechecked before freeze')
     p.add_argument('--output', type=Path, required=True)
     args = p.parse_args()
     selection = json.loads(args.selection.read_text())
@@ -38,12 +39,26 @@ def main():
     for scene in scenes:
         source = args.source / scene['source_sequence']
         prepared = args.output / scene['key']
-        imported, bridge = prepared / 'imported', prepared / 'inputs'
-        write_manifest_dir(source / 'anno.npz', imported, scene['key'], scene['scene_family'],
-                           'val', max_frames=args.frames, max_points=32, lengths=(32, 48, 64),
-                           source_coordinates='world', initial_rgb=source / 'rgbs/rgb_00000.jpg',
-                           initial_projection_filter=True)
-        prepare_rgb_inputs(imported, source / 'rgbs', source / 'anno.npz', bridge)
+        previous = args.reuse_prepared / scene['key'] if args.reuse_prepared else None
+        if previous and (previous / 'inputs/input_bridge.json').is_file():
+            prepared = previous
+            imported, bridge = prepared / 'imported', prepared / 'inputs'
+            receipt = json.loads((bridge / 'input_bridge.json').read_text())
+            manifest = json.loads((imported / 'sequence_manifest.json').read_text())
+            if (receipt['annotation_sha256'] != sha(source / 'anno.npz')
+                    or receipt['ground_truth_sha256'] != sha(imported / 'ground_truth.json')
+                    or receipt['sequence_manifest_sha256'] != sha(imported / 'sequence_manifest.json')
+                    or receipt['runner_manifest_sha256'] != sha(bridge / 'runner_manifest.json')
+                    or manifest['sequence_id'] != scene['key']
+                    or manifest['scene_family_id'] != scene['scene_family']):
+                raise ValueError('Reused prepared scene identities differ')
+        else:
+            imported, bridge = prepared / 'imported', prepared / 'inputs'
+            write_manifest_dir(source / 'anno.npz', imported, scene['key'], scene['scene_family'],
+                               'val', max_frames=args.frames, max_points=32, lengths=(32, 48, 64),
+                               source_coordinates='world', initial_rgb=source / 'rgbs/rgb_00000.jpg',
+                               initial_projection_filter=True)
+            prepare_rgb_inputs(imported, source / 'rgbs', source / 'anno.npz', bridge)
         gt = json.loads((imported / 'ground_truth.json').read_text())
         if len(gt['frame_ids']) != args.frames or len(gt['query_ids']) != 32:
             raise ValueError('Scene lacks the declared frames or 32 eligible points; do not silently replace')
