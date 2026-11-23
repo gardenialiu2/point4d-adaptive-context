@@ -221,7 +221,8 @@ def _projection_check(xyz, uv, visible, valid, extrinsics, intrinsics, source_co
 def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id, split,
                                    frame_stride=1, max_frames=200, max_points=MAX_POINTS, *,
                                    source_coordinates='world', source_image_hw=None,
-                                   initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0):
+                                   initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0,
+                                   initial_projection_filter=False):
     """Register one annotation archive; default world inputs need extrinsics.
 
     source_image_hw is [height,width] in ORIGINAL pixels. Alternatively provide
@@ -266,6 +267,19 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
                & (anchor[:, 2] > 0) & np.isfinite(pixels0).all(-1)
                & (pixels0[:, 0] >= 0) & (pixels0[:, 0] < w)
                & (pixels0[:, 1] >= 0) & (pixels0[:, 1] < h))
+    if type(initial_projection_filter) is not bool:
+        raise ValueError('initial_projection_filter must be an explicit boolean')
+    initial_projection_rejected = 0
+    if initial_projection_filter:
+        if K is None:
+            raise ValueError('Initial projection eligibility requires intrinsics')
+        projected_initial = anchor @ K[0].T
+        with np.errstate(divide='ignore', invalid='ignore'):
+            projected_initial = projected_initial[:, :2] / projected_initial[:, 2:]
+        registration_error = np.linalg.norm(projected_initial - pixels0, axis=-1)
+        registered_initial = np.isfinite(registration_error) & (registration_error <= projection_tolerance_px)
+        initial_projection_rejected = int(np.sum(initial & ~registered_initial))
+        initial = initial & registered_initial
     columns = select_dynamic_points(selected_xyz, selected_valid, max_points, eligible=initial)
     raw_xyz, raw_uv = selected_xyz[:, columns], selected_uv[:, columns]
     selected_visible, selected_valid = selected_visible[:, columns], selected_valid[:, columns]
@@ -298,6 +312,10 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
             'n_frames_used': len(frame_ids), 'n_points': len(query_ids),
             'point_selection': 'Initially visible/valid/finite/in-bounds points before offline motion ranking. Original annotation column IDs retained. Motion group is not a verified single object.',
             'coordinate_note': 'World input transformed once by first selected extrinsic; explicit frame0_camera input retained. First-selected-frame source pixels scaled to canonical model resolution; no future-pixel fallback.'}
+    if initial_projection_filter:
+        note['initial_projection_filter'] = True
+        note['initial_projection_rejected_count'] = initial_projection_rejected
+        note['point_selection'] += ' Initial reprojection eligibility (same declared tolerance) applied before motion ranking.'
     return manifest, truth, note
 
 

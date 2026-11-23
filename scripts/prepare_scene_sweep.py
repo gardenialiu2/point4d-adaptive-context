@@ -31,7 +31,7 @@ def main():
               'frames_per_scene': args.frames, 'queries': 32, 'resolution': [294, 518],
               'overlap': 8, 'seed': 0, 'warmups': 1, 'measurements': 3,
               'selection_sha256': sha(args.selection), 'clips': [],
-              'point_selection': 'Existing corrected importer: initial eligibility, then offline motion ranking; not a single-object claim',
+              'point_selection': 'Existing corrected importer with explicit initial reprojection eligibility, then offline motion ranking; not a single-object claim',
               'scope': 'Five validation scenes; no held-out or adaptive-policy claim'}
     def ref(path):
         return {'path': os.path.relpath(path.resolve(), args.output.resolve()), 'sha256': sha(path)}
@@ -41,7 +41,8 @@ def main():
         imported, bridge = prepared / 'imported', prepared / 'inputs'
         write_manifest_dir(source / 'anno.npz', imported, scene['key'], scene['scene_family'],
                            'val', max_frames=args.frames, max_points=32, lengths=(32, 48, 64),
-                           source_coordinates='world', initial_rgb=source / 'rgbs/rgb_00000.jpg')
+                           source_coordinates='world', initial_rgb=source / 'rgbs/rgb_00000.jpg',
+                           initial_projection_filter=True)
         prepare_rgb_inputs(imported, source / 'rgbs', source / 'anno.npz', bridge)
         gt = json.loads((imported / 'ground_truth.json').read_text())
         if len(gt['frame_ids']) != args.frames or len(gt['query_ids']) != 32:

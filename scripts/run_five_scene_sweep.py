@@ -151,6 +151,7 @@ def worker(args):
             name: sha(ROOT / name) for name in (
                 'scripts/run_five_scene_sweep.py', 'scripts/prepare_scene_sweep.py', 'src/adaptive_point4d/backbone.py',
                 'src/adaptive_point4d/inputs.py', 'src/adaptive_point4d/metrics.py',
+                'src/adaptive_point4d/pointodyssey.py', 'src/adaptive_point4d/input_bridge.py',
                 'src/adaptive_point4d/contracts.py', 'configs/upstream.json')}
         record['environment'] = subprocess.check_output(
             [sys.executable, '-m', 'pip', 'freeze'], text=True) if importlib.util.find_spec('pip') else subprocess.check_output(

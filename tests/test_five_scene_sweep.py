@@ -68,3 +68,35 @@ def test_longer_input_schedule_and_shape_checked():
         sweep.validate_prediction(np.zeros((1000,32,3)), np.zeros((1000,32)), cost, length, 1000)
         with pytest.raises(ValueError, match='shape'):
             sweep.validate_prediction(np.zeros((200,32,3)), np.zeros((200,32)), cost, length, 1000)
+
+
+def test_initial_projection_filter_is_opt_in_and_bridge_recomputes_it(tmp_path):
+    from adaptive_point4d.pointodyssey import write_manifest_dir
+    from adaptive_point4d.input_bridge import prepare_rgb_inputs
+    import cv2
+    xyz=np.zeros((3,3,3));xyz[...,2]=2
+    xyz[:,0,0]=[0,.5,1]  # Highest-motion point has a bad initialization label.
+    xyz[:,1,0]=[.1,.2,.3];xyz[:,2,0]=[-.1,-.2,-.3]
+    K=np.array([[20.,0,15],[0,20,10],[0,0,1]])
+    projected=xyz@K.T;uv=projected[...,:2]/projected[...,2:]
+    uv[0,0,0]+=3
+    annotation=tmp_path/'anno.npz'
+    np.savez(annotation,trajs_3d=xyz,trajs_2d=uv,visibs=np.ones((3,3),bool),
+             valids=np.ones((3,3),bool),extrinsics=np.broadcast_to(np.eye(4),(3,4,4)),intrinsics=K)
+    rgb=tmp_path/'rgbs';rgb.mkdir()
+    for i in range(3): cv2.imwrite(str(rgb/f'rgb_{i:05d}.png'),np.zeros((20,30,3),np.uint8))
+    with pytest.raises(ValueError,match='Initial query registration'):
+        write_manifest_dir(annotation,tmp_path/'old','new-seq','new-family','val',
+                           max_points=2,source_image_hw=(20,30),lengths=(32,48,64))
+    imported=tmp_path/'filtered'
+    write_manifest_dir(annotation,imported,'new-seq','new-family','val',max_points=2,
+                       source_image_hw=(20,30),lengths=(32,48,64),initial_projection_filter=True)
+    note=json.loads((imported/'occlusion_note.json').read_text())
+    assert note['annotation_point_indices']==[1,2]
+    assert note['initial_projection_rejected_count']==1
+    receipt=prepare_rgb_inputs(imported,rgb,annotation,tmp_path/'bridge')
+    assert receipt['projection_status']=='passed'
+    note['initial_projection_rejected_count']=0
+    (imported/'occlusion_note.json').write_text(json.dumps(note))
+    with pytest.raises(ValueError,match='initial eligibility'):
+        prepare_rgb_inputs(imported,rgb,annotation,tmp_path/'tampered')
