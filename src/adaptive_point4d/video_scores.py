@@ -12,7 +12,6 @@ from typing import Any
 import numpy as np
 
 from adaptive_point4d.contracts import GroundTruth
-from adaptive_point4d.pointodyssey import longest_occlusion
 
 # Predeclared cuts, not fit to scheduler results.
 # Motion is meters per frame. At 30 fps, 0.02 m/frame is 0.6 m/s.
@@ -39,15 +38,12 @@ def occlusion_fraction(visibility: np.ndarray, valid: np.ndarray) -> float:
     usable = np.asarray(valid, dtype=bool)
     if visible.shape != usable.shape or visible.ndim != 2:
         raise VideoScoreError("visibility and valid must share shape (frames, points)")
-    fractions = []
-    for column in range(usable.shape[1]):
-        point = usable[:, column]
-        if not point.any():
-            continue
-        fractions.append(float(np.mean(~visible[:, column][point])))
-    if not fractions:
+    counts = np.count_nonzero(usable, axis=0)
+    keep = counts > 0
+    if not np.any(keep):
         raise VideoScoreError("no point has a valid frame")
-    return float(np.mean(fractions))
+    hidden = np.count_nonzero(~visible & usable, axis=0)
+    return float(np.mean(hidden[keep] / counts[keep]))
 
 
 def motion_m_per_frame(trajectories: np.ndarray, valid: np.ndarray) -> float:
@@ -61,22 +57,49 @@ def motion_m_per_frame(trajectories: np.ndarray, valid: np.ndarray) -> float:
         raise VideoScoreError("motion needs at least two frames")
     steps = np.linalg.norm(np.diff(tracks, axis=0), axis=-1)
     keep = usable[1:] & usable[:-1] & np.isfinite(steps)
-    per_point = [
-        float(np.mean(steps[:, column][keep[:, column]]))
-        for column in range(steps.shape[1])
-        if keep[:, column].any()
-    ]
-    if not per_point:
+    counts = np.count_nonzero(keep, axis=0)
+    moving = counts > 0
+    if not np.any(moving):
         raise VideoScoreError("no valid step between consecutive frames")
-    return float(np.mean(per_point))
+    totals = np.sum(steps, axis=0, where=keep)
+    return float(np.mean(totals[moving] / counts[moving]))
+
+
+def hidden_run_lengths(visibility: np.ndarray, valid: np.ndarray) -> np.ndarray:
+    """Length of every consecutive valid-but-hidden streak, across all points."""
+
+    visible = np.asarray(visibility, dtype=bool)
+    usable = np.asarray(valid, dtype=bool)
+    if visible.shape != usable.shape or visible.ndim != 2:
+        raise VideoScoreError("visibility and valid must share shape (frames, points)")
+    hidden = (~visible) & usable
+    padded = np.pad(hidden, ((1, 1), (0, 0)))
+    changes = np.diff(padded.astype(np.int8), axis=0)
+    starts = np.argwhere(changes == 1)
+    ends = np.argwhere(changes == -1)
+    if starts.size == 0:
+        return np.zeros(0, dtype=np.int32)
+    starts = starts[np.lexsort((starts[:, 0], starts[:, 1]))]
+    ends = ends[np.lexsort((ends[:, 0], ends[:, 1]))]
+    if starts.shape != ends.shape or not np.array_equal(starts[:, 1], ends[:, 1]):
+        raise VideoScoreError("hidden-run pairing failed")
+    return (ends[:, 0] - starts[:, 0]).astype(np.int32)
 
 
 def longest_occlusion_frames(visibility: np.ndarray, valid: np.ndarray) -> int:
-    visible = np.asarray(visibility, dtype=bool)
-    usable = np.asarray(valid, dtype=bool)
-    return max(
-        longest_occlusion(visible[:, column], usable[:, column]) for column in range(usable.shape[1])
-    )
+    lengths = hidden_run_lengths(visibility, valid)
+    if lengths.size == 0:
+        return 0
+    return int(lengths.max())
+
+
+def average_hidden_run_frames(visibility: np.ndarray, valid: np.ndarray) -> float:
+    """Mean length of hidden runs. A clip with no hidden frame scores 0."""
+
+    lengths = hidden_run_lengths(visibility, valid)
+    if lengths.size == 0:
+        return 0.0
+    return float(np.mean(lengths))
 
 
 def score_video(ground_truth: GroundTruth) -> dict[str, Any]:
@@ -89,6 +112,9 @@ def score_video(ground_truth: GroundTruth) -> dict[str, Any]:
         "occlusion_fraction": hidden,
         "occlusion_bin": _bin(hidden, OCCLUSION_EDGES),
         "longest_occlusion_frames": longest_occlusion_frames(
+            ground_truth.visibility, ground_truth.valid
+        ),
+        "average_hidden_run_frames": average_hidden_run_frames(
             ground_truth.visibility, ground_truth.valid
         ),
         "motion_m_per_frame": motion,

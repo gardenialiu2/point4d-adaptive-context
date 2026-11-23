@@ -41,6 +41,7 @@ class VideoScoreTests(unittest.TestCase):
         self.assertAlmostEqual(score["occlusion_fraction"], 0.5)
         self.assertEqual(score["occlusion_bin"], "high")
         self.assertEqual(score["longest_occlusion_frames"], 2)
+        self.assertAlmostEqual(score["average_hidden_run_frames"], 2.0)
         self.assertAlmostEqual(score["motion_m_per_frame"], 1.0)
         self.assertEqual(score["motion_bin"], "high")
         self.assertEqual(score["device"], "cpu")
@@ -54,6 +55,13 @@ class VideoScoreTests(unittest.TestCase):
         self.assertEqual(score["occlusion_bin"], "low")
         self.assertAlmostEqual(score["motion_m_per_frame"], 0.0)
         self.assertEqual(score["motion_bin"], "low")
+        self.assertAlmostEqual(score["average_hidden_run_frames"], 0.0)
+
+    def test_average_hidden_run_is_the_mean_streak(self) -> None:
+        visible = np.array([[True, True], [False, False], [False, True], [True, False], [False, False]])
+        score = score_video(_truth("runs", visible, np.zeros((5, 2, 3))))
+        self.assertEqual(score["longest_occlusion_frames"], 2)
+        self.assertAlmostEqual(score["average_hidden_run_frames"], 1.5)
 
     def test_benefit_summary_groups_occlusion_and_motion(self) -> None:
         still = score_video(_truth("still", np.ones((3, 1), dtype=bool), np.zeros((3, 1, 3))))
