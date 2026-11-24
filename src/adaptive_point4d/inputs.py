@@ -103,7 +103,17 @@ def load_inputs(manifest_path):
         "processed_images_sha256": array_sha256(images),
         "query_uv_sha256": array_sha256(uv), "query_ids_sha256": array_sha256(ids),
     }
+    validate_prepared_input_hashes(info)
     return images, uv, ids, np.asarray(source_ids, dtype=np.int64), info
+
+
+def validate_prepared_input_hashes(info):
+    """Reject changed pixels, preprocessing or queries after input preparation."""
+    bridge=info.get('spec',{}).get('input_bridge',{})
+    for key in ('processed_images_sha256','query_uv_sha256','query_ids_sha256'):
+        # The preparation roundtrip itself runs before these hashes are frozen.
+        if key in bridge and info.get(key)!=bridge[key]:
+            raise ValueError('prepared input identity changed: '+key+' (RGB/query hashes differ)')
 
 
 def fixed_windows(frame_count, chunk_size=48, overlap=8):

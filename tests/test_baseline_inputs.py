@@ -95,3 +95,16 @@ def test_failed_input_leaves_failed_run_record(manifest, tmp_path):
     record = json.loads((output / "run.json").read_text())
     assert record["status"] == "failed"
     assert record["error_type"] == "FileNotFoundError"
+
+
+def test_prepared_pixels_must_match_before_inference(manifest):
+    *_,info=load_inputs(manifest)
+    spec=json.loads(manifest.read_text())
+    spec['input_bridge']={key:info[key] for key in ('processed_images_sha256','query_uv_sha256','query_ids_sha256')}
+    manifest.write_text(json.dumps(spec))
+    load_inputs(manifest)
+    image=cv2.imread(str(manifest.parent/'frames/001.png'))
+    image[0,0]=255
+    assert cv2.imwrite(str(manifest.parent/'frames/001.png'),image)
+    with pytest.raises(ValueError,match='prepared input identity changed: processed_images_sha256'):
+        load_inputs(manifest)

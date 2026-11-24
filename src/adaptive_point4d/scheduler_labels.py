@@ -7,6 +7,7 @@ import numpy as np
 
 from .contracts import SequenceManifest, GroundTruth, load_triple_record, validate_split_isolation
 from .metrics import score_chunk_result
+from .inputs import validate_prepared_input_hashes
 from .paired_runner import aggregate_pass_costs
 from types import SimpleNamespace
 from .features import extract_confidence_features
@@ -75,6 +76,7 @@ def validate_declaration(declaration):
 def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synthetic=False):
     folder = Path(folder).resolve()
     run = read(folder / 'run.json')
+    validate_prepared_input_hashes(run.get('input',{}))
     if run.get('status') != 'completed' or run.get('dry_run'):
         raise ValueError('boundary is incomplete')
     if run['sequence_manifest'] != manifest.to_dict() or run['prefix_chunks'] != prefix_chunks:
