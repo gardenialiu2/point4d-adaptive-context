@@ -19,7 +19,7 @@ from adaptive_point4d.contracts import (
     validate_chunk_result, validate_decision, validate_manifest,
 )
 from adaptive_point4d.features import extract_confidence_features
-from adaptive_point4d.policies import POLICY_NAMES, decide, load_policy_config
+from adaptive_point4d.policies import POLICY_NAMES, confidence_edges, decide, load_policy_config
 
 # Scripted integration checks, not tuned/confidence policies or learned models.
 VERIFICATION_POLICIES = ('verification_accept', 'verification_extend', 'verification_shorten')
@@ -31,10 +31,10 @@ EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES + (
 
 def policy_contract(policy_name: str, manifest: SequenceManifest) -> dict:
     """Keep legacy selectors two-way; new menus require an explicit clip version."""
-    if policy_name == 'learned_direct':
+    if policy_name in {'learned_direct', 'confidence_six_direct'}:
         if (manifest.manifest_version != '0.3'
                 or list(manifest.lengths) != list(SIX_WAY_LENGTHS)):
-            raise ValueError('learned_direct requires manifest_version=0.3 and '
+            raise ValueError(f'{policy_name} requires manifest_version=0.3 and '
                              'lengths=[32, 48, 64, 80, 96, 128]')
         return {'policy_version': '0.3', 'result_version': '0.3',
                 'candidate_lengths': list(SIX_WAY_LENGTHS), 'three_way': False}
@@ -258,7 +258,7 @@ def run_policy_session(
         decision_started = time.perf_counter()
         if mode == 'direct':
             features = None
-            if policy_name in {'confidence_direct', 'learned_direct'} and previous_view is None:
+            if policy_name in {'confidence_direct', 'confidence_six_direct', 'learned_direct'} and previous_view is None:
                 choice = 48
                 detail = {'mode': 'direct', 'action': choice, 'availability': 'previous_accepted',
                           'reason': 'bootstrap_fixed_48_no_previous_confidence'}
@@ -369,6 +369,7 @@ def run_policy_session(
                           'runtime_scope': 'full_policy_execution_wall',
                           'threshold_tuned': threshold_tuned if policy_name.startswith('confidence_') else False,
                           'low_confidence_threshold': low_threshold if policy_name.startswith('confidence_') else None,
+                          'confidence_edges': list(confidence_edges(config)) if policy_name == 'confidence_six_direct' else None,
                           'verification_only': bool(verification_action),
                           'policy_version': contract['policy_version'],
                           'candidate_lengths': contract['candidate_lengths'],
