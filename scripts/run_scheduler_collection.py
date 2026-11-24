@@ -49,6 +49,8 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
     selected=set(sequence_ids) if sequence_ids else {m.sequence_id for m in manifests}
     if not selected or not selected <= {m.sequence_id for m in manifests}:
         raise ValueError('unknown or empty sequence shard')
+    if prefix_chunks is not None and (not prefix_chunks or not set(prefix_chunks) <= {job['prefix_chunks'] for job in plan['jobs']}):
+        raise ValueError('unknown or empty boundary subset')
     pending=queue.Queue()
     for index, pair in enumerate(zip(plan['jobs'], manifests)):
         if index not in completed and pair[1].sequence_id in selected and (prefix_chunks is None or pair[0]['prefix_chunks'] in prefix_chunks):
