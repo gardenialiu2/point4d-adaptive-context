@@ -218,3 +218,23 @@ class InputBridgeTest(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+def test_failed_test_projection_can_only_make_flagged_diagnostic_inputs(tmp_path):
+    import pytest
+    source=clip(tmp_path,split='test')
+    with np.load(source['annotation']) as a:data={k:a[k].copy() for k in a.files}
+    data['trajs_2d'][1:,:,0]+=3
+    np.savez(source['annotation'],**data)
+    source['imported']=source['folder']/'diagnostic-imported'
+    write_manifest_dir(source['annotation'],source['imported'],'new-scene','new-scene-family','test',
+        source_image_hw=HW,max_points=2,lengths=(32,48,64),diagnostic_projection=True)
+    with pytest.raises(ValueError,match='diagnostic-only opt-in'):
+        prepare(source)
+    receipt=prepare(source,diagnostic_only=True)
+    assert receipt['diagnostic_only'] and receipt['projection_status']=='unverified'
+    assert receipt['projection_validation']['status']=='failed'
+    assert receipt['projection_validation']['tolerance_p95_pixels']==2
+    assert receipt['status']=='diagnostic_only' and not receipt['final_study_ready']
+    _,_,_,_,info=load_inputs(source['output']/'runner_manifest.json')
+    assert info['spec']['purpose']=='diagnostic_only'

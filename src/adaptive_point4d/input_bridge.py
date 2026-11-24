@@ -156,7 +156,8 @@ def prepare_rgb_inputs(imported_directory, rgb_directory, annotation_path, desti
         source_coordinates=note.get('annotation_coordinates'), source_image_hw=note.get('source_image_hw'),
         initial_rgb=rgb / 'rgb_00000.jpg' if (rgb / 'rgb_00000.jpg').is_file() else None,
         lengths=manifest.lengths, projection_tolerance_px=float(tolerance),
-        initial_registration_filter=note.get('initial_registration_filter', False))
+        initial_registration_filter=note.get('initial_registration_filter', False),
+        diagnostic_projection=note.get('diagnostic_projection', False) and diagnostic_only)
     if manifest.to_dict() != expected.to_dict():
         raise ValueError('imported manifest query pixels/IDs/frames differ from the corrected source registration')
     _same_truth(truth, expected_truth)

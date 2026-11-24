@@ -179,7 +179,7 @@ def sequence_condition(visibility, valid, columns):
     return condition_for_duration(duration), duration
 
 
-def _projection_check(xyz, uv, visible, valid, extrinsics, intrinsics, source_coordinates, tolerance):
+def _projection_check(xyz, uv, visible, valid, extrinsics, intrinsics, source_coordinates, tolerance, *, diagnostic_only=False):
     if intrinsics is None:
         return {'status': 'unavailable', 'reason': 'intrinsics_missing'}
     if extrinsics is None:
@@ -208,9 +208,10 @@ def _projection_check(xyz, uv, visible, valid, extrinsics, intrinsics, source_co
         raise ValueError(f'Initial query registration failed the per-point {tolerance:g}px projection check')
     errors = np.linalg.norm(pixels_pred[good] - pixels[good], axis=-1)
     p95 = float(np.quantile(errors, .95))
-    if not np.isfinite(errors).all() or p95 > tolerance:
+    failed = not np.isfinite(errors).all() or p95 > tolerance
+    if failed and not diagnostic_only:
         raise ValueError(f'Camera convention failed the predeclared {tolerance:g}px projection check')
-    return {'status': 'passed', 'scope': scope, 'n_observations': len(errors),
+    return {'status': 'failed' if failed else 'passed', 'scope': scope, 'n_observations': len(errors),
             'tolerance_p95_pixels': tolerance, 'median_pixels': float(np.median(errors)),
             'p95_pixels': p95, 'max_pixels': float(errors.max()),
             'initial_n_queries': len(initial_errors), 'tolerance_initial_max_pixels': tolerance,
@@ -222,7 +223,7 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
                                    frame_stride=1, max_frames=200, max_points=MAX_POINTS, *,
                                    source_coordinates='world', source_image_hw=None,
                                    initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0,
-                                   initial_registration_filter=False):
+                                   initial_registration_filter=False, diagnostic_projection=False):
     """Register one annotation archive; default world inputs need extrinsics.
 
     source_image_hw is [height,width] in ORIGINAL pixels. Alternatively provide
@@ -230,6 +231,8 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
     Already registered annotations require explicit source_coordinates='frame0_camera'.
     """
     frame_stride = _positive_int(frame_stride, 'frame_stride')
+    if type(diagnostic_projection) is not bool or (diagnostic_projection and split != 'test'):
+        raise ValueError('diagnostic projection opt-in is restricted to test inputs')
     max_points = _positive_int(max_points, 'max_points')
     if max_frames is not None:
         if isinstance(max_frames, (bool, np.bool_)) or not isinstance(max_frames, (int, np.integer)) or max_frames < 0:
@@ -285,7 +288,8 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
     raw_xyz, raw_uv = selected_xyz[:, columns], selected_uv[:, columns]
     selected_visible, selected_valid = selected_visible[:, columns], selected_valid[:, columns]
     projection = _projection_check(raw_xyz, raw_uv, selected_visible, selected_valid,
-                                   E, K, source_coordinates, float(projection_tolerance_px))
+                                   E, K, source_coordinates, float(projection_tolerance_px),
+                                   diagnostic_only=diagnostic_projection)
     registered = (raw_xyz @ E[0, :3, :3].T + E[0, :3, 3]
                   if source_coordinates == 'world' else raw_xyz.copy())
     query_uv = raw_uv[0] * np.asarray([INPUT_WIDTH / w, INPUT_HEIGHT / h])
@@ -315,6 +319,8 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
             'n_frames_used': len(frame_ids), 'n_points': len(query_ids),
             'point_selection': 'Initially visible/valid/finite/in-bounds points before offline motion ranking. Original annotation column IDs retained. Motion group is not a verified single object.',
             'coordinate_note': 'World input transformed once by first selected extrinsic; explicit frame0_camera input retained. First-selected-frame source pixels scaled to canonical model resolution; no future-pixel fallback.'}
+    if diagnostic_projection:
+        note['diagnostic_projection'] = True
     return manifest, truth, note
 
 

@@ -452,3 +452,23 @@ pinned dataset; source annotations are reproducible caches, not offsite backups.
 Prepared RGBs, selected GT, manifests and all measured results are retained.
 Train/validation preparation still requires the 3 GiB minimum. Large individual
 archive members can still pause preparation if available space is insufficient.
+
+### Original third test clip retained as diagnostic input
+
+The user elected to retain `ani12_new_f`, not replace it. Its original 32 queries
+pass initial registration (maximum 1.852724px), but the full visible/valid
+projection check has p95 2.207841px and maximum 2.838270px. There are 259/3056
+observations above 2px across 72 frames. Numerical precision changes projection
+by less than 0.0001px; inverting extrinsics is worse. This does not establish a
+specific source-data root cause. No tracker scores were examined.
+
+An explicit `diagnostic_projection=True` opt-in is available only for test
+imports. It preserves a failed full-sequence projection status while still
+requiring the original per-query initial check and valid camera matrices. The
+input bridge additionally requires `diagnostic_only=True`, rechecks source and
+contract identities, and emits `projection_status:unverified` and
+`purpose:diagnostic_only`. These inputs cannot pass the final-study readiness
+gate. Defaults and the 2px threshold are unchanged. They cannot be used to claim
+three fully validated primary test scenes. The other two reserved test inputs
+remain fully registered. No inference, scoring, objective selection or model
+fitting is performed by this preparation path.
