@@ -262,3 +262,51 @@ The scene_recording_20210910_S05_S06_0_ego1 matrices instead have orthogonality
 error up to0.276; these are rejected by the existing rigid-camera guard. Do not
 normalize these matrices, loosen tolerance or call that clip successfully prepared.
 A second independently declared usable validation family is still required.
+
+## Restart protocol (2026-11-24; supersedes the earlier pilot budget)
+
+Current requested collection is six lengths (32/48/64/80/96/128), ten training
+and two validation families, with three test families reserved without scoring.
+Use the first 1000 frames, 32 queries, fixed48 overlap8 prefixes, and prefix counts
+2,4,...20. Every alternative continues with fixed48 to frame999 and is scored on
+candidate_start+128 through999. This totals120 boundaries /720 alternatives /
+11040 model calls, excluding correctness gates. It produces two separate timing
+groups, each containing120 rows, not240 independent decisions.
+
+The previous GPU disk disappeared after account credit ran out. Its reported
+24 completed boundaries were not backed up and are not recoverable labels.
+Do not count them as available training data. The replacement two-GPU instance
+rpm4e3pg was deleted at the user's request before new inference. Small preparation
+logs were saved locally; selected video data must be prepared again.
+
+The user authorized up to eight GPUs and no spending cap, with an alert above
+$50 of restart spending. **Finish CPU/data preparation before renting GPUs.**
+Only manipulate instances whose UUID is recorded for this task. CPU sandbox
+access is unavailable on this account; local preparation must preserve a disk
+reserve and may require additional storage before the entire cohort fits.
+
+Every finished boundary now needs a checksummed off-host backup acknowledgement
+before its worker advances. Start `scripts/receive_collection_backups.py` on the
+local computer with `--host`, `--port`, `--identity`, `--known-hosts`,
+`--remote-spool`, and `--destination`; keep `--reserve-gib 3` or higher.
+The GPU executor requires `--backup-spool` and accepts `--sequence-ids` for
+nonoverlapping machine shards. Bundles retain states, branch predictions, all
+attempt ledgers, frozen contracts, exported rows, and execution logs. They exclude
+RGB data, full source annotations, model weights and credentials. Missing or
+invalid acknowledgement stops that worker; failed attempts are also bundled.
+Resuming completed output requires both a fresh scientific audit and its verified
+bundle plus off-host acknowledgement. The receiver rechecks the local archive
+before acknowledging after a restart.
+
+`collection_backup.restore_bundle(archive, sha256, new_directory)` verifies all
+file checksums and restores to a new directory, never to stored absolute paths.
+Original paths remain provenance only: remap contracts explicitly and re-prepare
+pixels/weights before executing more boundaries. Synthetic recovery tests delete
+the original boundary before restoration. They establish storage behavior only,
+not real Point4D measurements or learned-policy improvement.
+
+The runtime-budget versus memory-penalty objective remains unresolved. Collect
+raw error, memory and runtime measurements now; defer scientific fitting and
+lambda/model selection until the objective is settled. Never select lambda to
+manufacture varied labels, or interpret local memory penalties as reduced
+whole-video peak memory.

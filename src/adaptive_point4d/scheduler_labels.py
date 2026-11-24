@@ -191,7 +191,7 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
     gt = GroundTruth.from_dict(read(ground_truth_path))
     if gt.sequence_id != manifest.sequence_id or gt.query_ids != triple.query_ids or gt.coordinate_frame != manifest.coordinate_frame:
         raise ValueError('ground truth identity mismatch')
-    errors, memory, branch_costs = {}, {}, {}
+    errors, memory, branch_costs, scoring_details = {}, {}, {}, {}
     for length, branch in triple.branches.items():
         if not synthetic:
             branch.costs.require_measured()
@@ -209,6 +209,7 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
         indices = [branch.frame_ids.index(frame) for frame in triple.scoring_frame_ids]
         if not score['n_valid'] or score['n_missing_pred'] or score['epe'] is None or not np.isfinite(branch.trajectories_global[indices]).all():
             raise ValueError('incomplete aligned scoring coverage')
+        scoring_details[str(length)] = {key: score[key] for key in ('epe','scale','scale_defined','n_valid','n_missing_pred')}
         errors[f'error_{length}'] = score['epe']
         # Candidate-only peak for legacy trainer; full continuation peak retained separately.
         costs = ledger[f'branch_{length}'][0]['costs']
@@ -223,6 +224,14 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
                 split=manifest.split, boundary_index=prefix_chunks, state_id=triple.incoming_state_id,
                 query_ids=triple.query_ids, frame_ids=manifest.frame_ids,
                 scoring_frame_ids=triple.scoring_frame_ids, continuation_policy=triple.continuation_policy,
+                scoring_interval_inclusive=[triple.scoring_frame_ids[0],triple.scoring_frame_ids[-1]],
+                candidate_start_frame=triple.branch_48.candidate_start,
+                incoming_completed_through_frame=manifest.frame_ids[snapshot['end_frame']],
+                prefix_chunks=prefix_chunks, scoring_details=scoring_details,
+                scoring_protocol='3D EPE on valid annotations; one median GT/predicted norm scale per branch on the identical later scoring set',
+                scoring_numpy_version=np.__version__,
+                exporter_source_hashes={name:sha(Path(__file__).parent/name) for name in
+                    ('scheduler_labels.py','metrics.py','contracts.py','features.py','triple_features.py')},
                 prefix_policy='fixed_48_overlap_8', memory_gib=memory, **errors,
                 branch_costs=branch_costs, pass_ledger=ledger, source_hashes=hashes,
                 ground_truth_sha256=sha(ground_truth_path), runner_commit=run.get('runner_commit'),

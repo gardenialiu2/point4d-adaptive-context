@@ -11,9 +11,11 @@ import sys
 import threading
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
 from adaptive_point4d.scheduler_labels import validate_declaration, sha, export_boundary
+from adaptive_point4d.collection_backup import publish_bundle,wait_for_backup,verify_bundle
+import hashlib
 
 
-def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=False):
+def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=False, backup_spool=None, backup_timeout=900, sequence_ids=None):
     manifests = validate_declaration(plan)
     receipt_dir = Path(receipt_dir)
     receipt_dir.mkdir(parents=True, exist_ok=False)
@@ -32,10 +34,24 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
             if run.get('input',{}).get('spec') != json.loads(Path(job['input_manifest']).read_text()):
                 raise ValueError('existing job used a different input manifest')
             export_boundary(job['output'],manifest,job['ground_truth'],job['prefix_chunks'])
+            if backup_spool is None:
+                raise ValueError('resuming requires a verified off-host backup')
+            identity=hashlib.sha256(json.dumps({'output':str(Path(job['output']).resolve()),'inputs':job['input_hashes']},sort_keys=True).encode()).hexdigest()[:24]
+            ready=Path(backup_spool)/(identity+'.ready.json')
+            backup=json.loads(ready.read_text())
+            archived=verify_bundle(backup['archive'],backup['sha256'])
+            if archived['job'] != job:
+                raise ValueError('resumed backup job differs from frozen plan')
+            wait_for_backup(backup,backup_spool,backup_timeout)
             completed.add(index)
+    if backup_spool is None:
+        raise ValueError('off-host backup spool is required before GPU execution')
+    selected=set(sequence_ids) if sequence_ids else {m.sequence_id for m in manifests}
+    if not selected or not selected <= {m.sequence_id for m in manifests}:
+        raise ValueError('unknown or empty sequence shard')
     pending=queue.Queue()
     for index, pair in enumerate(zip(plan['jobs'], manifests)):
-        if index not in completed:
+        if index not in completed and pair[1].sequence_id in selected:
             pending.put((index, *pair))
     failed=threading.Event()
     def worker(gpu):
@@ -47,6 +63,7 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
             def save():
                 tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(record,indent=2)+'\n');tmp.replace(path)
             save()
+            backup=None
             try:
                 argv=[sys.executable, 'scripts/collect_triples.py', '--manifest', job['input_manifest'],
                       '--sequence-manifest', job['sequence_manifest'], '--prefix-chunks', str(job['prefix_chunks']),
@@ -59,9 +76,20 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
                                    cwd=Path(__file__).resolve().parents[1])
                 rows=export_boundary(job['output'],manifest,job['ground_truth'],job['prefix_chunks'])
                 (receipt_dir/f'job-{index:03d}-rows.json').write_text(json.dumps(rows,indent=2,allow_nan=False)+'\n')
+                backup=publish_bundle(job['output'],job,backup_spool,
+                    rows=receipt_dir/f'job-{index:03d}-rows.json',log=receipt_dir/f'job-{index:03d}.log')
+                record.update(status='awaiting_backup',backup=backup);save()
+                record['backup_ack']=wait_for_backup(backup,backup_spool,backup_timeout)
                 record['status']='completed_audited'
             except Exception as error:
                 record.update(status='failed',error_type=type(error).__name__,error=str(error));failed.set()
+                if backup is None and Path(job['output']).exists():
+                    try:
+                        backup=publish_bundle(job['output'],job,backup_spool,log=receipt_dir/f'job-{index:03d}.log')
+                        record['backup']=backup;save()
+                        record['backup_ack']=wait_for_backup(backup,backup_spool,backup_timeout)
+                    except Exception as backup_error:
+                        record['backup_error']=str(backup_error)
             finally:
                 save();pending.task_done()
     with ThreadPoolExecutor(max_workers=len(gpu_ids)) as pool:
@@ -80,6 +108,9 @@ if __name__=='__main__':
     p.add_argument('--upstream-root',type=Path,required=True)
     p.add_argument('--checkpoint',type=Path,required=True)
     p.add_argument('--resume-verified',action='store_true',help='Audit and skip completed boundaries; incomplete outputs still fail')
+    p.add_argument('--backup-spool',type=Path,required=True)
+    p.add_argument('--backup-timeout',type=float,default=900)
+    p.add_argument('--sequence-ids',nargs='+')
     a=p.parse_args()
-    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint,a.resume_verified)
+    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint,a.resume_verified,a.backup_spool,a.backup_timeout,a.sequence_ids)
     print(json.dumps(result));sys.exit(2 if result['status']=='failed' else 0)

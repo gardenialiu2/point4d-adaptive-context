@@ -193,6 +193,11 @@ def test_six_way_export_and_causal_history(tmp_path):
         assert min(row['scoring_frame_ids']) == spec.frame_ids[120+128]
         assert all(c['chosen_length']==48 for c in row['previous_chunks'])
         assert not row['measured']
+        assert row['candidate_start_frame'] == spec.frame_ids[120]
+        assert row['incoming_completed_through_frame'] == spec.frame_ids[127]
+        assert row['scoring_interval_inclusive'] == [spec.frame_ids[248],spec.frame_ids[-1]]
+        assert set(row['scoring_details']) == set(map(str,lengths))
+        assert all(len(value)==64 for value in row['exporter_source_hashes'].values())
     saved=train_payload({'rows':rows*2}, penalty=0, allow_constant_label=True, steps=2)
     from adaptive_point4d.scheduler import load_model
     for group in saved.values():
