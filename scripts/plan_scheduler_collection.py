@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from adaptive_point4d.scheduler_labels import validate_declaration
+from adaptive_point4d.scheduler_labels import validate_declaration, validate_scoring_annotations
 
 
 def plan(declaration):
@@ -14,6 +14,7 @@ def plan(declaration):
     jobs = []
     for job, manifest in zip(declaration['jobs'], manifests):
         prefix = job['prefix_chunks']
+        validate_scoring_annotations(manifest, job['ground_truth'], prefix)
         start = 40 * prefix
         count = len(manifest.frame_ids)
         if count <= start + max(manifest.lengths):

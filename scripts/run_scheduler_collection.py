@@ -10,7 +10,7 @@ import subprocess
 import sys
 import threading
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
-from adaptive_point4d.scheduler_labels import validate_declaration, sha, export_boundary
+from adaptive_point4d.scheduler_labels import validate_declaration, sha, export_boundary, validate_scoring_annotations
 from adaptive_point4d.collection_backup import publish_bundle,wait_for_backup,verify_bundle
 import hashlib
 
@@ -54,6 +54,7 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
     pending=queue.Queue()
     for index, pair in enumerate(zip(plan['jobs'], manifests)):
         if index not in completed and pair[1].sequence_id in selected and (prefix_chunks is None or pair[0]['prefix_chunks'] in prefix_chunks):
+            validate_scoring_annotations(pair[1], pair[0]['ground_truth'], pair[0]['prefix_chunks'])
             pending.put((index, *pair))
     failed=threading.Event()
     def worker(gpu):

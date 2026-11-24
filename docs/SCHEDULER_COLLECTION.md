@@ -391,3 +391,28 @@ and920 calls per clip. `cohort_complete:false` distinguishes it from the full pl
 Append future verified clips without changing existing frozen jobs or repeating
 completed boundaries. Downloads now reconnect at verified HTTP byte offsets while
 preserving the live gzip decoder, rejecting ignored ranges or changed identities.
+
+### 2026-11-24 annotation-coverage correction
+
+All 120 original boundaries finished inference. Two `ani18_new_f` exports,
+accepted-prefix counts 18 and 20, correctly failed because their shared scoring
+intervals (848–999 and 928–999) contain zero valid annotations for the selected
+queries. The last valid annotation is at frame 821. This is not a missing
+prediction, CUDA failure, or visibility-based feature. Keep both attempted runs
+and costs; never turn absent ground truth into zero error.
+
+The planner and executor now reject zero-valid-annotation scoring intervals
+before GPU execution. Visibility is not used by this check. Test annotations
+remain forbidden. This annotation-availability criterion is a label-preparation
+filter, never a scheduler inference feature.
+
+Supplementary replacement boundaries use prefix counts 15 and 17 (candidate
+starts 600 and 680; common scoring begins 728 and 808). These are the latest two
+previously unused fixed-48 prefix boundaries whose declared later intervals
+have valid annotations. They are selected by annotation availability and frame
+order, not prediction errors, confidence, or winning lengths. Candidate lengths,
+query identities, continuation, scoring endpoint, and split stay unchanged.
+This is a documented post-collection amendment, not the original uniform grid;
+retain original rejections in the cohort manifest and cost accounting. Results
+must identify replacement boundaries explicitly. GPU reruns of the original
+unscorable intervals would not recover missing annotations.

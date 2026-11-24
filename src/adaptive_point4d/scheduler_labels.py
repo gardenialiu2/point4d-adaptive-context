@@ -73,6 +73,27 @@ def validate_declaration(declaration):
     return manifests
 
 
+def validate_scoring_annotations(manifest, ground_truth_path, prefix_chunks):
+    """Check label availability, never an inference feature or an error-based filter."""
+    if manifest.split not in ('train', 'val'):
+        raise ValueError('test annotations forbidden during collection preparation')
+    gt = GroundTruth.from_dict(read(ground_truth_path))
+    queries = [q.query_id for q in manifest.queries]
+    if (gt.sequence_id != manifest.sequence_id or gt.query_ids != queries
+            or gt.coordinate_frame != manifest.coordinate_frame):
+        raise ValueError('ground truth identity mismatch')
+    frames = manifest.frame_ids[40 * prefix_chunks + max(manifest.lengths):]
+    lookup = {frame: i for i, frame in enumerate(gt.frame_ids)}
+    if not frames or any(frame not in lookup for frame in frames):
+        raise ValueError('missing scoring frames in annotations')
+    indices = [lookup[frame] for frame in frames]
+    valid = gt.valid[indices] & np.isfinite(gt.trajectories[indices]).all(axis=-1)
+    count = int(valid.sum())
+    if count == 0:
+        raise ValueError('no valid scoring annotations for declared frames and queries')
+    return {'scoring_interval_inclusive': [frames[0], frames[-1]], 'n_valid': count}
+
+
 def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synthetic=False):
     folder = Path(folder).resolve()
     run = read(folder / 'run.json')
@@ -209,7 +230,9 @@ def export_boundary(folder, manifest, ground_truth_path, prefix_chunks, *, synth
             raise ValueError('branch final state mismatch')
         score = score_chunk_result(branch, gt, triple.scoring_frame_ids, triple.query_ids).to_dict()
         indices = [branch.frame_ids.index(frame) for frame in triple.scoring_frame_ids]
-        if not score['n_valid'] or score['n_missing_pred'] or score['epe'] is None or not np.isfinite(branch.trajectories_global[indices]).all():
+        if not score['n_valid']:
+            raise ValueError('no valid scoring annotations for declared frames and queries')
+        if score['n_missing_pred'] or score['epe'] is None or not np.isfinite(branch.trajectories_global[indices]).all():
             raise ValueError('incomplete aligned scoring coverage')
         scoring_details[str(length)] = {key: score[key] for key in ('epe','scale','scale_defined','n_valid','n_missing_pred')}
         errors[f'error_{length}'] = score['epe']

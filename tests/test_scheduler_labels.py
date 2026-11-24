@@ -136,7 +136,10 @@ def test_planner_exact_bounded_calls_and_frozen_inputs(tmp_path):
             folder = tmp_path/family; folder.mkdir()
             write(folder/'manifest.json', manifest.to_dict())
             write(folder/'inputs.json', {'synthetic': True})
-            write(folder/'gt.json', {'synthetic': True})
+            write(folder/'gt.json', GroundTruth('0.1', family, manifest.coordinate_frame,
+                manifest.frame_ids, [q.query_id for q in manifest.queries],
+                np.ones((200, 2, 3)), np.ones((200, 2), dtype=bool),
+                np.ones((200, 2), dtype=bool)).to_dict())
             for prefix in (1,2,3):
                 declaration['jobs'].append({'sequence_manifest': str(folder/'manifest.json'),
                     'input_manifest': str(folder/'inputs.json'), 'ground_truth': str(folder/'gt.json'),
@@ -222,3 +225,19 @@ def test_six_way_missing_branch_rejected(tmp_path):
 def test_pilot_aliases_cannot_enter_declaration(alias):
     with pytest.raises(ValueError,match='pilot'):
         validate_declaration({'families':{'train':[alias],'val':['independent']},'jobs':[]})
+
+
+def test_annotation_preflight_rejects_empty_later_interval_not_occlusion(tmp_path):
+    from adaptive_point4d.scheduler_labels import validate_scoring_annotations
+    spec, job = fixture(tmp_path/'annotations', lengths=(32,48,64,80,96,128))
+    path = Path(job['ground_truth']); gt = json.loads(path.read_text())
+    gt['visibility'] = np.zeros_like(gt['valid'], dtype=bool).tolist()
+    write(path, gt)
+    assert validate_scoring_annotations(spec, path, 3)['n_valid'] > 0
+    start = 40*3+128
+    gt['valid'][start:] = np.zeros_like(gt['valid'][start:], dtype=bool).tolist()
+    write(path, gt)
+    with pytest.raises(ValueError, match='no valid scoring annotations'):
+        validate_scoring_annotations(spec, path, 3)
+    with pytest.raises(ValueError, match='test annotations forbidden'):
+        validate_scoring_annotations(replace(spec, split='test'), tmp_path/'does-not-exist', 3)
