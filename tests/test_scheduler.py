@@ -18,11 +18,13 @@ from adaptive_point4d.scheduler import (  # noqa: E402
     SchedulerError,
     choose_length,
     feature_matrix,
+    fit_weighted_log_linear,
     hindsight_lengths,
     load_scheduler,
     row_memory,
     target_matrix,
     train_payload,
+    LinearErrorModel,
 )
 
 
@@ -246,6 +248,25 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(saved["evidence_gate"], "passed")
         self.assertFalse(saved["measured"])
         self.assertEqual(set(saved["models"]), {"linear", "mlp", "history_mlp", "history_tree"})
+
+
+class WeightedLogLinearTest(unittest.TestCase):
+    def test_huge_scene_does_not_set_the_scale(self) -> None:
+        features = np.array([[0.2, 0.1, 0.8], [0.8, 0.7, 0.1], [0.2, 0.1, 0.9]], dtype=float)
+        targets = np.array(
+            [
+                [1.0, 1.1, 1.2, 1.3, 1.4, 1.5],
+                [0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+                [1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+            ]
+        )
+        raw = LinearErrorModel().fit(features, targets).predict(features[:1])
+        logged = fit_weighted_log_linear(features, targets)
+        predicted = logged.predict(features[:1])
+        self.assertTrue(np.all(predicted >= 0))
+        self.assertLess(abs(predicted - targets[0]).mean(), abs(raw - targets[0]).mean())
+        restored = LinearErrorModel.from_dict(logged.to_dict())
+        np.testing.assert_allclose(restored.predict(features[:1]), predicted)
 
 
 if __name__ == "__main__":

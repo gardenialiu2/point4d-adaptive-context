@@ -151,23 +151,31 @@ class LinearErrorModel:
     def __init__(self) -> None:
         self.x_scale = _Scale()
         self.coef = np.zeros((1, len(LENGTHS)))
+        self.target_transform = "identity"
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> LinearErrorModel:
         self.x_scale = _Scale().fit(features)
         scaled = self.x_scale.transform(features)
         design = np.column_stack([scaled, np.ones(len(scaled))])
         self.coef, *_ = np.linalg.lstsq(design, targets, rcond=None)
+        self.target_transform = "identity"
         return self
 
     def predict(self, features: np.ndarray) -> np.ndarray:
         scaled = self.x_scale.transform(features)
         design = np.column_stack([scaled, np.ones(len(scaled))])
-        return design @ self.coef
+        predicted = design @ self.coef
+        if self.target_transform == "log1p":
+            return np.maximum(np.expm1(predicted), 0.0)
+        if self.target_transform != "identity":
+            raise SchedulerError(f"unknown target transform {self.target_transform}")
+        return predicted
 
     def to_dict(self) -> dict[str, Any]:
         return {
             "kind": self.name,
             "history": False,
+            "target_transform": self.target_transform,
             "x_scale": self.x_scale.to_dict(),
             "coef": self.coef.tolist(),
         }
@@ -177,7 +185,30 @@ class LinearErrorModel:
         model = cls()
         model.x_scale = _Scale.from_dict(raw["x_scale"])
         model.coef = np.asarray(raw["coef"], dtype=float)
+        model.target_transform = str(raw.get("target_transform", "identity"))
         return model
+
+
+def fit_weighted_log_linear(features: np.ndarray, targets: np.ndarray) -> LinearErrorModel:
+    """Fit the six log-errors, giving huge scenes less pull than ordinary ones.
+
+    Predictions are returned in meters. A scene whose six errors are thousands of
+    meters no longer sets the scale for a scene whose errors are near one meter.
+    """
+
+    model = LinearErrorModel()
+    model.x_scale = _Scale().fit(features)
+    design = np.column_stack([model.x_scale.transform(features), np.ones(len(features))])
+    logged = np.log1p(np.maximum(targets, 0.0))
+    scale = np.maximum(np.median(targets, axis=1), 0.05)
+    weight = np.sqrt(1.0 / np.sqrt(scale))
+    coefs = []
+    for column in range(targets.shape[1]):
+        coef, *_ = np.linalg.lstsq(design * weight[:, None], logged[:, column] * weight, rcond=None)
+        coefs.append(coef)
+    model.coef = np.column_stack(coefs)
+    model.target_transform = "log1p"
+    return model
 
 
 class MlpErrorModel:
