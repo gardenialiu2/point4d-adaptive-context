@@ -43,3 +43,18 @@ def test_partition_balances_by_saved_completion_count_only():
     assert len(groups)==4 and len({x for g in groups for x in g})==20
     loads=[6*(len(g)+1)-(sum(counts.get(x,0) for x in g)+counts.get('fixed_48',0) if i==0 else 0) for i,g in enumerate(groups)]
     assert max(loads)<=36
+
+
+def test_backup_timeout_recovery_does_not_repeat_completed_inference(tmp_path,monkeypatch):
+    folder=tmp_path/'already-completed';folder.mkdir();run=folder/'run.json';run.write_text('{"status":"completed","measurement_eligible":true}');score=folder/'score.json';score.write_text('{"synthetic_fixture":true}');original=run.read_bytes()
+    receipts=tmp_path/'receipts';receipts.mkdir();p=receipts/'job-000.json';note={'status':'started','job':{'run_dir':str(folder),'score_path':str(score)},'backup':{'archive':'synthetic-archive','sha256':'synthetic-sha'}};p.write_text(__import__('json').dumps(note))
+    calls=[]
+    def execute(*args):
+        calls.append(True)
+        if len(calls)==1:raise TimeoutError('synthetic delayed backup acknowledgement')
+        assert __import__('json').loads(p.read_text())['status']=='completed_audited_backup'
+    monkeypatch.setattr(M.driver,'execute',execute);monkeypatch.setattr(M,'verify_bundle',lambda *a:None);monkeypatch.setattr(M,'wait_for_backup',lambda *a:{'verified_sha256':'synthetic-sha'})
+    status=tmp_path/'shard-0'/'status.json';status.parent.mkdir()
+    M.execute_with_backup_recovery([],receipts,'unused','unused','unused',status)
+    assert len(calls)==2 and run.read_bytes()==original
+    assert __import__('json').loads(p.read_text())['backup_ack']['verified_sha256']=='synthetic-sha'

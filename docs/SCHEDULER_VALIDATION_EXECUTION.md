@@ -147,3 +147,23 @@ sequential measurements. The controller's own source SHA256 is retained in
 each shard summary. The final test videos may run concurrently, each frozen
 policy and fixed48 pair on the same GPU. Test ratios are reported without
 changing the setting. Preserve the third scene's diagnostic-only designation.
+
+### Backup transport recovery
+
+During the first parallel attempt, local storage pressure and SSH acknowledgement
+timeouts stopped queues after completed inference. All pending run/score files
+were preserved; four archives were then verified locally and their acknowledgements
+repaired. No completed Point4D inference was repeated for this recovery.
+
+The policy backup receiver now batches remote receipt listings, reuses a persistent
+SSH connection, retries transport failures, and avoids rewriting matching remote
+acknowledgements. It retains a512MiB local reserve. The external controller can
+wait for delayed acknowledgements and resume from an already completed, scored,
+verified archive without rerunning inference. Incomplete runs remain ineligible.
+
+Reproducible full-video RGB caches were released from the Mac only after checking
+all10015GPU-side copies and local frozen source hashes. Source revision, per-file
+hashes, retained prepared GT/contracts, recovery ledger and measured outputs remain
+local. Original frames remain downloadable from the pinned official dataset. An
+additional full-test Drive archive attempt was incomplete and is marked unusable;
+it is independent of the verified measured-result backups.

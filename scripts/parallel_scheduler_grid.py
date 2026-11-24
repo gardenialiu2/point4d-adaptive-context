@@ -52,6 +52,35 @@ def aggregate(canonicals,global_plan):
     return {'kind':'parallel_frozen_scheduler_grid_v1','validation_only':True,'test_data_used':False,'training_performed':False,'created_unix':time.time(),'measurement_amendment':'four physical GPUs; each setting and all its validation repeats/videos share the same physical GPU with its matched fixed48 reference. Runtime ratios use that matched reference.','quality_aggregation':'mean repeats per video then equal mean across videos','memory_role':'reporting_only','selection_rule':'lowest mean validation EPE among learned settings within matched runtime budget; tie lower matched ratio then config ID','execution_provenance':source,'hardware_class':hardware_class,'references':refs,'selections':selections,'config_summaries':summaries}
 
 
+def execute_with_backup_recovery(jobs,receipts,spool,upstream,checkpoint,status):
+    """Resume completed inference after acknowledgement delays, never rerun it."""
+    while True:
+        try:
+            driver.execute(jobs,receipts,spool,upstream,checkpoint,1800)
+            return
+        except TimeoutError:
+            pending=[]
+            for p in Path(receipts).glob('job-*.json'):
+                note=json.loads(p.read_text())
+                if note['status']=='completed_audited_backup':continue
+                folder=Path(note['job']['run_dir'])
+                run=json.loads((folder/'run.json').read_text())
+                if run['status']!='completed' or not run.get('measurement_eligible') or not Path(note['job']['score_path']).is_file() or 'backup' not in note:
+                    raise ValueError('Incomplete inference cannot be recovered as a completed measurement')
+                verify_bundle(note['backup']['archive'],note['backup']['sha256']);pending.append((p,note))
+            if not pending:raise
+            atomic_json(status,{'phase':'waiting_for_backup','pending_completed_runs':len(pending),'inference_rerun':False})
+            for p,note in pending:
+                while True:
+                    try:
+                        ack=wait_for_backup(note['backup'],spool,60)
+                        break
+                    except TimeoutError:print('WAITING_FOR_VERIFIED_OFFHOST_BACKUP',note['backup']['job_id'],flush=True)
+                note.update(status='completed_audited_backup',backup_ack=ack,recovery_note='Backup acknowledgement delay; completed inference and score were preserved.')
+                atomic_json(p,note)
+            atomic_json(status,{'phase':'validation' if Path(status).parent.name.startswith('shard-') else 'test','recovered_without_inference_rerun':True})
+
+
 def worker(shard,root):
     root=Path(root);root.mkdir(parents=True,exist_ok=True);b=Path('/home/ubuntu/validation-task');plan=json.loads((Path(shard)/'plan.json').read_text());jobs=json.loads((Path(shard)/'jobs.json').read_text())['jobs'];receipts=root/'receipts';receipts.mkdir(exist_ok=True)
     # Reuse only actual completed source-identical jobs from this same GPU.
@@ -69,7 +98,7 @@ def worker(shard,root):
             atomic_json(receipts/f'job-{i:03d}.json',{**note,'reused_from_receipt':str(source)})
     status=root/'status.json';atomic_json(status,{'phase':'validation','test_scored':False})
     try:
-        driver.execute(jobs,receipts,b/'backup-spool',b/'upstream',b/'checkpoints/point4d_final.pt',1800)
+        execute_with_backup_recovery(jobs,receipts,b/'backup-spool',b/'upstream',b/'checkpoints/point4d_final.pt',status)
         summary=root/'summary';summary.mkdir()
         export_validation_artifacts(Path(shard)/'plan.json',Path(shard)/'runs-index.json',summary/'canonical-validation.json')
         atomic_json(summary/'controller.json',{'sha256':digest(__file__),'shard':str(shard),'measured_source_revision':'afbd567597c5eca3eb9d18687cce925da9b10a58'})
@@ -83,7 +112,7 @@ def test_worker(progress,freeze_path,plan_path,scene,root):
     if len(jobs)!=6:raise ValueError('Each test device must run exactly one scene, frozen primary and fixed48, with3repeats')
     status=root/'status.json';atomic_json(status,{'phase':'test','freeze_sha256':digest(freeze_path)})
     try:
-        driver.execute(jobs,root/'receipts',b/'backup-spool',b/'upstream',b/'checkpoints/point4d_final.pt',1800)
+        execute_with_backup_recovery(jobs,root/'receipts',b/'backup-spool',b/'upstream',b/'checkpoints/point4d_final.pt',status)
         # Per-scene summary; aggregation across scenes is done after all are saved.
         records=[]
         for job in jobs:
