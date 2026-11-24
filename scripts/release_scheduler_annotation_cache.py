@@ -13,11 +13,13 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 from adaptive_point4d.collection_backup import atomic_json,digest
 
 
-def release(data_root):
+def release(data_root, splits=('train','val')):
+    if not splits or not set(splits) <= {'train','val','test'}:
+        raise ValueError('explicit known splits required')
     root=Path(data_root).resolve();audit=root/'annotation-cache-release-ledger.json'
     records=json.loads(audit.read_text()) if audit.exists() else []
     states=[]
-    for split in ('train','val'):
+    for split in splits:
         receipt=root/(split+'-progress.json')
         if not receipt.exists():continue
         progress=json.loads(receipt.read_text());states.append(progress['status'])
@@ -42,7 +44,7 @@ def release(data_root):
             atomic_json(audit,records)
             source.unlink()
             print('RELEASED_RAW_ANNOTATION',scene['sequence_id'],flush=True)
-    return len(states)==2 and all(s=='downloaded_pending_family_review' for s in states)
+    return len(states)==len(splits) and all(s=='downloaded_pending_family_review' for s in states)
 
 
 if __name__=='__main__':

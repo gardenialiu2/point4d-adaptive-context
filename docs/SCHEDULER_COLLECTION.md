@@ -443,3 +443,12 @@ sizes can require more. If space runs low, preparation pauses before writing the
 next member instead of consuming the reserve. Registration checks may read
 annotations but never produce model test scores. Keep prepared ground truth
 separate from training/preprocessing/model-selection inputs.
+
+For explicitly authorized low-storage test preparation, `--reserve-gib 0.5
+--release-prepared-annotations` permits a 512 MiB reserve. Source annotation
+caches are released one scene at a time only after registration and retained
+contract/source checksums verify. The release ledger records recovery from the
+pinned dataset; source annotations are reproducible caches, not offsite backups.
+Prepared RGBs, selected GT, manifests and all measured results are retained.
+Train/validation preparation still requires the 3 GiB minimum. Large individual
+archive members can still pause preparation if available space is insufficient.

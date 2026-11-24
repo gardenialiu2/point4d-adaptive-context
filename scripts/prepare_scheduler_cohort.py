@@ -12,9 +12,13 @@ parser.add_argument('--reserve-gib',type=float,default=4)
 parser.add_argument('--wait-for-storage-seconds',type=float,default=1800)
 parser.add_argument('--resume',action='store_true',help='Preserve validated scenes; replay the archive stream to reach remaining scenes')
 parser.add_argument('--isolation-plan',type=Path,help='Required for test: frozen train/validation family declaration')
+parser.add_argument('--release-prepared-annotations',action='store_true',help='Test only: release reproducible source annotation cache after verified preparation')
 args=parser.parse_args()
 BASE=args.data_root.resolve()
-if args.reserve_gib < 3:raise ValueError('at least 3 GiB reserve required')
+minimum_reserve = 0.5 if args.split=='test' and args.release_prepared_annotations else 3
+if not np.isfinite(args.reserve_gib) or args.reserve_gib < minimum_reserve:
+ raise ValueError(f'at least {minimum_reserve:g} GiB reserve required')
+if args.release_prepared_annotations and args.split!='test':raise ValueError('inline cache release is test-only')
 REV='4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb'
 EXCLUDED={'robot4','scene_d78','animal14','robot1','egobody','cnb_dlab_0215','animal10'}
 split_arg=args.split
@@ -123,6 +127,9 @@ for split,wanted in COUNTS.items():
    rejected.append({'split':split,'scene':current,'reason':str(e)})
    print('REJECTED',split,current,str(e),flush=True)
   save('pulling')
+  if args.release_prepared_annotations:
+   from release_scheduler_annotation_cache import release
+   release(BASE,splits=('test',))
  try:
   with tarfile.open(fileobj=stream,mode='r|gz') as tar:
    for m in tar:
