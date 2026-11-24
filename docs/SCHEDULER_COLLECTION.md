@@ -368,3 +368,16 @@ The next raw annotation (scene_j716_3rd) is1511299914bytes. Resume now uses
 `--reserve-gib 3`; the minimum remains3GiB. The preparer waits up to1800seconds
 for required file space before abandoning its stream (`--wait-for-storage-seconds`).
 GPU rental remains disabled until the complete cohort and backup checks pass.
+
+Before rental, freeze and verify the full cohort with:
+
+```sh
+python scripts/freeze_scheduler_cohort.py --data-root /data/cohort --output-root /home/ubuntu/label-task/labels --out collection-plan-local.json
+```
+
+It requires10 native-training scenes and2 native-validation scenes,12 distinct
+canonical families, no pilot/reserved-test family,1000 frames and32 queries each,
+and the six-length menu. It decodes and hashes actual inputs before creating the
+120-job/11040-call plan. Test scene names are reserved without opening test scores.
+For transfer, remap only the job filesystem paths to the GPU data root; preserve
+manifest bytes/hashes. Remote execution independently checks frozen hashes again.
