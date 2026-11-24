@@ -58,9 +58,16 @@ modified or deleted by the integration task.
 - Latest implementation commit: `67555c0` (pilot-family exclusion fix), following
   the main six-length implementation `d51ff3ac6366ea0e66fc214c60061a865a806272`.
 - Earlier integration merge: `6f8ddb1`.
-- This branch is **local; it has not been pushed by this task**. Do not assume a
-  fresh GitHub clone contains these fixes. Inspect status and preserve any newer
-  user/agent changes before editing or transferring it.
+- The continuation published `integration/six-length-cpu` through the connected
+  GitHub app after local Git network/authentication failed. Initial published
+  snapshot: `ae5ef30fb13cbe425ce7b5db96958752460a2049`, with file tree
+  `d1ec556a2cb4063d12ed6ff01eb0ed601d0e1cda`, exactly matching local source commit
+  `689ca0acb92c79bb53573e9ee5b4c79d71248cc0`. Main, collector `f963ab2`, and scheduler
+  `2c3ddf9` histories are retained as parents. Original local integration commit
+  IDs remain in this worktree; the API-published commits have different IDs.
+  Fetch/check the current remote branch and its file tree before transferring or
+  continuing work; do not assume the local and remote commit IDs are identical.
+  Preserve any newer user/agent changes before editing.
 - Original project checkout:
   `/Users/gardenialiu/Documents/Codex/2026-10-24/new-chat/point4d-adaptive-context`.
   It contains unrelated untracked local work; leave it alone.

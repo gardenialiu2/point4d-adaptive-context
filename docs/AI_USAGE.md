@@ -152,6 +152,19 @@ validation setting selected, paid compute launched, or student report drafted.
 
 ## Future entries
 
+November 23 publication: Gardenia authorized publishing the completed integration
+branch as part of the report follow-up. Normal Git fetch/push failed due to local
+SSH/network authentication, and the CLI token was unavailable. Codex used the
+connected GitHub app to publish the exact local file tree on a new
+`integration/six-length-cpu` branch. All 55 changed blobs were hash-checked; remote
+tree `d1ec556a2cb4063d12ed6ff01eb0ed601d0e1cda` exactly matched local commit
+`689ca0acb92c79bb53573e9ee5b4c79d71248cc0`. Initial snapshot commit
+`ae5ef30fb13cbe425ce7b5db96958752460a2049` retains main, collector and six-length
+scheduler histories as parents. Read-back checks verified report source,
+validation implementation and the baseline figure. API snapshot commit IDs
+differ from the original local integration commit IDs. Existing main and agent
+branches were not moved. No datasets, model weights or credentials were added.
+
 November 23 report figures and review: at Gardenia's request, Codex added a
 reproducible Matplotlib figure builder, per-scene baseline error/runtime plots,
 and a method schematic to the existing LaTeX report. Runtime bars show observed
