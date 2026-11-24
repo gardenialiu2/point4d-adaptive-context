@@ -343,3 +343,28 @@ annotation cache, every uploaded part is streamed back and its hash/size checked
 Keep selected RGBs and prepared contracts locally; source annotation hashes and
 the external recovery manifest remain available. This input-cache mechanism is
 separate from the per-boundary off-host acknowledgement required during inference.
+
+For tight local storage, `release_scheduler_annotation_cache.py --data-root DIR
+--watch` releases only complete raw source annotations from scenes already listed
+as prepared. It verifies their SHA256 and retained sequence/ground-truth contract
+hashes first, records a recovery ledger, and never removes RGB inputs or model
+outputs. The full raw annotations are reproducible from the pinned official
+archive; selected ground truth and calibration receipts remain local. This is
+cache eviction, not a claim that every full source annotation has an off-site copy.
+
+`cache_scheduler_pixels.py --manifest MANIFEST --out CACHE` optionally writes
+lossless PNGs of the exact prepared resized pixels. It checks a complete roundtrip
+through the inference loader against the frozen pixel/query hashes. The returned
+candidate manifest records original file hashes, source frame IDs and the original
+manifest hash. `activate_cache(..., release_source=True)` preserves the original
+manifest/bridge receipts and verifies original source hashes before releasing
+re-downloadable originals. Use this only when beneficial for storage; resized PNGs
+can be larger than compressed source JPEGs. Never alter the frozen pixel hash to
+make a different preprocessing result pass. Future inference rejects changed
+prepared pixels/query identities before loading the GPU model.
+
+The second local preparation restart retained seven training/two validation clips.
+The next raw annotation (scene_j716_3rd) is1511299914bytes. Resume now uses
+`--reserve-gib 3`; the minimum remains3GiB. The preparer waits up to1800seconds
+for required file space before abandoning its stream (`--wait-for-storage-seconds`).
+GPU rental remains disabled until the complete cohort and backup checks pass.

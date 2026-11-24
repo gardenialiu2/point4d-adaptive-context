@@ -9,6 +9,7 @@ parser.add_argument('split',choices=('train','val'))
 parser.add_argument('--data-root',type=Path,required=True)
 parser.add_argument('--prepared-root',type=Path,required=True)
 parser.add_argument('--reserve-gib',type=float,default=4)
+parser.add_argument('--wait-for-storage-seconds',type=float,default=1800)
 parser.add_argument('--resume',action='store_true',help='Preserve validated scenes; replay the archive stream to reach remaining scenes')
 args=parser.parse_args()
 BASE=args.data_root.resolve()
@@ -138,7 +139,15 @@ for split,wanted in COUNTS.items():
     if not take:continue
     out=(BASE/'selected'/Path(*parts)).resolve()
     if not out.is_relative_to((BASE/'selected').resolve()):raise ValueError('unsafe archive path')
-    if shutil.disk_usage(BASE).free<m.size+args.reserve_gib*1024**3:raise ValueError(f'storage reserve reached before {m.name}: member_bytes={m.size}, free_bytes={shutil.disk_usage(BASE).free}')
+    deadline=time.monotonic()+args.wait_for_storage_seconds
+    reported=False
+    while shutil.disk_usage(BASE).free<m.size+args.reserve_gib*1024**3:
+     if not reported:
+      print('WAITING_FOR_STORAGE',m.name,'member_bytes',m.size,'free_bytes',shutil.disk_usage(BASE).free,flush=True)
+      save('waiting_for_storage');reported=True
+     if time.monotonic()>=deadline:raise ValueError(f'storage reserve reached before {m.name}: member_bytes={m.size}, free_bytes={shutil.disk_usage(BASE).free}')
+     time.sleep(10)
+    if reported:save('pulling')
     out.parent.mkdir(parents=True,exist_ok=True)
     with tar.extractfile(m) as src,out.open('wb') as dst:shutil.copyfileobj(src,dst)
     if leaf=='scene_info.json':meta=json.loads(out.read_text())
