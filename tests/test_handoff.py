@@ -1,9 +1,14 @@
 """State-boundary checks with an independent, deterministic moving 3D scene."""
 
+import json
+
 import numpy as np
 import pytest
 
+from adaptive_point4d.contracts import QuerySpec, SequenceManifest, SIX_WAY_LENGTHS
 from adaptive_point4d.handoff import Appearance, TrackerSession
+from adaptive_point4d.runner import run_policy_session
+from adaptive_point4d.scheduler import LENGTHS
 
 
 def apply(points, transform):
@@ -177,7 +182,7 @@ def test_terminal_span_and_progress_cross_session_rejection():
     other = session(frames=105)
     with pytest.raises(ValueError, match="different tracker session"):
         other.advance(tracker.initial(48), 48)
-    with pytest.raises(ValueError, match="32, 48, or 64"):
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
         tracker.initial(16)
     full = session(frames=48).initial(48)
     assert full.is_complete and not full.passes[0].terminal
@@ -249,3 +254,51 @@ def test_fixed32_terminal_window_and_completion_keep_forward_progress():
         tracker.advance(state, 32)
     full = session(frames=32).initial(32)
     assert full.is_complete and not full.passes[-1].terminal
+
+
+def test_session_executes_every_length_the_scheduler_can_return():
+    for length in SIX_WAY_LENGTHS:
+        snap = session(frames=length).initial(length)
+        assert snap.passes[-1].requested_length == length
+        assert snap.passes[-1].length == length
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
+        session(frames=40).initial(24)
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
+        session(frames=40).initial(True)
+
+
+def test_learned_scheduler_drives_the_real_tracker_past_64(tmp_path):
+    intercept = [0.1 if length == 128 else 1.0 for length in LENGTHS]
+    zeros = [0.0] * len(LENGTHS)
+    saved = {
+        "scheduler_version": "0.3",
+        "evidence_gate": "passed",
+        "selected_model": "linear",
+        "lambda_m_per_gib": 0.0,
+        "lengths": list(LENGTHS),
+        "models": {"linear": {
+            "kind": "linear", "history": False,
+            "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
+            "coef": [zeros, zeros, zeros, intercept],
+        }},
+    }
+    scheduler = tmp_path / "scheduler.json"
+    scheduler.write_text(json.dumps(saved))
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps({"scheduler_path": str(scheduler), "model_name": "linear"}))
+    count = 300
+    manifest = SequenceManifest(
+        "0.3", "dynamic-unit", "dynamic-family", "val", "short_occlusion",
+        "synthetic_fixture", list(range(count)), 1, 4, 6,
+        [QuerySpec("p0", (1.0, 1.0), "object"), QuerySpec("p1", (3.0, 2.0), "object")],
+        "/must/not/read/annotations.json", "frame0_camera", 8, list(SIX_WAY_LENGTHS),
+    )
+    run = run_policy_session(
+        session(frames=count), manifest, list(range(count)), "learned_direct", config_path=config,
+    )
+    actions = [record["decision"]["action"] for record in run.decisions]
+    assert actions[0] == 48
+    assert actions[1:] == [128] * (len(actions) - 1)
+    assert run.result.result_version == "0.3"
+    requested = [entry["requested_length"] for entry in run.passes if entry["accepted"]]
+    assert requested[0] == 48 and set(requested[1:]) == {128}
