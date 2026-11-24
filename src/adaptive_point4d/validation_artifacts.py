@@ -115,7 +115,9 @@ def _audit_journal(folder, passes, decisions, costs, uv, ids, frames, *, identit
         _require(previous_state is None or incoming == previous_state, 'Policy retry mutated the shared incoming state')
         start = 0 if previous_end is None else previous_end - 7
         forced_terminal = mode == 'extend' and len(frames) - start <= (32 if contract['three_way'] else 48)
-        if forced_terminal:
+        if step == 0 and contract['policy_version'] == '0.3':
+            _require(detail['action'] == 48 and detail['seed'] is None, 'Six-way bootstrap must be fixed48')
+        elif forced_terminal:
             _require(detail['action'] == 'accept' and detail['seed'] is None, 'Terminal standard pass decision differs')
         elif policy.startswith('random_'):
             step_seed = int(np.random.SeedSequence([seed, step]).generate_state(1)[0])
@@ -163,7 +165,8 @@ def _audit_journal(folder, passes, decisions, costs, uv, ids, frames, *, identit
         _require(type(a) is int and type(b) is int and 0 <= a <= b < len(frames)
                  and window['length'] == b - a + 1, 'Raw pass window is invalid')
         requested = entry['requested_length']
-        _require(type(requested) is int and requested in (32, 48, 64)
+        allowed_lengths = (32,48,64,80,96,128) if contract['policy_version'] == '0.3' else (32,48,64)
+        _require(type(requested) is int and requested in allowed_lengths
                  and b == min(a + requested, len(frames)) - 1
                  and window['terminal'] is (b - a + 1 < requested), 'Raw pass requested/terminal window differs')
         _require(window['source_start'] == int(frames[a]) and window['source_end'] == int(frames[b]), 'Raw source-frame mapping differs')
@@ -288,7 +291,8 @@ def audit_validation_artifacts(plan_path, runs_index_path):
         _require(not effective['allow_untuned'] and not effective['policy_name'].startswith('verification_'),
                  'Diagnostic/scripted policies cannot be validation candidates')
         if effective['policy_name'].startswith('confidence_'):
-            _require(effective['policy_config'].get('threshold_tuned') is True and
+            _require((effective['policy_config'].get('threshold_tuned') is True or
+                      (effective['manifest_version'] == '0.3' and effective['policy_config'].get('validation_candidate') is True)) and
                      (effective['threshold_override'] is None or effective['threshold_override'] == effective['policy_config']['low_confidence_threshold']),
                      'Confidence policy needs an immutable tuned configuration')
         configs[config_id] = candidate

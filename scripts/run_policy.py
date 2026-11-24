@@ -28,7 +28,7 @@ def main(argv=None) -> None:
     from adaptive_point4d.contracts import SequenceManifest
     from adaptive_point4d.inputs import load_inputs
     from adaptive_point4d.paired_runner import validate_execution_inputs
-    from adaptive_point4d.policies import load_policy_config
+    from adaptive_point4d.policies import load_policy_config, validate_sixway_config
     from adaptive_point4d.runner import EXECUTION_POLICY_NAMES, VERIFICATION_POLICIES, policy_contract, run_policy_session
 
     parser = argparse.ArgumentParser(description=__doc__)
@@ -86,6 +86,8 @@ def main(argv=None) -> None:
         record['runner_dirty'] = bool(subprocess.check_output(['git', '-C', str(ROOT), 'status', '--porcelain'], text=True).strip())
         record['upstream_lock'] = json.loads((ROOT / 'configs/upstream.json').read_text())
         config = load_policy_config(args.policy_config)
+        if config.get('synthetic') and not args.dry_run:
+            raise ValueError('Synthetic candidate configurations cannot launch research inference')
         effective_tuned = bool(config.get('threshold_tuned', False)) and (
             args.threshold is None or args.threshold == float(config['low_confidence_threshold']))
         record['policy_config'] = config
@@ -94,12 +96,27 @@ def main(argv=None) -> None:
         if args.policy in VERIFICATION_POLICIES:
             record['evaluation_status'] = 'scripted integration verification only; no confidence threshold or learned scheduler'
             record['effective_threshold_tuned'] = False
-        if args.policy.startswith('confidence_') and not effective_tuned and not args.allow_untuned:
+        manifest = SequenceManifest.from_dict(json.loads(args.sequence_manifest.read_text()))
+        validation_candidate = (config.get('validation_candidate') is True and manifest.split == 'val'
+                                and manifest.manifest_version == '0.3')
+        if config.get('validation_candidate') is True and manifest.split != 'val':
+            raise ValueError('Validation candidate configs cannot run on train/test')
+        if manifest.manifest_version == '0.3' and manifest.split == 'test':
+            from adaptive_point4d.scheduler_validation import validate_test_deployment
+            validate_test_deployment(args.policy, config)
+        if manifest.manifest_version == '0.3':
+            if args.threshold is not None:
+                raise ValueError('Six-way policies require frozen configuration, no threshold override')
+            validate_sixway_config(args.policy, config)
+            if args.policy == 'learned_direct' and not args.dry_run:
+                from adaptive_point4d.scheduler import load_scheduler
+                if load_scheduler(config['scheduler_path']).get('measured') is not True:
+                    raise ValueError('Research inference requires a scheduler trained on measured labels')
+        if args.policy.startswith('confidence_') and not effective_tuned and not args.allow_untuned and not validation_candidate:
             raise ValueError('Confidence threshold is untuned. Supply a frozen tuned policy config, or use --allow-untuned only for implementation verification.')
-        if args.policy.startswith('confidence_') and not effective_tuned:
+        if args.policy.startswith('confidence_') and not effective_tuned and not validation_candidate:
             record['evaluation_status'] = 'exploratory untuned policy; not a validation-selected held-out result'
         prepared = time.perf_counter()
-        manifest = SequenceManifest.from_dict(json.loads(args.sequence_manifest.read_text()))
         record['policy_contract'] = policy_contract(args.policy, manifest)
         if not args.policy.startswith('confidence_'):
             record['effective_threshold_tuned'] = False
@@ -169,6 +186,7 @@ def main(argv=None) -> None:
             session = TrackerSession(model, images, uv, overlap=manifest.overlap)
             warmup = run_policy_session(session, manifest, frame_ids, args.policy, seed=args.seed,
                                         threshold=args.threshold, config_path=args.policy_config,
+                                        frozen_config=config,
                                         on_event=journal.on_event, on_pass=journal.on_pass)
             warmup.result.costs.require_measured()
             _write_json(folder / 'run.json', {'status': 'completed', 'measurement_phase': 'warmup',
@@ -191,9 +209,14 @@ def main(argv=None) -> None:
         measurement_started = time.perf_counter()
         outcome = run_policy_session(session, manifest, frame_ids, args.policy, seed=args.seed,
                                      threshold=args.threshold, config_path=args.policy_config,
+                                     frozen_config=config,
                                      on_event=journal.on_event, on_pass=journal.on_pass)
         # Reject measured claims if a fake/test backend was accidentally supplied.
         outcome.result.costs.require_measured()
+        if manifest.manifest_version == '0.3':
+            validate_sixway_config(args.policy, config)
+            if manifest.split == 'test':
+                validate_test_deployment(args.policy, config)
         stage = 'final_export'
         if protocol and source_snapshot(require_clean=True) != source:
             raise ValueError('Source changed during the measured execution')

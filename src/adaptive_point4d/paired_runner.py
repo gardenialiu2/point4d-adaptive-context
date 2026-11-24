@@ -136,6 +136,22 @@ def _snapshot_fingerprint(snapshot) -> str:
         value = np.ascontiguousarray(array)
         digest.update(str((value.shape, value.dtype)).encode())
         digest.update(value.tobytes())
+    # Real snapshots also carry appearance, overlap geometry and alignment.
+    # Include all of them in the isolation check; legacy CPU doubles omit them.
+    for name in ('session_id', 'start_frame', 'frame_count', 'overlap'):
+        digest.update(str(getattr(snapshot, name, None)).encode())
+    extra = []
+    if hasattr(snapshot, 'appearance'):
+        digest.update(snapshot.appearance.dtype.encode())
+        extra.append(snapshot.appearance.values)
+    if hasattr(snapshot, 'overlap_geometry'):
+        extra.append(snapshot.overlap_geometry)
+    if hasattr(snapshot, 'transform'):
+        extra.extend(snapshot.transform)
+    for array in extra:
+        value = np.ascontiguousarray(array)
+        digest.update(str((value.shape, value.dtype)).encode())
+        digest.update(value.tobytes())
     return digest.hexdigest()
 
 

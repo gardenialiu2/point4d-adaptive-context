@@ -305,3 +305,25 @@ def test_each_initial_query_must_pass_even_when_initial_and_global_p95_are_zero(
     with pytest.raises(ValueError, match='Initial query registration failed the per-point'):
         write_manifest_dir(path, out, 'clip', 'family', 'train', source_image_hw=(100, 100))
     assert not out.exists()
+
+
+def test_opt_in_initial_registration_filter_preserves_ids_and_strict_tolerance(tmp_path):
+    data=scene();data['trajs_2d'][0,1,0]+=3
+    path=save(tmp_path,data)
+    with pytest.raises(ValueError,match='Initial query registration'):
+        build(path,max_points=1)
+    manifest,truth,note=build(path,max_points=1,initial_registration_filter=True)
+    assert note['annotation_point_indices']==[2]
+    assert note['initial_registration_excluded_points']==1
+    assert manifest.queries[0].query_id=='p2'
+    assert note['projection_validation']['tolerance_initial_max_pixels']==2
+    # Future registration failures are still fatal, never filtered away.
+    data['trajs_2d'][1:,2,0]+=5
+    with pytest.raises(ValueError,match='Camera convention'):
+        build(save(tmp_path,data),max_points=1,initial_registration_filter=True)
+
+
+def test_initial_registration_filter_cannot_lower_declared_query_count(tmp_path):
+    data=scene();data['trajs_2d'][0,:,0]+=20
+    with pytest.raises(ValueError,match='too few initially registered'):
+        build(save(tmp_path,data),max_points=2,initial_registration_filter=True)

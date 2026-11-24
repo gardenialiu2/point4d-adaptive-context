@@ -16,13 +16,12 @@ from adaptive_point4d.policy_batch import freeze_study_from_bridges, prepare_pol
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def study_fixture(folder):
+def study_fixture(folder, lengths=(32,48,64), frame_count=120):
     study = {'schema_version': 1, 'kind': 'point4d_study_split_manifest', 'sequences': []}
     for number, split in enumerate(('train', 'val', 'test')):
         source = folder / split
         rgb = source / 'rgbs'
         rgb.mkdir(parents=True)
-        frame_count = 120
         xyz = np.zeros((frame_count, 2, 3))
         xyz[..., 2] = 2.
         xyz[:, 0, 0] = np.arange(frame_count) * .0001
@@ -37,7 +36,7 @@ def study_fixture(folder):
                                np.full((40, 60, 3), (number * 30 + frame % 20), np.uint8))
         imported, bridged = source / 'imported', source / 'bridged'
         write_manifest_dir(annotation, imported, split + '-sequence', split + '-family', split,
-                           lengths=(32, 48, 64), max_frames=frame_count)
+                           lengths=lengths, max_frames=frame_count)
         prepare_rgb_inputs(imported, rgb, annotation, bridged)
         row = {'sequence_id': split + '-sequence', 'scene_family_id': split + '-family', 'split': split}
         for key, path in {'sequence_manifest': imported / 'sequence_manifest.json',

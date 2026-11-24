@@ -54,11 +54,19 @@ def build_effective_config(config_id, policy_name, policy_config, protocol, mani
     from types import SimpleNamespace
     if not isinstance(config_id, str) or not config_id:
         raise ValueError('config_id must be nonempty')
-    if manifest_version not in ('0.1', '0.2') or not isinstance(policy_config, dict):
+    if manifest_version not in ('0.1', '0.2', '0.3') or not isinstance(policy_config, dict):
         raise ValueError('Explicit manifest version and policy configuration are required')
+    if manifest_version == '0.3':
+        if threshold is not None:
+            raise ValueError('Six-way policies cannot override frozen thresholds')
+        if policy_name == 'learned_direct' and re.fullmatch('[0-9a-f]{64}', str(policy_config.get('scheduler_sha256'))) is None:
+            raise ValueError('Measured learned policy requires a frozen scheduler_sha256')
+        from adaptive_point4d.policies import validate_sixway_config
+        validate_sixway_config(policy_name, policy_config)
     protocol = load_measurement_protocol(protocol)
     contract = policy_contract(policy_name, SimpleNamespace(manifest_version=manifest_version,
-                               lengths=[32, 48, 64] if manifest_version == '0.2' else [48, 64]))
+                               lengths=([32,48,64,80,96,128] if manifest_version == '0.3' else
+                                        [32,48,64] if manifest_version == '0.2' else [48,64])))
     return {'schema_version': 1, 'kind': 'effective_policy_configuration_v1',
             'config_id': config_id, 'policy_name': policy_name,
             'decision_timing': 'inspect_and_retry' if policy_name.endswith('_extend') or policy_name.startswith('verification_') else 'direct',

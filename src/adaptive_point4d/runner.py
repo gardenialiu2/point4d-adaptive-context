@@ -15,11 +15,11 @@ from typing import Any, Callable
 import numpy as np
 
 from adaptive_point4d.contracts import (
-    ChunkResult, ChunkWindow, CostRecord, PolicyDecision, SequenceManifest, validate_chunk_result,
-    validate_decision, validate_manifest,
+    SIX_WAY_LENGTHS, ChunkResult, ChunkWindow, CostRecord, PolicyDecision, SequenceManifest,
+    validate_chunk_result, validate_decision, validate_manifest,
 )
 from adaptive_point4d.features import extract_confidence_features
-from adaptive_point4d.policies import POLICY_NAMES, decide, load_policy_config
+from adaptive_point4d.policies import POLICY_NAMES, decide, load_policy_config, validate_sixway_config
 
 # Scripted integration checks, not tuned/confidence policies or learned models.
 VERIFICATION_POLICIES = ('verification_accept', 'verification_extend', 'verification_shorten')
@@ -30,7 +30,21 @@ EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES + (
 
 
 def policy_contract(policy_name: str, manifest: SequenceManifest) -> dict:
-    """Keep legacy selectors two-way; new menus require an explicit v0.2 clip."""
+    """Keep legacy selectors two-way; new menus require an explicit clip version."""
+    six_policies = {*(f'fixed_{n}' for n in SIX_WAY_LENGTHS), 'learned_direct',
+                    'random_sixway_direct', 'confidence_sixway_direct'}
+    if manifest.manifest_version == '0.3' and policy_name in six_policies:
+        if (manifest.manifest_version != '0.3'
+                or list(manifest.lengths) != list(SIX_WAY_LENGTHS)):
+            raise ValueError('learned_direct requires manifest_version=0.3 and '
+                             'lengths=[32, 48, 64, 80, 96, 128]')
+        return {'policy_version': '0.3', 'result_version': '0.3',
+                'candidate_lengths': list(SIX_WAY_LENGTHS), 'three_way': False}
+    if policy_name in {'learned_direct', 'fixed_80', 'fixed_96', 'fixed_128',
+                       'random_sixway_direct', 'confidence_sixway_direct'}:
+        raise ValueError('Six-way policy requires manifest_version=0.3')
+    if manifest.manifest_version == '0.3':
+        raise ValueError('Explicit six-way policy required for manifest_version=0.3')
     if policy_name not in EXECUTION_POLICY_NAMES:
         if 'learned' in policy_name or ('threeway' in policy_name and 'confidence' in policy_name):
             raise ValueError('Requested frozen policy is unavailable: Part B must supply its '
@@ -130,6 +144,7 @@ def run_policy_session(
     seed: int = 0,
     threshold: float | None = None,
     config_path: str | Path | None = None,
+    frozen_config: dict | None = None,
     on_event: Callable[[dict[str, Any]], None] | None = None,
     on_pass: Callable[[int, Any, dict[str, Any]], None] | None = None,
 ) -> PolicyRun:
@@ -158,7 +173,12 @@ def run_policy_session(
         raise ValueError('session and manifest query counts differ')
     if manifest.overlap != 8:
         raise ValueError('this executor fixes overlap at 8')
-    config = load_policy_config(config_path)
+    config = dict(frozen_config) if frozen_config is not None else load_policy_config(config_path)
+    if contract['policy_version'] == '0.3':
+        validate_sixway_config(policy_name, config)
+        config.setdefault('low_confidence_threshold', 0.5)
+        config.setdefault('lower_quantile', 0.25)
+        config.setdefault('threshold_tuned', False)
     low_threshold = float(config['low_confidence_threshold'] if threshold is None else threshold)
     threshold_tuned = bool(config.get('threshold_tuned', False)) and (
         threshold is None or threshold == float(config['low_confidence_threshold']))
@@ -173,6 +193,7 @@ def run_policy_session(
     raw_passes: list[Any] = []
     decisions: list[dict[str, Any]] = []
     overhead = 0.0
+    accepted_history: list[dict[str, Any]] = []
     verification_action = {'verification_accept': 'accept', 'verification_extend': 'extend',
                            'verification_shorten': 'shorten'}.get(policy_name)
     mode = 'extend' if policy_name.endswith('_extend') or verification_action else 'direct'
@@ -246,11 +267,11 @@ def run_policy_session(
         decision_started = time.perf_counter()
         if mode == 'direct':
             features = None
-            if policy_name == 'confidence_direct' and previous_view is None:
+            if previous_view is None and (contract['policy_version'] == '0.3' or policy_name == 'confidence_direct'):
                 choice = 48
                 detail = {'mode': 'direct', 'action': choice, 'availability': 'previous_accepted',
                           'reason': 'bootstrap_fixed_48_no_previous_confidence'}
-            elif policy_name in THREE_WAY_POLICY_NAMES:
+            elif contract['three_way'] and policy_name in THREE_WAY_POLICY_NAMES:
                 detail = _three_way_decision(policy_name, sequence_id=manifest.sequence_id,
                                              state_id=incoming_id, availability='previous_accepted',
                                              seed=step_seed)
@@ -262,7 +283,9 @@ def run_policy_session(
                                                            lower_quantile=lower_quantile).to_dict()
                 detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
                                 availability='previous_accepted', result=previous_view,
-                                threshold=threshold, seed=step_seed, config_path=config_path).to_dict()
+                                threshold=threshold, seed=step_seed, config_path=config_path,
+                                previous_chunks=accepted_history[:-1][-2:],
+                                policy_version=contract['policy_version'], frozen_config=config).to_dict()
                 choice = int(detail['action'])
             detail = complete_decision(detail, incoming_id)
             elapsed = time.perf_counter() - decision_started
@@ -317,6 +340,16 @@ def run_policy_session(
                   'observed_beyond_accepted_frames': max(0, furthest_observed - chosen.end_frame)}
         decisions.append(record)
         emit({'event': 'decision_committed', **record})
+        if policy_name == 'learned_direct' and int(view.length) in SIX_WAY_LENGTHS:
+            finished = extract_confidence_features(
+                view, 'previous_accepted', low_threshold=low_threshold, lower_quantile=lower_quantile)
+            if not finished.missing:
+                accepted_history.append({
+                    'confidence_median': finished.confidence_median,
+                    'confidence_lower_quantile': finished.confidence_lower_quantile,
+                    'low_confidence_fraction': finished.low_confidence_fraction,
+                    'chosen_length': int(view.length),
+                })
         snapshot, previous_view = chosen, view
 
     assert snapshot is not None

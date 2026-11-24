@@ -95,6 +95,10 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
     if (candidates.get('schema_version') != 1 or candidates.get('kind') != 'policy_batch_candidates_v1'
             or not isinstance(candidates.get('configs'), list) or not candidates['configs']):
         raise ValueError('Expected nonempty policy_batch_candidates_v1 configs')
+    if candidates.get('synthetic'):
+        raise ValueError('Synthetic candidates cannot prepare a research batch')
+    manifest_version = candidates.get('manifest_version', '0.2')
+    six_way = manifest_version == '0.3'
     configurations, config_specs = [], {}
     for candidate in candidates['configs']:
         identity = _slug(candidate.get('config_id'))
@@ -108,16 +112,18 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
         config_path = candidate.get('policy_config_path')
         config_path = (candidates_path.parent / config_path).resolve() if config_path else None
         config = load_policy_config(config_path)
+        if config.get('synthetic'):
+            raise ValueError('Synthetic policy configuration cannot prepare a research batch')
         threshold = candidate.get('threshold')
         if threshold is not None and (type(threshold) not in (int, float) or not math.isfinite(threshold)):
             raise ValueError('Threshold overrides must be finite numbers')
-        if policy and policy.startswith('confidence_') and config.get('threshold_tuned') is not True:
+        if policy and policy.startswith('confidence_') and config.get('threshold_tuned') is not True and not (six_way and config.get('validation_candidate') is True):
             raise ValueError('Supply an explicit Part B policy configuration; placeholder confidence settings are not frozen')
         if (policy.startswith('confidence_') and threshold is not None
                 and threshold != float(config['low_confidence_threshold'])):
             raise ValueError('Confidence threshold override differs from the frozen Part B configuration')
         effective = build_effective_config(identity, policy, config, protocol,
-                                            threshold=threshold)
+                                            manifest_version=manifest_version, threshold=threshold)
         configurations.append({'config_id': identity, 'effective_config': effective,
                                'config_sha256': canonical_sha256(effective)})
         config_specs[identity] = {'policy_name': policy, 'configuration': config,
@@ -126,6 +132,8 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
     if len(references) != 1:
         raise ValueError('Declare exactly one fixed_48 reference configuration')
     required = {'fixed_32', 'fixed_48', 'fixed_64', 'random_threeway_direct'}
+    if six_way:
+        required = {*(f'fixed_{n}' for n in (32,48,64,80,96,128)), 'random_sixway_direct'}
     if not required.issubset({c['effective_config']['policy_name'] for c in configurations}):
         raise ValueError('Batch must include fixed32/48/64 and a seeded three-way direct random comparator')
     videos = []
@@ -136,8 +144,8 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
         paths = {key: (study_path.parent / row[key]['path']).resolve()
                  for key in ('runner_manifest', 'sequence_manifest', 'ground_truth')}
         manifest = SequenceManifest.from_dict(row['loaded_sequence_manifest'])
-        if manifest.manifest_version != '0.2' or manifest.sampling_stride != 1:
-            raise ValueError('The three-way execution study requires v0.2 and consecutive source frames')
+        if manifest.manifest_version != manifest_version or manifest.sampling_stride != 1:
+            raise ValueError('Study manifest must match the candidate version and use consecutive source frames')
         if len(manifest.frame_ids) < 120 or len(manifest.queries) > 32:
             raise ValueError('Current correctness gate requires at least120frames and at most32queries')
         images, uv, ids, frames, info = load_inputs(paths['runner_manifest'])
@@ -176,6 +184,13 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
                                '--manifest', str(output / 'gate-inputs' / identity / 'input.json'),
                                '--sequence-manifest', str(output / 'gate-inputs' / identity / 'sequence.json'),
                                '--lengths', '32', '48', '64', '--output', str(gate_dir)]})
+        if six_way:
+            gates[-1] = {'sequence_id': identity, 'output': str(gate_dir),
+                'kind': 'six_way_fixed128_smoke',
+                'argv': [python_command, str(ROOT / 'scripts/run_policy.py'),
+                         '--manifest', str(paths['runner_manifest']),
+                         '--sequence-manifest', str(paths['sequence_manifest']),
+                         '--policy', 'fixed_128', '--output', str(gate_dir)]}
         for config in configurations:
             spec, name = config_specs[config['config_id']], config['config_id']
             for repeat in range(3):
@@ -216,6 +231,10 @@ def prepare_policy_batch(study_path, protocol_path, candidates_path, output, run
                                    '--output', str(runs_root / 'validation-selection.json')],
                 'confidence_or_learned_candidates_supplied': any(
                     c['effective_config']['policy_name'].startswith(('confidence_', 'learned_')) for c in configurations)}
+    if six_way:
+        commands['selection_argv'] = [python_command, str(ROOT / 'scripts/freeze_scheduler_validation.py'),
+            '--plan', str(output / 'validation-plan.json'), '--runs-index', str(output / 'runs-index.json'),
+            '--output', str(runs_root / 'frozen-selection')]
     output.mkdir(parents=True, exist_ok=False)
     (output / 'configs').mkdir()
     for name, spec in config_specs.items():

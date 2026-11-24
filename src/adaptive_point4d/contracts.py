@@ -1,8 +1,9 @@
 """Shared records for Part A (runs Point4D) and Part B (scores and chooses).
 
 Version 0.1. Part A should read and write these objects rather than a second format.
-Explicit version 0.2 adds a 32-frame action and three-way candidate records;
-legacy defaults and menus remain version 0.1.
+Explicit version 0.2 adds a 32-frame action and three-way candidate records.
+Explicit version 0.3 adds 80, 96, and 128 for the learned direct scheduler.
+Legacy defaults and menus remain version 0.1. Version 0.2 stays 32, 48, and 64.
 
 Files Part B writes
   sequence manifest: which clip, split, frames, queries, and where ground truth lives.
@@ -40,16 +41,18 @@ GROUND_TRUTH_VERSION = "0.1"
 
 # Legacy defaults remain 0.1: old artifacts must never silently gain a new action.
 THREE_WAY_VERSION = "0.2"
+SIX_WAY_VERSION = "0.3"
 TRIPLE_VERSION = THREE_WAY_VERSION
-SUPPORTED_MANIFEST_VERSIONS = (MANIFEST_VERSION, THREE_WAY_VERSION)
-SUPPORTED_RESULT_VERSIONS = (RESULT_VERSION, THREE_WAY_VERSION)
-SUPPORTED_POLICY_VERSIONS = (POLICY_VERSION, THREE_WAY_VERSION)
+SUPPORTED_MANIFEST_VERSIONS = (MANIFEST_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
+SUPPORTED_RESULT_VERSIONS = (RESULT_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
+SUPPORTED_POLICY_VERSIONS = (POLICY_VERSION, THREE_WAY_VERSION, SIX_WAY_VERSION)
 SUPPORTED_VERSIONS = SUPPORTED_MANIFEST_VERSIONS
 
 OVERLAP = 8
 LENGTHS = (48, 64)
 THREE_WAY_LENGTHS = (32, 48, 64)
-SUPPORTED_LENGTHS = THREE_WAY_LENGTHS
+SIX_WAY_LENGTHS = (32, 48, 64, 80, 96, 128)
+SUPPORTED_LENGTHS = SIX_WAY_LENGTHS
 DISTANCE_THRESHOLDS_M = (0.1, 0.3, 0.5, 1.0)
 COORDINATE_FRAME = "frame0_camera"
 INPUT_HEIGHT = 294
@@ -78,9 +81,12 @@ FORBIDDEN_FEATURE_KEYS = {
     "annotations",
     "valid",
     "error",
+    "error_32",
     "error_48",
     "error_64",
-    "error_32",
+    "error_80",
+    "error_96",
+    "error_128",
     "benefit",
     "hindsight",
     "hindsight_choice",
@@ -94,6 +100,8 @@ def lengths_for_version(version: str) -> tuple[int, ...]:
         return LENGTHS
     if version == THREE_WAY_VERSION:
         return THREE_WAY_LENGTHS
+    if version == SIX_WAY_VERSION:
+        return SIX_WAY_LENGTHS
     raise ValueError(f"unsupported contract version {version}")
 
 
@@ -404,9 +412,13 @@ class TripleRecord:
     branch_48: ChunkResult
     branch_64: ChunkResult
 
+    branch_80: ChunkResult | None = None
+    branch_96: ChunkResult | None = None
+    branch_128: ChunkResult | None = None
+
     @property
     def branches(self) -> dict[int, ChunkResult]:
-        return {32: self.branch_32, 48: self.branch_48, 64: self.branch_64}
+        return {n: getattr(self, f"branch_{n}") for n in SIX_WAY_LENGTHS if getattr(self, f"branch_{n}") is not None}
 
     def to_dict(self) -> dict[str, Any]:
         return {"triple_version": self.triple_version, "triple_id": self.triple_id,
@@ -426,6 +438,9 @@ class TripleRecord:
             branch_32=_load_branch(raw["branch_32"]), branch_48=_load_branch(raw["branch_48"]),
             branch_64=_load_branch(raw["branch_64"]),
         )
+        for length in (80, 96, 128):
+            if f"branch_{length}" in raw:
+                setattr(result, f"branch_{length}", _load_branch(raw[f"branch_{length}"]))
         validate_triple_record(result)
         return result
 
@@ -709,7 +724,7 @@ def validate_paired_record(paired: PairedRecord) -> None:
 
 
 def validate_triple_record(triple: TripleRecord) -> None:
-    if triple.triple_version != TRIPLE_VERSION:
+    if triple.triple_version not in (TRIPLE_VERSION, SIX_WAY_VERSION):
         raise ValueError(f"unsupported triple version {triple.triple_version}")
     if not triple.incoming_state_id or not triple.triple_id:
         raise ValueError("triple and incoming state IDs must be nonempty")
@@ -721,10 +736,12 @@ def validate_triple_record(triple: TripleRecord) -> None:
         raise ValueError("triple query IDs must be nonempty and unique")
     if triple.continuation_policy != "fixed_48_overlap_8":
         raise ValueError("three-way diagnostic uses the same fixed-48 continuation")
+    if tuple(triple.branches) != lengths_for_version(triple.triple_version):
+        raise ValueError("branch menu differs from declared contract version")
     starts = set()
     for length, branch in triple.branches.items():
         validate_chunk_result(branch)
-        if branch.result_version != THREE_WAY_VERSION or branch.length != length or branch.terminal:
+        if branch.result_version != triple.triple_version or branch.length != length or branch.terminal:
             raise ValueError(f"branch_{length} must be an explicit full 0.2 candidate")
         if branch.input_state_id != triple.incoming_state_id:
             raise ValueError("all three candidates must name the actual shared incoming state")
@@ -770,6 +787,8 @@ def validate_decision(decision: PolicyDecision) -> None:
         return
     if decision.availability != "standard_pass":
         raise ValueError("inspect-and-extend uses features from the 48-frame pass")
+    if decision.policy_version == SIX_WAY_VERSION:
+        raise ValueError("version 0.3 chooses a length directly and has no extend action")
     actions = THREE_WAY_EXTEND_ACTIONS if decision.policy_version == THREE_WAY_VERSION else EXTEND_ACTIONS
     if decision.action not in actions:
         raise ValueError(f"extend action must be one of {actions}")
@@ -872,7 +891,7 @@ def load_triple_record(path: Path | str) -> TripleRecord:
     """Load three branch objects/paths, resolving paths relative to this file."""
     source = Path(path)
     payload = dict(load_json(source))
-    for length in THREE_WAY_LENGTHS:
+    for length in lengths_for_version(payload["triple_version"]):
         payload[f"branch_{length}"] = _resolve_branch(payload[f"branch_{length}"], source.parent)
     return TripleRecord.from_dict(payload)
 

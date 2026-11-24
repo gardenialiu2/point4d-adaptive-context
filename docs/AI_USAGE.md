@@ -125,6 +125,76 @@ At the student's request to finish Part A, Codex fetched current collaborator re
 
 Generated and visually checked 3D-track/native-confidence/window diagnostics from the existing robot/person fixed48 predictions; no ground truth/images were loaded or new accuracy calculated for these figures. Read-only peer review caught planner threshold-override, visual configuration-identity and output-symlink issues, all repaired with regressions. Updated the execution handoff with the actual commands and remaining Part B inputs. Final tests and source/archive checks are recorded in `results/part-a-engineering-completion.json`. A read-only Thunder check returned zero instances. No paid compute, real datasets/weights, training, policy tuning or student report prose was produced; final expanded real-GPU gates and held-out experiments remain unrun.
 
+## November 23 six-length CPU integration
+
+At Gardenia's request, Codex created a separate integration worktree, merged the
+collector and six-length scheduler branches, resolved their contract/constants
+conflicts, and added CPU integration tests for synthetic artifact export,
+four-model CLI training, checkpoint loading, and learned policy execution.
+Tests guard against annotation/label access during inference and reject test
+rows in training. All synthetic results remain unmeasured. Documented remaining
+runtime-objective, baseline-policy, selection, and row-availability gaps in
+`docs/SIX_LENGTH_INTEGRATION.md`. No GPU jobs or active agent worktrees were
+modified; no research performance claims or student report prose were produced.
+
+## November 23 downstream continuation
+
+At Gardenia's request to continue work not owned by another agent, Codex checked
+the collection and integration sessions and the separate local checkouts. The
+collector reported data preparation for a restart, with no new label collection
+yet, and retains ownership of collection and backups. Codex integrated its
+committed canonical pilot-family exclusion fix (`f963ab2` as `67555c0`) into the
+integration branch and ran 31 affected scheduler, export, integration, and
+executor tests, all passing. Uncommitted collector backup/provenance work was
+inspected read-only and left in its checkout. Updated the handoff with current
+ownership and the measured-data prerequisite. No research model was trained,
+validation setting selected, paid compute launched, or student report drafted.
+
 ## Future entries
+
+November 23 report figures and review: at Gardenia's request, Codex added a
+reproducible Matplotlib figure builder, per-scene baseline error/runtime plots,
+and a method schematic to the existing LaTeX report. Runtime bars show observed
+min/max over three repetitions, not confidence intervals; variability was computed
+from the saved timing lists without inference or rescoring. Added the limitation
+that fixed-48-prefix labels need not cover states reached by adaptive rollouts.
+Checked all ten bibliography entries and retained related-work claims against
+primary paper/proceedings pages; removed blanket claims about prior methods'
+fixed architectural windows and clarified LoGeR's learned memory and variable
+chunk sizes. Official published URLs and a scoped citation audit are retained.
+Rendered both generated figure PDFs with Poppler and visually checked them.
+The full integrated CPU suite passed 312 tests with three dependency deprecation
+warnings in 75.41 seconds before these report-only changes. LaTeX structure,
+figure references, citation keys and displayed measurements passed source checks.
+The full report still cannot compile locally because Tectonic's uncached TeX
+bundle is unreachable, so its page count/layout is unverified. Abstract,
+conclusion and personal contributions remain student-writing prompts. No research
+model fitting, validation selection, new GPU run or Overleaf edit occurred.
+
+November 23 LaTeX update: at Gardenia's explicit request, Codex revised the existing
+`report/main.tex` with factual descriptions of the implemented six-length
+policies, causal features, same-state label collection, runtime objective and
+validation/audit protocol. Replaced the obsolete blank results table with the
+saved two-clip pilot measurements and five-scene exploratory fixed-context sweep,
+retaining their separate timing/sampling scopes and limitations. Copied the
+existing small five-scene summary/audit JSON files read-only from the sweep
+checkout and recorded source hashes and checks in `report/evidence.json`.
+All 12 displayed numerical rows, three percentage comparisons, and five
+per-scene best lengths were checked against those files. LaTeX braces,
+environments, internal references and bibliography keys passed structural checks.
+The bundled Tectonic compiler could not download its uncached TeX bundle, so no
+PDF or rendered page-limit verification is claimed. Existing related-work claims
+and citations were preserved without a fresh literature review. The abstract,
+conclusion, contribution assignments and student interpretation remain unfinished.
+No new inference, rescoring, research fitting or policy selection occurred. This
+was a local repository edit; Overleaf was not changed.
+
+November 23 follow-up: at Gardenia's request, Codex implemented a train-calibrated
+runtime penalty for deployment, six-length fixed/random/confidence comparators,
+causal-history alignment, immutable validation candidate enumeration, and raw
+rollout auditing followed by budget selection and deployment receipts. Added
+CPU and mock-CUDA end-to-end tests. CLI training now fixes lambda to zero and
+leaves deployment selection pending actual validation rollouts. No collection
+process, research GPU, measured training artifact or test set was changed.
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

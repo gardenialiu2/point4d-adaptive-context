@@ -1,0 +1,65 @@
+{
+  "updated": "2026-11-23",
+  "kind": "factual_latex_update_from_existing_engineering_and_measurements",
+  "implementation_revision": "67555c0",
+  "measurement_sources": {
+    "tab:pilot": {
+      "path": "results/pointodyssey-two-scenes-threeway-summary.json",
+      "scope": "two development clips; 200 frames; one measured repetition after one warmup; historical tracking scope"
+    },
+    "tab:fixed": {
+      "path": "results/five-scene-sweep-summary.json",
+      "audit": "results/five-scene-sweep-audit.json",
+      "scope": "five exploratory scenes; 1000 frames; six fixed lengths; three measured repetitions per setting; upstream tracking time; source-coordinate EPE"
+    }
+  },
+  "five_scene_records_origin": "Copied byte-for-byte, read-only, from the existing point4d-integration-cost-aware checkout; source files were untracked in that checkout at inspection. Publication was reported by the sweep session but not independently reverified for this update.",
+  "five_scene_cohort_sha256": "2360fc2e6e24300c3c0b5960bb91009a4b124637927fde854674f0f503cdd7a9",
+  "five_scene_raw_archive_sha256": "c25571fa0c00d0e4239b04d520b39882a77d0cd544e47b2531392ec4d6973c14",
+  "source_sha256": {
+    "report/main.tex": "7928e9bb191884230d2bc422895010838454a869747c021f26b36559623bf8f8",
+    "report/references.bib": "b91a875b1cfeb6074fd58d96bd2bbb4f9364cfa208b138759b788d3b0df47ca5",
+    "results/pointodyssey-two-scenes-threeway-summary.json": "16f90ba9569f73c121c357fdd567555dabef17c69132edc54ce951beba269aee",
+    "results/five-scene-sweep-summary.json": "15d9e7f93eca17f45f35c93213ac680b4dd6417289b0a82834ad1c3bd19d89cc",
+    "results/five-scene-sweep-audit.json": "a7caa118d82de789b74ffd1c834dee92de6039876e9f4129f738f6554ac0fd70",
+    "report/build_figures.py": "27eafaf5e292bfa44d8aac4ff89b76e97463f5dc39baec47d29ed70d108e88c1",
+    "report/citation-audit.json": "96ea2fac8944ec24f50d29b2b6d726a8b9d38e1ad6fe71bcb42cf5bb0d07b5d9",
+    "report/figures/generation.json": "5721e355889b3b54f537f23dc0eb1ce99db3f7819e40e3e2ad36a5e8afb1b034"
+  },
+  "checks": {
+    "table_rows_match_saved_json": true,
+    "percentage_comparisons_match_saved_json": true,
+    "per_scene_best_lengths_match": true,
+    "latex_braces_environments_refs_and_bib_keys": "passed",
+    "git_diff_check": "passed",
+    "included_figures_exist": true,
+    "full_cpu_suite": "312 passed"
+  },
+  "pdf_build": {
+    "status": "blocked_missing_uncached_tex_bundle",
+    "compiler": "bundled tectonic",
+    "attempt": "tectonic --keep-logs --outdir outputs/report-preview report/main.tex",
+    "missing_url": "https://relay.fullyjustified.net/default_bundle_v33.tar.index.gz",
+    "rendered_layout_and_four_page_limit_verified": false
+  },
+  "no_new_experiment_or_training": true,
+  "pending": [
+    "student abstract/conclusion/contributions and interpretation",
+    "complete audited measured scheduler labels and verified backups",
+    "research model training",
+    "same-GPU full-policy validation and selection receipt",
+    "untouched test evaluation",
+    "PDF compilation and visual page-limit verification"
+  ],
+  "overleaf_updated": false,
+  "existing_related_work_citations_reverified": true,
+  "citation_audit": "report/citation-audit.json",
+  "figure_generation": "report/figures/generation.json",
+  "figures_rendered_with_poppler_and_visually_checked": true,
+  "cpu_verification": {
+    "command": "python3 -m pytest -q",
+    "result": "312 passed, 3 dependency deprecation warnings",
+    "elapsed_seconds": 75.41,
+    "scope": "current integrated code; subsequent changes are report/figure files only"
+  }
+}

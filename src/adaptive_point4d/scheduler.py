@@ -2,13 +2,17 @@
 
 The models are a linear regressor, a one-hidden-layer network, that same
 network with the two previous chunks appended, and a depth-3 decision tree on
-those same history features. Each predicts the 3D error of a 32-frame,
-48-frame, and 64-frame chunk. The frozen penalty then picks
+those same history features. Each predicts the 3D error of a 32, 48, 64, 80,
+96, and 128-frame chunk. The frozen penalty then picks
 
     length = argmin (predicted error + lambda * peak memory in GiB).
 
+The memory rule above is retained only for legacy diagnostic APIs. Deployment
+uses choose_runtime_length: predicted error + lambda_m_per_second * frozen
+training-calibrated candidate runtime. Memory never enters deployment scoring.
+
 Training uses NumPy on the CPU. Point4D stays frozen, and ground truth enters
-only as the three error targets.
+only as the six error targets. The number of videos does not change this code.
 """
 
 from __future__ import annotations
@@ -19,8 +23,10 @@ from typing import Any
 
 import numpy as np
 
-SCHEDULER_VERSION = "0.1"
-LENGTHS = (32, 48, 64)
+SCHEDULER_VERSION = "0.3"
+LEGACY_LENGTHS = (32, 48, 64)
+LENGTHS = (32, 48, 64, 80, 96, 128)
+SIX_LENGTHS = LENGTHS
 CURRENT_FEATURES = (
     "confidence_median",
     "confidence_lower_quantile",
@@ -33,6 +39,10 @@ DEFAULT_MEMORY_GIB = {
     32: 17.488483905792236,
     48: 23.49443292617798,
     64: 29.50709295272827,
+    # Same two development clips, A100 longer-context sweep, 294x518, 32 queries.
+    80: 35.492900371551514,
+    96: 41.51117563247681,
+    128: 44.38924741744995,
 }
 AVAILABILITIES = ("previous_accepted", "standard_pass")
 
@@ -41,17 +51,19 @@ class SchedulerError(ValueError):
     """A training table or a saved scheduler cannot be used as requested."""
 
 
-def memory_vector(source: dict[str, Any] | None = None) -> np.ndarray:
+def memory_vector(source: dict[str, Any] | None = None, lengths=LENGTHS) -> np.ndarray:
     """Return peak GiB for 32, 48, and 64 from a row or the development table."""
 
     table = dict(DEFAULT_MEMORY_GIB)
     if source:
-        for length in LENGTHS:
+        for length in lengths:
             if str(length) in source:
                 table[length] = float(source[str(length)])
             elif length in source:
                 table[length] = float(source[length])
-    values = np.array([table[length] for length in LENGTHS], dtype=float)
+    if any(length not in table for length in lengths):
+        raise SchedulerError("six-way memory requires measured values for every length")
+    values = np.array([table[length] for length in lengths], dtype=float)
     if not np.isfinite(values).all() or np.any(values < 0):
         raise SchedulerError("peak memory must be finite and non-negative")
     return values
@@ -74,9 +86,9 @@ def _history_block(chunk: dict[str, Any] | None) -> np.ndarray:
         return np.zeros(5, dtype=float)
     features = _current_features(chunk)
     length = int(chunk["chosen_length"])
-    if length not in LENGTHS:
+    if length not in SIX_LENGTHS:
         raise SchedulerError(f"previous chosen length must be one of {LENGTHS}")
-    return np.concatenate([features, np.array([length / 64.0, 1.0], dtype=float)])
+    return np.concatenate([features, np.array([length / float(max(LENGTHS)), 1.0], dtype=float)])
 
 
 def feature_matrix(rows: list[dict[str, Any]], history: bool) -> np.ndarray:
@@ -96,10 +108,21 @@ def feature_matrix(rows: list[dict[str, Any]], history: bool) -> np.ndarray:
     return np.vstack(vectors)
 
 
+def action_menu(rows):
+    menus = {tuple(row.get("candidate_lengths", LENGTHS)) for row in rows}
+    if len(menus) != 1 or next(iter(menus)) not in (LEGACY_LENGTHS, SIX_LENGTHS):
+        raise SchedulerError("rows must declare one consistent supported candidate menu")
+    menu = next(iter(menus))
+    if any(f"error_{n}" in row for row in rows for n in SIX_LENGTHS if n not in menu):
+        raise SchedulerError("undeclared extra error target")
+    return menu
+
+
 def target_matrix(rows: list[dict[str, Any]]) -> np.ndarray:
+    lengths = action_menu(rows)
     targets = []
     for row in rows:
-        values = [float(row[f"error_{length}"]) for length in LENGTHS]
+        values = [float(row[f"error_{length}"]) for length in lengths]
         array = np.array(values, dtype=float)
         if not np.isfinite(array).all():
             raise SchedulerError("error targets must be finite")
@@ -108,7 +131,7 @@ def target_matrix(rows: list[dict[str, Any]]) -> np.ndarray:
 
 
 def row_memory(rows: list[dict[str, Any]]) -> np.ndarray:
-    return np.vstack([memory_vector(row.get("memory_gib")) for row in rows])
+    return np.vstack([memory_vector(row.get("memory_gib"), action_menu(rows)) for row in rows])
 
 
 class _Scale:
@@ -140,13 +163,13 @@ class _Scale:
 
 
 class LinearErrorModel:
-    """Least squares from confidence summaries to the three errors."""
+    """Least squares from confidence summaries to the six errors."""
 
     name = "linear"
 
     def __init__(self) -> None:
         self.x_scale = _Scale()
-        self.coef = np.zeros((1, 3))
+        self.coef = np.zeros((1, len(LENGTHS)))
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> LinearErrorModel:
         self.x_scale = _Scale().fit(features)
@@ -198,8 +221,8 @@ class MlpErrorModel:
         self.y_scale = _Scale()
         self.w1 = np.zeros((1, hidden))
         self.b1 = np.zeros(hidden)
-        self.w2 = np.zeros((hidden, 3))
-        self.b2 = np.zeros(3)
+        self.w2 = np.zeros((hidden, len(LENGTHS)))
+        self.b2 = np.zeros(len(LENGTHS))
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> MlpErrorModel:
         self.x_scale = _Scale().fit(features)
@@ -210,8 +233,8 @@ class MlpErrorModel:
         generator = np.random.default_rng(self.seed)
         self.w1 = generator.normal(0.0, np.sqrt(2.0 / width), size=(width, self.hidden))
         self.b1 = np.zeros(self.hidden)
-        self.w2 = generator.normal(0.0, np.sqrt(1.0 / self.hidden), size=(self.hidden, 3))
-        self.b2 = np.zeros(3)
+        self.w2 = generator.normal(0.0, np.sqrt(1.0 / self.hidden), size=(self.hidden, targets.shape[1]))
+        self.b2 = np.zeros(targets.shape[1])
         rate = self.learning_rate
         for _ in range(self.steps):
             hidden_in = scaled_x @ self.w1 + self.b1
@@ -274,7 +297,7 @@ class DecisionTreeErrorModel:
     """Shallow regression tree on the current chunk and the two before it.
 
     Each leaf stores the mean 3D error of the rows that reach it. Splits
-    minimize the sum of squared errors across the three lengths. Depth 3 keeps
+    minimize the sum of squared errors across the six lengths. Depth 3 keeps
     the rule readable on a small table.
     """
 
@@ -284,7 +307,11 @@ class DecisionTreeErrorModel:
         self.history = True
         self.max_depth = max_depth
         self.min_leaf = min_leaf
-        self.root: dict[str, Any] = {"leaf": True, "value": [0.0, 0.0, 0.0], "count": 0}
+        self.root: dict[str, Any] = {
+            "leaf": True,
+            "value": [0.0] * len(LENGTHS),
+            "count": 0,
+        }
 
     def fit(self, features: np.ndarray, targets: np.ndarray) -> DecisionTreeErrorModel:
         if self.max_depth < 1:
@@ -378,12 +405,17 @@ def load_model(raw: dict[str, Any]) -> LinearErrorModel | MlpErrorModel | Decisi
 
 def hindsight_lengths(errors: np.ndarray, memory: np.ndarray, penalty: float) -> np.ndarray:
     scores = errors + float(penalty) * memory
-    return np.asarray(LENGTHS, dtype=int)[np.argmin(scores, axis=1)]
+    lengths = SIX_LENGTHS if errors.shape[1] == 6 else LEGACY_LENGTHS
+    if errors.shape[1] != len(lengths):
+        raise SchedulerError("unsupported output width")
+    return np.asarray(lengths, dtype=int)[np.argmin(scores, axis=1)]
 
 
-def choose_from_prediction(predicted: np.ndarray, memory: np.ndarray, penalty: float) -> int:
+def choose_from_prediction(predicted: np.ndarray, memory: np.ndarray, penalty: float, lengths=LENGTHS) -> int:
     scores = predicted + float(penalty) * memory
-    return int(LENGTHS[int(np.argmin(scores))])
+    if len(predicted) != len(lengths) or len(memory) != len(lengths):
+        raise SchedulerError("saved menu/output width mismatch")
+    return int(lengths[int(np.argmin(scores))])
 
 
 def _split_rows(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -478,8 +510,8 @@ def fit_availability(
         "measured": bool(measured and passed),
         "evidence_gate": "passed" if passed else "failed",
         "evidence_split": "val" if validation else "train",
-        "evidence_label_counts": {str(length): labels.count(length) for length in LENGTHS},
-        "lengths": list(LENGTHS),
+        "evidence_label_counts": {str(length): labels.count(length) for length in action_menu(rows)},
+        "lengths": list(action_menu(rows)),
         "lambda_m_per_gib": float(penalty),
         "lambda_source": penalty_source,
         "lambda_grid": list(LAMBDA_GRID),
@@ -512,6 +544,11 @@ def train_payload(
     rows = payload.get("rows")
     if not isinstance(rows, list) or not rows:
         raise SchedulerError("the training file needs a non-empty rows list")
+    if payload.get("automatic_lambda_selection_allowed") is False and penalty is None:
+        raise SchedulerError("audited labels forbid automatic lambda selection; resolve the objective and pass an explicit penalty")
+    if payload.get("failures"):
+        raise SchedulerError("collection has failed boundaries; review failures before training")
+    action_menu(rows)
     measured = bool(payload.get("measured", False))
     grouped: dict[str, list[dict[str, Any]]] = {}
     for row in rows:
@@ -564,7 +601,7 @@ def choose_length(
     row: dict[str, Any],
     model_name: str | None = None,
 ) -> int:
-    """Pick 32, 48, or 64. Raises when the evidence gate did not pass."""
+    """Pick one of the six lengths. Raises when the evidence gate did not pass."""
 
     if saved.get("evidence_gate") != "passed":
         raise SchedulerError("this fit failed the evidence gate and cannot choose a length")
@@ -580,6 +617,40 @@ def choose_length(
     predicted = model.predict(feature_matrix([row], history))[0]
     return choose_from_prediction(
         predicted,
-        memory_vector(row.get("memory_gib")),
-        float(saved["lambda_m_per_gib"]),
+        memory_vector(row.get("memory_gib"), tuple(saved["lengths"])),
+        float(saved["lambda_m_per_gib"]), tuple(saved["lengths"]),
     )
+
+
+def runtime_vector(values):
+    """Frozen per-candidate runtime in seconds; no memory substitution."""
+    if not isinstance(values, dict) or set(values) != set(map(str, SIX_LENGTHS)):
+        raise SchedulerError('runtime_s must contain all six candidate lengths')
+    result = np.array([values[str(n)] for n in SIX_LENGTHS], dtype=float)
+    if not np.isfinite(result).all() or (result <= 0).any():
+        raise SchedulerError('runtime_s must be finite positive seconds')
+    return result
+
+
+def choose_runtime_length(saved, row, config):
+    """Deployment rule: predicted metres + frozen lambda (m/s) * seconds.
+
+    Legacy memory-penalized selectors remain available for old diagnostic tests,
+    but cannot be deployed through learned_direct.
+    """
+    if saved.get('evidence_gate') != 'passed' or saved.get('lengths') != list(SIX_LENGTHS):
+        raise SchedulerError('learned_direct requires a passed six-length scheduler')
+    if float(saved.get('lambda_m_per_gib', 0)) != 0:
+        raise SchedulerError('retrain with lambda zero; memory penalties cannot be deployed')
+    name = config.get('model_name')
+    if name not in saved['models']:
+        raise SchedulerError('explicit model_name required; label MSE cannot select deployment')
+    penalty = float(config.get('lambda_m_per_second', 0))
+    if not np.isfinite(penalty) or penalty < 0:
+        raise SchedulerError('runtime lambda must be finite and nonnegative')
+    costs = runtime_vector(config.get('runtime_s')) if penalty or 'runtime_s' in config else np.zeros(6)
+    raw = saved['models'][name]
+    predicted = load_model(raw).predict(feature_matrix([row], raw['history']))[0]
+    if predicted.shape != (6,) or not np.isfinite(predicted).all():
+        raise SchedulerError('scheduler predictions must be six finite errors')
+    return int(SIX_LENGTHS[int(np.argmin(predicted + penalty * costs))])

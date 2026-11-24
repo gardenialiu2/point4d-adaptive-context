@@ -1,10 +1,14 @@
 \documentclass[sigconf,nonacm]{acmart}
+\usepackage{graphicx}
+\graphicspath{{figures/}{report/figures/}}
 
 % CS2883 final report. ACM conference layout (sigconf).
 % The body, from the abstract through the conclusion, is the four-page limit.
 % References, contributions, and the AI acknowledgement come after that limit.
-% Each italic paragraph is a prompt. Delete it and write that section yourselves.
-% Add your emails. Do not fill the results table until a run has been measured.
+% Remaining italic paragraphs are prompts for the students.
+% November 23 update: factual implementation and saved development measurements.
+% See report/evidence.json for source files, hashes, and numerical provenance.
+% Add your emails; abstract, interpretation, and conclusion need student revision.
 
 \title{Robust 3D Point Tracking: Learning Dynamic Chunk Sizes for Occlusion}
 
@@ -24,75 +28,123 @@
 
 \renewcommand{\shortauthors}{Liu and Hui}
 
+\begin{document}
+
 \begin{abstract}
 Replace this paragraph with a short summary. A reader should be able to see the motivation and the main idea without reading the rest of the paper.
 \end{abstract}
 
 \keywords{3D point tracking, chunk length, occlusion}
 
-\begin{document}
-
 \maketitle
 
 \section{Research Goal and Problem Statement}
-Long-range 3D point tracking follows a physical point through a video after it is occluded or leaves the camera view. Point4D does this with 3D queries rather than 2D pixels~\cite{jeon2026point4d}. It splits the video into overlapping chunks, aligns neighboring reconstructions, and carries each point into the next chunk as a 3D query together with an appearance descriptor taken from a frame where the point was visible. A track can therefore continue when the point is hidden at a boundary.
+Long-range 3D point tracking follows physical points through occlusion and changes in camera view. Point4D chains overlapping reconstructions by passing predicted 3D endpoints and appearance descriptors into the next chunk~\cite{jeon2026point4d}. Its encoder observes only the current chunk, so a point hidden for that entire interval has no local observation to support its predicted motion. A longer chunk may include its reappearance, at additional computational and memory cost. Whether that extra context helps is an empirical question.
 
-The encoder still represents only the current chunk. If a point stays occluded or out of frame for that entire chunk, the chunk has no observation of the point, and the predicted 3D position can become unreliable. Error in depth and in the alignment between chunks can also accumulate. A longer chunk can place the last visible observation and the reappearance inside one window, so a single forward pass sees evidence on both sides of the gap. The extra frames cost memory and computation. Where the point stays visible and easy to follow, that extra context may add little.
-
-The question from our proposal is whether a learned scheduler can improve tracking through occlusion by choosing the chunk length, without paying the cost of always using a long chunk. The experiment we will run first holds Point4D frozen. The overlap stays at eight frames, the overlap used in Point4D's published long-video protocol. The first comparison runs the same videos and the same points at a fixed 48-frame chunk and a fixed 64-frame chunk, beginning with points on one moving object, and scores both on the same frames. We will record 3D error, accuracy at the distance thresholds used by Point4D, survival, error after a point becomes visible again, runtime, and memory. The outcome of interest is whether 64 helps, hurts, or changes little, and what it costs. A learned scheduler is a later step, and only if that comparison shows that the benefit of 64 varies across intervals. No number in this report is a measured improvement.
-
-\begin{figure}[t]
-  \centering
-  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
-    Problem figure\\[0.4em]
-    \small Replace this box.\vspace{1.15in}}}
-  \caption{Add a figure that shows the problem setting, where a fixed chunk fails, or the intuition for using a longer chunk. Suggested content: a point hidden for part of a 48-frame window and visible again inside a 64-frame window.}
-  \Description{Placeholder box for the problem-setting figure.}
-  \label{fig:problem}
-\end{figure}
+We ask whether confidence can guide chunk length while Point4D stays frozen and overlap remains eight frames. We have completed development measurements and implemented a six-length scheduler pipeline. Research training on the new measured labels and controlled adaptive-policy evaluation remain pending; no adaptive improvement is established.
 
 \section{Relationship to Prior Work}
-Long-term point tracking has usually fixed the temporal window and trained the tracker. PointOdyssey supplies long synthetic videos with ground-truth 3D trajectories and visibility, and PIPs++, introduced there, widens the temporal window of PIPs and keeps the wider window fixed~\cite{zheng2023pointodyssey}. CoTracker keeps a short causal window, passes tracks from one window into the next, and trains that recurrence so a point can be followed through an occlusion longer than one window~\cite{karaev2024cotracker}. In both cases the window length belongs to the trained model.
+PointOdyssey supplies long synthetic videos and dense trajectory annotations; its PIPs++ baseline expands the temporal receptive field of PIPs~\cite{zheng2023pointodyssey}. CoTracker jointly tracks points and learns recurrence across short causal windows~\cite{karaev2024cotracker}. SpatialTracker lifts pixels with monocular depth and refines 3D trajectories in a triplane representation~\cite{xiao2024spatialtracker}. TAPIP3D uses camera-stabilized 3D feature clouds~\cite{zhang2025tapip3d}, while SpatialTrackerV2 jointly estimates geometry, camera motion and point motion~\cite{xiao2025spatialtrackerv2}. These systems change tracking representations or trained models; our experiment varies the temporal input to a frozen tracker.
 
-3D point tracking changes the space in which those updates run. SpatialTracker lifts pixels with a monocular depth estimate, stores each frame as a triplane, and iteratively updates 3D trajectories~\cite{xiao2024spatialtracker}. TAPIP3D lifts video features into a camera-stabilized 3D feature cloud and refines trajectories inside a fixed-length sliding window~\cite{zhang2025tapip3d}. SpatialTrackerV2 estimates depth, camera motion, and point motion together, and separates camera ego-motion from object motion~\cite{xiao2025spatialtrackerv2}. These models can follow a point that is temporarily hidden by reasoning in 3D. Each one is a trained tracker, and each one uses a temporal window set with the architecture.
+V-DPM extends dynamic point maps from image pairs to video~\cite{sucar2026vdpm}. Point4D instead supports long-video chaining through 3D queries; its quantitative long-video protocol uses 48-frame chunks and eight-frame overlap, and its single-chunk evaluation extends to 64 frames~\cite{jeon2026point4d}. LongDPM keeps a frozen local reconstructor and joins chunks through overlap registration and trajectory association; its default long-sequence setting uses 16-frame chunks and four-frame overlap~\cite{xu2026longdpm}.
 
-Feed-forward 4D reconstruction predicts dense geometry and motion on a short clip, then has to be extended to a long video. V-DPM carries dynamic point maps from image pairs to a video window, so one short clip yields depth and scene motion together~\cite{sucar2026vdpm}. Point4D is built for the long video. A shared encoder produces a scene representation, depth, and camera pose for an overlapping chunk. A decoder takes a 3D query, a target time, and a visual descriptor, and predicts the query's 3D position at that time. The predicted endpoint is aligned into the next chunk and queried again, so the handoff does not need a visible pixel~\cite{jeon2026point4d}. The published long-video protocol uses 48-frame chunks with an 8-frame overlap. The same paper evaluates single chunks of up to 64 frames and measures how runtime grows with the frame count. That leaves open whether, on chained tracks, 64 recovers an occluded point more accurately than 48. The limitation stated for the handoff is the one this project starts from: a point hidden for an entire chunk has no supporting evidence in that chunk, so its predicted position can be unreliable. LongDPM also cuts a long monocular video into overlapping chunks and keeps a frozen short-window reconstructor. Its contribution is confidence-weighted registration of the overlap and association of dynamic identities across boundaries. The long-sequence setting it reports uses 16-frame chunks and a 4-frame overlap~\cite{xu2026longdpm}. Both methods run with one chosen chunk length.
-
-Other work adapts temporal context inside a model that is trained for that purpose. TAPTRv3 attends over past frames and reweights the attention by predicted visibility, so frames where the point is hidden contribute less to a long 2D track~\cite{qu2026taptrv3}. LoGeR reconstructs very long video by running a short bidirectional geometry model on chunks and passing a hybrid memory across the boundaries. Its formulation allows a chunk to hold a variable number of frames, and its measurements show that runtime and memory scale with that length. The length is a setting for geometric consistency and compute. LoGeR is a geometry model, and it does not choose a chunk length at each boundary in order to recover an occluded 3D point with a frozen tracker~\cite{zhang2026loger}.
-
-This project asks whether the chunk length passed to a frozen Point4D should change. The weights stay frozen, and the overlap stays at eight frames. The first experiment compares a fixed 48-frame chunk with a fixed 64-frame chunk on the same points and the same later frames. A learned scheduler is the next step only if the benefit of 64 varies. A new tracker, a new alignment method, or a new memory would answer a different question.
+Temporal context can also be adapted within trained models. TAPTRv3 uses visibility-aware attention to past frames~\cite{qu2026taptrv3}. LoGeR learns hybrid memory across chunks, allows variable chunk sizes, and reports their runtime/memory tradeoff~\cite{zhang2026loger}. Our scope is narrower: choosing among six lengths from causal confidence summaries while keeping Point4D weights and overlap unchanged. These comparisons do not establish a general novelty claim about adaptive temporal context.
 
 \section{Method}
-\textit{Explain the idea in your own words. Point4D stays frozen. Overlap stays at eight frames. Describe the two decision times: choose 48 or 64 before a run, or run 48 and then accept it or rerun 64 from the same saved state. A learned scheduler is a later step, and only if the 48-versus-64 comparison shows that the longer chunk sometimes helps and sometimes does not. Say what you expect to measure: 3D error, accuracy within the Point4D distance thresholds, survival, error after a point becomes visible again, runtime, and memory. Do not describe an unmeasured change as an improvement.}
+\textit{The implementation and protocol facts below are an engineering update. The students should supply their own explanation and interpretation.}
 
-\begin{figure}[t]
+\paragraph{Implemented policies.}
+Figure~\ref{fig:method} summarizes the implemented selector. The version 0.3 runner supports six fixed settings, seeded uniform random selection, a confidence-threshold rule, and a learned direct selector. Every policy in this runner starts with 48 frames and then chooses from $\mathcal{L}=\{32,48,64,80,96,128\}$, with overlap eight. Point4D weights stay frozen. The current features are the median confidence, lower-quartile confidence, and fraction below 0.5 from the chunk just accepted. The four implemented predictors are a linear regressor, an MLP, an MLP with history, and a decision tree with history. History includes up to two preceding accepted chunks, their lengths and presence masks; it excludes a duplicate of the current chunk. Annotation visibility and future candidate predictions are not inference features.
+
+
+\begin{figure*}[t]
   \centering
-  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
-    Method figure\\[0.4em]
-    \small Replace this box.\vspace{1.15in}}}
-  \caption{Add a figure of the method. Suggested content: a video split into overlapping chunks, a saved state at the boundary, and the two choices of 48 and 64 frames scored on the same later frames.}
-  \Description{Placeholder box for the method figure.}
+  \includegraphics[width=\textwidth]{scheduler_method.pdf}
+  \caption{Implemented learned direct selector. Only accepted predictions supply inference features. Annotations supply offline training targets; validation freezes the predictor and runtime penalty. The first chunk is fixed at 48 frames for every version 0.3 comparator.}
+  \Description{Confidence and accepted history feed six error estimates; a training-calibrated runtime penalty chooses the next length for frozen Point4D. Accepted outputs update history.}
   \label{fig:method}
-\end{figure}
+\end{figure*}
+
+\paragraph{Offline labels.}
+The collector saves an immutable predicted fixed-48 prefix state and independently forks all six candidates from that same state. Each candidate continues with fixed-48 chunks to the video endpoint. In the planned 1,000-frame collection, boundary starts are $b=80,160,\ldots,800$, and all six branches are scored on the same later frames $b+128,\ldots,999$ and query identities. These are continuation-dependent error targets, rather than globally optimal schedule labels. The exporter checks saved raw passes, state identities, complete scoring coverage, frozen input hashes, and measured runtime/memory ledgers. Failed boundaries remain explicit. Training uses only causal \texttt{previous\_accepted} rows; the alternative inspect-after-48 feature group is exported separately.
+
+\paragraph{Runtime objective and selection.}
+The predictors fit the six unpenalized error targets. At inference the learned selector uses
+\begin{equation}
+ L_t=\underset{L\in\mathcal{L}}{\arg\min}\left[\widehat{e}_L(x_t)+\lambda\widehat{r}_L\right],
+\end{equation}
+where $\widehat{r}_L$ is the median candidate-pass runtime from training rows only. Runtime has units of seconds; $\lambda$ converts seconds to the error unit. Peak memory is reported separately and used for feasibility. Full-video validation, rather than label-prediction MSE, selects the configuration with lowest equal-video mean EPE at a primary budget of $1.0\times$ matched fixed-48 policy-execution time; $1.25\times$ and $1.5\times$ are declared secondary budgets. Timing includes policy overhead and every attempted pass, while loading, warmup, and final export are separate.
+
+The implemented default validation grid contains six fixed settings, one seeded random setting, three confidence rules, and four predictors crossed with $\lambda\in\{0,0.001,0.01,0.1\}$. These 26 configurations require 156 measured rollouts and 156 same-policy warmups for two validation videos and three repetitions, plus smoke checks. The planner binds configurations and checkpoints by hash; the auditor recomputes raw evidence before writing a selection receipt and deployment configs. Compared validation runs must use the same GPU identity. Training families calibrate predictors and runtime estimates, validation families select settings, and test scores remain unopened until settings are frozen. Pilot and exploratory-sweep families are excluded from the new collection.
+
+
+\paragraph{State-distribution limitation.}
+Labels are collected after fixed-48 prefixes and score candidates with fixed-48 continuation. An adaptive rollout can reach different tracking states and confidence histories. These targets therefore do not directly supervise every state the deployed policy may encounter, and a low offline prediction error need not imply a good adaptive rollout. The planned full-video validation tests this mismatch; on-policy recollection or additional training is not claimed here.
 
 \section{Experimental Results}
-\textit{Put early measurements here when they exist. Until then, describe the first experiment and leave the numbers blank. The first comparison is the same videos and the same points, run at a fixed 48 and a fixed 64. Score both on the same frames. Report whether the longer chunk helps, hurts, or changes little, and report the cost. A learned scheduler does not belong in this section yet.}
+\paragraph{Two-clip development pilot.}
+The saved GPU batch evaluated 32 registered queries over 200 frames at $294\times518$ resolution, with overlap eight. Table~\ref{tab:pilot} reports one measured run after one warmup per setting. All six same-state boundary comparisons (three overlapping boundaries per clip) also preferred 64 frames by EPE. These correlated diagnostics do not establish an accuracy-only scheduling opportunity, and they are not six independent videos.
 
 \begin{table}[t]
-  \caption{Fixed chunk length on the same videos. Enter a number only after that run has been measured.}
-  \label{tab:fixed}
-  \begin{tabular}{lccc}
+  \centering
+  \caption{Earlier two-clip development measurements. Error uses the saved scorer's scale-aligned coordinate convention. Time is tracking time; memory is peak allocated GiB. These single-repeat results are separate from the later policy-runtime budget protocol.}
+  \label{tab:pilot}
+  \small
+  \begin{tabular}{llrrr}
     \toprule
-    Schedule & EPE (m) & APD (\%) & Runtime (s) \\
+    Clip & Length & EPE & Time (s) & GiB \\
     \midrule
-    Fixed 48 & -- & -- & -- \\
-    Fixed 64 & -- & -- & -- \\
+    Robot & 32 & 1.2532 & 26.50 & 17.49 \\
+    Robot & 48 & 1.0779 & 25.20 & 23.49 \\
+    Robot & 64 & 0.5623 & 26.81 & 29.51 \\
+    Person & 32 & 0.1280 & 26.39 & 17.49 \\
+    Person & 48 & 0.0968 & 25.24 & 23.49 \\
+    Person & 64 & 0.0924 & 26.77 & 29.51 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+\paragraph{Five-scene fixed-context sweep.}
+A later exploratory sweep completed five scenes $\times$ six lengths $\times$ three measured repetitions: 30 settings and 90 measured runs, each setting with one warmup. Each video uses its first 1,000 consecutive frames, 32 initially spatially sampled points, $294\times518$ input, overlap eight, seed zero, and the frozen checkpoint on A100 80\,GB hardware. Every scene stayed on one physical GPU. All final settings completed without an OOM or execution failure. Table~\ref{tab:fixed} reports equal-scene mean EPE, the sum of per-scene median tracking times, and maximum allocated/reserved memory across scenes and repetitions. The scorer applies one median norm-ratio scale per complete scoring set; error is reported in source-coordinate units rather than asserting benchmark metric equivalence.
+
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{baseline_sweep.pdf}
+  \caption{Five-scene exploratory measurements, normalized within each scene to fixed 48. Left: mean EPE; lower is better. Right: median tracking time with observed minimum/maximum across three repetitions. Bars are descriptive ranges, not confidence intervals. Absolute aggregate errors, times and memory are in Table~\ref{tab:fixed}. Shared-host concurrency limits latency interpretation.}
+  \Description{Five scene-specific error curves have different best lengths. Runtime curves rise beyond 48 frames, with small observed repeat ranges.}
+  \label{fig:baselines}
+\end{figure*}
+
+\begin{table}[t]
+  \centering
+  \caption{Five-scene exploratory sweep. Runtime excludes loading, warmup, and export. These are upstream fixed-context measurements, not the version 0.3 policy-selection receipt.}
+  \label{tab:fixed}
+  \small
+  \begin{tabular}{rrrrr}
+    \toprule
+    Length & EPE & Time (s) & Alloc. & Reserv. \\
+    & & & (GiB) & (GiB) \\
+    \midrule
+    32  & 3.0473 & 372.05 & 17.49 & 21.79 \\
+    48  & 3.0189 & 361.37 & 23.49 & 30.41 \\
+    64  & 2.9126 & 372.26 & 29.51 & 33.80 \\
+    80  & 3.0105 & 388.71 & 35.51 & 43.27 \\
+    96  & 3.0661 & 413.98 & 41.53 & 47.67 \\
+    128 & 2.9317 & 461.38 & 53.53 & 61.37 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Fixed 64 has the lowest aggregate error. Fixed 128 has 0.66\% higher error, 23.94\% longer aggregate tracking time, and 81.40\% more peak allocated memory than fixed 64. Per-scene minimum-error lengths differ: 48 for \texttt{animal\_ani10}, 96 for \texttt{animal\_ani14}, 128 for \texttt{human\_cnb0215} and \texttt{human\_egobody}, and 64 for \texttt{robot\_r1}. Figure~\ref{fig:baselines} shows the per-scene variation. Across all 30 settings, each setting's three-repeat timing range spans 0.09--1.42\% of its median (median range 0.50\%). All saved EPE values are identical across repetitions within a setting; repeats do not add independent scenes. No statistical significance or adaptive-policy benefit is established.
+
+The five scenes were manually selected for subject/view diversity. One candidate was replaced before inference after camera-validation failure; point sampling was revised uniformly after an earlier motion-ranked diagnostic. The reported final spatial-sampling sweep excludes that interrupted attempt. It is exploratory evidence, not an untouched held-out benchmark. The robot retains extreme later-frame annotations. Up to four GPU workers shared a host, with differing concurrent activity as workers finished, which limits latency interpretation. These spatial samples differ from the earlier object-mask pilot and are not pooled with it.
+
+\paragraph{Software verification and pending measurements.}
+The latest full six-length integration suite passed 312 CPU tests (three dependency deprecation warnings). A synthetic mock-CUDA integration check exercises all nine policy types with three repetitions through the producer, scorer, auditor, and selector. These checks establish software behavior on fixtures, not tracking performance. As of this update, a complete audited and backed-up export from the new collection is unavailable. Research fitting of the four models, measured full-policy validation, selection receipts, deployment settings, and untouched test evaluation therefore remain pending. There is no learned-policy accuracy or speedup result to report.
+
 \section{Conclusion}
-\textit{Summarize the project, its limits, and what should happen next. Name what is deferred: a learned scheduler, adaptive overlap, a separate schedule for every point, and backward repair.}
+\textit{Write the conclusion in your own words after interpreting the results. Distinguish the completed fixed-context measurements and implemented pipeline from pending research training, adaptive-policy validation, and untouched testing. Adaptive overlap, per-point schedules, and backward repair remain outside the implemented method.}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
@@ -105,6 +157,6 @@ This section is outside the four-page limit. Say what each person did.
 \end{itemize}
 
 \section*{AI Usage Acknowledgement}
-This section is outside the four-page limit. Cursor, using Grok, drafted the Research Goal and Problem Statement and the Relationship to Prior Work from the students' proposal, the current experiment plan, and a literature search. The citations were checked against paper titles, abstracts, and venues during that search. Gardenia Liu and Vivian Hui still need to revise both sections, confirm every citation, and decide which claims they will stand behind. The tool did not run Point4D and did not measure any result. The method, experimental results, and conclusion are still prompts for the students to write.
+This section is outside the four-page limit. Cursor, using Grok, drafted the Research Goal and Problem Statement and the Relationship to Prior Work from the students' proposal, experiment plan, and a literature search. OpenAI Codex subsequently assisted with engineering, experiment execution, artifact checks, and factual LaTeX updates from saved measurements and source code, including the tables, figures, method schematic, citation audit, and implementation/protocol descriptions above. No new tracker run, rescoring, model fitting, or policy selection was performed for this LaTeX update. The bibliography metadata and the scoped related-work claims were checked against primary paper and proceedings pages; the students must still review the prose, numerical records, interpretation, and contribution statements. The abstract and conclusion remain student-writing prompts. The detailed assistance record is maintained in \texttt{docs/AI\_USAGE.md}.
 
 \end{document}

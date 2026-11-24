@@ -15,7 +15,7 @@ import numpy as np
 
 from adaptive_point4d.contracts import (
     COORDINATE_FRAME, GROUND_TRUTH_VERSION, INPUT_HEIGHT, INPUT_WIDTH,
-    LENGTHS, MANIFEST_VERSION, OVERLAP, THREE_WAY_LENGTHS, THREE_WAY_VERSION,
+    SIX_WAY_LENGTHS, SIX_WAY_VERSION, LENGTHS, MANIFEST_VERSION, OVERLAP, THREE_WAY_LENGTHS, THREE_WAY_VERSION,
     GroundTruth, QuerySpec, SequenceManifest,
 )
 
@@ -221,7 +221,8 @@ def _projection_check(xyz, uv, visible, valid, extrinsics, intrinsics, source_co
 def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id, split,
                                    frame_stride=1, max_frames=200, max_points=MAX_POINTS, *,
                                    source_coordinates='world', source_image_hw=None,
-                                   initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0):
+                                   initial_rgb=None, lengths=LENGTHS, projection_tolerance_px=2.0,
+                                   initial_registration_filter=False):
     """Register one annotation archive; default world inputs need extrinsics.
 
     source_image_hw is [height,width] in ORIGINAL pixels. Alternatively provide
@@ -241,9 +242,9 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
         raise ValueError('projection_tolerance_px must be finite and positive')
     lengths = tuple(lengths)
     if (any(isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)) for x in lengths)
-            or lengths not in (LENGTHS, THREE_WAY_LENGTHS)):
+            or lengths not in (LENGTHS, THREE_WAY_LENGTHS, SIX_WAY_LENGTHS)):
         raise ValueError('Declare legacy lengths 48 64 or three-way lengths 32 48 64')
-    version = THREE_WAY_VERSION if lengths == THREE_WAY_LENGTHS else MANIFEST_VERSION
+    version = SIX_WAY_VERSION if lengths == SIX_WAY_LENGTHS else (THREE_WAY_VERSION if lengths == THREE_WAY_LENGTHS else MANIFEST_VERSION)
     if not isinstance(sequence_id, str) or not sequence_id.strip() or not isinstance(scene_family_id, str) or not scene_family_id.strip():
         raise ValueError('sequence_id and scene_family_id must be nonempty strings')
     xyz, visible, valid, uv, extra = _read_annotation(annotation_path)
@@ -266,6 +267,20 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
                & (anchor[:, 2] > 0) & np.isfinite(pixels0).all(-1)
                & (pixels0[:, 0] >= 0) & (pixels0[:, 0] < w)
                & (pixels0[:, 1] >= 0) & (pixels0[:, 1] < h))
+    if type(initial_registration_filter) is not bool:
+        raise ValueError('initial_registration_filter must be boolean')
+    registration_excluded = 0
+    if initial_registration_filter:
+        if K is None:
+            raise ValueError('initial registration filtering requires intrinsics')
+        projected = anchor @ K[0].T
+        with np.errstate(divide='ignore', invalid='ignore'):
+            error = np.linalg.norm(projected[:, :2]/projected[:, 2:] - pixels0, axis=-1)
+        registered_initial = np.isfinite(error) & (error <= projection_tolerance_px)
+        registration_excluded = int((initial & ~registered_initial).sum())
+        initial &= registered_initial
+        if int(initial.sum()) < max_points:
+            raise ValueError('too few initially registered points for the declared query count')
     columns = select_dynamic_points(selected_xyz, selected_valid, max_points, eligible=initial)
     raw_xyz, raw_uv = selected_xyz[:, columns], selected_uv[:, columns]
     selected_visible, selected_valid = selected_visible[:, columns], selected_valid[:, columns]
@@ -286,7 +301,9 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
     # Validate before returning/writing. GroundTruth v0.1 remains the common schema.
     SequenceManifest.from_dict(manifest.to_dict())
     GroundTruth.from_dict(truth.to_dict())
-    note = {'source_annotation': str(Path(annotation_path).resolve()),
+    note = {'initial_registration_filter': initial_registration_filter,
+            'initial_registration_excluded_points': registration_excluded,
+            'source_annotation': str(Path(annotation_path).resolve()),
             'source_image_hw': [h, w], 'initial_rgb': image_path,
             'annotation_coordinates': source_coordinates, 'export_coordinates': COORDINATE_FRAME,
             'world_to_first_selected_camera': E[0].tolist() if source_coordinates == 'world' else None,

@@ -1,0 +1,20 @@
+{
+  "source": "results/five-scene-sweep-summary.json",
+  "source_sha256": "15d9e7f93eca17f45f35c93213ac680b4dd6417289b0a82834ad1c3bd19d89cc",
+  "timing_variability": {
+    "range_percent_of_setting_median": {
+      "min": 0.0871139612830566,
+      "max": 1.4187922371305781,
+      "median": 0.502770953250375
+    },
+    "all_epe_repeats_identical": true,
+    "error_bars": "observed min/max of three tracking repetitions; no confidence interval"
+  },
+  "no_new_scoring_or_inference": true,
+  "outputs": {
+    "baseline_sweep.pdf": "482f4e85c4225a49de6e4176c5d767e5421b79afbd47589aa8f621380f6ad7bd",
+    "baseline_sweep.png": "d046c974a7e91f15b8013c4750dcc66f2f403a2dfdebe38f48b46090a4c418ef",
+    "scheduler_method.pdf": "b4b99ae76d58a2ac461127e11d3c3067a77fddf26f32d6f3a0b1a81a29ed377d",
+    "scheduler_method.png": "4e5a92688763ea89ac01f6bf94bb9a049da19f0890e9fce4a99b2009d1b6e5fe"
+  }
+}
