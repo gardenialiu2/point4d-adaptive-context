@@ -310,3 +310,19 @@ raw error, memory and runtime measurements now; defer scientific fitting and
 lambda/model selection until the objective is settled. Never select lambda to
 manufacture varied labels, or interpret local memory penalties as reduced
 whole-video peak memory.
+
+CPU-only dataset preparation (requires NumPy, OpenCV, Pillow, Requests):
+
+```sh
+python scripts/prepare_scheduler_cohort.py train --data-root /data/cohort --prepared-root /data/prepared
+python scripts/prepare_scheduler_cohort.py val --data-root /data/cohort --prepared-root /data/prepared
+```
+
+These commands stream the pinned official archives and retain only selected
+frames/annotations, with at least a4GiB free-space reserve by default. They never
+read test scores or run Point4D. Existing progress receipts are not overwritten;
+inspect an interrupted preparation before choosing a new destination. A status
+of `downloaded_pending_family_review` is not permission to bypass split checks.
+`--prefix-chunks 20 --sequence-ids SEQUENCE` on the executor restricts a first
+real backup gate to one already-declared late boundary; normal collection then
+resumes with its verified backup and all declared prefix counts.

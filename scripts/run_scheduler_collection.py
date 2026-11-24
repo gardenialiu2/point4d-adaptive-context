@@ -15,7 +15,7 @@ from adaptive_point4d.collection_backup import publish_bundle,wait_for_backup,ve
 import hashlib
 
 
-def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=False, backup_spool=None, backup_timeout=900, sequence_ids=None):
+def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=False, backup_spool=None, backup_timeout=900, sequence_ids=None, prefix_chunks=None):
     manifests = validate_declaration(plan)
     receipt_dir = Path(receipt_dir)
     receipt_dir.mkdir(parents=True, exist_ok=False)
@@ -51,7 +51,7 @@ def execute(plan, gpu_ids, receipt_dir, upstream, checkpoint, resume_verified=Fa
         raise ValueError('unknown or empty sequence shard')
     pending=queue.Queue()
     for index, pair in enumerate(zip(plan['jobs'], manifests)):
-        if index not in completed and pair[1].sequence_id in selected:
+        if index not in completed and pair[1].sequence_id in selected and (prefix_chunks is None or pair[0]['prefix_chunks'] in prefix_chunks):
             pending.put((index, *pair))
     failed=threading.Event()
     def worker(gpu):
@@ -111,6 +111,7 @@ if __name__=='__main__':
     p.add_argument('--backup-spool',type=Path,required=True)
     p.add_argument('--backup-timeout',type=float,default=900)
     p.add_argument('--sequence-ids',nargs='+')
+    p.add_argument('--prefix-chunks',nargs='+',type=int,help='Optional subset for the first real backup gate')
     a=p.parse_args()
-    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint,a.resume_verified,a.backup_spool,a.backup_timeout,a.sequence_ids)
+    result=execute(json.loads(a.plan.read_text()),a.gpus,a.receipts,a.upstream_root,a.checkpoint,a.resume_verified,a.backup_spool,a.backup_timeout,a.sequence_ids,a.prefix_chunks)
     print(json.dumps(result));sys.exit(2 if result['status']=='failed' else 0)

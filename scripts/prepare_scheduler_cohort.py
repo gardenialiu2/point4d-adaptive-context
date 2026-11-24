@@ -1,0 +1,141 @@
+"""Pull a deterministic, score-blind 10/2/3 cohort from official archives."""
+from pathlib import Path
+import hashlib,json,re,sys,time,tarfile,shutil,io,threading
+import argparse
+import requests
+import numpy as np
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('split',choices=('train','val'))
+parser.add_argument('--data-root',type=Path,required=True)
+parser.add_argument('--prepared-root',type=Path,required=True)
+parser.add_argument('--reserve-gib',type=float,default=4)
+args=parser.parse_args()
+BASE=args.data_root.resolve()
+if args.reserve_gib < 3:raise ValueError('at least 3 GiB reserve required')
+REV='4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb'
+EXCLUDED={'robot4','scene_d78','animal14','robot1','egobody','cnb_dlab_0215','animal10'}
+split_arg=args.split
+assert split_arg in ('train','val')
+COUNTS={split_arg:10 if split_arg=='train' else 2}
+EXCLUDED |= {'dancingroom','seminar_g110_0315','animal12','animal15','scene_recording_20210910_S05_S06'}
+if split_arg=='train':EXCLUDED |= {'animal1','animal16'}
+BASE.mkdir(parents=True,exist_ok=True)
+FRAMES=1000
+
+def family(name):
+ s=re.sub(r'_(?:ego\d*|3rd|first|third)$','',name)
+ m=re.match(r'(?:ani(?:mal)?)(\d+)',s)
+ if m:return 'animal'+m[1]
+ m=re.match(r'(?:character|r)(\d+)',s)
+ if m:return 'robot'+m[1]
+ if s.startswith('scene_d78'):return 'scene_d78'
+ if s.startswith('egobody'):return 'egobody'
+ if s.startswith('cnb_dlab_0215'):return 'cnb_dlab_0215'
+ if s.startswith('dancingroom'):return 'dancingroom'
+ if s.startswith('scene_recording_'):return re.sub(r'_\d+$','',s)
+ return re.sub(r'_(?:new_)?f$','',s)
+
+def sha(path):
+ h=hashlib.sha256()
+ with path.open('rb') as f:
+  for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
+ return h.hexdigest()
+
+class Parts(io.RawIOBase):
+ def __init__(self,names):self.names=iter(names);self.response=None;self.total=0
+ def readable(self):return True
+ def read(self,n=-1):
+  if n<0:n=1024*1024
+  while True:
+   if self.response is None:
+    try:name=next(self.names)
+    except StopIteration:return b''
+    url=f'https://huggingface.co/datasets/aharley/pointodyssey/resolve/{REV}/{name}'
+    self.response=requests.get(url,stream=True,timeout=(30,120));self.response.raise_for_status()
+    print('ARCHIVE',name,flush=True)
+   data=self.response.raw.read(n)
+   if data:self.total+=len(data);return data
+   self.response.close();self.response=None
+ def close(self):
+  if self.response is not None:self.response.close()
+  super().close()
+
+selected=[]; rejected=[]; seen=set(EXCLUDED)
+receipt=BASE/(split_arg+'-progress.json')
+if receipt.exists():raise FileExistsError('existing preparation receipt; review it before restarting downloads')
+def save(status):
+ data={'status':status,'dataset':'aharley/pointodyssey','revision':REV,'requested_counts':COUNTS,
+       'frames_per_clip':FRAMES,'selection_rule':'archive order, first eligible distinct canonical family; no prediction scores',
+       'excluded_families':sorted(EXCLUDED),'selected':selected,'rejected':rejected,
+       'measured':False,'inference_run':False,'test_scores_read':False,
+       'family_review':'canonical naming isolation checked; semantic scene independence still requires visual/metadata review'}
+ tmp=receipt.with_suffix('.tmp');tmp.write_text(json.dumps(data,indent=2)+'\n');tmp.replace(receipt)
+
+for split,wanted in COUNTS.items():
+ names=[f'train.tar.gz.part{x}' for x in ('aa','ab','ac','ad')] if split=='train' else [f'{split}.tar.gz']
+ stream=Parts(names); count=0; current=None; chosen=False; folder=None; meta={}; sourcefiles=0
+ def finish():
+  global count,current,chosen,folder,meta,sourcefiles
+  if not current or not chosen:return
+  rgbs=sorted((folder/'rgbs').glob('*')); anno=folder/'anno.npz'
+  try:
+   if len(rgbs)!=FRAMES or not anno.is_file():raise ValueError('fewer than 1000 RGBs or missing annotations')
+   with np.load(anno,allow_pickle=False) as a:
+    key='trajs_3d' if 'trajs_3d' in a else 'trajs_2d'
+    shape=list(a[key].shape)
+    if shape[0]<FRAMES:raise ValueError('annotations shorter than 1000')
+    annokeys=list(a.files)
+   sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+   from adaptive_point4d.pointodyssey import write_manifest_dir
+   from adaptive_point4d.input_bridge import prepare_rgb_inputs
+   prepared=args.prepared_root.resolve()/current
+   write_manifest_dir(anno,prepared/'imported',current,family(current),split,max_frames=FRAMES,max_points=32,lengths=(32,48,64,80,96,128),initial_registration_filter=True)
+   prepare_rgb_inputs(prepared/'imported',folder/'rgbs',anno,prepared/'inputs')
+   rgbhash=hashlib.sha256()
+   for p in rgbs:rgbhash.update(p.name.encode());rgbhash.update(bytes.fromhex(sha(p)))
+   selected.append({'split':split,'sequence_id':current,'scene_family_id':family(current),
+                    'sequence_manifest':str(prepared/'imported/sequence_manifest.json'),
+                    'ground_truth':str(prepared/'imported/ground_truth.json'),
+                    'input_manifest':str(prepared/'inputs/runner_manifest.json'),
+                    'source_frames_available':shape[0],'annotation_shape':shape,'annotation_keys':annokeys,
+                    'selected_frame_ids':[0,FRAMES-1],'rgb_count':len(rgbs),'path':str(folder),
+                    'annotation_sha256':sha(anno),'selected_rgb_sha256':rgbhash.hexdigest(),
+                    'metadata':meta,'scene_info_sha256':sha(folder/'scene_info.json') if (folder/'scene_info.json').exists() else None})
+   seen.add(family(current));count+=1;print('SELECTED',split,current,count,'of',wanted,flush=True)
+  except Exception as e:
+   rejected.append({'split':split,'scene':current,'reason':str(e)})
+   print('REJECTED',split,current,str(e),flush=True)
+  save('pulling')
+ try:
+  with tarfile.open(fileobj=stream,mode='r|gz') as tar:
+   for m in tar:
+    parts=Path(m.name).parts
+    if len(parts)<3 or parts[0]!=split or not m.isfile():continue
+    scene=parts[1]
+    if scene!=current:
+     finish()
+     if count>=wanted:break
+     current=scene;meta={};folder=BASE/'selected'/split/scene
+     chosen=family(scene) not in seen and (split!='val' or scene in {'ani1_new_f','ani16_new_'})
+     print('SCENE',split,scene,'eligible' if chosen else 'excluded-family',flush=True)
+     if not chosen:rejected.append({'split':split,'scene':scene,'reason':'excluded/already-selected family: '+family(scene)})
+    if not chosen:continue
+    leaf=parts[-1];take=leaf in ('anno.npz','scene_info.json')
+    if len(parts)==4 and parts[2]=='rgbs':
+     match=re.search(r'(\d+)\.(jpg|png)$',leaf);take=bool(match and int(match.group(1))<FRAMES)
+    if not take:continue
+    out=(BASE/'selected'/Path(*parts)).resolve()
+    if not out.is_relative_to((BASE/'selected').resolve()):raise ValueError('unsafe archive path')
+    if shutil.disk_usage(BASE).free<m.size+args.reserve_gib*1024**3:raise ValueError('storage reserve reached')
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with tar.extractfile(m) as src,out.open('wb') as dst:shutil.copyfileobj(src,dst)
+    if leaf=='scene_info.json':meta=json.loads(out.read_text())
+   else:finish()
+ except Exception as e:
+  rejected.append({'split':split,'error':str(e)});print('ERROR',split,repr(e),flush=True)
+ finally:stream.close()
+ save('pulling')
+ if count<wanted:print('SHORTFALL',split,count,wanted,flush=True)
+save('downloaded_pending_family_review' if all(sum(s['split']==k for s in selected)==v for k,v in COUNTS.items()) else 'incomplete_cohort')
+print('FINISHED',len(selected),flush=True)
+if not all(sum(s['split']==k for s in selected)==v for k,v in COUNTS.items()):sys.exit(2)
