@@ -416,3 +416,30 @@ This is a documented post-collection amendment, not the original uniform grid;
 retain original rejections in the cohort manifest and cost accounting. Results
 must identify replacement boundaries explicitly. GPU reruns of the original
 unscorable intervals would not recover missing annotations.
+
+### Prepare reserved test inputs, without evaluation
+
+Use a separate root and the frozen train/validation family declaration. This
+prepares the first 1,000 RGB frames, 32 initially registered queries, source
+hashes and isolated scoring contracts. It does not run Point4D, compute test
+scores, fit a model, or select an objective/lambda. Only the exact pre-reserved
+sequences `dancingroom1_3rd2`, `seminar_g110_0315_ego1`, `ani12_new_f` are eligible.
+No replacement sequence is selected silently. Test annotations must remain in
+this separate root and must never be passed to the training collector.
+
+```
+python3 scripts/prepare_scheduler_cohort.py test \
+  --data-root /PATH/WITH/SPACE/point4d-test-inputs \
+  --prepared-root /PATH/WITH/SPACE/point4d-test-inputs/prepared \
+  --isolation-plan /PATH/TO/collection-plan-local-full.json \
+  --reserve-gib 3
+```
+
+Add `--resume` only for a prior preparation with the identical isolation plan.
+The official compressed test archive is streamed once; three separate readers
+would repeatedly download the same compressed prefix. No GPU rental is needed.
+Allow at least 6 GiB free to start, including the 3 GiB reserve; actual annotation
+sizes can require more. If space runs low, preparation pauses before writing the
+next member instead of consuming the reserve. Registration checks may read
+annotations but never produce model test scores. Keep prepared ground truth
+separate from training/preprocessing/model-selection inputs.

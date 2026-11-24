@@ -5,26 +5,37 @@ import argparse
 import requests
 import numpy as np
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('split',choices=('train','val'))
+parser.add_argument('split',choices=('train','val','test'))
 parser.add_argument('--data-root',type=Path,required=True)
 parser.add_argument('--prepared-root',type=Path,required=True)
 parser.add_argument('--reserve-gib',type=float,default=4)
 parser.add_argument('--wait-for-storage-seconds',type=float,default=1800)
 parser.add_argument('--resume',action='store_true',help='Preserve validated scenes; replay the archive stream to reach remaining scenes')
+parser.add_argument('--isolation-plan',type=Path,help='Required for test: frozen train/validation family declaration')
 args=parser.parse_args()
 BASE=args.data_root.resolve()
 if args.reserve_gib < 3:raise ValueError('at least 3 GiB reserve required')
 REV='4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb'
 EXCLUDED={'robot4','scene_d78','animal14','robot1','egobody','cnb_dlab_0215','animal10'}
 split_arg=args.split
-assert split_arg in ('train','val')
-COUNTS={split_arg:10 if split_arg=='train' else 2}
-EXCLUDED |= {'dancingroom','seminar_g110_0315','animal12','animal15','scene_recording_20210910_S05_S06'}
+assert split_arg in ('train','val','test')
+COUNTS={split_arg:{'train':10,'val':2,'test':3}[split_arg]}
+TEST_SCENES={'dancingroom1_3rd2':'dancingroom','seminar_g110_0315_ego1':'seminar_g110_0315','ani12_new_f':'animal12'}
+if split_arg=='test':
+ if args.isolation_plan is None:raise ValueError('test preparation requires an explicit train/validation isolation plan')
+ declaration=json.loads(args.isolation_plan.read_text())
+ if set(declaration['families'])!={'train','val'}:raise ValueError('train/validation family declaration required')
+ training_families=set(declaration['families']['train'])|set(declaration['families']['val'])
+ if training_families & set(TEST_SCENES.values()):raise ValueError('reserved test family overlaps training or validation')
+ EXCLUDED |= training_families
+else:
+ EXCLUDED |= {'dancingroom','seminar_g110_0315','animal12','animal15','scene_recording_20210910_S05_S06'}
 if split_arg=='train':EXCLUDED |= {'animal1','animal16'}
 BASE.mkdir(parents=True,exist_ok=True)
 FRAMES=1000
 
 def family(name):
+ if name in TEST_SCENES:return TEST_SCENES[name]
  s=re.sub(r'_(?:ego\d*|3rd|first|third)$','',name)
  m=re.match(r'(?:ani(?:mal)?)(\d+)',s)
  if m:return 'animal'+m[1]
@@ -57,8 +68,10 @@ if receipt.exists():
  if not args.resume:raise FileExistsError('existing preparation receipt; use --resume after reviewing it')
  previous=json.loads(receipt.read_text())
  if previous['revision']!=REV or previous['requested_counts']!=COUNTS or previous['frames_per_clip']!=FRAMES:raise ValueError('resume protocol differs')
+ if split_arg=='test' and previous.get('isolation_plan_sha256')!=sha(args.isolation_plan):raise ValueError('test isolation declaration changed')
  selected=previous['selected'];rejected=previous['rejected']
  for scene in selected:
+  if split_arg=='test' and TEST_SCENES.get(scene['sequence_id'])!=scene['scene_family_id']:raise ValueError('unreserved test identity in resume receipt')
   spec=json.loads(Path(scene['input_manifest']).read_text());bridge=spec['input_bridge']
   if spec['split']!=split_arg or bridge['projection_status']!='passed':raise ValueError('invalid prior prepared scene')
   for key in ('sequence_manifest','ground_truth'):
@@ -67,7 +80,9 @@ if receipt.exists():
  print('RESUMING',len(selected),'validated scenes; archive stream must be replayed',flush=True)
 def save(status):
  data={'status':status,'dataset':'aharley/pointodyssey','revision':REV,'requested_counts':COUNTS,
-       'frames_per_clip':FRAMES,'selection_rule':'archive order, first eligible distinct canonical family; no prediction scores',
+       'frames_per_clip':FRAMES,'selection_rule':('exact reserved test identities; no prediction scores' if split_arg=='test' else 'archive order, first eligible distinct canonical family; no prediction scores'),
+       'reserved_test_scenes':TEST_SCENES if split_arg=='test' else None,
+       'isolation_plan_sha256':sha(args.isolation_plan) if split_arg=='test' else None,
        'excluded_families':sorted(EXCLUDED),'selected':selected,'rejected':rejected,
        'measured':False,'inference_run':False,'test_scores_read':False,
        'family_review':'canonical naming isolation checked; semantic scene independence still requires visual/metadata review'}
@@ -118,7 +133,7 @@ for split,wanted in COUNTS.items():
      finish()
      if count>=wanted:break
      current=scene;meta={};folder=BASE/'selected'/split/scene
-     chosen=family(scene) not in seen and not any(r.get('scene')==scene and r.get('reason')=='list index out of range' for r in rejected) and (split!='val' or scene in {'ani1_new_f','ani16_new_'})
+     chosen=family(scene) not in seen and not any(r.get('scene')==scene and r.get('reason')=='list index out of range' for r in rejected) and (split!='val' or scene in {'ani1_new_f','ani16_new_'}) and (split!='test' or scene in TEST_SCENES)
      print('SCENE',split,scene,'eligible' if chosen else 'excluded-family',flush=True)
      if not chosen:rejected.append({'split':split,'scene':scene,'reason':'excluded/already-selected family: '+family(scene)})
     if not chosen:continue
