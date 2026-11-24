@@ -120,3 +120,30 @@ validation-table.json, frozen-settings.json, test-results.json and all per-run
 raw artifacts and off-host backups. GPU deletion happens only after preserving
 all results; do not leave completed task instances idle. Never delete another
 agent's instance. Flag total restart spend above$50; there is no spending cap.
+
+## Parallel execution amendment
+
+The user requested parallelization on2026-11-24 before any test tracking scores.
+Four A10080GB devices now divide the20settings. Each complete setting (both
+validation videos and all repeats) shares its physical GPU with a complete
+fixed48 reference on that GPU. Existing same-device measurements are reused
+when assigned to that shard; all other attempts stay archived but are excluded
+from the matched comparison. Partitioning balances saved completion counts
+only, never error scores. No repeats or warmups are dropped.
+
+Every shard is audited by the original strict single-GPU adapter. The aggregate
+requires identical GPU class/software/checkpoint/source/input/scorer identities,
+exactly one shard per setting, and all20settings. Eligibility uses candidate
+total median runtime divided by its same-GPU fixed48 total median runtime.
+Mean validation EPE selects among settings satisfying that matched ratio.
+The table retains raw runtimes, each reference runtime, ratio and GPU UUID.
+This explicit matched-device extension supersedes the earlier single-physical-
+GPU execution constraint for the combined table; it does not assert identical
+raw timing across devices. Freeze all budgets before any test result.
+
+The parallel controller is deployed outside the measured source checkout. All
+measured runner instances remain at afbd567, preserving hashes for reusable
+sequential measurements. The controller's own source SHA256 is retained in
+each shard summary. The final test videos may run concurrently, each frozen
+policy and fixed48 pair on the same GPU. Test ratios are reported without
+changing the setting. Preserve the third scene's diagnostic-only designation.
