@@ -43,24 +43,13 @@ def sha(path):
   for b in iter(lambda:f.read(4*1024*1024),b''):h.update(b)
  return h.hexdigest()
 
-class Parts(io.RawIOBase):
- def __init__(self,names):self.names=iter(names);self.response=None;self.total=0
- def readable(self):return True
- def read(self,n=-1):
-  if n<0:n=1024*1024
-  while True:
-   if self.response is None:
-    try:name=next(self.names)
-    except StopIteration:return b''
-    url=f'https://huggingface.co/datasets/aharley/pointodyssey/resolve/{REV}/{name}'
-    self.response=requests.get(url,stream=True,timeout=(30,120));self.response.raise_for_status()
-    print('ARCHIVE',name,flush=True)
-   data=self.response.raw.read(n)
-   if data:self.total+=len(data);return data
-   self.response.close();self.response=None
- def close(self):
-  if self.response is not None:self.response.close()
-  super().close()
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
+from adaptive_point4d.archive_stream import HTTPArchiveParts
+
+class Parts(HTTPArchiveParts):
+ def __init__(self,names):
+  super().__init__([(name,f'https://huggingface.co/datasets/aharley/pointodyssey/resolve/{REV}/{name}') for name in names],
+                   get=requests.get,on_event=lambda message:print(message,flush=True))
 
 selected=[]; rejected=[]; seen=set(EXCLUDED)
 receipt=BASE/(split_arg+'-progress.json')

@@ -381,3 +381,13 @@ and the six-length menu. It decodes and hashes actual inputs before creating the
 120-job/11040-call plan. Test scene names are reserved without opening test scores.
 For transfer, remap only the job filesystem paths to the GPU data root; preserve
 manifest bytes/hashes. Remote execution independently checks frozen hashes again.
+
+The user subsequently authorized staged execution: start the eight prepared
+training clips plus two validation clips while the final two training clips keep
+downloading. `freeze_scheduler_cohort.py --allow-prepared-subset` explicitly
+permits this; default behavior still requires the complete cohort. The subset
+must retain split isolation, real-input checks, ten boundaries per included clip,
+and920 calls per clip. `cohort_complete:false` distinguishes it from the full plan.
+Append future verified clips without changing existing frozen jobs or repeating
+completed boundaries. Downloads now reconnect at verified HTTP byte offsets while
+preserving the live gzip decoder, rejecting ignored ranges or changed identities.

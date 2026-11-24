@@ -17,11 +17,11 @@ RESERVED_TEST={'dancingroom1_3rd2':'dancingroom','seminar_g110_0315_ego1':'semin
 REV='4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb'
 
 
-def freeze(data_root, output_root):
+def freeze(data_root, output_root, allow_prepared_subset=False):
     root=Path(data_root).resolve();sequences=[];families={'train':[],'val':[]};receipt_hashes={}
     for split,count in [('train',10),('val',2)]:
         path=root/(split+'-progress.json');progress=json.loads(path.read_text())
-        if (progress['status']!='downloaded_pending_family_review' or len(progress['selected'])!=count
+        if ((not allow_prepared_subset and (progress['status']!='downloaded_pending_family_review' or len(progress['selected'])!=count)) or not 1<=len(progress['selected'])<=count
             or progress['revision']!=REV or progress.get('test_scores_read') is not False
             or progress.get('inference_run') is not False):
             raise ValueError('complete score-blind 10-train/2-val preparation required')
@@ -32,12 +32,12 @@ def freeze(data_root, output_root):
             if scene['scene_family_id'] in RESERVED_TEST.values():raise ValueError('reserved test family leaked')
             families[split].append(scene['scene_family_id']);sequences.append(scene)
     flat=families['train']+families['val']
-    if len(set(flat))!=12 or len({s['sequence_id'] for s in sequences})!=12:
+    if len(set(flat))!=len(sequences) or len({s['sequence_id'] for s in sequences})!=len(sequences):
         raise ValueError('12 distinct scene families and sequence IDs required')
     jobs=[]
     for scene in sequences:
         m=SequenceManifest.from_dict(json.loads(Path(scene['sequence_manifest']).read_text()))
-        if (m.frame_ids!=list(range(1000)) or len(m.queries)!=32 or list(m.lengths)!=[32,48,64,80,96,128]
+        if (m.example_origin=='synthetic_fixture' or m.frame_ids!=list(range(1000)) or len(m.queries)!=32 or list(m.lengths)!=[32,48,64,80,96,128]
             or m.sequence_id!=scene['sequence_id'] or m.scene_family_id!=scene['scene_family_id'] or m.split!=scene['split']):
             raise ValueError('cohort dimensions or identities differ from protocol')
         images,uv,ids,frames,info=load_inputs(scene['input_manifest'])
@@ -55,8 +55,8 @@ def freeze(data_root, output_root):
             jobs.append({key:scene[key] for key in ('input_manifest','sequence_manifest','ground_truth')} |
                         {'prefix_chunks':prefix,'output':str(Path(output_root)/m.sequence_id/f'b{prefix:02d}')})
     plan=planner.plan({'families':families,'jobs':jobs})
-    if len(plan['jobs'])!=120 or plan['point4d_calls']!=11040:raise ValueError('unexpected collection size')
-    plan.update(preparation_receipt_sha256=receipt_hashes,reserved_test_sequences=RESERVED_TEST,
+    if len(plan['jobs'])!=10*len(sequences) or plan['point4d_calls']!=920*len(sequences):raise ValueError('unexpected collection size')
+    plan.update(cohort_complete=len(sequences)==12,prepared_subset=allow_prepared_subset,preparation_receipt_sha256=receipt_hashes,reserved_test_sequences=RESERVED_TEST,
                 dataset_revision=REV,readiness='cpu_inputs_verified_pending_real_gpu_gate',measured=False,
                 test_scores_read=False,independence_scope='Distinct canonical dataset scene families; assets may recur across scenes.')
     return plan
@@ -67,6 +67,7 @@ if __name__=='__main__':
     p.add_argument('--data-root',type=Path,required=True)
     p.add_argument('--output-root',type=Path,required=True)
     p.add_argument('--out',type=Path,required=True)
-    a=p.parse_args();result=freeze(a.data_root,a.output_root)
+    p.add_argument('--allow-prepared-subset',action='store_true',help='Explicit staged collection while remaining inputs download')
+    a=p.parse_args();result=freeze(a.data_root,a.output_root,a.allow_prepared_subset)
     with a.out.open('x') as f:json.dump(result,f,indent=2);f.write('\n')
     print('CPU_READY',len(result['jobs']),'boundaries',result['point4d_calls'],'Point4D calls, excluding real GPU gates')
