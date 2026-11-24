@@ -82,7 +82,7 @@ def hardware_stamp():
             'checkpoint_sha256': 'b' * 64, 'backend_kind': 'point4d_cuda', 'frozen': True}
 
 
-def produce(folder, runner_path, sequence_path, protocol_path, policy, repeat, config_id, source, failure_stage=None):
+def produce(folder, runner_path, sequence_path, protocol_path, policy, repeat, config_id, source, failure_stage=None, config_path=None):
     pytest.importorskip('torch')
     CPUOnlyCUDABoundary.construction_count = 0
     with ExitStack() as stack:
@@ -104,7 +104,8 @@ def produce(folder, runner_path, sequence_path, protocol_path, policy, repeat, c
         try:
             PRODUCER.main(['--manifest', str(runner_path), '--sequence-manifest', str(sequence_path),
                           '--policy', policy, '--measurement-protocol', str(protocol_path),
-                          '--repeat-id', str(repeat), '--config-id', config_id, '--seed', '0', '--output', str(folder)])
+                          '--repeat-id', str(repeat), '--config-id', config_id, '--seed', '0', '--output', str(folder)]
+                          + (['--policy-config',str(config_path)] if config_path else []))
         except (OutOfMemoryError, TestCallbackError):
             if failure_stage is None: raise
             return

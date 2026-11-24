@@ -268,14 +268,14 @@ def run_policy_session(
                                              seed=step_seed)
                 choice = int(detail['action'])
             else:
-                if previous_view is not None and policy_name == 'confidence_direct':
+                if previous_view is not None and policy_name in {'confidence_direct','learned_direct'}:
                     features = extract_confidence_features(previous_view, 'previous_accepted',
                                                            low_threshold=low_threshold,
                                                            lower_quantile=lower_quantile).to_dict()
                 detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
                                 availability='previous_accepted', result=previous_view,
                                 threshold=threshold, seed=step_seed, config_path=config_path,
-                                previous_chunks=accepted_history[-2:]).to_dict()
+                                previous_chunks=accepted_history[-3:-1]).to_dict()
                 choice = int(detail['action'])
             detail = complete_decision(detail, incoming_id)
             elapsed = time.perf_counter() - decision_started

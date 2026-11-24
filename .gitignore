@@ -23,6 +23,7 @@ datasets/
 checkpoints/
 weights/
 outputs/
+scheduler-validation-grid/
 runs/
 wandb/
 *.pt

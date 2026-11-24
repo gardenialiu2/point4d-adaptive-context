@@ -133,7 +133,7 @@ def validated_lengths(lengths) -> tuple[int, ...]:
     values = tuple(lengths)
     if (not values or any(isinstance(value, bool)
                           or not isinstance(value, (int, np.integer))
-                          or value not in (32, 48, 64) for value in values)
+                          or value not in (32, 48, 64, 80, 96, 128) for value in values)
             or len(set(values)) != len(values)):
         raise ValueError("lengths must be a nonempty, duplicate-free menu drawn from 32, 48, 64")
     return tuple(int(value) for value in values)
@@ -275,7 +275,7 @@ def main(argv=None):
     parser.add_argument("--max-frames", type=int, default=120, help="Cap selected clip; 0 uses all manifest frames")
     parser.add_argument("--max-queries", type=int, help="Optional first-N query cap, fixed before inference")
     parser.add_argument("--seed", type=int, default=0)
-    parser.add_argument("--lengths", type=int, nargs="+", choices=[32, 48, 64],
+    parser.add_argument("--lengths", type=int, nargs="+", choices=[32, 48, 64, 80, 96, 128],
                         default=list(DEFAULT_LENGTHS),
                         help="Predeclared fixed/branch menu; default 48 64 preserves legacy checks")
     parser.add_argument("--atol", type=float, default=DEFAULT_ATOL)

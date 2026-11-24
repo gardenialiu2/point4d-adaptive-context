@@ -99,6 +99,15 @@ def _audit_journal(folder, passes, decisions, costs, uv, ids, frames, *, identit
     _require(len(selected) == len(decisions), 'An accepted pass cannot be reused by multiple decisions')
     previous_index, previous_end, previous_state = -1, None, None
     policy = identity['policy']; contract = identity['policy_contract']; seed = identity['seed']
+    learned_history = []
+    if policy == 'learned_direct':
+        from adaptive_point4d.scheduler import load_scheduler, choose_length
+        policy_config = identity['effective_config']['policy_config']
+        model_path = Path(policy_config['scheduler_path'])
+        if not model_path.is_absolute():
+            model_path = Path(__file__).resolve().parents[2] / model_path
+        _require(file_sha256(model_path) == identity['effective_config']['scheduler_file_sha256'], 'Frozen scheduler weights changed')
+        learned_model = load_scheduler(model_path)
     mode = 'extend' if identity['effective_config']['decision_timing'] == 'inspect_and_retry' else 'direct'
     for step, decision in enumerate(decisions):
         index = decision['accepted_pass_index']
@@ -126,6 +135,24 @@ def _audit_journal(folder, passes, decisions, costs, uv, ids, frames, *, identit
             _require(detail['seed'] is None, 'Deterministic policy cannot claim a different seed')
             if policy.startswith('fixed_'):
                 _require(detail['action'] == int(policy.rsplit('_', 1)[1]), 'Fixed policy executed a different context length')
+            elif policy == 'learned_direct':
+                if previous_index == -1:
+                    _require(detail['action'] == 48 and decision.get('features') is None, 'Learned policy must bootstrap at48 without future confidence')
+                else:
+                    prior = passes[previous_index]
+                    with np.load(folder/'passes'/f'pass-{previous_index:04d}.npz', allow_pickle=False) as raw:
+                        values = np.asarray(raw['conf'], dtype=float)
+                        values = values[np.isfinite(values)]
+                    _require(values.size > 0, 'Missing completed-chunk confidence')
+                    features = {'confidence_median':float(np.median(values)),
+                        'confidence_lower_quantile':float(np.quantile(values,policy_config.get('lower_quantile',.25))),
+                        'low_confidence_fraction':float(np.mean(values < policy_config.get('low_confidence_threshold',.5)))}
+                    learned_history.append({**features,'chosen_length':prior['window']['length']})
+                    row = {**features,'previous_chunks':learned_history[-3:-1]}
+                    expected_action = choose_length(learned_model,row,policy_config.get('model_name'))
+                    _require(detail['action'] == expected_action, 'Learned action differs from frozen weights and causal accepted history')
+                    _require(isinstance(decision.get('features'),dict) and all(decision['features'].get(k)==v for k,v in features.items()),
+                             'Saved learned features differ from completed raw pass')
         _require(all(entry['input_state_id'] == incoming and entry['window']['model_start'] == start
                      for entry in passes[previous_index + 1:index + 1]), 'Retries must share the untouched incoming snapshot/window')
         attempted = passes[previous_index + 1:index + 1]

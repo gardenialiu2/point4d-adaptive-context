@@ -54,11 +54,18 @@ def build_effective_config(config_id, policy_name, policy_config, protocol, mani
     from types import SimpleNamespace
     if not isinstance(config_id, str) or not config_id:
         raise ValueError('config_id must be nonempty')
-    if manifest_version not in ('0.1', '0.2') or not isinstance(policy_config, dict):
+    if manifest_version not in ('0.1', '0.2', '0.3') or not isinstance(policy_config, dict):
         raise ValueError('Explicit manifest version and policy configuration are required')
     protocol = load_measurement_protocol(protocol)
     contract = policy_contract(policy_name, SimpleNamespace(manifest_version=manifest_version,
-                               lengths=[32, 48, 64] if manifest_version == '0.2' else [48, 64]))
+                               lengths=([32,48,64,80,96,128] if manifest_version == '0.3' else
+                                        [32,48,64] if manifest_version == '0.2' else [48,64])))
+    artifact = {}
+    if policy_name == 'learned_direct':
+        path = Path(policy_config['scheduler_path'])
+        if not path.is_absolute():
+            path = ROOT / path
+        artifact = {'scheduler_file_sha256': file_sha256(path)}
     return {'schema_version': 1, 'kind': 'effective_policy_configuration_v1',
             'config_id': config_id, 'policy_name': policy_name,
             'decision_timing': 'inspect_and_retry' if policy_name.endswith('_extend') or policy_name.startswith('verification_') else 'direct',
@@ -67,7 +74,7 @@ def build_effective_config(config_id, policy_name, policy_config, protocol, mani
             'allow_untuned': bool(allow_untuned), 'measurement_protocol': protocol,
             'tracker_settings': {'overlap': 8, 'overlap_strategy': 'smooth', 'image_hw': [294, 518]},
             'callback_settings': CALLBACK_SETTINGS, 'runtime_scope': RUNTIME_SCOPE,
-            'timing_definition_sha256': timing_definition_hash()}
+            'timing_definition_sha256': timing_definition_hash(), **artifact}
 
 
 def _files(root):
