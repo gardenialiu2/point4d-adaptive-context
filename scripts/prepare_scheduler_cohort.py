@@ -9,6 +9,7 @@ parser.add_argument('split',choices=('train','val'))
 parser.add_argument('--data-root',type=Path,required=True)
 parser.add_argument('--prepared-root',type=Path,required=True)
 parser.add_argument('--reserve-gib',type=float,default=4)
+parser.add_argument('--resume',action='store_true',help='Preserve validated scenes; replay the archive stream to reach remaining scenes')
 args=parser.parse_args()
 BASE=args.data_root.resolve()
 if args.reserve_gib < 3:raise ValueError('at least 3 GiB reserve required')
@@ -62,7 +63,18 @@ class Parts(io.RawIOBase):
 
 selected=[]; rejected=[]; seen=set(EXCLUDED)
 receipt=BASE/(split_arg+'-progress.json')
-if receipt.exists():raise FileExistsError('existing preparation receipt; review it before restarting downloads')
+if receipt.exists():
+ if not args.resume:raise FileExistsError('existing preparation receipt; use --resume after reviewing it')
+ previous=json.loads(receipt.read_text())
+ if previous['revision']!=REV or previous['requested_counts']!=COUNTS or previous['frames_per_clip']!=FRAMES:raise ValueError('resume protocol differs')
+ selected=previous['selected'];rejected=previous['rejected']
+ for scene in selected:
+  spec=json.loads(Path(scene['input_manifest']).read_text());bridge=spec['input_bridge']
+  if spec['split']!=split_arg or bridge['projection_status']!='passed':raise ValueError('invalid prior prepared scene')
+  for key in ('sequence_manifest','ground_truth'):
+   if sha(Path(scene[key]))!=bridge[key+'_sha256']:raise ValueError('prepared contract changed')
+  seen.add(scene['scene_family_id'])
+ print('RESUMING',len(selected),'validated scenes; archive stream must be replayed',flush=True)
 def save(status):
  data={'status':status,'dataset':'aharley/pointodyssey','revision':REV,'requested_counts':COUNTS,
        'frames_per_clip':FRAMES,'selection_rule':'archive order, first eligible distinct canonical family; no prediction scores',
@@ -73,7 +85,7 @@ def save(status):
 
 for split,wanted in COUNTS.items():
  names=[f'train.tar.gz.part{x}' for x in ('aa','ab','ac','ad')] if split=='train' else [f'{split}.tar.gz']
- stream=Parts(names); count=0; current=None; chosen=False; folder=None; meta={}; sourcefiles=0
+ stream=Parts(names); count=sum(s['split']==split for s in selected); current=None; chosen=False; folder=None; meta={}; sourcefiles=0
  def finish():
   global count,current,chosen,folder,meta,sourcefiles
   if not current or not chosen:return
@@ -116,7 +128,7 @@ for split,wanted in COUNTS.items():
      finish()
      if count>=wanted:break
      current=scene;meta={};folder=BASE/'selected'/split/scene
-     chosen=family(scene) not in seen and (split!='val' or scene in {'ani1_new_f','ani16_new_'})
+     chosen=family(scene) not in seen and not any(r.get('scene')==scene and r.get('reason')=='list index out of range' for r in rejected) and (split!='val' or scene in {'ani1_new_f','ani16_new_'})
      print('SCENE',split,scene,'eligible' if chosen else 'excluded-family',flush=True)
      if not chosen:rejected.append({'split':split,'scene':scene,'reason':'excluded/already-selected family: '+family(scene)})
     if not chosen:continue
@@ -126,7 +138,7 @@ for split,wanted in COUNTS.items():
     if not take:continue
     out=(BASE/'selected'/Path(*parts)).resolve()
     if not out.is_relative_to((BASE/'selected').resolve()):raise ValueError('unsafe archive path')
-    if shutil.disk_usage(BASE).free<m.size+args.reserve_gib*1024**3:raise ValueError('storage reserve reached')
+    if shutil.disk_usage(BASE).free<m.size+args.reserve_gib*1024**3:raise ValueError(f'storage reserve reached before {m.name}: member_bytes={m.size}, free_bytes={shutil.disk_usage(BASE).free}')
     out.parent.mkdir(parents=True,exist_ok=True)
     with tar.extractfile(m) as src,out.open('wb') as dst:shutil.copyfileobj(src,dst)
     if leaf=='scene_info.json':meta=json.loads(out.read_text())

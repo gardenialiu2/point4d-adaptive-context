@@ -326,3 +326,20 @@ of `downloaded_pending_family_review` is not permission to bypass split checks.
 `--prefix-chunks 20 --sequence-ids SEQUENCE` on the executor restricts a first
 real backup gate to one already-declared late boundary; normal collection then
 resumes with its verified backup and all declared prefix counts.
+
+### Local restart storage and resume
+
+The laptop has limited free space. A source download stopped at the4GiB reserve
+with five training and two validation clips prepared. These are input contracts,
+not measured labels. `prepare_scheduler_cohort.py --resume` verifies retained
+contract hashes, preserves accepted selections, skips known malformed scenes and
+replays the compressed archive to reach remaining scenes. It cannot seek directly
+to a gzip decision point; no inference results are invented or reused.
+
+The external backup destination is a private Google Drive folder. Its connector
+limits each upload to100MiB, so larger source archives use90MiB parts with a JSON
+manifest of SHA256 checksums, sizes, order and Drive IDs. Before releasing a local
+annotation cache, every uploaded part is streamed back and its hash/size checked.
+Keep selected RGBs and prepared contracts locally; source annotation hashes and
+the external recovery manifest remain available. This input-cache mechanism is
+separate from the per-boundary off-host acknowledgement required during inference.
