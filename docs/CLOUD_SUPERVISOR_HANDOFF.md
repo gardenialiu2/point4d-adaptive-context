@@ -1,5 +1,13 @@
 # Point4D validation: cloud supervision handoff
 
+**Final 2026-11-25 status:** the single-pass validation grid is complete.
+No learned setting met the 1.0x runtime budget; the test stage was skipped.
+Both active task instances were deleted after verified backups. See
+[the result report](SCHEDULER_SINGLE_PASS_RESULTS.md) and
+[shared download index](https://drive.google.com/file/d/1el6szVI2jr2BWxT3kpHT1yy_N68nIy_G/view).
+Execution used local Mac supervision with idle-sleep prevention. A cloud agent
+or GitHub Actions supervisor was not deployed. No GPU remains rented for this task.
+
 **2026-11-25 amendment:** follow [SCHEDULER_SINGLE_PASS.md](SCHEDULER_SINGLE_PASS.md)
 for the remaining work. Reuse the audited saved pairs; do not restart the old
 144-measurement schedule. The new plan needs 11 validation runs and, if a primary

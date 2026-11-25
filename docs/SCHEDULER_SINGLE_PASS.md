@@ -1,5 +1,9 @@
 # Single-pass validation and test amendment
 
+Execution is complete: [results and artifacts](SCHEDULER_SINGLE_PASS_RESULTS.md).
+No learned setting met 1.0x, so no primary test comparison was run. Both owned
+GPU instances were backed up and deleted.
+
 The user explicitly requested the bare minimum, without repeats, on 2026-11-25.
 This supersedes the three-repeat and repeated full-video-warmup requirements in
 SCHEDULER_VALIDATION_EXECUTION.md for the remaining experiment. The historical
