@@ -1,5 +1,17 @@
 # Point4D validation: cloud supervision handoff
 
+**2026-11-25 amendment:** follow [SCHEDULER_SINGLE_PASS.md](SCHEDULER_SINGLE_PASS.md)
+for the remaining work. Reuse the audited saved pairs; do not restart the old
+144-measurement schedule. The new plan needs 11 validation runs and, if a primary
+setting qualifies, six test runs. No automatic repeats or full-video warmups.
+
+The audited single-pass inventory, selected saved pairs, original frozen inputs,
+and the 11-job declaration are in:
+https://drive.google.com/file/d/1pcIvbRusTgMTMmj7HPnxbKSEy3hxQpQO/view
+Size: 34961 bytes. SHA256:
+da9e77471a4e57ca9412029246a77cad0852f50ce5cb94f2150f40a4c141103d.
+This is CPU preparation; no GPU jobs or cloud supervisor were launched by it.
+
 This is a handoff record, not evidence that a cloud supervisor has started.
 Before shutdown, the Mac owned backup acknowledgements and GPU deletion.
 All GPU instances have now been deleted; the user may power off without leaving

@@ -38,9 +38,15 @@ def write_json(path, value):
 
 def load_measurement_protocol(path_or_dict):
     value = json.loads(Path(path_or_dict).read_text()) if not isinstance(path_or_dict, dict) else dict(path_or_dict)
-    if (value.get('schema_version') != 1 or value.get('kind') != 'policy_measurement_protocol_v1'
-            or set(value) != {'schema_version', 'kind', 'repeat_seeds', 'warmup_runs'}):
-        raise ValueError('Expected policy_measurement_protocol_v1 with only repeat_seeds and warmup_runs')
+    if set(value) != {'schema_version', 'kind', 'repeat_seeds', 'warmup_runs'}:
+        raise ValueError('Measurement protocol must declare only version, kind, repeat_seeds and warmup_runs')
+    if value.get('schema_version') == 2 and value.get('kind') == 'policy_measurement_protocol_single_pass_v2':
+        if (value['repeat_seeds'] != [0] or type(value['repeat_seeds'][0]) is not int
+                or type(value['warmup_runs']) is not int or value['warmup_runs'] != 0):
+            raise ValueError('Single-pass protocol requires seed zero, one measurement and zero warmups')
+        return value
+    if value.get('schema_version') != 1 or value.get('kind') != 'policy_measurement_protocol_v1':
+        raise ValueError('Expected legacy v1 or explicit single-pass v2 measurement protocol')
     seeds = value['repeat_seeds']
     if not isinstance(seeds, list) or len(seeds) != 3 or any(type(x) is not int or x < 0 for x in seeds):
         raise ValueError('Measurement protocol requires three nonnegative repeat seeds')

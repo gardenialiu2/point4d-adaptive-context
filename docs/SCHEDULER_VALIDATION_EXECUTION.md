@@ -1,5 +1,9 @@
 # Frozen scheduler validation and test execution
 
+**Current remaining-run protocol:** the user's 2026-11-25 single-pass amendment
+in [SCHEDULER_SINGLE_PASS.md](SCHEDULER_SINGLE_PASS.md) supersedes the repeated-run
+and full-video-warmup requirements below. Historical results remain unchanged.
+
 This branch runs Vivian's supplied20setting grid without refitting weights.
 The user supplied runtime-budget selection instructions on2026-11-24. They
 supersede the ZIP README's older instruction to stop before choosing a winner.

@@ -43,7 +43,7 @@ def main(argv=None) -> None:
     parser.add_argument('--upstream-root', type=Path, default=ROOT / 'third_party/Point4D')
     parser.add_argument('--checkpoint', type=Path, default=ROOT / 'checkpoints/point4d_final.pt')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--measurement-protocol', type=Path, help='Frozen policy_measurement_protocol_v1 JSON')
+    parser.add_argument('--measurement-protocol', type=Path, help='Frozen legacy v1 or single-pass v2 measurement JSON')
     parser.add_argument('--repeat-id', type=int, choices=[0, 1, 2])
     parser.add_argument('--config-id', help='Immutable configuration ID, defaults to policy name')
     parser.add_argument('--warmup-runs', type=int, help='Separate same-policy warmups; must match measurement protocol')
@@ -75,6 +75,8 @@ def main(argv=None) -> None:
             raise ValueError('warmup-runs differs from frozen measurement protocol')
         if type(warmups) is not int or warmups < 0:
             raise ValueError('warmup-runs must be nonnegative')
+        if protocol and not 0 <= args.repeat_id < len(protocol['repeat_seeds']):
+            raise ValueError('repeat-id falls outside the frozen measurement schedule')
         if protocol and args.seed != protocol['repeat_seeds'][args.repeat_id]:
             raise ValueError('CLI seed differs from frozen repeat-seed schedule')
         record.update(config_id=args.config_id or args.policy, warmup_runs=warmups,

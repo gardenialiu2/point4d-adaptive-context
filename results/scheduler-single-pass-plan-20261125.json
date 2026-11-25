@@ -1,0 +1,58 @@
+{
+  "kind": "single_pass_preparation_summary_v1",
+  "user_amendment_date": "2026-11-25",
+  "new_point4d_runs_launched": 0,
+  "training_performed": false,
+  "test_scores_read": false,
+  "historical_completed_attempts_audited": 66,
+  "historical_failed_attempts_retained": 1,
+  "historical_learned_video_pairs_reused": 31,
+  "missing_learned_video_pairs": 9,
+  "new_matched_fixed48_references": 2,
+  "new_validation_rollouts": 11,
+  "test_rollouts_if_primary_eligible": 6,
+  "maximum_planned_new_rollouts": 17,
+  "automatic_repeats": 0,
+  "new_full_video_warmups": 0,
+  "new_reference_regime": "cold candidate/reference paired on same physical GPU per video",
+  "historical_reference_regime": "historical warm candidate/reference paired on same physical GPU per video",
+  "missing_pairs": [
+    {
+      "config_id": "history_mlp-lambda-0.001",
+      "sequence_id": "ani1_new_f"
+    },
+    {
+      "config_id": "history_mlp-lambda-0.01",
+      "sequence_id": "ani16_new_"
+    },
+    {
+      "config_id": "history_mlp-lambda-0.05",
+      "sequence_id": "ani1_new_f"
+    },
+    {
+      "config_id": "history_tree-lambda-0.05",
+      "sequence_id": "ani16_new_"
+    },
+    {
+      "config_id": "linear-lambda-0.01",
+      "sequence_id": "ani16_new_"
+    },
+    {
+      "config_id": "linear-lambda-0.01",
+      "sequence_id": "ani1_new_f"
+    },
+    {
+      "config_id": "mlp-lambda-0.001",
+      "sequence_id": "ani16_new_"
+    },
+    {
+      "config_id": "mlp-lambda-0.001",
+      "sequence_id": "ani1_new_f"
+    },
+    {
+      "config_id": "mlp-lambda-0.01",
+      "sequence_id": "ani16_new_"
+    }
+  ],
+  "precondition_for_gpu_rental": "Verify always-on off-host backup receipt delivery and owned-instance deletion independent of the Mac."
+}
