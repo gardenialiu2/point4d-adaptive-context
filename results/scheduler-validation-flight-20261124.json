@@ -1,0 +1,23 @@
+{
+  "status": "incomplete_saved_all_gpu_instances_deleted",
+  "assigned_shard_measurements_completed": 59,
+  "failed_attempts_retained": 1,
+  "target_comparison_measurements": 144,
+  "test_scored": false,
+  "policy_selected": false,
+  "gpu_instances_remaining_verified": 0,
+  "restart_snapshot": {
+    "snapshot_id": "lS6yyEWWvd3M00dMRJf3",
+    "name": "point4d-flight-resume-20261124",
+    "status": "READY",
+    "verified_utc": "2026-11-24T18:22:19.710125+00:00",
+    "gpu_instances_remaining": 0
+  },
+  "estimated_evaluation_spend_usd": 19.62,
+  "estimated_prior_collection_spend_usd": 20.25,
+  "estimated_combined_spend_usd": 39.87,
+  "cost_excludes_snapshot_storage": true,
+  "drive_backup_folder": "https://drive.google.com/drive/folders/16qJe77mBkwgO1VvN_sYu9PNdU6rmy5o_",
+  "validation_performance_conclusion": null,
+  "adaptive_improvement_established": false
+}

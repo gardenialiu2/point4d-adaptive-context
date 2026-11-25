@@ -1,9 +1,42 @@
 # Point4D validation: cloud supervision handoff
 
 This is a handoff record, not evidence that a cloud supervisor has started.
-The Mac currently owns backup acknowledgements, selection/test orchestration,
-and GPU deletion. Do not tell the user it is safe to power off until independent
-cloud backup, monitoring and deletion access have been verified.
+Before shutdown, the Mac owned backup acknowledgements and GPU deletion.
+All GPU instances have now been deleted; the user may power off without leaving
+GPU hourly charges running. Future cloud supervision is not configured yet.
+
+## Current status: stopped for flight
+
+At 2026-11-24 18:15 UTC all four owned GPU instances had been deleted; a
+subsequent Thunder inventory confirmed no instances running. No cloud supervisor
+was launched. Do not treat the historical node IDs below as live resources.
+
+Saved: 59 completed assigned-shard comparison measurements and one failed
+attempt, plus retained earlier attempts. Validation is incomplete, no policy
+has been frozen, and no test tracking scores have been computed. Every current
+run was allowed to finish and receive an off-host backup acknowledgement before
+its controller was stopped and GPU deleted.
+
+All measured raw backups and final device metadata are also in seven parts at:
+https://drive.google.com/drive/folders/16qJe77mBkwgO1VvN_sYu9PNdU6rmy5o_
+Use the folder's manifest and README; verify archive and member SHA256 values
+after downloading. The original local measured-result backups are retained.
+Source RGB caches were released only with frozen-hash recovery ledgers; source
+videos and weights are excluded from these result archives.
+
+Restart snapshot: point4d-flight-resume-20261124, ID
+lS6yyEWWvd3M00dMRJf3. Thunder reported READY after deletion. This preserves
+one complete prepared execution environment; it does not turn an incomplete
+comparison grid into a final result. Snapshot storage is billed separately.
+
+Estimated final evaluation spend: $19.62; earlier collection: $20.25; combined
+$39.87, excluding snapshot storage. These are estimates, not an invoice.
+Restart tonight is authorized when requested; no GPU remains rented meanwhile.
+A new physical GPU requires review of matched-device reference/comparison
+completeness. Never silently mix timings from different UUIDs. Preserve the
+saved attempts even if some comparisons must be repeated on the new device.
+
+The remaining sections describe the pre-shutdown setup and recovery procedure.
 
 ## Start here
 
