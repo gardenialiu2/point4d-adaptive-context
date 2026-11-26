@@ -1,0 +1,60 @@
+{
+  "kind": "saved_training_feature_statistics_review_v1",
+  "feature_rows_url": "https://drive.google.com/file/d/14QeAx7giTN4KTuEpnxMbQSMxe6bjwcOx/view",
+  "saved_model_url": "https://drive.google.com/file/d/1d3H10qOZuMfNJ2uiLN3UTpTCMljH8KkU/view",
+  "payload_rows": 120,
+  "train_rows": 100,
+  "val_rows": 20,
+  "test_rows": 0,
+  "availability": "previous_accepted",
+  "train_families": [
+    "ani_new_",
+    "animal11",
+    "animal18",
+    "animal6",
+    "animal8",
+    "cab_h_bench",
+    "footlab",
+    "kitchen_gfloor",
+    "robot0",
+    "scene_j716"
+  ],
+  "val_families": [
+    "animal1",
+    "animal16"
+  ],
+  "family_overlap": [],
+  "actual_fit_training_rows": 98,
+  "excluded_rows": [
+    {
+      "sequence_id": "ani18_new_f",
+      "prefix_chunks": 15
+    },
+    {
+      "sequence_id": "ani18_new_f",
+      "prefix_chunks": 17
+    }
+  ],
+  "saved_scaler_comparisons": [
+    {
+      "model": "linear",
+      "training_rows": 98,
+      "max_mean_difference": 0,
+      "max_std_difference": 0
+    },
+    {
+      "model": "mlp",
+      "training_rows": 98,
+      "max_mean_difference": 0,
+      "max_std_difference": 0
+    },
+    {
+      "model": "history_mlp",
+      "training_rows": 98,
+      "max_mean_difference": 0,
+      "max_std_difference": 0
+    }
+  ],
+  "new_model_fitting_performed": false,
+  "feature_values_recomputed_from_point4d_passes": false
+}

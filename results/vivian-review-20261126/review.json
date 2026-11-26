@@ -1,0 +1,192 @@
+{
+  "kind": "vivian_scheduler_cpu_review_v1",
+  "reviewed_revision": "b10aa1031302f51afa4d86af3b9a976872ce6459",
+  "new_point4d_runs": 0,
+  "new_model_fits": 0,
+  "raw_predictions_recomputed": false,
+  "metric_source": "Published summary JSON only; raw runs not independently verified.",
+  "aggregation": "Equal-video mean EPE; sum candidate runtime / sum matching fixed48 runtime; diagnostic rows excluded.",
+  "aggregate_rows": [
+    {
+      "group": "test_prefix_1000_frames",
+      "model": "linear",
+      "videos": 2,
+      "mean_video_epe_m": 0.8981144086637036,
+      "fixed48_mean_video_epe_m": 1.0994802420735332,
+      "error_change_percent": -18.314638654176218,
+      "runtime_ratio": 1.0407815217248038,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 23.70106554031372,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "test_prefix_1000_frames",
+      "model": "mlp",
+      "videos": 2,
+      "mean_video_epe_m": 0.9215511449858844,
+      "fixed48_mean_video_epe_m": 1.0994802420735332,
+      "error_change_percent": -16.183019055630187,
+      "runtime_ratio": 1.099435585502258,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 29.771944522857666,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "test_prefix_1000_frames",
+      "model": "history_mlp",
+      "videos": 2,
+      "mean_video_epe_m": 0.9111085330554254,
+      "fixed48_mean_video_epe_m": 1.0994802420735332,
+      "error_change_percent": -17.132796189484367,
+      "runtime_ratio": 1.071421640420646,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 20.660133838653564,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "test_prefix_1000_frames",
+      "model": "history_tree",
+      "videos": 2,
+      "mean_video_epe_m": 0.9040882665879664,
+      "fixed48_mean_video_epe_m": 1.0994802420735332,
+      "error_change_percent": -17.771303931489758,
+      "runtime_ratio": 1.0174429982976134,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 20.660133838653564,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "high_occlusion",
+      "model": "linear",
+      "videos": 5,
+      "mean_video_epe_m": 4.22546544671406,
+      "fixed48_mean_video_epe_m": 4.0659104604268235,
+      "error_change_percent": 3.9242129860008523,
+      "runtime_ratio": 1.0698051852922235,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 23.70381212234497,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "high_occlusion",
+      "model": "mlp",
+      "videos": 5,
+      "mean_video_epe_m": 4.051264084016009,
+      "fixed48_mean_video_epe_m": 4.0659104604268235,
+      "error_change_percent": -0.36022378144738854,
+      "runtime_ratio": 1.073263162633837,
+      "video_error_wins": 4,
+      "max_peak_allocated_gib": 29.771944522857666,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "high_occlusion",
+      "model": "history_mlp",
+      "videos": 5,
+      "mean_video_epe_m": 4.383522601345837,
+      "fixed48_mean_video_epe_m": 4.0659104604268235,
+      "error_change_percent": 7.811587195790626,
+      "runtime_ratio": 1.1360489320667178,
+      "video_error_wins": 1,
+      "max_peak_allocated_gib": 29.771944522857666,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    },
+    {
+      "group": "high_occlusion",
+      "model": "history_tree",
+      "videos": 5,
+      "mean_video_epe_m": 3.9534635503667297,
+      "fixed48_mean_video_epe_m": 4.0659104604268235,
+      "error_change_percent": -2.7656022225410637,
+      "runtime_ratio": 1.0603307204674264,
+      "video_error_wins": 2,
+      "max_peak_allocated_gib": 20.660133838653564,
+      "fixed48_max_peak_allocated_gib": 14.585927963256836,
+      "eligible_at_1x_from_reported_runtime": false
+    }
+  ],
+  "synthetic_checks": {
+    "old_model_version_collision": {
+      "fixture": "synthetic confidence row plus original supplied three-feature model",
+      "loader_accepted_version": "0.3",
+      "expected_width": 3,
+      "actual_width": 6,
+      "error": "operands could not be broadcast together with shapes (1,6) (3,) "
+    },
+    "old_tree_silent_layout_change": {
+      "fixture": "100 synthetic confidence/history rows and original supplied tree",
+      "cases_with_changed_prediction": 95,
+      "cases_with_changed_choice": 0,
+      "first_difference": []
+    },
+    "causal_history_and_track_features": {
+      "fixture": "analytic CPU tracker; no Point4D/GT; varying executed lengths",
+      "passed": true,
+      "decisions_checked": 6,
+      "examples": [
+        {
+          "history_lengths": [],
+          "current_length": 48
+        },
+        {
+          "history_lengths": [
+            48
+          ],
+          "current_length": 32
+        },
+        {
+          "history_lengths": [
+            48,
+            32
+          ],
+          "current_length": 64
+        }
+      ]
+    },
+    "occlusion_query_population": {
+      "fixture": "20 synthetic frames; one initially visible point, four never-visible points",
+      "all_point_median_occlusion_fraction": 1.0,
+      "initially_visible_query_occlusion_fraction": 0.5,
+      "meaning": "All-point rank does not measure occlusion of the actually registered queries."
+    },
+    "trainer_family_guard": {
+      "fixture": "synthetic train/val rows with one shared family; no fit",
+      "overlapping_family_accepted": true,
+      "actual_training_leakage_established": false
+    }
+  },
+  "occlusion_family_review": [
+    {
+      "sequence": "girl_egocentric",
+      "declared_family": "girl_egocentric",
+      "collector_canonical_family": "girl_egocentric"
+    },
+    {
+      "sequence": "scene1_0129_ego",
+      "declared_family": "scene1_0129",
+      "collector_canonical_family": "scene1_0129"
+    },
+    {
+      "sequence": "scene_carb_h_tables_ego1",
+      "declared_family": "scene_carb_h_tables",
+      "collector_canonical_family": "scene_carb_h_tables"
+    },
+    {
+      "sequence": "kg_ego1",
+      "declared_family": "kg_ego1",
+      "collector_canonical_family": "kg"
+    },
+    {
+      "sequence": "kg_ego2",
+      "declared_family": "kg_ego2",
+      "collector_canonical_family": "kg"
+    }
+  ]
+}

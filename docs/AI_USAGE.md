@@ -133,6 +133,10 @@ At the student's request, Codex wrote `docs/SCHEDULER_CURRENT_HANDOFF.md` from t
 
 At the student's request, Codex refreshed GitHub branches without changing the dirty shared checkout and reviewed new collaborator scheduler, short-menu, test-prefix, and occlusion result commits. Updated the engineering handoff to distinguish the original full-video validation from the new six-feature experiment and its observed test results. Recorded pending raw-artifact/freeze verification, the different selection procedure, separate proposed responsibilities, and the need to preserve test exposure when developing later variants. No new GPU, tracking/scoring execution, model training, merge, collaborator message, or student report draft was produced.
 
+## November 26 scheduler code and evidence review
+
+At the student's request, Codex reviewed Vivian's improved and short-menu branches in an isolated detached checkout. The full CPU suite returned 277 passing tests and two model-layout failures. Added a repeatable CPU reproduction using synthetic decision/history fixtures, the earlier supplied model ZIP, and descriptive aggregates from the new published summaries. Read 40 saved run/score pairs on shared Drive, checked agreement with the GitHub tables and matching input/device/checkpoint identities within each video, and compared seven core source hashes with the published improved branch. Read the shared augmented feature table and verified exact training-feature/scaler moment agreement for 98 training rows. Documented provenance, selection, compatibility, and family-isolation limits without claiming that scores were independently recomputed from raw predictions. No new Point4D execution, model fitting, collaborator code edit, GPU rental, merge, message, or student report draft occurred.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

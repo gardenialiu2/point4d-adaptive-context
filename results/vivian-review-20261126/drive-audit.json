@@ -1,0 +1,3749 @@
+{
+  "kind": "drive_run_metadata_review_v1",
+  "review_date": "2026-11-26",
+  "point4d_executions_started": 0,
+  "predictions_or_scores_recomputed": false,
+  "core_source_revision_compared": "29b846f974aff4360b9b4291376b5fcbda52a9c3",
+  "core_files": [
+    "src/adaptive_point4d/features.py",
+    "src/adaptive_point4d/policies.py",
+    "src/adaptive_point4d/runner.py",
+    "src/adaptive_point4d/scheduler.py",
+    "src/adaptive_point4d/metrics.py",
+    "src/adaptive_point4d/input_bridge.py",
+    "scripts/run_policy.py"
+  ],
+  "failed_metadata_reads": [],
+  "comparisons": [
+    {
+      "group_scene": "test:dancingroom1_3rd2",
+      "policies": 5,
+      "frame_count": 1000,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "test:seminar_g110_0315_ego1",
+      "policies": 5,
+      "frame_count": 1000,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "test:ani12_new_f",
+      "policies": 5,
+      "frame_count": 1000,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "occlusion:girl_egocentric",
+      "policies": 5,
+      "frame_count": 1799,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "occlusion:scene1_0129_ego",
+      "policies": 5,
+      "frame_count": 1499,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "occlusion:scene_carb_h_tables_ego1",
+      "policies": 5,
+      "frame_count": 3299,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "occlusion:kg_ego1",
+      "policies": 5,
+      "frame_count": 3199,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    },
+    {
+      "group_scene": "occlusion:kg_ego2",
+      "policies": 5,
+      "frame_count": 3199,
+      "identical_inputs": true,
+      "same_gpu": true,
+      "same_checkpoint": true,
+      "all_exploratory": true,
+      "no_gt_loaded_in_runner": true,
+      "raw_pass_folders_present": 0,
+      "model_hash_fields": []
+    }
+  ],
+  "rows": [
+    {
+      "group": "test",
+      "scene": "dancingroom1_3rd2",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/1O-TVGfjGVKj-1nKFKaoTjR4mTHn9Nte0/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1vNNiqU9AcI51BsvjCEELvT44La3_I4IC/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "497de1c4f50f45492cfd80aea75896a70523304c7a82a09caacf2baedece15c2",
+      "manifest_sha256": "2a842b9e9917df609c308de855e02661685e5b07c07ec3881002f1507564906e",
+      "pixels_sha256": "63bc90267bb1f19c75a74aeabe061440fc5cf8722b9c4b05e1830db2a59bd0ec",
+      "query_uv_sha256": "12f033f908b19f97533c9b39f6bf5c1f900f65fd886640fbaab9ae106c5b3aff",
+      "query_ids_sha256": "62e7560bc504a0521937423a2a7377d8af398cbc8d3a7c44676669d6b42a3a72",
+      "ground_truth_sha256": "a7e9a66387b098fd947ec4a12910e92a0d5f23b6e6cfe1b84e30e1d59f093922",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 130.22726260799982,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 17.622862339019775,
+      "n_passes": 40,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "dancingroom1_3rd2",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.003644225558155,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 4.8616775848255145,
+        "apd_percent": {
+          "1": 54.034375,
+          "0.1": 0.4125,
+          "0.3": 3.240625,
+          "0.5": 8.240625
+        },
+        "post_reappearance_epe": 0.9177834698766236,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.0036442255581552
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "dancingroom1_3rd2",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1vIjVAsU_5oMhEAYssm4U61kxrjL3hmRL/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/12nOOivRIQEZnpV0xpywH-6UmjZFhTUPK/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "497de1c4f50f45492cfd80aea75896a70523304c7a82a09caacf2baedece15c2",
+      "manifest_sha256": "2a842b9e9917df609c308de855e02661685e5b07c07ec3881002f1507564906e",
+      "pixels_sha256": "63bc90267bb1f19c75a74aeabe061440fc5cf8722b9c4b05e1830db2a59bd0ec",
+      "query_uv_sha256": "12f033f908b19f97533c9b39f6bf5c1f900f65fd886640fbaab9ae106c5b3aff",
+      "query_ids_sha256": "62e7560bc504a0521937423a2a7377d8af398cbc8d3a7c44676669d6b42a3a72",
+      "ground_truth_sha256": "a7e9a66387b098fd947ec4a12910e92a0d5f23b6e6cfe1b84e30e1d59f093922",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 139.85319302499988,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 17,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "dancingroom1_3rd2",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.0552405203127486,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 4.848909293111555,
+        "apd_percent": {
+          "1": 42.003125,
+          "0.1": 0.28125,
+          "0.3": 3.753125,
+          "0.5": 7.3625
+        },
+        "post_reappearance_epe": 0.9479664028844882,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.0552405203127486
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "dancingroom1_3rd2",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1rfZqkRd05X_VKlF5DnluCS_ONtyylX7h/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1MIt4Kr4rUh_AHyyahRiorAY0FZzTDPx0/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "497de1c4f50f45492cfd80aea75896a70523304c7a82a09caacf2baedece15c2",
+      "manifest_sha256": "2a842b9e9917df609c308de855e02661685e5b07c07ec3881002f1507564906e",
+      "pixels_sha256": "63bc90267bb1f19c75a74aeabe061440fc5cf8722b9c4b05e1830db2a59bd0ec",
+      "query_uv_sha256": "12f033f908b19f97533c9b39f6bf5c1f900f65fd886640fbaab9ae106c5b3aff",
+      "query_ids_sha256": "62e7560bc504a0521937423a2a7377d8af398cbc8d3a7c44676669d6b42a3a72",
+      "ground_truth_sha256": "a7e9a66387b098fd947ec4a12910e92a0d5f23b6e6cfe1b84e30e1d59f093922",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 139.94850733299995,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70381212234497,
+      "n_passes": 18,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "dancingroom1_3rd2",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.0728949621607433,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 4.859683376036632,
+        "apd_percent": {
+          "1": 38.765625,
+          "0.1": 0.35,
+          "0.3": 3.7625,
+          "0.5": 7.2875
+        },
+        "post_reappearance_epe": 0.9534432991958218,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.0728949621607433
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "dancingroom1_3rd2",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/1DoIkyqKv9mKDrMLY1wewnnIL9Gvwle4o/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1GHHUtc0m50qkaKKEnPuufx3_denF_LJA/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "497de1c4f50f45492cfd80aea75896a70523304c7a82a09caacf2baedece15c2",
+      "manifest_sha256": "2a842b9e9917df609c308de855e02661685e5b07c07ec3881002f1507564906e",
+      "pixels_sha256": "63bc90267bb1f19c75a74aeabe061440fc5cf8722b9c4b05e1830db2a59bd0ec",
+      "query_uv_sha256": "12f033f908b19f97533c9b39f6bf5c1f900f65fd886640fbaab9ae106c5b3aff",
+      "query_ids_sha256": "62e7560bc504a0521937423a2a7377d8af398cbc8d3a7c44676669d6b42a3a72",
+      "ground_truth_sha256": "a7e9a66387b098fd947ec4a12910e92a0d5f23b6e6cfe1b84e30e1d59f093922",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 132.308200574,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 38,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "dancingroom1_3rd2",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.049197563483787,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 4.793116269535398,
+        "apd_percent": {
+          "1": 44.8,
+          "0.1": 0.3875,
+          "0.3": 3.11875,
+          "0.5": 8.075
+        },
+        "post_reappearance_epe": 0.9637282765511312,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.0491975634837871
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "dancingroom1_3rd2",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1Z-72SU8IiofbZmkMsF4UZhp_4FlWHI-C/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/16qkBqE5TGhOYoBoS3ZqaLw6-dcJTHMtc/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "497de1c4f50f45492cfd80aea75896a70523304c7a82a09caacf2baedece15c2",
+      "manifest_sha256": "2a842b9e9917df609c308de855e02661685e5b07c07ec3881002f1507564906e",
+      "pixels_sha256": "63bc90267bb1f19c75a74aeabe061440fc5cf8722b9c4b05e1830db2a59bd0ec",
+      "query_uv_sha256": "12f033f908b19f97533c9b39f6bf5c1f900f65fd886640fbaab9ae106c5b3aff",
+      "query_ids_sha256": "62e7560bc504a0521937423a2a7377d8af398cbc8d3a7c44676669d6b42a3a72",
+      "ground_truth_sha256": "a7e9a66387b098fd947ec4a12910e92a0d5f23b6e6cfe1b84e30e1d59f093922",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 128.23228357699998,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 25,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "dancingroom1_3rd2",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.1626646298217633,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 5.465374694875456,
+        "apd_percent": {
+          "1": 46.896875,
+          "0.1": 1.521875,
+          "0.3": 8.025,
+          "0.5": 16.215625
+        },
+        "post_reappearance_epe": 1.0657024006202378,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.162664629821763
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "seminar_g110_0315_ego1",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/18KxkCyxLiHNeKWpXyzGkfxPI6V65F-6D/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1btylFk3gw3Ao8xTfkAAbf2KOXr6yrd-L/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "ded8265b472ae8e9996e84bcc16988e8808a82ce90f71c34493e2237dda670a5",
+      "manifest_sha256": "2cc3e6479e45c3ba90d1e81291ec0ae381b197ff9059077db99b80f701759efa",
+      "pixels_sha256": "679858279ac706d3eb1817b104014738f65f9a04015bbe2cff3919c6a9eb3127",
+      "query_uv_sha256": "85808d8beb08226e0e670df9b758a800c7daf559927bdb8e432663aa022ac720",
+      "query_ids_sha256": "5c38510167d06a4923595a3df5636f6eafc003f412249ec10b8fef0e9d47358a",
+      "ground_truth_sha256": "c8435f2e753f64b8cd4f82e8c0fdab31c551f7f79872527445fc6fc0b0af2ea1",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 130.79639473499992,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 38,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 0.8045323076177777,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 3.5140325483113313,
+        "apd_percent": {
+          "1": 72.840625,
+          "0.1": 8.65625,
+          "0.3": 43.471875,
+          "0.5": 60.121875
+        },
+        "post_reappearance_epe": 0.9905372066533327,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 0.8045323076177777
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "seminar_g110_0315_ego1",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1SMxqFnu8SeNtj3g2aOgvs58lZBXJyt8p/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1hFpDGzwfI51fcEzBQSHg-TO-038ZIoZn/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "ded8265b472ae8e9996e84bcc16988e8808a82ce90f71c34493e2237dda670a5",
+      "manifest_sha256": "2cc3e6479e45c3ba90d1e81291ec0ae381b197ff9059077db99b80f701759efa",
+      "pixels_sha256": "679858279ac706d3eb1817b104014738f65f9a04015bbe2cff3919c6a9eb3127",
+      "query_uv_sha256": "85808d8beb08226e0e670df9b758a800c7daf559927bdb8e432663aa022ac720",
+      "query_ids_sha256": "5c38510167d06a4923595a3df5636f6eafc003f412249ec10b8fef0e9d47358a",
+      "ground_truth_sha256": "c8435f2e753f64b8cd4f82e8c0fdab31c551f7f79872527445fc6fc0b0af2ea1",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 135.01861365800005,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 17,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 0.7669765457981023,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 3.494335653603241,
+        "apd_percent": {
+          "1": 72.934375,
+          "0.1": 9.11875,
+          "0.3": 36.46875,
+          "0.5": 47.490625
+        },
+        "post_reappearance_epe": 0.93515815022185,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 0.7669765457981024
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "seminar_g110_0315_ego1",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1KC6cbJuatbMhPEX0kQXrCeOED6DP56Ul/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1TPDBpEgd94446pxorA7--nNoOCf7WNp7/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "ded8265b472ae8e9996e84bcc16988e8808a82ce90f71c34493e2237dda670a5",
+      "manifest_sha256": "2cc3e6479e45c3ba90d1e81291ec0ae381b197ff9059077db99b80f701759efa",
+      "pixels_sha256": "679858279ac706d3eb1817b104014738f65f9a04015bbe2cff3919c6a9eb3127",
+      "query_uv_sha256": "85808d8beb08226e0e670df9b758a800c7daf559927bdb8e432663aa022ac720",
+      "query_ids_sha256": "5c38510167d06a4923595a3df5636f6eafc003f412249ec10b8fef0e9d47358a",
+      "ground_truth_sha256": "c8435f2e753f64b8cd4f82e8c0fdab31c551f7f79872527445fc6fc0b0af2ea1",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 142.1102399590004,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 22,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 0.7702073278110256,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 3.370171406919516,
+        "apd_percent": {
+          "1": 75.6625,
+          "0.1": 2.778125,
+          "0.3": 32.596875,
+          "0.5": 44.034375
+        },
+        "post_reappearance_epe": 0.9073051871786111,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 0.7702073278110257
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "seminar_g110_0315_ego1",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/1_rwN60lRLPMrfE_g3CKkX7iGw5iSHMic/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1bQC_uhE9SLzMsnYTT4l3PmIKerj9xGD8/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "ded8265b472ae8e9996e84bcc16988e8808a82ce90f71c34493e2237dda670a5",
+      "manifest_sha256": "2cc3e6479e45c3ba90d1e81291ec0ae381b197ff9059077db99b80f701759efa",
+      "pixels_sha256": "679858279ac706d3eb1817b104014738f65f9a04015bbe2cff3919c6a9eb3127",
+      "query_uv_sha256": "85808d8beb08226e0e670df9b758a800c7daf559927bdb8e432663aa022ac720",
+      "query_ids_sha256": "5c38510167d06a4923595a3df5636f6eafc003f412249ec10b8fef0e9d47358a",
+      "ground_truth_sha256": "c8435f2e753f64b8cd4f82e8c0fdab31c551f7f79872527445fc6fc0b0af2ea1",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 134.70292412800018,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 29,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 0.7470312538436203,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 3.404007204905759,
+        "apd_percent": {
+          "1": 75.259375,
+          "0.1": 3.209375,
+          "0.3": 40.9,
+          "0.5": 56.39375
+        },
+        "post_reappearance_epe": 0.8983771881334021,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 0.7470312538436206
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "seminar_g110_0315_ego1",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1VM7lVLNFEDbfYEL1G82nY6OVcMHmGIox/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1b7GujDYvB8-zZtoFvaDiIIoWyDjEqIse/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "ded8265b472ae8e9996e84bcc16988e8808a82ce90f71c34493e2237dda670a5",
+      "manifest_sha256": "2cc3e6479e45c3ba90d1e81291ec0ae381b197ff9059077db99b80f701759efa",
+      "pixels_sha256": "679858279ac706d3eb1817b104014738f65f9a04015bbe2cff3919c6a9eb3127",
+      "query_uv_sha256": "85808d8beb08226e0e670df9b758a800c7daf559927bdb8e432663aa022ac720",
+      "query_ids_sha256": "5c38510167d06a4923595a3df5636f6eafc003f412249ec10b8fef0e9d47358a",
+      "ground_truth_sha256": "c8435f2e753f64b8cd4f82e8c0fdab31c551f7f79872527445fc6fc0b0af2ea1",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 128.31639559199994,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 25,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 1.0362958543253031,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 3.7094879767890925,
+        "apd_percent": {
+          "1": 49.65625,
+          "0.1": 10.671875,
+          "0.3": 34.58125,
+          "0.5": 39.11875
+        },
+        "post_reappearance_epe": 1.1278270648475646,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.036295854325303
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "ani12_new_f",
+      "model": "history_tree_diagnostic",
+      "run_url": "https://drive.google.com/file/d/1-uBLOjLuVGIvIlfJUFa82F5fzCK1DTmP/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1Uxkv-ntF7Q5APUstau6TijGsMLry68VX/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "bc63bd66f8ee6ffe6e436ca554f4cf70209801ae4f87ed3fdaa9989bd04b8680",
+      "manifest_sha256": "768dafbbfdc0efe926ffa58d29d56f3b2c465b4f875c182854183b86b365442f",
+      "pixels_sha256": "7965f571b0a09a8390aef83e59189269dabe51d3451a68704c246ee3d9f763ad",
+      "query_uv_sha256": "d87e9415acc603c3e4af339cd3dcccd84d4a3be8f33defbd535f7cf43af83f89",
+      "query_ids_sha256": "6110ea5e672c3db28cb9e731f291e45dbc826fbe74d49f9466f0926d2e295d5e",
+      "ground_truth_sha256": "7dcfc571086b04c43c79541f11e03f7380caf0ebc99dc5fd03bdc59344f01fea",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 130.09248265199994,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 36,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "ani12_new_f",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 696.3494870536991,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 529.3831157636234,
+        "apd_percent": {
+          "1": 0,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 408.99314642722874,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 696.349487053699
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "ani12_new_f",
+      "model": "history_mlp_diagnostic",
+      "run_url": "https://drive.google.com/file/d/1DvwgI318a8poW6Tlc97KeL9gJvSSikYe/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/10Hs0j8mQVdtHbPAd7iYL-dqv5ObzP8FA/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "bc63bd66f8ee6ffe6e436ca554f4cf70209801ae4f87ed3fdaa9989bd04b8680",
+      "manifest_sha256": "768dafbbfdc0efe926ffa58d29d56f3b2c465b4f875c182854183b86b365442f",
+      "pixels_sha256": "7965f571b0a09a8390aef83e59189269dabe51d3451a68704c246ee3d9f763ad",
+      "query_uv_sha256": "d87e9415acc603c3e4af339cd3dcccd84d4a3be8f33defbd535f7cf43af83f89",
+      "query_ids_sha256": "6110ea5e672c3db28cb9e731f291e45dbc826fbe74d49f9466f0926d2e295d5e",
+      "ground_truth_sha256": "7dcfc571086b04c43c79541f11e03f7380caf0ebc99dc5fd03bdc59344f01fea",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 145.07072393099997,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 16,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "ani12_new_f",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 628.6322439208433,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 333.4630302580489,
+        "apd_percent": {
+          "1": 0,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 251.44496683751393,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 628.6322439208432
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "ani12_new_f",
+      "model": "mlp_diagnostic",
+      "run_url": "https://drive.google.com/file/d/1xzChb8GTZVgyNwzccf1jM7FCVS3yubiy/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1Aff_65-qZf_cyVq5I_5AGNWT3vl9v-LM/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "bc63bd66f8ee6ffe6e436ca554f4cf70209801ae4f87ed3fdaa9989bd04b8680",
+      "manifest_sha256": "768dafbbfdc0efe926ffa58d29d56f3b2c465b4f875c182854183b86b365442f",
+      "pixels_sha256": "7965f571b0a09a8390aef83e59189269dabe51d3451a68704c246ee3d9f763ad",
+      "query_uv_sha256": "d87e9415acc603c3e4af339cd3dcccd84d4a3be8f33defbd535f7cf43af83f89",
+      "query_ids_sha256": "6110ea5e672c3db28cb9e731f291e45dbc826fbe74d49f9466f0926d2e295d5e",
+      "ground_truth_sha256": "7dcfc571086b04c43c79541f11e03f7380caf0ebc99dc5fd03bdc59344f01fea",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 143.98190278399989,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 19,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "ani12_new_f",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 644.926547627745,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 363.2412452719831,
+        "apd_percent": {
+          "1": 0,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 279.8796843570608,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 644.926547627745
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "ani12_new_f",
+      "model": "linear_diagnostic",
+      "run_url": "https://drive.google.com/file/d/1mqMSZynp-J020xbsRZ8f9QbW9Aq1QD2F/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1FCMdPpkawwJeeHXvlBSzLyufFC7lOm0_/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "bc63bd66f8ee6ffe6e436ca554f4cf70209801ae4f87ed3fdaa9989bd04b8680",
+      "manifest_sha256": "768dafbbfdc0efe926ffa58d29d56f3b2c465b4f875c182854183b86b365442f",
+      "pixels_sha256": "7965f571b0a09a8390aef83e59189269dabe51d3451a68704c246ee3d9f763ad",
+      "query_uv_sha256": "d87e9415acc603c3e4af339cd3dcccd84d4a3be8f33defbd535f7cf43af83f89",
+      "query_ids_sha256": "6110ea5e672c3db28cb9e731f291e45dbc826fbe74d49f9466f0926d2e295d5e",
+      "ground_truth_sha256": "7dcfc571086b04c43c79541f11e03f7380caf0ebc99dc5fd03bdc59344f01fea",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 143.9982136819999,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 25,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "ani12_new_f",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 706.928675221849,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 540.1992488113777,
+        "apd_percent": {
+          "1": 0,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 418.9066632753473,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 706.9286752218491
+          }
+        }
+      }
+    },
+    {
+      "group": "test",
+      "scene": "ani12_new_f",
+      "model": "fixed_48_diagnostic",
+      "run_url": "https://drive.google.com/file/d/168tlc8J2f-tGTM_UE-eyrxWlRzthnKiB/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1Z1Adycs-BhBEumeyxMcDBhN5PDqNoCoc/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1000,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "8af7c35fbba4d706b27d4dea971e5faab9eeb51d",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "bc63bd66f8ee6ffe6e436ca554f4cf70209801ae4f87ed3fdaa9989bd04b8680",
+      "manifest_sha256": "768dafbbfdc0efe926ffa58d29d56f3b2c465b4f875c182854183b86b365442f",
+      "pixels_sha256": "7965f571b0a09a8390aef83e59189269dabe51d3451a68704c246ee3d9f763ad",
+      "query_uv_sha256": "d87e9415acc603c3e4af339cd3dcccd84d4a3be8f33defbd535f7cf43af83f89",
+      "query_ids_sha256": "6110ea5e672c3db28cb9e731f291e45dbc826fbe74d49f9466f0926d2e295d5e",
+      "ground_truth_sha256": "7dcfc571086b04c43c79541f11e03f7380caf0ebc99dc5fd03bdc59344f01fea",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 129.152534671,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 25,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json",
+        "tracks.npz"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-2a2d2be3-1ac9-5c07-9389-c308b6e605e0",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "ani12_new_f",
+        "split": "test",
+        "measured_costs": true,
+        "epe": 630.8517662633262,
+        "n_valid": 32000,
+        "n_missing_pred": 0,
+        "scale": 265.60821276696043,
+        "apd_percent": {
+          "1": 0,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 202.71141395594566,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 630.8517662633263
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "girl_egocentric",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/18L0NwlbRn5SvS_l4tXlcvHgI7mG7srFa/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1ea9p143X55EZwQamLDdykSb0ikq1Xwf3/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1799,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "3a9d102f8181134ced151139dc6c665f366fbbdd9c3256ca8e01bc7b641ad98e",
+      "manifest_sha256": "5e95c206041ffdb9aaa565887bc834a66c65a49aadb1d76ba36f044dba6a2058",
+      "pixels_sha256": "7bbf2821f920ab4fd76dab557ae20a6d9abc6c2e6424cdeb105f59a53c4201d3",
+      "query_uv_sha256": "9d81c826b5db128fc60795b9051bcbf634745dc834ca0802d2764960f5ad52dd",
+      "query_ids_sha256": "9d6966a6e6e16b6b4a22c7429d635f689bde322863f87e5972360b81fd7feec8",
+      "ground_truth_sha256": "8f1c5b8993c58aa48039ed75ea3b6dd2364c9a8f6644ea12ed3865f7dda2137b",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 235.40373572499993,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 48,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "girl_egocentric",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 3.8699796438354364,
+        "n_valid": 57568,
+        "n_missing_pred": 0,
+        "scale": 7.016135719352858,
+        "apd_percent": {
+          "1": 5.503057254030017,
+          "0.1": 0.14070316842690384,
+          "0.3": 0.5871317398554753,
+          "0.5": 1.1673151750972763
+        },
+        "post_reappearance_epe": 4.194114068876357,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 3.8699796438354364
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "girl_egocentric",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1I1K5QKJsP0WwFZBqyYYNCry4e8E58TK9/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1jINA044RPpOH_fpLdyh66y7tBqp_G9al/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1799,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "3a9d102f8181134ced151139dc6c665f366fbbdd9c3256ca8e01bc7b641ad98e",
+      "manifest_sha256": "5e95c206041ffdb9aaa565887bc834a66c65a49aadb1d76ba36f044dba6a2058",
+      "pixels_sha256": "7bbf2821f920ab4fd76dab557ae20a6d9abc6c2e6424cdeb105f59a53c4201d3",
+      "query_uv_sha256": "9d81c826b5db128fc60795b9051bcbf634745dc834ca0802d2764960f5ad52dd",
+      "query_ids_sha256": "9d6966a6e6e16b6b4a22c7429d635f689bde322863f87e5972360b81fd7feec8",
+      "ground_truth_sha256": "8f1c5b8993c58aa48039ed75ea3b6dd2364c9a8f6644ea12ed3865f7dda2137b",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 245.9362213510003,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 34,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "girl_egocentric",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.579920885293639,
+        "n_valid": 57568,
+        "n_missing_pred": 0,
+        "scale": 7.425526019097175,
+        "apd_percent": {
+          "1": 4.803015564202335,
+          "0.1": 0,
+          "0.3": 0.0034741523068371315,
+          "0.5": 0.08685380767092829
+        },
+        "post_reappearance_epe": 4.186842396262024,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.579920885293639
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "girl_egocentric",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1pqfez_LmLNQgUCLeWdIDzswQHtuCgh8R/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1OxcGO8VQPLwuz4NUzood_PWrwKP13wPC/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1799,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "3a9d102f8181134ced151139dc6c665f366fbbdd9c3256ca8e01bc7b641ad98e",
+      "manifest_sha256": "5e95c206041ffdb9aaa565887bc834a66c65a49aadb1d76ba36f044dba6a2058",
+      "pixels_sha256": "7bbf2821f920ab4fd76dab557ae20a6d9abc6c2e6424cdeb105f59a53c4201d3",
+      "query_uv_sha256": "9d81c826b5db128fc60795b9051bcbf634745dc834ca0802d2764960f5ad52dd",
+      "query_ids_sha256": "9d6966a6e6e16b6b4a22c7429d635f689bde322863f87e5972360b81fd7feec8",
+      "ground_truth_sha256": "8f1c5b8993c58aa48039ed75ea3b6dd2364c9a8f6644ea12ed3865f7dda2137b",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 240.2589971919997,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 31,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "girl_egocentric",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 3.8376525541908233,
+        "n_valid": 57568,
+        "n_missing_pred": 0,
+        "scale": 6.271233173981303,
+        "apd_percent": {
+          "1": 8.900778210116732,
+          "0.1": 0,
+          "0.3": 0.13375486381322957,
+          "0.5": 2.268621456364647
+        },
+        "post_reappearance_epe": 3.366763308978559,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 3.837652554190823
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "girl_egocentric",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/1JfPE6RogPRMfiV2oGNXiksSSP_CRZ4az/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1tGHfQrefbL1yYqFnIP7hZeN0vFJPPQxZ/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1799,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "3a9d102f8181134ced151139dc6c665f366fbbdd9c3256ca8e01bc7b641ad98e",
+      "manifest_sha256": "5e95c206041ffdb9aaa565887bc834a66c65a49aadb1d76ba36f044dba6a2058",
+      "pixels_sha256": "7bbf2821f920ab4fd76dab557ae20a6d9abc6c2e6424cdeb105f59a53c4201d3",
+      "query_uv_sha256": "9d81c826b5db128fc60795b9051bcbf634745dc834ca0802d2764960f5ad52dd",
+      "query_ids_sha256": "9d6966a6e6e16b6b4a22c7429d635f689bde322863f87e5972360b81fd7feec8",
+      "ground_truth_sha256": "8f1c5b8993c58aa48039ed75ea3b6dd2364c9a8f6644ea12ed3865f7dda2137b",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 234.12979841800006,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 54,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "girl_egocentric",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.46415235841009,
+        "n_valid": 57568,
+        "n_missing_pred": 0,
+        "scale": 6.676655267717555,
+        "apd_percent": {
+          "1": 1.5824763757643134,
+          "0.1": 0,
+          "0.3": 0.060797665369649805,
+          "0.5": 0.3838938299055031
+        },
+        "post_reappearance_epe": 3.4190030181478277,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.46415235841009
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "girl_egocentric",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1XNqn-ZAzkQ2at-PM2hYA2B2C96VIZsgj/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1ZIAHIYICNhH3qUf9WpjQGfDtwX9tjKlw/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1799,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "3a9d102f8181134ced151139dc6c665f366fbbdd9c3256ca8e01bc7b641ad98e",
+      "manifest_sha256": "5e95c206041ffdb9aaa565887bc834a66c65a49aadb1d76ba36f044dba6a2058",
+      "pixels_sha256": "7bbf2821f920ab4fd76dab557ae20a6d9abc6c2e6424cdeb105f59a53c4201d3",
+      "query_uv_sha256": "9d81c826b5db128fc60795b9051bcbf634745dc834ca0802d2764960f5ad52dd",
+      "query_ids_sha256": "9d6966a6e6e16b6b4a22c7429d635f689bde322863f87e5972360b81fd7feec8",
+      "ground_truth_sha256": "8f1c5b8993c58aa48039ed75ea3b6dd2364c9a8f6644ea12ed3865f7dda2137b",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 219.76203881699985,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 45,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "girl_egocentric",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 3.296964206135919,
+        "n_valid": 57568,
+        "n_missing_pred": 0,
+        "scale": 6.247231936950593,
+        "apd_percent": {
+          "1": 7.552807115063924,
+          "0.1": 0,
+          "0.3": 0.05906058921623124,
+          "0.5": 1.7127570872707059
+        },
+        "post_reappearance_epe": 3.0577525249365705,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 3.296964206135919
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene1_0129_ego",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/1MtkaW-8zJj7-GUoF1QfNv0oql0jr1w2T/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1j2S91aRpuBvok-ZDS6O7sAAg3XHEABb7/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1499,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "0cd1d4e0a8d6500019e6145c1c91f55cca2dcf0013b68f2cdebf54196d91b8d5",
+      "manifest_sha256": "f3f0e9a6123399b1dbb8dc51432e4e27d7f1f75b7bb25d8ed50b6a3e2a8c23b1",
+      "pixels_sha256": "45406b76b5459140ed6cdc7bd87d3990ec7ef983f95d55851c47a41ef7f15a16",
+      "query_uv_sha256": "e4839df6d3d5554bc5d7a988e442d1ba7fba1614778492c8d004c4f92c0a76b6",
+      "query_ids_sha256": "d9e03b9c61a69f857f27d7cc1f9db18d19302e3c78b675162e542f8d7dd018d2",
+      "ground_truth_sha256": "2a446485ac792089613453e0f1c3bc6b4fa6c2d02c3b22e8849c43145b08e966",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 202.07688314000006,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 30,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene1_0129_ego",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 2.2123022451943597,
+        "n_valid": 47524,
+        "n_missing_pred": 0,
+        "scale": 2.5269888063010386,
+        "apd_percent": {
+          "1": 8.84395252924838,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.936368992509048
+        },
+        "post_reappearance_epe": 2.024746594096134,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 2.2123986493295416
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene1_0129_ego",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/13KJAkve6ii6_lmYq1wquqN1RP_dylMVs/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1Q6r5r7mi5GlYbXU6K27zsaj7WczZXIl8/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1499,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "0cd1d4e0a8d6500019e6145c1c91f55cca2dcf0013b68f2cdebf54196d91b8d5",
+      "manifest_sha256": "f3f0e9a6123399b1dbb8dc51432e4e27d7f1f75b7bb25d8ed50b6a3e2a8c23b1",
+      "pixels_sha256": "45406b76b5459140ed6cdc7bd87d3990ec7ef983f95d55851c47a41ef7f15a16",
+      "query_uv_sha256": "e4839df6d3d5554bc5d7a988e442d1ba7fba1614778492c8d004c4f92c0a76b6",
+      "query_ids_sha256": "d9e03b9c61a69f857f27d7cc1f9db18d19302e3c78b675162e542f8d7dd018d2",
+      "ground_truth_sha256": "2a446485ac792089613453e0f1c3bc6b4fa6c2d02c3b22e8849c43145b08e966",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 210.74773258200003,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 26,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene1_0129_ego",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 2.0361389509449976,
+        "n_valid": 47524,
+        "n_missing_pred": 0,
+        "scale": 3.0661582467881106,
+        "apd_percent": {
+          "1": 13.041831495665347,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.641780994865752
+        },
+        "post_reappearance_epe": 2.0969434494934003,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 2.0357849989129346
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene1_0129_ego",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1cv4T90ZSD_6YV6pntpGKijAyKkUeKjGG/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1kVx9WZYNk-myo8ibMIHJPP8zTiNKuTo6/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1499,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "0cd1d4e0a8d6500019e6145c1c91f55cca2dcf0013b68f2cdebf54196d91b8d5",
+      "manifest_sha256": "f3f0e9a6123399b1dbb8dc51432e4e27d7f1f75b7bb25d8ed50b6a3e2a8c23b1",
+      "pixels_sha256": "45406b76b5459140ed6cdc7bd87d3990ec7ef983f95d55851c47a41ef7f15a16",
+      "query_uv_sha256": "e4839df6d3d5554bc5d7a988e442d1ba7fba1614778492c8d004c4f92c0a76b6",
+      "query_ids_sha256": "d9e03b9c61a69f857f27d7cc1f9db18d19302e3c78b675162e542f8d7dd018d2",
+      "ground_truth_sha256": "2a446485ac792089613453e0f1c3bc6b4fa6c2d02c3b22e8849c43145b08e966",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 200.08983391000038,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70381212234497,
+      "n_passes": 32,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene1_0129_ego",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 1.8390961487034878,
+        "n_valid": 47524,
+        "n_missing_pred": 0,
+        "scale": 2.8036930576398262,
+        "apd_percent": {
+          "1": 18.100328255197375,
+          "0.1": 0,
+          "0.3": 0.0021041999831664,
+          "0.5": 0.5870717953034257
+        },
+        "post_reappearance_epe": 1.637542127807096,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.8383198045697644
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene1_0129_ego",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/1hxUx4_OoNYbjPAC2bDH2uncS-cho_yOy/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1xX8KPJDTX_O_RZ0lgKfnuialIX6qH2Hk/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1499,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "0cd1d4e0a8d6500019e6145c1c91f55cca2dcf0013b68f2cdebf54196d91b8d5",
+      "manifest_sha256": "f3f0e9a6123399b1dbb8dc51432e4e27d7f1f75b7bb25d8ed50b6a3e2a8c23b1",
+      "pixels_sha256": "45406b76b5459140ed6cdc7bd87d3990ec7ef983f95d55851c47a41ef7f15a16",
+      "query_uv_sha256": "e4839df6d3d5554bc5d7a988e442d1ba7fba1614778492c8d004c4f92c0a76b6",
+      "query_ids_sha256": "d9e03b9c61a69f857f27d7cc1f9db18d19302e3c78b675162e542f8d7dd018d2",
+      "ground_truth_sha256": "2a446485ac792089613453e0f1c3bc6b4fa6c2d02c3b22e8849c43145b08e966",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 198.7303087829996,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 45,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene1_0129_ego",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 1.9901753528103874,
+        "n_valid": 47524,
+        "n_missing_pred": 0,
+        "scale": 2.691603275956987,
+        "apd_percent": {
+          "1": 15.754145273966838,
+          "0.1": 0,
+          "0.3": 0.220940998232472,
+          "0.5": 2.4261425805908594
+        },
+        "post_reappearance_epe": 1.6422271883383825,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.9898218000307681
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene1_0129_ego",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1IJaRYfq3x9nUaihrEpQVF8YD0746SnNC/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1eO2kyGE4MCyGk8KKEmqrOUdJ67rcIyLe/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 1499,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "0cd1d4e0a8d6500019e6145c1c91f55cca2dcf0013b68f2cdebf54196d91b8d5",
+      "manifest_sha256": "f3f0e9a6123399b1dbb8dc51432e4e27d7f1f75b7bb25d8ed50b6a3e2a8c23b1",
+      "pixels_sha256": "45406b76b5459140ed6cdc7bd87d3990ec7ef983f95d55851c47a41ef7f15a16",
+      "query_uv_sha256": "e4839df6d3d5554bc5d7a988e442d1ba7fba1614778492c8d004c4f92c0a76b6",
+      "query_ids_sha256": "d9e03b9c61a69f857f27d7cc1f9db18d19302e3c78b675162e542f8d7dd018d2",
+      "ground_truth_sha256": "2a446485ac792089613453e0f1c3bc6b4fa6c2d02c3b22e8849c43145b08e966",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 185.14610427000025,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 38,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "events.jsonl",
+        "run.json"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene1_0129_ego",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 1.9610085425821764,
+        "n_valid": 47524,
+        "n_missing_pred": 0,
+        "scale": 2.532993334826379,
+        "apd_percent": {
+          "1": 6.794461745644306,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 1.8698298687955266,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 1.9606980826211884
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/1irzop1juKQP84O7SLyLe1SDzPGq-LVOc/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1_Z3_IuL3FfT672rq0BO-jcrsqkvghtTf/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3299,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "00b454048a554c13a0c202af1fd31603120818e61b43b5c4a85f9b68fd6cfb41",
+      "manifest_sha256": "006153f80206362fd5676f86c6e9e1ef7645816f7495102cd819c24cbe49c883",
+      "pixels_sha256": "f70868a7592d9584355b3be83e2490f6550de518168e9a2975ea5ec12418555c",
+      "query_uv_sha256": "b0f99a4bbc44b95a57ed77dd4b8879601e8b939f48a98f4a684656d61fb9174e",
+      "query_ids_sha256": "977d9a092bf77754eebeb0e7d6fd45c3153bfec026b0ce7951c2ed40253e50d5",
+      "ground_truth_sha256": "8f020ebd31aad8de32fb710208f57c9143dc16122b5a682ce989cf32c9360bc7",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 430.6437490219996,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 121,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene_carb_h_tables_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.841407219334907,
+        "n_valid": 105446,
+        "n_missing_pred": 0,
+        "scale": 5.043010472323275,
+        "apd_percent": {
+          "1": 1.8123020313715077,
+          "0.1": 0,
+          "0.3": 0.24182994139180244,
+          "0.5": 1.4196840088765814
+        },
+        "post_reappearance_epe": 2.5974654036362175,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.843462650867919
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1h5CVOHNHpB1g86vHVyv0qCO5KPJUwVtn/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1odAd3tTBTsUtjXjjwgHbfrzVPN0zusJj/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3299,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "00b454048a554c13a0c202af1fd31603120818e61b43b5c4a85f9b68fd6cfb41",
+      "manifest_sha256": "006153f80206362fd5676f86c6e9e1ef7645816f7495102cd819c24cbe49c883",
+      "pixels_sha256": "f70868a7592d9584355b3be83e2490f6550de518168e9a2975ea5ec12418555c",
+      "query_uv_sha256": "b0f99a4bbc44b95a57ed77dd4b8879601e8b939f48a98f4a684656d61fb9174e",
+      "query_ids_sha256": "977d9a092bf77754eebeb0e7d6fd45c3153bfec026b0ce7951c2ed40253e50d5",
+      "ground_truth_sha256": "8f020ebd31aad8de32fb710208f57c9143dc16122b5a682ce989cf32c9360bc7",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 475.31945015600104,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 53,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene_carb_h_tables_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.711339302315675,
+        "n_valid": 105446,
+        "n_missing_pred": 0,
+        "scale": 5.181517967288812,
+        "apd_percent": {
+          "1": 1.7440206361549988,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.8165316844640859
+        },
+        "post_reappearance_epe": 2.123762394555553,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.712965355796416
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1R7c7mHkBaVt3XMZ6fcnasC_ixZtXHREJ/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1SwRiSaJ4tyTiSn6OhhViosvDCrZ9HfwZ/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3299,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "00b454048a554c13a0c202af1fd31603120818e61b43b5c4a85f9b68fd6cfb41",
+      "manifest_sha256": "006153f80206362fd5676f86c6e9e1ef7645816f7495102cd819c24cbe49c883",
+      "pixels_sha256": "f70868a7592d9584355b3be83e2490f6550de518168e9a2975ea5ec12418555c",
+      "query_uv_sha256": "b0f99a4bbc44b95a57ed77dd4b8879601e8b939f48a98f4a684656d61fb9174e",
+      "query_ids_sha256": "977d9a092bf77754eebeb0e7d6fd45c3153bfec026b0ce7951c2ed40253e50d5",
+      "ground_truth_sha256": "8f020ebd31aad8de32fb710208f57c9143dc16122b5a682ce989cf32c9360bc7",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 444.4982540609999,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 68,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene_carb_h_tables_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.4743796173061785,
+        "n_valid": 105446,
+        "n_missing_pred": 0,
+        "scale": 4.8579254597486905,
+        "apd_percent": {
+          "1": 1.796180035278721,
+          "0.1": 0.328130038123779,
+          "0.3": 1.7914382717220187,
+          "0.5": 1.7923866244333593
+        },
+        "post_reappearance_epe": 4.459710783914328,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.476315772713102
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/16YLIwZKhue8Lti8PpzyTunOzqULxh64s/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1vCE0lJHeOq1w1Y3VhY5kFL_Oc4_fjFMU/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3299,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "00b454048a554c13a0c202af1fd31603120818e61b43b5c4a85f9b68fd6cfb41",
+      "manifest_sha256": "006153f80206362fd5676f86c6e9e1ef7645816f7495102cd819c24cbe49c883",
+      "pixels_sha256": "f70868a7592d9584355b3be83e2490f6550de518168e9a2975ea5ec12418555c",
+      "query_uv_sha256": "b0f99a4bbc44b95a57ed77dd4b8879601e8b939f48a98f4a684656d61fb9174e",
+      "query_ids_sha256": "977d9a092bf77754eebeb0e7d6fd45c3153bfec026b0ce7951c2ed40253e50d5",
+      "ground_truth_sha256": "8f020ebd31aad8de32fb710208f57c9143dc16122b5a682ce989cf32c9360bc7",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 447.1327033460002,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70381212234497,
+      "n_passes": 68,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene_carb_h_tables_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.31892443838452,
+        "n_valid": 105446,
+        "n_missing_pred": 0,
+        "scale": 5.237755037159745,
+        "apd_percent": {
+          "1": 1.4528763537734954,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.24182994139180244
+        },
+        "post_reappearance_epe": 2.1120135845883814,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.319728630815099
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1cj8Zye5gjS3YgWAUXKO_Rn-H5nxo82NF/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1mvpFlBg6N7M122ibCnxEUyF86arB6snb/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3299,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "00b454048a554c13a0c202af1fd31603120818e61b43b5c4a85f9b68fd6cfb41",
+      "manifest_sha256": "006153f80206362fd5676f86c6e9e1ef7645816f7495102cd819c24cbe49c883",
+      "pixels_sha256": "f70868a7592d9584355b3be83e2490f6550de518168e9a2975ea5ec12418555c",
+      "query_uv_sha256": "b0f99a4bbc44b95a57ed77dd4b8879601e8b939f48a98f4a684656d61fb9174e",
+      "query_ids_sha256": "977d9a092bf77754eebeb0e7d6fd45c3153bfec026b0ce7951c2ed40253e50d5",
+      "ground_truth_sha256": "8f020ebd31aad8de32fb710208f57c9143dc16122b5a682ce989cf32c9360bc7",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 412.2865349599997,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 83,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "scene_carb_h_tables_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.651941646306249,
+        "n_valid": 105446,
+        "n_missing_pred": 0,
+        "scale": 4.918448246957869,
+        "apd_percent": {
+          "1": 1.669100771959107,
+          "0.1": 0.06164292623712611,
+          "0.3": 1.3608861407734765,
+          "0.5": 1.5230544544126852
+        },
+        "post_reappearance_epe": 3.051596688304039,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.653345529258451
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego1",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/1pjPFKMlipdJgh8o5KCNJVie5Azib77yV/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1NNlMSmMdLfAtLEA9bz56VQUYMb7hKEVj/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "20f4346b0b6f76c32f1d8e8d39446076e096a69d31f869478a1ac4c50c8bb475",
+      "manifest_sha256": "e97692a7a0ec486edf132360c6774b202c77ba73ae6dcc1007d290907e00c3e6",
+      "pixels_sha256": "c9f37e239bc9da6ff27abc23bd07ba12e9bf3f19bcf0429f86691b752b29d979",
+      "query_uv_sha256": "03d03ccaee539173e8af961caa9c48b1fff8da099e0503ace5bbff5b08de03f0",
+      "query_ids_sha256": "6ba905628e735ed64164750bbee801664388e9b9d46f2d422a0d5e5330f99317",
+      "ground_truth_sha256": "7c62901100c6150ee3d526df21b9beb3e49803350035e82866fa15475e1d2b69",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 417.09033638099936,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 129,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 3.7456831713227587,
+        "n_valid": 102368,
+        "n_missing_pred": 0,
+        "scale": 6.604207210980604,
+        "apd_percent": {
+          "1": 0.5421616130040637,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.023444826508283837
+        },
+        "post_reappearance_epe": 2.97851781046337,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 3.7456831713227587
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego1",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1C_kw-l_13atobIlJIWXzhhfRR0g3VWt7/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1DFGcjfyxXztdM6HzIdJvahis8UM40Kj4/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "20f4346b0b6f76c32f1d8e8d39446076e096a69d31f869478a1ac4c50c8bb475",
+      "manifest_sha256": "e97692a7a0ec486edf132360c6774b202c77ba73ae6dcc1007d290907e00c3e6",
+      "pixels_sha256": "c9f37e239bc9da6ff27abc23bd07ba12e9bf3f19bcf0429f86691b752b29d979",
+      "query_uv_sha256": "03d03ccaee539173e8af961caa9c48b1fff8da099e0503ace5bbff5b08de03f0",
+      "query_ids_sha256": "6ba905628e735ed64164750bbee801664388e9b9d46f2d422a0d5e5330f99317",
+      "ground_truth_sha256": "7c62901100c6150ee3d526df21b9beb3e49803350035e82866fa15475e1d2b69",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 475.7638821140008,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 50,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.24642236123846,
+        "n_valid": 102368,
+        "n_missing_pred": 0,
+        "scale": 6.462168528539735,
+        "apd_percent": {
+          "1": 0.0009768677711784932,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 2.440309538392146,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.24642236123846
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego1",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1YzmVPtqjC-_YSgYa5kCeH8sJjKvzj6Up/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1aN1Z1U8yZqbseRXclWjT1qCLioEuLzlm/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "20f4346b0b6f76c32f1d8e8d39446076e096a69d31f869478a1ac4c50c8bb475",
+      "manifest_sha256": "e97692a7a0ec486edf132360c6774b202c77ba73ae6dcc1007d290907e00c3e6",
+      "pixels_sha256": "c9f37e239bc9da6ff27abc23bd07ba12e9bf3f19bcf0429f86691b752b29d979",
+      "query_uv_sha256": "03d03ccaee539173e8af961caa9c48b1fff8da099e0503ace5bbff5b08de03f0",
+      "query_ids_sha256": "6ba905628e735ed64164750bbee801664388e9b9d46f2d422a0d5e5330f99317",
+      "ground_truth_sha256": "7c62901100c6150ee3d526df21b9beb3e49803350035e82866fa15475e1d2b69",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 423.45130471599987,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 68,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.2933437715990115,
+        "n_valid": 102368,
+        "n_missing_pred": 0,
+        "scale": 6.33665924845006,
+        "apd_percent": {
+          "1": 0.0029306033135354796,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 2.697782423300212,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.293343771599012
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego1",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/12xWT7xTYik2b-PUG7YBlUcPTyVunB1Pv/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1mXt7_u8DVS1dxl-rVPKUirIJGQEY41cT/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "20f4346b0b6f76c32f1d8e8d39446076e096a69d31f869478a1ac4c50c8bb475",
+      "manifest_sha256": "e97692a7a0ec486edf132360c6774b202c77ba73ae6dcc1007d290907e00c3e6",
+      "pixels_sha256": "c9f37e239bc9da6ff27abc23bd07ba12e9bf3f19bcf0429f86691b752b29d979",
+      "query_uv_sha256": "03d03ccaee539173e8af961caa9c48b1fff8da099e0503ace5bbff5b08de03f0",
+      "query_ids_sha256": "6ba905628e735ed64164750bbee801664388e9b9d46f2d422a0d5e5330f99317",
+      "ground_truth_sha256": "7c62901100c6150ee3d526df21b9beb3e49803350035e82866fa15475e1d2b69",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 422.74960915500014,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 100,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.431626345469421,
+        "n_valid": 102368,
+        "n_missing_pred": 0,
+        "scale": 6.112209721645153,
+        "apd_percent": {
+          "1": 1.5717802438261956,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.0009768677711784932
+        },
+        "post_reappearance_epe": 2.4444163068214193,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.431626345469421
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego1",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/1SMcVlkNBl1gnlWn6HB6DJTNFObuOgTJO/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1qmhrX4N3Ylhlz6ozKftzjRn3Lhfo9WRq/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "20f4346b0b6f76c32f1d8e8d39446076e096a69d31f869478a1ac4c50c8bb475",
+      "manifest_sha256": "e97692a7a0ec486edf132360c6774b202c77ba73ae6dcc1007d290907e00c3e6",
+      "pixels_sha256": "c9f37e239bc9da6ff27abc23bd07ba12e9bf3f19bcf0429f86691b752b29d979",
+      "query_uv_sha256": "03d03ccaee539173e8af961caa9c48b1fff8da099e0503ace5bbff5b08de03f0",
+      "query_ids_sha256": "6ba905628e735ed64164750bbee801664388e9b9d46f2d422a0d5e5330f99317",
+      "ground_truth_sha256": "7c62901100c6150ee3d526df21b9beb3e49803350035e82866fa15475e1d2b69",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 399.8032157989983,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 80,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego1",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.544117901665011,
+        "n_valid": 102368,
+        "n_missing_pred": 0,
+        "scale": 5.8356792766599686,
+        "apd_percent": {
+          "1": 0.024421694279462332,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0
+        },
+        "post_reappearance_epe": 2.05854240260997,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.544117901665011
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego2",
+      "model": "history_tree",
+      "run_url": "https://drive.google.com/file/d/1V99YeL0hjJ5Y1GIbf5Ijh2FoWHV8Km66/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1bswLwwycUNZMcMHXeIyhHVndsEppU2za/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "c0effaf5a72c147a13e3cdfcdf9d2cc5aae42ffd101310a6e4abb0f9b34f83e4",
+      "manifest_sha256": "7acdcc9e26cad259ffcac6414cd7dd5f4073afd0999932ea4650fcf329b22328",
+      "pixels_sha256": "847f240e45f259fc722493d7edf2798005a28808775605e51620d59b34732b3d",
+      "query_uv_sha256": "e247233d1a51bd05ad0af5a78a11d030c1ab4a385599606069f5841ca792259d",
+      "query_ids_sha256": "13d10ee9cade86c0b9a870537a9bdc11e7468f53773de2007efc1323e485577b",
+      "ground_truth_sha256": "75238c0dbe06e0c0d83def52c016279159b8c6fd3a31dbf23a3a4ebf4be2327e",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 431.87128918800045,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 20.660133838653564,
+      "n_passes": 73,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_tree-lambda-0.05/scheduler.json",
+        "model_name": "history_tree",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego2",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.0979454721461845,
+        "n_valid": 82996,
+        "n_missing_pred": 0,
+        "scale": 3.7168571216449,
+        "apd_percent": {
+          "1": 2.544700949443347,
+          "0.1": 0,
+          "0.3": 0.008434141404405031,
+          "0.5": 0.01927803749578293
+        },
+        "post_reappearance_epe": 1.7316215425755155,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.134442600423524
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego2",
+      "model": "history_mlp",
+      "run_url": "https://drive.google.com/file/d/1rSJsyQib6NnRQhbUlMKqCpWQgPZBNror/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1wwkJQXyCfz2uVva9DWjKV-M-cV9Pr_R3/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "c0effaf5a72c147a13e3cdfcdf9d2cc5aae42ffd101310a6e4abb0f9b34f83e4",
+      "manifest_sha256": "7acdcc9e26cad259ffcac6414cd7dd5f4073afd0999932ea4650fcf329b22328",
+      "pixels_sha256": "847f240e45f259fc722493d7edf2798005a28808775605e51620d59b34732b3d",
+      "query_uv_sha256": "e247233d1a51bd05ad0af5a78a11d030c1ab4a385599606069f5841ca792259d",
+      "query_ids_sha256": "13d10ee9cade86c0b9a870537a9bdc11e7468f53773de2007efc1323e485577b",
+      "ground_truth_sha256": "75238c0dbe06e0c0d83def52c016279159b8c6fd3a31dbf23a3a4ebf4be2327e",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 431.93580970699986,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 29.771944522857666,
+      "n_passes": 60,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "run.json",
+        "chunk_result.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+        "model_name": "history_mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego2",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 5.343791506936413,
+        "n_valid": 82996,
+        "n_missing_pred": 0,
+        "scale": 3.957922594934602,
+        "apd_percent": {
+          "1": 1.5169405754494192,
+          "0.1": 0,
+          "0.3": 0.0012048773434864331,
+          "0.5": 0.3325461468022555
+        },
+        "post_reappearance_epe": 1.6415804018690356,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 5.389994337419845
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego2",
+      "model": "mlp",
+      "run_url": "https://drive.google.com/file/d/1X3a_g4HpXw-UvVXV62UB0CXTT7eUWwj_/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1RXwOgxF_DVpuUWqqwiOwzU_41faoir7C/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "c0effaf5a72c147a13e3cdfcdf9d2cc5aae42ffd101310a6e4abb0f9b34f83e4",
+      "manifest_sha256": "7acdcc9e26cad259ffcac6414cd7dd5f4073afd0999932ea4650fcf329b22328",
+      "pixels_sha256": "847f240e45f259fc722493d7edf2798005a28808775605e51620d59b34732b3d",
+      "query_uv_sha256": "e247233d1a51bd05ad0af5a78a11d030c1ab4a385599606069f5841ca792259d",
+      "query_ids_sha256": "13d10ee9cade86c0b9a870537a9bdc11e7468f53773de2007efc1323e485577b",
+      "ground_truth_sha256": "75238c0dbe06e0c0d83def52c016279159b8c6fd3a31dbf23a3a4ebf4be2327e",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 429.7302348489993,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70381212234497,
+      "n_passes": 61,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/mlp-lambda-0/scheduler.json",
+        "model_name": "mlp",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego2",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.8118483282805435,
+        "n_valid": 82996,
+        "n_missing_pred": 0,
+        "scale": 3.6040261844164636,
+        "apd_percent": {
+          "1": 5.867752662778929,
+          "0.1": 0,
+          "0.3": 0,
+          "0.5": 0.37712660851125357
+        },
+        "post_reappearance_epe": 0.919037403241033,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.909091863322457
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego2",
+      "model": "linear",
+      "run_url": "https://drive.google.com/file/d/1ucz-wBeqkCqdbzu0kt6prV1l-IQkjTAY/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/1ssLCdOTgH3LREhj2MDzJtcTv0FIjUGlL/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "c0effaf5a72c147a13e3cdfcdf9d2cc5aae42ffd101310a6e4abb0f9b34f83e4",
+      "manifest_sha256": "7acdcc9e26cad259ffcac6414cd7dd5f4073afd0999932ea4650fcf329b22328",
+      "pixels_sha256": "847f240e45f259fc722493d7edf2798005a28808775605e51620d59b34732b3d",
+      "query_uv_sha256": "e247233d1a51bd05ad0af5a78a11d030c1ab4a385599606069f5841ca792259d",
+      "query_ids_sha256": "13d10ee9cade86c0b9a870537a9bdc11e7468f53773de2007efc1323e485577b",
+      "ground_truth_sha256": "75238c0dbe06e0c0d83def52c016279159b8c6fd3a31dbf23a3a4ebf4be2327e",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 429.6864007910008,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 23.70106554031372,
+      "n_passes": 75,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "scheduler_path": "results/vivian-11-25/test-policies/linear-lambda-0/scheduler.json",
+        "model_name": "linear",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego2",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.922448738495882,
+        "n_valid": 82996,
+        "n_missing_pred": 0,
+        "scale": 3.876889055656987,
+        "apd_percent": {
+          "1": 3.0001445852812183,
+          "0.1": 0,
+          "0.3": 0.0024097546869728662,
+          "0.5": 0.09277555544845535
+        },
+        "post_reappearance_epe": 1.9304966535163686,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.971605148837904
+          }
+        }
+      }
+    },
+    {
+      "group": "occlusion",
+      "scene": "kg_ego2",
+      "model": "fixed_48",
+      "run_url": "https://drive.google.com/file/d/10QWokCTv5tsRDmmLCdnKo-eEFwkJM_0W/view?usp=drivesdk",
+      "score_url": "https://drive.google.com/file/d/16Q85n0DohLIYp6OI8oSgsFm8Jjv-L388/view?usp=drivesdk",
+      "status": "completed",
+      "frame_count": 3199,
+      "query_count": 32,
+      "backend": {
+        "kind": "point4d_cuda",
+        "measured_backend": true,
+        "class": "adaptive_point4d.handoff.Point4DBackend"
+      },
+      "measurement_phase": "exploratory",
+      "measurement_eligible": false,
+      "runner_commit": "0f34b3592b25d837e9032efc8a63f3c21a18e1d2",
+      "runner_dirty": true,
+      "warmup_runs": 0,
+      "input_signature": "c0effaf5a72c147a13e3cdfcdf9d2cc5aae42ffd101310a6e4abb0f9b34f83e4",
+      "manifest_sha256": "7acdcc9e26cad259ffcac6414cd7dd5f4073afd0999932ea4650fcf329b22328",
+      "pixels_sha256": "847f240e45f259fc722493d7edf2798005a28808775605e51620d59b34732b3d",
+      "query_uv_sha256": "e247233d1a51bd05ad0af5a78a11d030c1ab4a385599606069f5841ca792259d",
+      "query_ids_sha256": "13d10ee9cade86c0b9a870537a9bdc11e7468f53773de2007efc1323e485577b",
+      "ground_truth_sha256": "75238c0dbe06e0c0d83def52c016279159b8c6fd3a31dbf23a3a4ebf4be2327e",
+      "source_differences_from_29b846f": [],
+      "runtime_s": 402.38930329100003,
+      "runtime_scope": "full_policy_execution_wall",
+      "peak_allocated_gib": 14.585927963256836,
+      "n_passes": 80,
+      "runner_annotations_loaded": false,
+      "raw_pass_folder_uploaded": false,
+      "saved_filenames": [
+        "score.json",
+        "chunk_result.json",
+        "run.json",
+        "events.jsonl"
+      ],
+      "model_hash_fields": [],
+      "policy_config": {
+        "config_version": "0.1",
+        "low_confidence_threshold": 0.5,
+        "lower_quantile": 0.25,
+        "threshold_tuned": false,
+        "distance_thresholds_m": [
+          0.1,
+          0.3,
+          0.5,
+          1
+        ],
+        "reappearance_window_frames": 8,
+        "overlap": 8,
+        "lengths": [
+          48,
+          64
+        ],
+        "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters."
+      },
+      "hardware": {
+        "gpu": "NVIDIA RTX A6000",
+        "gpu_uuid": "GPU-a8588007-4be0-5645-a56a-b654e11ac9f8",
+        "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+        "torch_version": "2.12.1+cu130",
+        "cuda_version": "13.0"
+      },
+      "score": {
+        "sequence_id": "kg_ego2",
+        "split": "train",
+        "measured_costs": true,
+        "epe": 4.875520005444764,
+        "n_valid": 82996,
+        "n_missing_pred": 0,
+        "scale": 3.9600347448078814,
+        "apd_percent": {
+          "1": 1.5928478480890644,
+          "0.1": 0,
+          "0.3": 0.0024097546869728662,
+          "0.5": 0.1277169984095619
+        },
+        "post_reappearance_epe": 1.9152401352452422,
+        "occlusion_bins": {
+          "0": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "1-8": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "9-32": {
+            "n_queries": 0,
+            "mean_epe": null
+          },
+          "33+": {
+            "n_queries": 32,
+            "mean_epe": 4.945892017502356
+          }
+        }
+      }
+    }
+  ],
+  "github_summary_rows_matched": 40
+}

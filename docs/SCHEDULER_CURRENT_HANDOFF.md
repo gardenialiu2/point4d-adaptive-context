@@ -4,6 +4,8 @@ Updated November 26, 2026. Audience: Gardenia, Vivian, and the next execution ag
 
 ## November 26 GitHub update and proposed shared plan
 
+**Review follow-up:** [the completed code and result review](VIVIAN_SCHEDULER_REVIEW_20261126.md) checks the new Drive records and training-feature statistics. All 40 saved run/score pairs agree with the published tables, with matched inputs/device/checkpoint within each video. Seven core source hashes match the improved branch. Two CPU tests fail because the feature schema changed without changing model version compatibility. The results remain exploratory: the new selection procedure differs from the original full-video runtime rule, and model-weight hashes/per-pass backups are absent from the inspected run folders. See the review before scheduling or interpreting another experiment.
+
 **New collaborator work changes the status below.** The November 25 sections remain the record of Gardenia's original three-feature, full-video validation. The statements that tests and high-occlusion runs had not run apply to that earlier experiment. GitHub now contains a separate six-feature experiment with reported test and occlusion results. Those new tracking scores have now been inspected during this review; the original test scenes must no longer be described as wholly untouched by the team.
 
 Remote branches were refreshed on November 26. The following work is published:

@@ -1,0 +1,16 @@
+{
+  "reviewed_revision": "b10aa1031302f51afa4d86af3b9a976872ce6459",
+  "command": "python3 -m pytest -q",
+  "environment": "Local Mac Python 3.12 CPU",
+  "passed": 277,
+  "failed": 2,
+  "warnings": 3,
+  "duration_seconds": 61.13,
+  "failed_tests": [
+    "tests/test_handoff.py::test_learned_scheduler_drives_the_real_tracker_past_64",
+    "tests/test_handoff.py::test_learned_scheduler_changes_window_inside_one_video"
+  ],
+  "shared_failure": "ValueError: operands could not be broadcast together with shapes (1,6) (3,)",
+  "point4d_gpu_runs_started": 0,
+  "fixtures": "Synthetic CPU tracking and model fixtures; not evidence of adaptive accuracy improvement."
+}
