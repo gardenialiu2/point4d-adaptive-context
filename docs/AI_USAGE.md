@@ -129,6 +129,10 @@ Generated and visually checked 3D-track/native-confidence/window diagnostics fro
 
 At the student's request, Codex wrote `docs/SCHEDULER_CURRENT_HANDOFF.md` from the saved collection exports, validation result report, immutable freeze, local completion status, and the conversation's pending decisions. The handoff distinguishes completed same-state label collection and full-video validation from unrun test evaluation, optional CPU diagnosis, and Vivian's proposed high-occlusion experiment. It records the diagnostic-only third test input and the current primary-only test-job guard, without changing the selection rule or existing results. A read-only Thunder inventory returned no instances and one READY restart snapshot. No GPU was rented, test score opened, scheduler changed, model trained, collaborator message sent, or student report draft written.
 
+## November 26 shared plan reconciliation
+
+At the student's request, Codex refreshed GitHub branches without changing the dirty shared checkout and reviewed new collaborator scheduler, short-menu, test-prefix, and occlusion result commits. Updated the engineering handoff to distinguish the original full-video validation from the new six-feature experiment and its observed test results. Recorded pending raw-artifact/freeze verification, the different selection procedure, separate proposed responsibilities, and the need to preserve test exposure when developing later variants. No new GPU, tracking/scoring execution, model training, merge, collaborator message, or student report draft was produced.
+
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.

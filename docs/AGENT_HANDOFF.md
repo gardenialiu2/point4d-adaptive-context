@@ -1,6 +1,6 @@
 # Implementation starting points
 
-**Current scheduler status:** read [Point4D scheduler experiment handoff](SCHEDULER_CURRENT_HANDOFF.md) first. The November 25 validation grid is complete, no learned setting met the primary runtime budget, tests remain unrun, and owned GPUs have been deleted. Older execution plans below describe earlier stages.
+**Current scheduler status:** read [Point4D scheduler experiment handoff](SCHEDULER_CURRENT_HANDOFF.md) first. The November 25 full-video validation found no primary-budget winner. The November 26 update identifies separate six-feature models, reported test-prefix and occlusion results, and a new short-menu option. Reconcile those experiments before scheduling more runs. Older execution plans below describe earlier stages.
 
 The current plan has two unnamed parallel parts:
 

@@ -1,6 +1,31 @@
 # Point4D scheduler experiment handoff
 
-Updated November 25, 2026. Audience: Gardenia, Vivian, and the next execution agent.
+Updated November 26, 2026. Audience: Gardenia, Vivian, and the next execution agent.
+
+## November 26 GitHub update and proposed shared plan
+
+**New collaborator work changes the status below.** The November 25 sections remain the record of Gardenia's original three-feature, full-video validation. The statements that tests and high-occlusion runs had not run apply to that earlier experiment. GitHub now contains a separate six-feature experiment with reported test and occlusion results. Those new tracking scores have now been inspected during this review; the original test scenes must no longer be described as wholly untouched by the team.
+
+Remote branches were refreshed on November 26. The following work is published:
+
+- [`scheduler-improved` at `29b846f`](https://github.com/gardenialiu2/point4d-adaptive-context/commit/29b846f974aff4360b9b4291376b5fcbda52a9c3) adds point speed, confidence drop, and overlap disagreement to the three confidence summaries, along with new fitted scheduler artifacts. Its saved selection file says the fit omitted the two supplementary training boundaries because matching saved tracks were unavailable: 118 total train/validation rows, rather than the completed 120-row label cohort.
+- [New test results and README](https://github.com/gardenialiu2/point4d-adaptive-context/tree/scheduler-improved/results/test-2026-11-25) report four learned models plus fixed48 on the **first 1000 frames** of the three reserved scenes, single pass without warmup. `ani12_new_f` remains diagnostic-only. These are not full-video tests of the original frozen `linear-lambda-0.01` policy. The README says lambdas were frozen using validation-boundary errors, rather than our original full-rollout runtime-budget selector.
+- [High-occlusion results and selection](https://github.com/gardenialiu2/point4d-adaptive-context/tree/scheduler-improved/results/occlusion-2026-11-26) report four models plus fixed48 on five scenes: `girl_egocentric`, `scene1_0129_ego`, `scene_carb_h_tables_ego1`, `kg_ego1`, and `kg_ego2`. The selection metadata labels their dataset split as train. Their status as held-out scheduler families needs verification against all fitting/development data, including aliases; a native dataset split alone does not settle that question. Results include both gains and regressions across scenes.
+- [`scheduler-short-menu` at `b10aa10`](https://github.com/gardenialiu2/point4d-adaptive-context/commit/b10aa1031302f51afa4d86af3b9a976872ce6459) adds a configurable 32/48/64-only choice without refitting the six-output models. It inherits the results above. No separate short-menu outcome files were added in that commit, so do not label the inherited six-length results as short-menu results.
+
+These summaries are published result claims. This GitHub review did not independently reconstruct their raw predictions, timings, scoring, or freeze chronology. The older `results/vivian-11-25/README.txt` still says test and occlusion were not run; the newer result directories supersede that statement for the six-feature experiment. Main's `docs/SCHEDULER_FINISH.md` is also an older plan and does not describe all work now completed on the separate branches.
+
+### Proposed responsibilities
+
+**Vivian owns the policy and interpretation.** Confirm which model/features/menu the next comparison concerns. Preserve the original validation result, the new six-feature experiment, and the short-menu ablation as separate versions. Record the intended runtime budget and selection procedure, and supply a validation-frozen policy/config with hashes. For a new variant, use validation rather than the now-observed test scores to choose model, lambda, or menu. Resolve the boundary-based versus full-rollout selection discrepancy before calling the new experiment compliant with the original budget objective.
+
+**Gardenia owns execution and artifact verification.** First request or locate raw run archives, exact source/model/input hashes, hardware/timer records, freeze records, and backup/shutdown receipts for the new results. Check causal features, matching queries/frames, model versions, family separation, and the diagnostic designation. Combine the scheduler changes with the backup, timing, importer, and audit safeguards on an isolated branch; the two branches diverged, so simply switching branches is not a verified integration. Then identify actual missing runs. Do not repeat existing tests or occlusion runs merely because the earlier handoff said they were pending.
+
+**Together, freeze the remaining comparison before renting.** If retaining the current published experiment, complete its provenance audit and report its 1000-frame and selection limitations. If testing a new short-menu or other variant, validate that variant on the original validation videos with matched fixed48 references, freeze the policy and budget, then evaluate the declared final comparison. Further development informed by the observed test results needs separate untouched scenes for a fresh held-out claim. A full-video continuation on the same scenes extends coverage but does not erase prior test exposure.
+
+The minimum next task is this CPU/provenance consolidation, not another blind GPU batch. Full-video testing remains unreported for the new models, but whether it is needed depends on the final agreed experiment. No new instance was rented, code merged, model fitted, or tracking run launched by this GitHub review. The tasks above are a proposed shared plan, not a claim that Vivian has already agreed to a revised protocol.
+
+## Original experiment status as of November 25
 
 **Validation is complete; held-out test evaluation has not run. No learned setting met the original runtime budget, and adaptive improvement has not been established.** Results are backed up locally and on Google Drive. Thunder currently reports no instances. The restart snapshot remains available and has a separate storage charge.
 
