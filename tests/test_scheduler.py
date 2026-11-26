@@ -15,10 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from adaptive_point4d.scheduler import (  # noqa: E402
+    LEGACY_FEATURES,
     SchedulerError,
     choose_from_prediction,
     choose_length,
     feature_matrix,
+    feature_names_for_model,
     fit_weighted_log_linear,
     hindsight_lengths,
     load_scheduler,
@@ -216,6 +218,46 @@ class SchedulerTests(unittest.TestCase):
         }])
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.0)[0]), 64)
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.01)[0]), 48)
+
+    def test_three_feature_model_ignores_the_new_summaries(self) -> None:
+        zeros = [0.0] * 6
+        saved = {
+            "scheduler_version": "0.3",
+            "evidence_gate": "passed",
+            "selected_model": "linear",
+            "lambda_m_per_gib": 0.0,
+            "lengths": [32, 48, 64, 80, 96, 128],
+            "models": {"linear": {
+                "kind": "linear",
+                "history": False,
+                "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
+                "coef": [[-1.0, 0.0, 0.0, 0.0, 0.0, 0.0], zeros, zeros, [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]],
+            }},
+        }
+        self.assertEqual(feature_names_for_model(saved["models"]["linear"]), LEGACY_FEATURES)
+        row = _row(0.1, 0, 0, 0)
+        row["median_speed_m"] = 1000.0
+        row["confidence_drop"] = 1000.0
+        row["overlap_disagreement_m"] = 1000.0
+        self.assertEqual(choose_length(saved, row, "linear"), 32)
+
+    def test_unknown_feature_width_is_rejected(self) -> None:
+        zeros = [0.0] * 6
+        saved = {
+            "scheduler_version": "0.3",
+            "evidence_gate": "passed",
+            "selected_model": "linear",
+            "lambda_m_per_gib": 0.0,
+            "lengths": [32, 48, 64, 80, 96, 128],
+            "models": {"linear": {
+                "kind": "linear",
+                "history": False,
+                "x_scale": {"mean": [0.0, 0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0, 1.0]},
+                "coef": [zeros, zeros, zeros, zeros, zeros],
+            }},
+        }
+        with self.assertRaises(SchedulerError):
+            choose_length(saved, _row(0.1, 0, 0, 0), "linear")
 
     def test_short_menu_ignores_a_longer_predicted_winner(self) -> None:
         predicted = np.array([1.0, 0.8, 0.7, 0.1, 0.1, 0.05])

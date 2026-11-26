@@ -31,8 +31,11 @@ CURRENT_FEATURES = (
     "confidence_drop",
     "overlap_disagreement_m",
 )
-# Older rows and tests omit the track summaries. A missing value is zero, which
-# means "not computed," not a measured speed or overlap of zero from Point4D.
+# Older rows and saved models use the first three names only. A missing
+# optional value is zero, which means "not computed," not a measured speed or
+# overlap of zero from Point4D. A saved model is applied to the schema its
+# weight width matches. Any other width is rejected.
+LEGACY_FEATURES = CURRENT_FEATURES[:3]
 OPTIONAL_FEATURES = (
     "median_speed_m",
     "confidence_drop",
@@ -73,9 +76,68 @@ def memory_vector(source: dict[str, Any] | None = None) -> np.ndarray:
     return values
 
 
-def _current_features(row: dict[str, Any]) -> np.ndarray:
+def _vector_width(names: tuple[str, ...], history: bool) -> int:
+    if not history:
+        return len(names)
+    return len(names) + HISTORY_CHUNKS * (len(names) + 2)
+
+
+def _schema_names(width: int, history: bool) -> tuple[str, ...]:
+    """Return the feature names whose live vector has ``width`` columns."""
+
+    for names in (CURRENT_FEATURES, LEGACY_FEATURES):
+        if _vector_width(names, history) == width:
+            return names
+    current = _vector_width(CURRENT_FEATURES, history)
+    legacy = _vector_width(LEGACY_FEATURES, history)
+    raise SchedulerError(
+        f"saved model expects {width} inputs with history={history}; "
+        f"known schemas have {legacy} confidence inputs or {current} current inputs"
+    )
+
+
+def _model_width(raw: dict[str, Any]) -> int | None:
+    kind = raw.get("kind")
+    if kind == "linear":
+        mean = raw["x_scale"]["mean"]
+        coef = np.asarray(raw["coef"], dtype=float)
+        if coef.ndim != 2 or coef.shape[0] != len(mean) + 1:
+            raise SchedulerError("linear coef rows must be the feature count plus an intercept")
+        return len(mean)
+    if kind in {"mlp", "history_mlp"}:
+        mean = raw["x_scale"]["mean"]
+        weights = np.asarray(raw["w1"], dtype=float)
+        if weights.ndim != 2 or weights.shape[0] != len(mean):
+            raise SchedulerError("mlp first-layer rows must match the feature scale")
+        return len(mean)
+    if kind == "history_tree":
+        return None
+    raise SchedulerError(f"unknown model kind {kind}")
+
+
+def feature_names_for_model(raw: dict[str, Any]) -> tuple[str, ...]:
+    """Names a saved linear or network model can score. Trees have no width."""
+
+    width = _model_width(raw)
+    if width is None:
+        raise SchedulerError("a decision tree does not store its feature width")
+    return _schema_names(width, bool(raw.get("history")))
+
+
+def _names_for_choice(saved: dict[str, Any], model_name: str) -> tuple[str, ...]:
+    raw = saved["models"][model_name]
+    if raw.get("kind") != "history_tree":
+        return feature_names_for_model(raw)
+    for other in saved["models"].values():
+        if other.get("kind") == "history_tree":
+            continue
+        return feature_names_for_model(other)
+    return CURRENT_FEATURES
+
+
+def _current_features(row: dict[str, Any], names: tuple[str, ...] = CURRENT_FEATURES) -> np.ndarray:
     values = []
-    for name in CURRENT_FEATURES:
+    for name in names:
         if name not in row or row[name] is None:
             if name in OPTIONAL_FEATURES:
                 values.append(0.0)
@@ -88,29 +150,34 @@ def _current_features(row: dict[str, Any]) -> np.ndarray:
     return array
 
 
-def _history_block(chunk: dict[str, Any] | None) -> np.ndarray:
+def _history_block(chunk: dict[str, Any] | None, names: tuple[str, ...] = CURRENT_FEATURES) -> np.ndarray:
     if chunk is None:
-        return np.zeros(len(CURRENT_FEATURES) + 2, dtype=float)
-    features = _current_features(chunk)
+        return np.zeros(len(names) + 2, dtype=float)
+    features = _current_features(chunk, names)
     length = int(chunk["chosen_length"])
     if length not in LENGTHS:
         raise SchedulerError(f"previous chosen length must be one of {LENGTHS}")
     return np.concatenate([features, np.array([length / float(max(LENGTHS)), 1.0], dtype=float)])
 
 
-def feature_matrix(rows: list[dict[str, Any]], history: bool) -> np.ndarray:
-    """Stack current confidence, optionally plus the two previous chunks."""
+def feature_matrix(
+    rows: list[dict[str, Any]],
+    history: bool,
+    names: tuple[str, ...] | None = None,
+) -> np.ndarray:
+    """Stack one feature schema, optionally plus the two previous chunks."""
 
+    used = CURRENT_FEATURES if names is None else names
     vectors = []
     for row in rows:
-        current = _current_features(row)
+        current = _current_features(row, used)
         if not history:
             vectors.append(current)
             continue
         chunks = list(row.get("previous_chunks") or [])[-HISTORY_CHUNKS:]
         missing = HISTORY_CHUNKS - len(chunks)
-        blocks = [_history_block(None) for _ in range(missing)]
-        blocks.extend(_history_block(chunk) for chunk in chunks)
+        blocks = [_history_block(None, used) for _ in range(missing)]
+        blocks.extend(_history_block(chunk, used) for chunk in chunks)
         vectors.append(np.concatenate([current, *blocks]))
     return np.vstack(vectors)
 
@@ -177,6 +244,10 @@ class LinearErrorModel:
         return self
 
     def predict(self, features: np.ndarray) -> np.ndarray:
+        width = len(self.x_scale.mean)
+        if features.ndim != 2 or features.shape[1] != width:
+            received = features.shape[1] if features.ndim == 2 else "a different rank"
+            raise SchedulerError(f"this linear model was fit on {width} inputs and received {received}")
         scaled = self.x_scale.transform(features)
         design = np.column_stack([scaled, np.ones(len(scaled))])
         predicted = design @ self.coef
@@ -201,6 +272,11 @@ class LinearErrorModel:
         model.x_scale = _Scale.from_dict(raw["x_scale"])
         model.coef = np.asarray(raw["coef"], dtype=float)
         model.target_transform = str(raw.get("target_transform", "identity"))
+        if len(model.x_scale.mean) != len(model.x_scale.std):
+            raise SchedulerError("feature scale mean and std must have the same length")
+        feature_names_for_model(raw)
+        if model.coef.shape != (len(model.x_scale.mean) + 1, len(LENGTHS)):
+            raise SchedulerError("linear coef must cover the feature scale, an intercept, and six errors")
         return model
 
 
@@ -281,6 +357,10 @@ class MlpErrorModel:
         return self
 
     def predict(self, features: np.ndarray) -> np.ndarray:
+        width = len(self.x_scale.mean)
+        if features.ndim != 2 or features.shape[1] != width:
+            received = features.shape[1] if features.ndim == 2 else "a different rank"
+            raise SchedulerError(f"this network was fit on {width} inputs and received {received}")
         scaled_x = self.x_scale.transform(features)
         activated = np.maximum(scaled_x @ self.w1 + self.b1, 0.0)
         scaled = activated @ self.w2 + self.b2
@@ -317,6 +397,9 @@ class MlpErrorModel:
         model.b1 = np.asarray(raw["b1"], dtype=float)
         model.w2 = np.asarray(raw["w2"], dtype=float)
         model.b2 = np.asarray(raw["b2"], dtype=float)
+        if len(model.x_scale.mean) != len(model.x_scale.std):
+            raise SchedulerError("feature scale mean and std must have the same length")
+        feature_names_for_model(raw)
         return model
 
 
@@ -396,7 +479,10 @@ class DecisionTreeErrorModel:
     def _walk(self, node: dict[str, Any], row: np.ndarray) -> np.ndarray:
         if node["leaf"]:
             return np.asarray(node["value"], dtype=float)
-        child = node["left"] if row[node["feature"]] <= node["threshold"] else node["right"]
+        feature = int(node["feature"])
+        if feature < 0 or feature >= len(row):
+            raise SchedulerError(f"tree split {feature} is outside the {len(row)}-input feature vector")
+        child = node["left"] if row[feature] <= node["threshold"] else node["right"]
         return self._walk(child, row)
 
     def to_dict(self) -> dict[str, Any]:
@@ -657,9 +743,11 @@ def choose_length(
             if saved.get("selected_model") is None
             else f"unknown model {name}"
         )
-    model = load_model(saved["models"][name])
-    history = bool(saved["models"][name]["history"])
-    predicted = model.predict(feature_matrix([row], history))[0]
+    raw = saved["models"][name]
+    names = _names_for_choice(saved, name)
+    model = load_model(raw)
+    history = bool(raw["history"])
+    predicted = model.predict(feature_matrix([row], history, names))[0]
     return choose_from_prediction(
         predicted,
         memory_vector(row.get("memory_gib")),
