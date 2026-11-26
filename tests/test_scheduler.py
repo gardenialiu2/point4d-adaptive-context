@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from adaptive_point4d.scheduler import (  # noqa: E402
     SchedulerError,
+    choose_from_prediction,
     choose_length,
     feature_matrix,
     fit_weighted_log_linear,
@@ -215,6 +216,32 @@ class SchedulerTests(unittest.TestCase):
         }])
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.0)[0]), 64)
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.01)[0]), 48)
+
+    def test_short_menu_ignores_a_longer_predicted_winner(self) -> None:
+        predicted = np.array([1.0, 0.8, 0.7, 0.1, 0.1, 0.05])
+        memory = np.array([17.5, 23.5, 29.5, 35.5, 41.5, 44.4])
+        self.assertEqual(choose_from_prediction(predicted, memory, 0.0), 128)
+        self.assertEqual(choose_from_prediction(predicted, memory, 0.0, [32, 48, 64]), 64)
+        for menu in ((), [16], [32, 32], "32"):
+            with self.assertRaises(SchedulerError):
+                choose_from_prediction(predicted, memory, 0.0, menu)
+
+    def test_short_menu_configs_point_at_the_saved_models(self) -> None:
+        expected = {
+            "linear.json": ("linear", "linear-lambda-0"),
+            "mlp.json": ("mlp", "mlp-lambda-0"),
+            "history_mlp.json": ("history_mlp", "history_mlp-lambda-0"),
+            "history_tree.json": ("history_tree", "history_tree-lambda-0.05"),
+        }
+        for name, (model, folder) in expected.items():
+            payload = json.loads((ROOT / "configs" / "short_menu" / name).read_text())
+            self.assertEqual(payload["model_name"], model)
+            self.assertEqual(payload["lengths"], [32, 48, 64])
+            self.assertEqual(
+                payload["scheduler_path"],
+                f"results/vivian-11-25/test-policies/{folder}/scheduler.json",
+            )
+            self.assertTrue((ROOT / payload["scheduler_path"]).is_file())
 
     def test_saved_scheduler_reloads(self) -> None:
         saved = train_payload(_varied_payload(), penalty=0.0)["previous_accepted"]

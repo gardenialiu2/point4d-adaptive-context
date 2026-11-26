@@ -173,7 +173,7 @@ def _learned_direct(
     }
     row.update(track_summaries(result.trajectories_global, result.confidence, result.frame_ids, previous))
     saved = load_scheduler(scheduler_path)
-    action = choose_length(saved, row, config.get("model_name"))
+    action = choose_length(saved, row, config.get("model_name"), config.get("lengths"))
     decision = PolicyDecision(
         policy_version=SIX_WAY_VERSION,
         policy_name="learned_direct",

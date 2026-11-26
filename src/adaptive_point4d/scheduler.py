@@ -7,6 +7,8 @@ those same history features. Each predicts the 3D error of a 32, 48, 64, 80,
 
     length = argmin (predicted error + lambda * peak memory in GiB).
 
+A live policy can drop lengths from that argmin. The model is not refit.
+
 Training uses NumPy on the CPU. Point4D stays frozen, and ground truth enters
 only as the six error targets. The number of videos does not change this code.
 """
@@ -433,9 +435,36 @@ def hindsight_lengths(errors: np.ndarray, memory: np.ndarray, penalty: float) ->
     return np.asarray(LENGTHS, dtype=int)[np.argmin(scores, axis=1)]
 
 
-def choose_from_prediction(predicted: np.ndarray, memory: np.ndarray, penalty: float) -> int:
-    scores = predicted + float(penalty) * memory
-    return int(LENGTHS[int(np.argmin(scores))])
+def menu_columns(menu: Any | None) -> list[int]:
+    """Columns of the six-length prediction that a live choice may use.
+
+    ``None`` keeps the full menu. A list is a subset, so 80, 96, and 128 can
+    be left out without refitting the model that predicted them.
+    """
+
+    if menu is None:
+        return list(range(len(LENGTHS)))
+    if isinstance(menu, (str, bytes)):
+        raise SchedulerError("menu must be a subset of the six lengths")
+    try:
+        chosen = tuple(int(length) for length in menu)
+    except (TypeError, ValueError) as exc:
+        raise SchedulerError("menu must be a subset of the six lengths") from exc
+    allowed = set(LENGTHS)
+    if not chosen or len(set(chosen)) != len(chosen) or any(length not in allowed for length in chosen):
+        raise SchedulerError(f"menu must be a non-empty subset of {LENGTHS}")
+    return [index for index, length in enumerate(LENGTHS) if length in set(chosen)]
+
+
+def choose_from_prediction(
+    predicted: np.ndarray,
+    memory: np.ndarray,
+    penalty: float,
+    menu: Any | None = None,
+) -> int:
+    columns = menu_columns(menu)
+    scores = predicted[columns] + float(penalty) * memory[columns]
+    return int(LENGTHS[columns[int(np.argmin(scores))]])
 
 
 def _split_rows(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -615,8 +644,9 @@ def choose_length(
     saved: dict[str, Any],
     row: dict[str, Any],
     model_name: str | None = None,
+    menu: Any | None = None,
 ) -> int:
-    """Pick one of the six lengths. Raises when the evidence gate did not pass."""
+    """Pick a length. ``menu`` restricts the choice; the model still predicts six errors."""
 
     if saved.get("evidence_gate") != "passed":
         raise SchedulerError("this fit failed the evidence gate and cannot choose a length")
@@ -634,4 +664,5 @@ def choose_length(
         predicted,
         memory_vector(row.get("memory_gib")),
         float(saved["lambda_m_per_gib"]),
+        menu,
     )

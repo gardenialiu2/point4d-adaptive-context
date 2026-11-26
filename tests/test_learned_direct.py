@@ -101,6 +101,7 @@ def _flat_scheduler(winner: int) -> dict:
 
     intercept = [0.1 if length == winner else 1.0 for length in LENGTHS]
     zeros = [0.0] * len(LENGTHS)
+    width = 6
     return {
         "scheduler_version": "0.3",
         "evidence_gate": "passed",
@@ -111,8 +112,8 @@ def _flat_scheduler(winner: int) -> dict:
             "linear": {
                 "kind": "linear",
                 "history": False,
-                "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
-                "coef": [zeros, zeros, zeros, intercept],
+                "x_scale": {"mean": [0.0] * width, "std": [1.0] * width},
+                "coef": [zeros] * width + [intercept],
             }
         },
     }
@@ -160,6 +161,26 @@ class LearnedDirectTests(unittest.TestCase):
         self.assertEqual(chosen, list(LENGTHS))
         self.assertTrue(opened)
         self.assertTrue(all(Path(name).name in {"scheduler.json", "policy.json"} for name in opened))
+
+    def test_short_menu_refuses_the_long_lengths(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "scheduler.json"
+            path.write_text(json.dumps(_flat_scheduler(128)))
+            config = Path(directory) / "policy.json"
+            config.write_text(json.dumps({
+                "scheduler_path": str(path),
+                "model_name": "linear",
+                "lengths": [32, 48, 64],
+            }))
+            action = decide(
+                "learned_direct",
+                sequence_id="unit",
+                state_id="finished",
+                availability="previous_accepted",
+                result=_constant_chunk(0.2),
+                config_path=config,
+            ).action
+        self.assertEqual(action, 32)
 
     def test_missing_scheduler_path_raises(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
