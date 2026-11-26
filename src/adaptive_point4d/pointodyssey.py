@@ -15,7 +15,8 @@ import numpy as np
 
 from adaptive_point4d.contracts import (
     COORDINATE_FRAME, GROUND_TRUTH_VERSION, INPUT_HEIGHT, INPUT_WIDTH,
-    LENGTHS, MANIFEST_VERSION, OVERLAP, THREE_WAY_LENGTHS, THREE_WAY_VERSION,
+    LENGTHS, MANIFEST_VERSION, OVERLAP, SIX_WAY_LENGTHS, SIX_WAY_VERSION,
+    THREE_WAY_LENGTHS, THREE_WAY_VERSION,
     GroundTruth, QuerySpec, SequenceManifest,
 )
 
@@ -241,9 +242,10 @@ def build_manifest_from_annotation(annotation_path, sequence_id, scene_family_id
         raise ValueError('projection_tolerance_px must be finite and positive')
     lengths = tuple(lengths)
     if (any(isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)) for x in lengths)
-            or lengths not in (LENGTHS, THREE_WAY_LENGTHS)):
-        raise ValueError('Declare legacy lengths 48 64 or three-way lengths 32 48 64')
-    version = THREE_WAY_VERSION if lengths == THREE_WAY_LENGTHS else MANIFEST_VERSION
+            or lengths not in (LENGTHS, THREE_WAY_LENGTHS, SIX_WAY_LENGTHS)):
+        raise ValueError('Declare legacy lengths 48 64, three-way lengths 32 48 64, or six-way lengths 32 48 64 80 96 128')
+    version = {LENGTHS: MANIFEST_VERSION, THREE_WAY_LENGTHS: THREE_WAY_VERSION,
+               SIX_WAY_LENGTHS: SIX_WAY_VERSION}[lengths]
     if not isinstance(sequence_id, str) or not sequence_id.strip() or not isinstance(scene_family_id, str) or not scene_family_id.strip():
         raise ValueError('sequence_id and scene_family_id must be nonempty strings')
     xyz, visible, valid, uv, extra = _read_annotation(annotation_path)

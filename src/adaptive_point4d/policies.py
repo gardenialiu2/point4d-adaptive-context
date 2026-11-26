@@ -26,7 +26,7 @@ from adaptive_point4d.contracts import (
     PolicyDecision,
     validate_decision,
 )
-from adaptive_point4d.features import extract_confidence_features
+from adaptive_point4d.features import extract_confidence_features, track_summaries
 from adaptive_point4d.scheduler import choose_length, load_scheduler
 
 POLICY_NAMES = (
@@ -160,12 +160,18 @@ def _learned_direct(
     )
     if features.missing or features.confidence_median is None:
         raise ValueError("learned_direct needs finite confidence on the finished chunk")
+    earlier = list(previous_chunks or [])[-2:]
+    partner = earlier[-1] if earlier else None
+    previous = None
+    if partner and partner.get("traj_tail") is not None and partner.get("frame_tail") is not None:
+        previous = (partner["frame_tail"], partner["traj_tail"])
     row = {
         "confidence_median": features.confidence_median,
         "confidence_lower_quantile": features.confidence_lower_quantile,
         "low_confidence_fraction": features.low_confidence_fraction,
-        "previous_chunks": list(previous_chunks or [])[-2:],
+        "previous_chunks": earlier,
     }
+    row.update(track_summaries(result.trajectories_global, result.confidence, result.frame_ids, previous))
     saved = load_scheduler(scheduler_path)
     action = choose_length(saved, row, config.get("model_name"))
     decision = PolicyDecision(

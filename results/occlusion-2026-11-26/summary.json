@@ -1,0 +1,374 @@
+{
+  "rows": [
+    {
+      "scene": "girl_egocentric",
+      "model": "fixed_48",
+      "epe_m": 3.296964206135919,
+      "n_valid": 57568,
+      "runtime_s": 219.76203881699985,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 45
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "girl_egocentric",
+      "model": "history_mlp",
+      "epe_m": 4.579920885293639,
+      "n_valid": 57568,
+      "runtime_s": 245.9362213510003,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 10,
+        "32": 4,
+        "128": 4,
+        "64": 14,
+        "80": 2
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "girl_egocentric",
+      "model": "history_tree",
+      "epe_m": 3.8699796438354364,
+      "n_valid": 57568,
+      "runtime_s": 235.40373572499993,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 33,
+        "80": 13,
+        "64": 1
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "girl_egocentric",
+      "model": "linear",
+      "epe_m": 4.46415235841009,
+      "n_valid": 57568,
+      "runtime_s": 234.12979841800006,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 1,
+        "80": 8,
+        "32": 43,
+        "96": 2
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "girl_egocentric",
+      "model": "mlp",
+      "epe_m": 3.8376525541908233,
+      "n_valid": 57568,
+      "runtime_s": 240.2589971919997,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 11,
+        "64": 1,
+        "96": 5,
+        "80": 11,
+        "32": 3
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego1",
+      "model": "fixed_48",
+      "epe_m": 4.544117901665011,
+      "n_valid": 102368,
+      "runtime_s": 399.8032157989983,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 80
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego1",
+      "model": "history_mlp",
+      "epe_m": 4.24642236123846,
+      "n_valid": 102368,
+      "runtime_s": 475.7638821140008,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 6,
+        "64": 4,
+        "80": 14,
+        "128": 9,
+        "32": 13,
+        "96": 4
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego1",
+      "model": "history_tree",
+      "epe_m": 3.7456831713227587,
+      "n_valid": 102368,
+      "runtime_s": 417.09033638099936,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 126,
+        "80": 2
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego1",
+      "model": "linear",
+      "epe_m": 4.431626345469421,
+      "n_valid": 102368,
+      "runtime_s": 422.74960915500014,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 1,
+        "80": 15,
+        "32": 83,
+        "96": 1
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego1",
+      "model": "mlp",
+      "epe_m": 4.2933437715990115,
+      "n_valid": 102368,
+      "runtime_s": 423.45130471599987,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 13,
+        "64": 20,
+        "80": 11,
+        "32": 21,
+        "96": 3
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego2",
+      "model": "fixed_48",
+      "epe_m": 4.875520005444764,
+      "n_valid": 82996,
+      "runtime_s": 402.38930329100003,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 80
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego2",
+      "model": "history_mlp",
+      "epe_m": 5.343791506936413,
+      "n_valid": 82996,
+      "runtime_s": 431.93580970699986,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 12,
+        "32": 9,
+        "64": 27,
+        "80": 6,
+        "128": 1,
+        "96": 5
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego2",
+      "model": "history_tree",
+      "epe_m": 5.0979454721461845,
+      "n_valid": 82996,
+      "runtime_s": 431.87128918800045,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 41,
+        "80": 31
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego2",
+      "model": "linear",
+      "epe_m": 4.922448738495882,
+      "n_valid": 82996,
+      "runtime_s": 429.6864007910008,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 1,
+        "80": 25,
+        "32": 46,
+        "96": 3
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "kg_ego2",
+      "model": "mlp",
+      "epe_m": 4.8118483282805435,
+      "n_valid": 82996,
+      "runtime_s": 429.7302348489993,
+      "peak_allocated_gib": 23.70381212234497,
+      "length_counts": {
+        "48": 38,
+        "96": 15,
+        "32": 3,
+        "64": 4,
+        "80": 1
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene1_0129_ego",
+      "model": "fixed_48",
+      "epe_m": 1.9610085425821764,
+      "n_valid": 47524,
+      "runtime_s": 185.14610427000025,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 38
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene1_0129_ego",
+      "model": "history_mlp",
+      "epe_m": 2.0361389509449976,
+      "n_valid": 47524,
+      "runtime_s": 210.74773258200003,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 7,
+        "32": 3,
+        "64": 9,
+        "128": 3,
+        "80": 4
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene1_0129_ego",
+      "model": "history_tree",
+      "epe_m": 2.2123022451943597,
+      "n_valid": 47524,
+      "runtime_s": 202.07688314000006,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 13,
+        "80": 16
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene1_0129_ego",
+      "model": "linear",
+      "epe_m": 1.9901753528103874,
+      "n_valid": 47524,
+      "runtime_s": 198.7303087829996,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 1,
+        "80": 6,
+        "32": 36,
+        "96": 2
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene1_0129_ego",
+      "model": "mlp",
+      "epe_m": 1.8390961487034878,
+      "n_valid": 47524,
+      "runtime_s": 200.08983391000038,
+      "peak_allocated_gib": 23.70381212234497,
+      "length_counts": {
+        "48": 12,
+        "96": 5,
+        "64": 4,
+        "32": 9,
+        "80": 2
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "fixed_48",
+      "epe_m": 5.651941646306249,
+      "n_valid": 105446,
+      "runtime_s": 412.2865349599997,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 83
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "history_mlp",
+      "epe_m": 5.711339302315675,
+      "n_valid": 105446,
+      "runtime_s": 475.31945015600104,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 9,
+        "32": 9,
+        "64": 11,
+        "128": 7,
+        "80": 11,
+        "96": 6
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "history_tree",
+      "epe_m": 4.841407219334907,
+      "n_valid": 105446,
+      "runtime_s": 430.6437490219996,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 112,
+        "80": 8
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "linear",
+      "epe_m": 5.31892443838452,
+      "n_valid": 105446,
+      "runtime_s": 447.1327033460002,
+      "peak_allocated_gib": 23.70381212234497,
+      "length_counts": {
+        "48": 1,
+        "32": 33,
+        "96": 2,
+        "80": 32
+      },
+      "status": "completed"
+    },
+    {
+      "scene": "scene_carb_h_tables_ego1",
+      "model": "mlp",
+      "epe_m": 5.4743796173061785,
+      "n_valid": 105446,
+      "runtime_s": 444.4982540609999,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 22,
+        "96": 8,
+        "32": 17,
+        "64": 15,
+        "80": 5,
+        "128": 1
+      },
+      "status": "completed"
+    }
+  ]
+}

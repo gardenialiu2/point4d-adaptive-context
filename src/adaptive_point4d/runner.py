@@ -272,10 +272,11 @@ def run_policy_session(
                     features = extract_confidence_features(previous_view, 'previous_accepted',
                                                            low_threshold=low_threshold,
                                                            lower_quantile=lower_quantile).to_dict()
+                history = accepted_history[:-1][-2:] if policy_name == 'learned_direct' else accepted_history[-2:]
                 detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
                                 availability='previous_accepted', result=previous_view,
                                 threshold=threshold, seed=step_seed, config_path=config_path,
-                                previous_chunks=accepted_history[-2:]).to_dict()
+                                previous_chunks=history).to_dict()
                 choice = int(detail['action'])
             detail = complete_decision(detail, incoming_id)
             elapsed = time.perf_counter() - decision_started
@@ -334,11 +335,21 @@ def run_policy_session(
             finished = extract_confidence_features(
                 view, 'previous_accepted', low_threshold=low_threshold, lower_quantile=lower_quantile)
             if not finished.missing:
+                partner = accepted_history[-1] if accepted_history else None
+                previous = None
+                if partner and partner.get('traj_tail') is not None:
+                    previous = (partner['frame_tail'], partner['traj_tail'])
+                from adaptive_point4d.features import track_summaries
+                summaries = track_summaries(
+                    view.trajectories_global, view.confidence, view.frame_ids, previous)
                 accepted_history.append({
                     'confidence_median': finished.confidence_median,
                     'confidence_lower_quantile': finished.confidence_lower_quantile,
                     'low_confidence_fraction': finished.low_confidence_fraction,
                     'chosen_length': int(view.length),
+                    **summaries,
+                    'frame_tail': [int(frame) for frame in view.frame_ids[-8:]],
+                    'traj_tail': np.asarray(view.trajectories_global[-8:], dtype=float).tolist(),
                 })
         snapshot, previous_view = chosen, view
 

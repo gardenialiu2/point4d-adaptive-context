@@ -1,0 +1,7 @@
+{
+  "scheduler_path": "results/vivian-11-25/test-policies/history_mlp-lambda-0/scheduler.json",
+  "model_name": "history_mlp",
+  "low_confidence_threshold": 0.5,
+  "lower_quantile": 0.25,
+  "threshold_tuned": false
+}

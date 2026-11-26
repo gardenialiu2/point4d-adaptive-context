@@ -25,6 +25,16 @@ CURRENT_FEATURES = (
     "confidence_median",
     "confidence_lower_quantile",
     "low_confidence_fraction",
+    "median_speed_m",
+    "confidence_drop",
+    "overlap_disagreement_m",
+)
+# Older rows and tests omit the track summaries. A missing value is zero, which
+# means "not computed," not a measured speed or overlap of zero from Point4D.
+OPTIONAL_FEATURES = (
+    "median_speed_m",
+    "confidence_drop",
+    "overlap_disagreement_m",
 )
 HISTORY_CHUNKS = 2
 LAMBDA_GRID = (0.0, 0.001, 0.01, 0.05, 0.1)
@@ -65,6 +75,9 @@ def _current_features(row: dict[str, Any]) -> np.ndarray:
     values = []
     for name in CURRENT_FEATURES:
         if name not in row or row[name] is None:
+            if name in OPTIONAL_FEATURES:
+                values.append(0.0)
+                continue
             raise SchedulerError(f"row is missing {name}")
         values.append(float(row[name]))
     array = np.array(values, dtype=float)
@@ -75,7 +88,7 @@ def _current_features(row: dict[str, Any]) -> np.ndarray:
 
 def _history_block(chunk: dict[str, Any] | None) -> np.ndarray:
     if chunk is None:
-        return np.zeros(5, dtype=float)
+        return np.zeros(len(CURRENT_FEATURES) + 2, dtype=float)
     features = _current_features(chunk)
     length = int(chunk["chosen_length"])
     if length not in LENGTHS:
