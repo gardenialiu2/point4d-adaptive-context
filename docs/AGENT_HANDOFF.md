@@ -1,5 +1,7 @@
 # Implementation starting points
 
+**Current scheduler status:** read [Point4D scheduler experiment handoff](SCHEDULER_CURRENT_HANDOFF.md) first. The November 25 validation grid is complete, no learned setting met the primary runtime budget, tests remain unrun, and owned GPUs have been deleted. Older execution plans below describe earlier stages.
+
 The current plan has two unnamed parallel parts:
 
 - [Part A: Tracking execution and experiment runner](PART_A_EXECUTION.md).
