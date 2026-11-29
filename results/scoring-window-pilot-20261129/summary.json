@@ -1,0 +1,166 @@
+{
+  "protocol": {
+    "scope": "All 20 original validation boundaries from two videos, not held-out test data",
+    "lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "primary_comparison": "Original delayed window versus every new frame after the completed prefix",
+    "additional_window": "After the shortest candidate, to cover the originally discussed 192-frame example",
+    "alignment": "Re-estimate the original per-branch median norm scale on each scoring window",
+    "control": "Also score added frames using the original delayed-window scale held fixed",
+    "metrics": [
+      "best-length changes",
+      "rank correlation",
+      "regret of delayed-window winner on alternative window"
+    ],
+    "cost_check": "Recorded candidate peak memory, candidate seconds per new frame, and candidate-plus-fixed48-continuation runtime",
+    "inference": "No new GPU runs, retraining, lambda selection, or deployed-policy performance claims"
+  },
+  "numpy_version": "1.26.2",
+  "labels_sha256": "e9ef6ae2737d6069d3b28fad0ed60f742df5ee7c2bea51ef48c5655b7e735cb5",
+  "max_original_label_difference_m": 1.491647987350575e-07,
+  "max_official_scorer_difference_m": 0.0,
+  "comparison": {
+    "all_new": {
+      "n": 20,
+      "winner_changes": 4,
+      "mean_regret_m": 0.00999362173184351,
+      "max_regret_m": 0.14184404025032604,
+      "median_rank_correlation": 0.942857142857143,
+      "fixed_scale_winner_changes": 3,
+      "fixed_scale_mean_regret_m": 0.003706938401030513,
+      "penalized_winner_changes": 0
+    },
+    "after_shortest": {
+      "n": 20,
+      "winner_changes": 5,
+      "mean_regret_m": 0.009629665143982192,
+      "max_regret_m": 0.14275696321167208,
+      "median_rank_correlation": 0.9714285714285715,
+      "fixed_scale_winner_changes": 3,
+      "fixed_scale_mean_regret_m": 0.0028695183815917458,
+      "penalized_winner_changes": 0
+    }
+  },
+  "by_video": {
+    "ani16_new_": {
+      "all_new": {
+        "n": 10,
+        "winner_changes": 2,
+        "mean_regret_m": 0.0019292362595313972,
+        "max_regret_m": 0.01272920557482582,
+        "median_rank_correlation": 0.942857142857143,
+        "fixed_scale_winner_changes": 2,
+        "fixed_scale_mean_regret_m": 0.0020252431644050884,
+        "penalized_winner_changes": 0
+      },
+      "after_shortest": {
+        "n": 10,
+        "winner_changes": 2,
+        "mean_regret_m": 0.0017962637103342116,
+        "max_regret_m": 0.01662608245838204,
+        "median_rank_correlation": 0.942857142857143,
+        "fixed_scale_winner_changes": 2,
+        "fixed_scale_mean_regret_m": 0.0007966091998275249,
+        "penalized_winner_changes": 0
+      }
+    },
+    "ani1_new_f": {
+      "all_new": {
+        "n": 10,
+        "winner_changes": 2,
+        "mean_regret_m": 0.018058007204155624,
+        "max_regret_m": 0.14184404025032604,
+        "median_rank_correlation": 0.9714285714285715,
+        "fixed_scale_winner_changes": 1,
+        "fixed_scale_mean_regret_m": 0.005388633637655937,
+        "penalized_winner_changes": 0
+      },
+      "after_shortest": {
+        "n": 10,
+        "winner_changes": 3,
+        "mean_regret_m": 0.017463066577630172,
+        "max_regret_m": 0.14275696321167208,
+        "median_rank_correlation": 1.0,
+        "fixed_scale_winner_changes": 1,
+        "fixed_scale_mean_regret_m": 0.004942427563355967,
+        "penalized_winner_changes": 0
+      }
+    }
+  },
+  "cost_summary": {
+    "32": {
+      "peak_gib": 11.551196575164795,
+      "candidate_seconds": 1.7974609879999206,
+      "candidate_seconds_per_new_frame": 0.07489420783333003,
+      "branch_seconds": 40.313842817999785,
+      "mean_branch_runtime_ratio_vs48": 1.0096302912783512
+    },
+    "48": {
+      "peak_gib": 14.586904525756836,
+      "candidate_seconds": 2.8811627232500543,
+      "candidate_seconds_per_new_frame": 0.07202906808125135,
+      "branch_seconds": 40.01815395690062,
+      "mean_branch_runtime_ratio_vs48": 1.0
+    },
+    "64": {
+      "peak_gib": 17.623838901519775,
+      "candidate_seconds": 4.213631136549997,
+      "candidate_seconds_per_new_frame": 0.07524341315267853,
+      "branch_seconds": 40.561568400600095,
+      "mean_branch_runtime_ratio_vs48": 1.0149679241632352
+    },
+    "80": {
+      "peak_gib": 20.661110401153564,
+      "candidate_seconds": 5.671195175249932,
+      "candidate_seconds_per_new_frame": 0.07876659965624905,
+      "branch_seconds": 40.848335818750094,
+      "mean_branch_runtime_ratio_vs48": 1.0233498802662238
+    },
+    "96": {
+      "peak_gib": 23.70204210281372,
+      "candidate_seconds": 7.397099796300108,
+      "candidate_seconds_per_new_frame": 0.08405795223068305,
+      "branch_seconds": 41.3990837900994,
+      "mean_branch_runtime_ratio_vs48": 1.0406160768240134
+    },
+    "128": {
+      "peak_gib": 29.772921085357666,
+      "candidate_seconds": 11.238355127750015,
+      "candidate_seconds_per_new_frame": 0.09365295939791679,
+      "branch_seconds": 42.84431430909988,
+      "mean_branch_runtime_ratio_vs48": 1.0865032372383732
+    }
+  },
+  "excluded_frame_fraction_mean": 0.27358966552335323,
+  "original_best_histogram": {
+    "96": 8,
+    "32": 4,
+    "128": 4,
+    "48": 2,
+    "64": 2
+  },
+  "all_new_best_histogram": {
+    "96": 9,
+    "128": 4,
+    "32": 4,
+    "48": 1,
+    "64": 2
+  },
+  "lowest_memory_length_histogram": {
+    "32": 20
+  },
+  "lowest_candidate_time_per_frame_length_histogram": {
+    "48": 20
+  },
+  "lowest_branch_runtime_length_histogram": {
+    "48": 16,
+    "32": 3,
+    "64": 1
+  }
+}

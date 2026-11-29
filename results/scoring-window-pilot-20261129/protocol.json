@@ -1,0 +1,22 @@
+{
+  "scope": "All 20 original validation boundaries from two videos, not held-out test data",
+  "lengths": [
+    32,
+    48,
+    64,
+    80,
+    96,
+    128
+  ],
+  "primary_comparison": "Original delayed window versus every new frame after the completed prefix",
+  "additional_window": "After the shortest candidate, to cover the originally discussed 192-frame example",
+  "alignment": "Re-estimate the original per-branch median norm scale on each scoring window",
+  "control": "Also score added frames using the original delayed-window scale held fixed",
+  "metrics": [
+    "best-length changes",
+    "rank correlation",
+    "regret of delayed-window winner on alternative window"
+  ],
+  "cost_check": "Recorded candidate peak memory, candidate seconds per new frame, and candidate-plus-fixed48-continuation runtime",
+  "inference": "No new GPU runs, retraining, lambda selection, or deployed-policy performance claims"
+}

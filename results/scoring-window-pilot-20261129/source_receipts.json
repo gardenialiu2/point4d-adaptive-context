@@ -1,0 +1,182 @@
+[
+  {
+    "sequence": "ani16_new_",
+    "boundary": 12,
+    "archive": "backups/sdno3zht/26f2b00cb2ec5cac201b5c81.tar.gz",
+    "archive_sha256": "0398c36e3aaf3af6d0260402381daaa1524b295a1741f0eccf09b46f79a77982",
+    "run_sha256": "acd1ab70b8af75d8166d50a38cc3d37100ef7d2f986a315a2679e6ab6bd1cfc5",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 20,
+    "archive": "backups/sdno3zht/273c9b00631ac767ddbfb7dc.tar.gz",
+    "archive_sha256": "d4e0d2dc716f16de95f3f40bb2e256ba2bdbcdee599dd6b6e70b301c2967dbeb",
+    "run_sha256": "922180a82e1716d36610a4dc7fbe289a685caabafadb544993cbec40a7dccc00",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 4,
+    "archive": "backups/sdno3zht/3b3e167e06afe1bfc7c8a943.tar.gz",
+    "archive_sha256": "9b8832c0a7d170dab47be28f7a6be014a3453fcae93c9d04c8c106dbf2741bd2",
+    "run_sha256": "790c63a9a8cde746bb29c98d4d002d0d67374a311613b32e341b3e5303ac5754",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 4,
+    "archive": "backups/sdno3zht/3dc12c74a02930b999998bc5.tar.gz",
+    "archive_sha256": "70e7b654fa9e2cae92c5a13b2e4fbbe07145c13996ce885490b2da3f0013b970",
+    "run_sha256": "7e0799388f8a66a4c5e4026a0dac762598d9a388a6542e83593bb05abff20998",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 2,
+    "archive": "backups/sdno3zht/448fd0484336c5ef4c3c04ce.tar.gz",
+    "archive_sha256": "7e8e47e3bf86c84b40520a3733152f8ac0879d879b87dae136dcc75648472a9a",
+    "run_sha256": "47363229f4cfa46e8691294bc4b929294dfb844e433787d4223590c5e88080cf",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 18,
+    "archive": "backups/sdno3zht/44b51e29ec14d8455d67d956.tar.gz",
+    "archive_sha256": "31729fe9aa5f35850287c86a88690eb99ab84f16392d888305e96e3f41eb7745",
+    "run_sha256": "6835972cedf04275ecd5a4ca87d07ac6b8e2f902a00552d79398a975fdbec9a7",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 20,
+    "archive": "backups/sdno3zht/4a7bdf2826b4b36053c92634.tar.gz",
+    "archive_sha256": "119574f001f0d79152bc4ee15ead6e06fc1a3a5e7c176fac096a6cae4995ed1e",
+    "run_sha256": "3966ff5cadefbf5a7805e0b567b8799d286e45f12b739b4ee4c5c8aaf31aaa10",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 14,
+    "archive": "backups/sdno3zht/56b5284cfa991d3355fc29d4.tar.gz",
+    "archive_sha256": "bcfa37de9c9b26e711e83802f24e12bd93451c7b334b69e32f40787ad699180c",
+    "run_sha256": "a18eabc079a58b409f7f762187f7d2fc7238ab498818a0c2b62363458a58e97e",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 6,
+    "archive": "backups/sdno3zht/61173524ce971ada4460dafd.tar.gz",
+    "archive_sha256": "75363311c382dfb83a9364a2f0434f57854499f3a576226fac6fcc2454b68ebe",
+    "run_sha256": "78f431c3e1475e087775c50243811e26f029a0caf5fc05ec102aa2370436a1b3",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 8,
+    "archive": "backups/sdno3zht/6190cadd3b425d1da7ff4704.tar.gz",
+    "archive_sha256": "ea1cfd35808d3ccd3dda53594c49782f471de234614acc576882b48ff6886cd6",
+    "run_sha256": "ba0ec7a6e61b58920b876007aab3b89fdf28f49575b029611b3a46528a8ef6b1",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 14,
+    "archive": "backups/sdno3zht/654d3ebc0cbaaa8e9d3ee9c9.tar.gz",
+    "archive_sha256": "ab047abdf434e237bc52df1a3f6a1365caf9a5e4257eab565e32a999fa9a9a61",
+    "run_sha256": "807cad99161fe9af0c2c6efd8cbb76bbbcb0498cbbae628a3c9acc6229ea70b2",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 6,
+    "archive": "backups/sdno3zht/69e11eac6dfadaef93778dc9.tar.gz",
+    "archive_sha256": "bbfb18f05f60717ddc29ab3e69ba302b20a30cbdc22bc38cbaf9338d82588154",
+    "run_sha256": "c5b0ae5a2c90ff6cf029d28d8f1acaf1a24b193430c9a06c6ae33ba2c6214b51",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 10,
+    "archive": "backups/sdno3zht/6dcadf12a45083193f305eff.tar.gz",
+    "archive_sha256": "5d8bca934c85d043e33aad264a2f706c7e5f547737fad1ae7fda0acf63d1fd3b",
+    "run_sha256": "61c10b22d73eed57617f14df0b775352d908614752f0cb1cac0aa8409516e6f2",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 12,
+    "archive": "backups/sdno3zht/7dc6f1a83fa5f0f70c169b2d.tar.gz",
+    "archive_sha256": "7579ed0c3199a1aeb66b2631b7c318ad3b9c50acd3fddb3b80305e994174c76b",
+    "run_sha256": "ebcde23d626f2d3424b8a2db422ae6c687b0a8100a508a087935b53f070d9f7a",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 10,
+    "archive": "backups/sdno3zht/98609bc10f379d4da36f674b.tar.gz",
+    "archive_sha256": "a66e5b67a00902203ad02fbaae486493dd47b4db1aab3a4ef3b062fb741051d5",
+    "run_sha256": "176711f988114ef74b0b366e2d53927473d3963af17b7da5e0385877a88a2932",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 16,
+    "archive": "backups/sdno3zht/a959ea5e5595a8821d30c775.tar.gz",
+    "archive_sha256": "54542b32eec85b2c8b71a547a0c08e84ef33eb76f1e7d64f43155fde0f5400e6",
+    "run_sha256": "f8cdd6be216b534cfc4cebb8a8ebe70e2b6b5e198de4339cd2a9f71355839279",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 8,
+    "archive": "backups/sdno3zht/ca5e1646a3b3ad712f384f09.tar.gz",
+    "archive_sha256": "f6642e2d8d00e0bd9a4d771a33243112df5061412d8fc177f1ead20d8ec36bc2",
+    "run_sha256": "7954a831d2e9106cf1d78219674e3c8aa25e30df62b889408c480369ea5bb9c7",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 16,
+    "archive": "backups/sdno3zht/cc47844c3bb8172aaa8dd7d4.tar.gz",
+    "archive_sha256": "9591336d7e4a74460eb86df684ebc357ea442c062ee43c83bff4c1c568f19d65",
+    "run_sha256": "c6a8f1e9b4737312340e36370272ca1958465eb1ec96cbaa4b5c63329f8724d4",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani1_new_f",
+    "boundary": 18,
+    "archive": "backups/sdno3zht/db4f6c5064e925d7b6bff69b.tar.gz",
+    "archive_sha256": "40a4d2b013686e4fba548fe8cc667971e2649b491d360c9d1a04a9002a20c414",
+    "run_sha256": "79f78c65ca42f881ff83d695febd5e571b298dc2952c0d3a364cf184f091f32f",
+    "ground_truth_sha256": "c85699d60b4b46a50dc8bb69ac399a6db9f9b41c918ed608ac33a0a2dc36dd6a",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+    "sequence": "ani16_new_",
+    "boundary": 2,
+    "archive": "backups/sdno3zht/e4b17c272e3b775bc6112f17.tar.gz",
+    "archive_sha256": "3fb9647a5f38c9b7e4d5b317f6af209a9c2947f97001b5895e95238f10fb03ca",
+    "run_sha256": "3c359248b3c91006800d8dd1246b539e44a6e066885ccddc06276cad79ad474f",
+    "ground_truth_sha256": "b1af3e24324897f7724e5d5b23cd928b78f9d24ed76b72e3a3d88fec465d79c0",
+    "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+]
