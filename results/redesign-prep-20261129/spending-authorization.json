@@ -1,0 +1,12 @@
+{
+  "task": "point4d-redesign-20261129",
+  "approved_utc": "2026-11-29T23:10:54.696071+00:00",
+  "approval_evidence": "User replied ya to the explicit $10 preparation-only cap and deletion of the new task-owned instance after verified backup.",
+  "approved_total_usd": 10,
+  "scope": "Thunder preparation only, including backups and deletion of newly created task-owned instance after verified backup",
+  "includes_new_gpu_collection": false,
+  "includes_existing_instance_j06d9c9h": false,
+  "spent_redesign_usd": 0,
+  "new_instances_created": [],
+  "overall_workflow_budget_pending": true
+}

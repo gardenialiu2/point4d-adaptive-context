@@ -1,0 +1,1137 @@
+{
+  "source_commit": "29b846f974aff4360b9b4291376b5fcbda52a9c3",
+  "source_path": "results/occlusion_rank.json",
+  "source_sha256": "9aae69ac0276ab17e7f813670f97114d8e886b1cbf3962dfcd8565cad7117379",
+  "status": "historical_annotation_metadata_recovered_not_freshness_certification",
+  "tracking_exposure": "join full prior tracking records separately; annotation inspection is not proof of tracking exposure",
+  "query_ranking": "old all-point quantities deliberately omitted; rerank frozen32 evaluation queries from source annotations",
+  "records": [
+    {
+      "sequence_id": "scene_d78_ego1",
+      "split": "val",
+      "archive_path": "val/scene_d78_ego1/anno.npz",
+      "n_frames": 3929,
+      "n_points": 15978
+    },
+    {
+      "sequence_id": "cab_h_bench_ego1",
+      "split": "train",
+      "archive_path": "train/cab_h_bench_ego1/anno.npz",
+      "n_frames": 3099,
+      "n_points": 18729
+    },
+    {
+      "sequence_id": "cab_e1_ego2",
+      "split": "train",
+      "archive_path": "train/cab_e1_ego2/anno.npz",
+      "n_frames": 2180,
+      "n_points": 17585
+    },
+    {
+      "sequence_id": "girl_egocentric",
+      "split": "train",
+      "archive_path": "train/girl_egocentric/anno.npz",
+      "n_frames": 1799,
+      "n_points": 23010
+    },
+    {
+      "sequence_id": "scene1_0129_ego",
+      "split": "train",
+      "archive_path": "train/scene1_0129_ego/anno.npz",
+      "n_frames": 1499,
+      "n_points": 21318
+    },
+    {
+      "sequence_id": "scene_carb_h_tables_ego1",
+      "split": "train",
+      "archive_path": "train/scene_carb_h_tables_ego1/anno.npz",
+      "n_frames": 3299,
+      "n_points": 22155
+    },
+    {
+      "sequence_id": "scene_recording_20210910_S05_S06_0_ego1",
+      "split": "val",
+      "archive_path": "val/scene_recording_20210910_S05_S06_0_ego1/anno.npz",
+      "n_frames": 3039,
+      "n_points": 22184
+    },
+    {
+      "sequence_id": "cnb_dlab_0215_ego1",
+      "split": "train",
+      "archive_path": "train/cnb_dlab_0215_ego1/anno.npz",
+      "n_frames": 3097,
+      "n_points": 23004
+    },
+    {
+      "sequence_id": "kg_ego1",
+      "split": "train",
+      "archive_path": "train/kg_ego1/anno.npz",
+      "n_frames": 3199,
+      "n_points": 18377
+    },
+    {
+      "sequence_id": "kitchen_gfloor_ego2",
+      "split": "train",
+      "archive_path": "train/kitchen_gfloor_ego2/anno.npz",
+      "n_frames": 1599,
+      "n_points": 17542
+    },
+    {
+      "sequence_id": "kg_ego2",
+      "split": "train",
+      "archive_path": "train/kg_ego2/anno.npz",
+      "n_frames": 3199,
+      "n_points": 21646
+    },
+    {
+      "sequence_id": "footlab_ego1",
+      "split": "train",
+      "archive_path": "train/footlab_ego1/anno.npz",
+      "n_frames": 3129,
+      "n_points": 20782
+    },
+    {
+      "sequence_id": "egobody_egocentric",
+      "split": "test",
+      "archive_path": "test/egobody_egocentric/anno.npz",
+      "n_frames": 1149,
+      "n_points": 19737
+    },
+    {
+      "sequence_id": "kitchen_gfloor_ego1",
+      "split": "train",
+      "archive_path": "train/kitchen_gfloor_ego1/anno.npz",
+      "n_frames": 1599,
+      "n_points": 17762
+    },
+    {
+      "sequence_id": "seminar_h52_ego1",
+      "split": "train",
+      "archive_path": "train/seminar_h52_ego1/anno.npz",
+      "n_frames": 2099,
+      "n_points": 24753
+    },
+    {
+      "sequence_id": "footlab_ego2",
+      "split": "train",
+      "archive_path": "train/footlab_ego2/anno.npz",
+      "n_frames": 3129,
+      "n_points": 23766
+    },
+    {
+      "sequence_id": "seminar_h52_ego2",
+      "split": "train",
+      "archive_path": "train/seminar_h52_ego2/anno.npz",
+      "n_frames": 2099,
+      "n_points": 22699
+    },
+    {
+      "sequence_id": "cab_e_ego2",
+      "split": "train",
+      "archive_path": "train/cab_e_ego2/anno.npz",
+      "n_frames": 2284,
+      "n_points": 21510
+    },
+    {
+      "sequence_id": "cnb_dlab_0225_ego1",
+      "split": "train",
+      "archive_path": "train/cnb_dlab_0225_ego1/anno.npz",
+      "n_frames": 2570,
+      "n_points": 23984
+    },
+    {
+      "sequence_id": "scene_carb_h_tables_ego2",
+      "split": "train",
+      "archive_path": "train/scene_carb_h_tables_ego2/anno.npz",
+      "n_frames": 3299,
+      "n_points": 19468
+    },
+    {
+      "sequence_id": "cnb_dlab_0225_ego2",
+      "split": "val",
+      "archive_path": "val/cnb_dlab_0225_ego2/anno.npz",
+      "n_frames": 2600,
+      "n_points": 25083
+    },
+    {
+      "sequence_id": "cab_h_bench_ego2",
+      "split": "train",
+      "archive_path": "train/cab_h_bench_ego2/anno.npz",
+      "n_frames": 3100,
+      "n_points": 19320
+    },
+    {
+      "sequence_id": "seminar_g110_0315_ego1",
+      "split": "test",
+      "archive_path": "test/seminar_g110_0315_ego1/anno.npz",
+      "n_frames": 2540,
+      "n_points": 25446
+    },
+    {
+      "sequence_id": "seminar_g110_0315_ego2",
+      "split": "test",
+      "archive_path": "test/seminar_g110_0315_ego2/anno.npz",
+      "n_frames": 2540,
+      "n_points": 29937
+    },
+    {
+      "sequence_id": "scene_recording_20210910_S05_S06_0_ego2",
+      "split": "train",
+      "archive_path": "train/scene_recording_20210910_S05_S06_0_ego2/anno.npz",
+      "n_frames": 2729,
+      "n_points": 22144
+    },
+    {
+      "sequence_id": "scene_d78_ego2",
+      "split": "val",
+      "archive_path": "val/scene_d78_ego2/anno.npz",
+      "n_frames": 3929,
+      "n_points": 20040
+    },
+    {
+      "sequence_id": "scene_j716_ego1",
+      "split": "train",
+      "archive_path": "train/scene_j716_ego1/anno.npz",
+      "n_frames": 3350,
+      "n_points": 30255
+    },
+    {
+      "sequence_id": "dancingroom_3rd",
+      "split": "train",
+      "archive_path": "train/dancingroom_3rd/anno.npz",
+      "n_frames": 3967,
+      "n_points": 38889
+    },
+    {
+      "sequence_id": "dancingroom1_3rd1",
+      "split": "test",
+      "archive_path": "test/dancingroom1_3rd1/anno.npz",
+      "n_frames": 3610,
+      "n_points": 37833
+    },
+    {
+      "sequence_id": "cab_e1_3rd",
+      "split": "train",
+      "archive_path": "train/cab_e1_3rd/anno.npz",
+      "n_frames": 2180,
+      "n_points": 30210
+    },
+    {
+      "sequence_id": "scene_j716_ego2",
+      "split": "train",
+      "archive_path": "train/scene_j716_ego2/anno.npz",
+      "n_frames": 3350,
+      "n_points": 22754
+    },
+    {
+      "sequence_id": "human_egocentric",
+      "split": "train",
+      "archive_path": "train/human_egocentric/anno.npz",
+      "n_frames": 1099,
+      "n_points": 15259
+    },
+    {
+      "sequence_id": "animal3_s",
+      "split": "train",
+      "archive_path": "train/animal3_s/anno.npz",
+      "n_frames": 2089,
+      "n_points": 10750
+    },
+    {
+      "sequence_id": "ani2_s",
+      "split": "train",
+      "archive_path": "train/ani2_s/anno.npz",
+      "n_frames": 1905,
+      "n_points": 10687
+    },
+    {
+      "sequence_id": "scene_j716_3rd",
+      "split": "train",
+      "archive_path": "train/scene_j716_3rd/anno.npz",
+      "n_frames": 3349,
+      "n_points": 40072
+    },
+    {
+      "sequence_id": "ani",
+      "split": "train",
+      "archive_path": "train/ani/anno.npz",
+      "n_frames": 1841,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani8_new_",
+      "split": "train",
+      "archive_path": "train/ani8_new_/anno.npz",
+      "n_frames": 1280,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "cab_e_3rd",
+      "split": "test",
+      "archive_path": "test/cab_e_3rd/anno.npz",
+      "n_frames": 2999,
+      "n_points": 32049
+    },
+    {
+      "sequence_id": "human_in_scene1",
+      "split": "train",
+      "archive_path": "train/human_in_scene1/anno.npz",
+      "n_frames": 1099,
+      "n_points": 33772
+    },
+    {
+      "sequence_id": "seminar_g110_0315_3rd",
+      "split": "test",
+      "archive_path": "test/seminar_g110_0315_3rd/anno.npz",
+      "n_frames": 2540,
+      "n_points": 35624
+    },
+    {
+      "sequence_id": "animal_smoke_",
+      "split": "train",
+      "archive_path": "train/animal_smoke_/anno.npz",
+      "n_frames": 721,
+      "n_points": 9419
+    },
+    {
+      "sequence_id": "dancingroom1_3rd2",
+      "split": "test",
+      "archive_path": "test/dancingroom1_3rd2/anno.npz",
+      "n_frames": 3200,
+      "n_points": 41748
+    },
+    {
+      "sequence_id": "animal_s",
+      "split": "train",
+      "archive_path": "train/animal_s/anno.npz",
+      "n_frames": 2143,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "anima5_s",
+      "split": "test",
+      "archive_path": "test/anima5_s/anno.npz",
+      "n_frames": 1171,
+      "n_points": 10487
+    },
+    {
+      "sequence_id": "gso_in_big",
+      "split": "train",
+      "archive_path": "train/gso_in_big/anno.npz",
+      "n_frames": 1198,
+      "n_points": 4000
+    },
+    {
+      "sequence_id": "cnb_dlab_0215_3rd",
+      "split": "train",
+      "archive_path": "train/cnb_dlab_0215_3rd/anno.npz",
+      "n_frames": 2304,
+      "n_points": 36787
+    },
+    {
+      "sequence_id": "scene_d78_0318_ego1",
+      "split": "train",
+      "archive_path": "train/scene_d78_0318_ego1/anno.npz",
+      "n_frames": 2750,
+      "n_points": 17333
+    },
+    {
+      "sequence_id": "egobody_3rd",
+      "split": "val",
+      "archive_path": "val/egobody_3rd/anno.npz",
+      "n_frames": 1149,
+      "n_points": 36582
+    },
+    {
+      "sequence_id": "scene_d78_0318_ego2",
+      "split": "train",
+      "archive_path": "train/scene_d78_0318_ego2/anno.npz",
+      "n_frames": 2750,
+      "n_points": 17606
+    },
+    {
+      "sequence_id": "dancing",
+      "split": "train",
+      "archive_path": "train/dancing/anno.npz",
+      "n_frames": 1499,
+      "n_points": 43211
+    },
+    {
+      "sequence_id": "seminar_h52_3rd",
+      "split": "train",
+      "archive_path": "train/seminar_h52_3rd/anno.npz",
+      "n_frames": 2099,
+      "n_points": 32665
+    },
+    {
+      "sequence_id": "animal4_s",
+      "split": "train",
+      "archive_path": "train/animal4_s/anno.npz",
+      "n_frames": 884,
+      "n_points": 8240
+    },
+    {
+      "sequence_id": "animal1_s_",
+      "split": "train",
+      "archive_path": "train/animal1_s_/anno.npz",
+      "n_frames": 1453,
+      "n_points": 10613
+    },
+    {
+      "sequence_id": "r7_new_f_",
+      "split": "train",
+      "archive_path": "train/r7_new_f_/anno.npz",
+      "n_frames": 1041,
+      "n_points": 9623
+    },
+    {
+      "sequence_id": "animal4",
+      "split": "train",
+      "archive_path": "train/animal4/anno.npz",
+      "n_frames": 1873,
+      "n_points": 8205
+    },
+    {
+      "sequence_id": "scene_d78_0318_3rd",
+      "split": "sample",
+      "archive_path": "sample/scene_d78_0318_3rd/anno.npz",
+      "n_frames": 2750,
+      "n_points": 23602
+    },
+    {
+      "sequence_id": "scene_d78_0318_3rd",
+      "split": "train",
+      "archive_path": "train/scene_d78_0318_3rd/anno.npz",
+      "n_frames": 2750,
+      "n_points": 23602
+    },
+    {
+      "sequence_id": "girl",
+      "split": "train",
+      "archive_path": "train/girl/anno.npz",
+      "n_frames": 1799,
+      "n_points": 27051
+    },
+    {
+      "sequence_id": "scene_recording_20210910_S05_S06_0_3rd",
+      "split": "train",
+      "archive_path": "train/scene_recording_20210910_S05_S06_0_3rd/anno.npz",
+      "n_frames": 3039,
+      "n_points": 34543
+    },
+    {
+      "sequence_id": "animal1_s",
+      "split": "train",
+      "archive_path": "train/animal1_s/anno.npz",
+      "n_frames": 1381,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "kitchen_gfloor",
+      "split": "train",
+      "archive_path": "train/kitchen_gfloor/anno.npz",
+      "n_frames": 1599,
+      "n_points": 26516
+    },
+    {
+      "sequence_id": "ani_s",
+      "split": "train",
+      "archive_path": "train/ani_s/anno.npz",
+      "n_frames": 1681,
+      "n_points": 6318
+    },
+    {
+      "sequence_id": "dancingroom3_3rd",
+      "split": "test",
+      "archive_path": "test/dancingroom3_3rd/anno.npz",
+      "n_frames": 1200,
+      "n_points": 38939
+    },
+    {
+      "sequence_id": "cnb_dlab_0225_3rd",
+      "split": "train",
+      "archive_path": "train/cnb_dlab_0225_3rd/anno.npz",
+      "n_frames": 2600,
+      "n_points": 35830
+    },
+    {
+      "sequence_id": "animal2_",
+      "split": "train",
+      "archive_path": "train/animal2_/anno.npz",
+      "n_frames": 1217,
+      "n_points": 8447
+    },
+    {
+      "sequence_id": "scene_carb_h_tables",
+      "split": "train",
+      "archive_path": "train/scene_carb_h_tables/anno.npz",
+      "n_frames": 3299,
+      "n_points": 43755
+    },
+    {
+      "sequence_id": "ani4_new_f",
+      "split": "train",
+      "archive_path": "train/ani4_new_f/anno.npz",
+      "n_frames": 1649,
+      "n_points": 10750
+    },
+    {
+      "sequence_id": "animal2_s",
+      "split": "train",
+      "archive_path": "train/animal2_s/anno.npz",
+      "n_frames": 1181,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "animal6",
+      "split": "train",
+      "archive_path": "train/animal6/anno.npz",
+      "n_frames": 2047,
+      "n_points": 8557
+    },
+    {
+      "sequence_id": "r6_new_f",
+      "split": "train",
+      "archive_path": "train/r6_new_f/anno.npz",
+      "n_frames": 1400,
+      "n_points": 10512
+    },
+    {
+      "sequence_id": "animal_",
+      "split": "train",
+      "archive_path": "train/animal_/anno.npz",
+      "n_frames": 875,
+      "n_points": 10900
+    },
+    {
+      "sequence_id": "r3_new_f",
+      "split": "train",
+      "archive_path": "train/r3_new_f/anno.npz",
+      "n_frames": 1400,
+      "n_points": 11962
+    },
+    {
+      "sequence_id": "human_in_scene",
+      "split": "train",
+      "archive_path": "train/human_in_scene/anno.npz",
+      "n_frames": 1499,
+      "n_points": 28548
+    },
+    {
+      "sequence_id": "dancingroom0_3rd",
+      "split": "train",
+      "archive_path": "train/dancingroom0_3rd/anno.npz",
+      "n_frames": 1200,
+      "n_points": 38495
+    },
+    {
+      "sequence_id": "scene_d78_3rd",
+      "split": "val",
+      "archive_path": "val/scene_d78_3rd/anno.npz",
+      "n_frames": 3929,
+      "n_points": 24424
+    },
+    {
+      "sequence_id": "r7_new_",
+      "split": "train",
+      "archive_path": "train/r7_new_/anno.npz",
+      "n_frames": 1427,
+      "n_points": 10450
+    },
+    {
+      "sequence_id": "animal5",
+      "split": "train",
+      "archive_path": "train/animal5/anno.npz",
+      "n_frames": 2101,
+      "n_points": 9064
+    },
+    {
+      "sequence_id": "character0",
+      "split": "train",
+      "archive_path": "train/character0/anno.npz",
+      "n_frames": 853,
+      "n_points": 5998
+    },
+    {
+      "sequence_id": "ani4_new_",
+      "split": "train",
+      "archive_path": "train/ani4_new_/anno.npz",
+      "n_frames": 1457,
+      "n_points": 10802
+    },
+    {
+      "sequence_id": "ani3_new_f",
+      "split": "train",
+      "archive_path": "train/ani3_new_f/anno.npz",
+      "n_frames": 1789,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani2",
+      "split": "test",
+      "archive_path": "test/ani2/anno.npz",
+      "n_frames": 1451,
+      "n_points": 9604
+    },
+    {
+      "sequence_id": "r4_new_f",
+      "split": "sample",
+      "archive_path": "sample/r4_new_f/anno.npz",
+      "n_frames": 849,
+      "n_points": 11721
+    },
+    {
+      "sequence_id": "r4_new_f",
+      "split": "train",
+      "archive_path": "train/r4_new_f/anno.npz",
+      "n_frames": 849,
+      "n_points": 11721
+    },
+    {
+      "sequence_id": "ani17_new_f",
+      "split": "train",
+      "archive_path": "train/ani17_new_f/anno.npz",
+      "n_frames": 1481,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "character0_",
+      "split": "train",
+      "archive_path": "train/character0_/anno.npz",
+      "n_frames": 1060,
+      "n_points": 5695
+    },
+    {
+      "sequence_id": "ani6_new_f",
+      "split": "train",
+      "archive_path": "train/ani6_new_f/anno.npz",
+      "n_frames": 1669,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "animal3",
+      "split": "train",
+      "archive_path": "train/animal3/anno.npz",
+      "n_frames": 2021,
+      "n_points": 9589
+    },
+    {
+      "sequence_id": "animal8",
+      "split": "train",
+      "archive_path": "train/animal8/anno.npz",
+      "n_frames": 2013,
+      "n_points": 8494
+    },
+    {
+      "sequence_id": "r0_new_f_",
+      "split": "train",
+      "archive_path": "train/r0_new_f_/anno.npz",
+      "n_frames": 1041,
+      "n_points": 11599
+    },
+    {
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "split": "val",
+      "archive_path": "val/cnb_dlab_0215_ego2/anno.npz",
+      "n_frames": 3170,
+      "n_points": 21304
+    },
+    {
+      "sequence_id": "animal1_",
+      "split": "train",
+      "archive_path": "train/animal1_/anno.npz",
+      "n_frames": 1467,
+      "n_points": 10759
+    },
+    {
+      "sequence_id": "animal6_s",
+      "split": "train",
+      "archive_path": "train/animal6_s/anno.npz",
+      "n_frames": 1233,
+      "n_points": 9899
+    },
+    {
+      "sequence_id": "ani10_new_f",
+      "split": "val",
+      "archive_path": "val/ani10_new_f/anno.npz",
+      "n_frames": 1669,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "r5_new_f",
+      "split": "train",
+      "archive_path": "train/r5_new_f/anno.npz",
+      "n_frames": 2225,
+      "n_points": 11660
+    },
+    {
+      "sequence_id": "r6_new_",
+      "split": "train",
+      "archive_path": "train/r6_new_/anno.npz",
+      "n_frames": 1345,
+      "n_points": 10253
+    },
+    {
+      "sequence_id": "ani9_new_f",
+      "split": "train",
+      "archive_path": "train/ani9_new_f/anno.npz",
+      "n_frames": 1303,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani3_new_",
+      "split": "val",
+      "archive_path": "val/ani3_new_/anno.npz",
+      "n_frames": 2379,
+      "n_points": 10833
+    },
+    {
+      "sequence_id": "animal_rabbit",
+      "split": "train",
+      "archive_path": "train/animal_rabbit/anno.npz",
+      "n_frames": 951,
+      "n_points": 7743
+    },
+    {
+      "sequence_id": "dancingroom1_3rd",
+      "split": "test",
+      "archive_path": "test/dancingroom1_3rd/anno.npz",
+      "n_frames": 4325,
+      "n_points": 26973
+    },
+    {
+      "sequence_id": "ani_new_",
+      "split": "train",
+      "archive_path": "train/ani_new_/anno.npz",
+      "n_frames": 2131,
+      "n_points": 10812
+    },
+    {
+      "sequence_id": "ani12_new_",
+      "split": "train",
+      "archive_path": "train/ani12_new_/anno.npz",
+      "n_frames": 1363,
+      "n_points": 10804
+    },
+    {
+      "sequence_id": "r4_new_",
+      "split": "train",
+      "archive_path": "train/r4_new_/anno.npz",
+      "n_frames": 1521,
+      "n_points": 11670
+    },
+    {
+      "sequence_id": "ani11_new_",
+      "split": "train",
+      "archive_path": "train/ani11_new_/anno.npz",
+      "n_frames": 1531,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani_new_2",
+      "split": "train",
+      "archive_path": "train/ani_new_2/anno.npz",
+      "n_frames": 919,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "character3",
+      "split": "train",
+      "archive_path": "train/character3/anno.npz",
+      "n_frames": 1037,
+      "n_points": 5894
+    },
+    {
+      "sequence_id": "r5_new_",
+      "split": "train",
+      "archive_path": "train/r5_new_/anno.npz",
+      "n_frames": 1521,
+      "n_points": 11890
+    },
+    {
+      "sequence_id": "ani8_new_f",
+      "split": "train",
+      "archive_path": "train/ani8_new_f/anno.npz",
+      "n_frames": 1537,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "r1_new_f",
+      "split": "val",
+      "archive_path": "val/r1_new_f/anno.npz",
+      "n_frames": 1458,
+      "n_points": 11771
+    },
+    {
+      "sequence_id": "ani14_new_f",
+      "split": "val",
+      "archive_path": "val/ani14_new_f/anno.npz",
+      "n_frames": 1379,
+      "n_points": 10960
+    },
+    {
+      "sequence_id": "ani13_new_f",
+      "split": "train",
+      "archive_path": "train/ani13_new_f/anno.npz",
+      "n_frames": 1699,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "cab_h_bench_3rd",
+      "split": "train",
+      "archive_path": "train/cab_h_bench_3rd/anno.npz",
+      "n_frames": 3099,
+      "n_points": 21773
+    },
+    {
+      "sequence_id": "ani18_new_",
+      "split": "train",
+      "archive_path": "train/ani18_new_/anno.npz",
+      "n_frames": 1549,
+      "n_points": 8993
+    },
+    {
+      "sequence_id": "ani5_new_f",
+      "split": "train",
+      "archive_path": "train/ani5_new_f/anno.npz",
+      "n_frames": 2201,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "r7_new_f",
+      "split": "train",
+      "archive_path": "train/r7_new_f/anno.npz",
+      "n_frames": 2268,
+      "n_points": 10010
+    },
+    {
+      "sequence_id": "ani15_new_f",
+      "split": "train",
+      "archive_path": "train/ani15_new_f/anno.npz",
+      "n_frames": 1231,
+      "n_points": 8923
+    },
+    {
+      "sequence_id": "r2_new_f",
+      "split": "train",
+      "archive_path": "train/r2_new_f/anno.npz",
+      "n_frames": 1179,
+      "n_points": 11497
+    },
+    {
+      "sequence_id": "ani1_new_f",
+      "split": "val",
+      "archive_path": "val/ani1_new_f/anno.npz",
+      "n_frames": 1439,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani6_new_",
+      "split": "train",
+      "archive_path": "train/ani6_new_/anno.npz",
+      "n_frames": 1703,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani18_new_f",
+      "split": "train",
+      "archive_path": "train/ani18_new_f/anno.npz",
+      "n_frames": 1655,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "kg",
+      "split": "train",
+      "archive_path": "train/kg/anno.npz",
+      "n_frames": 3199,
+      "n_points": 27106
+    },
+    {
+      "sequence_id": "ani17_new_",
+      "split": "train",
+      "archive_path": "train/ani17_new_/anno.npz",
+      "n_frames": 1437,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani5_new_",
+      "split": "train",
+      "archive_path": "train/ani5_new_/anno.npz",
+      "n_frames": 1361,
+      "n_points": 10090
+    },
+    {
+      "sequence_id": "r0_new",
+      "split": "train",
+      "archive_path": "train/r0_new/anno.npz",
+      "n_frames": 558,
+      "n_points": 11321
+    },
+    {
+      "sequence_id": "gso_out_big",
+      "split": "train",
+      "archive_path": "train/gso_out_big/anno.npz",
+      "n_frames": 1198,
+      "n_points": 4000
+    },
+    {
+      "sequence_id": "animal",
+      "split": "train",
+      "archive_path": "train/animal/anno.npz",
+      "n_frames": 1991,
+      "n_points": 8723
+    },
+    {
+      "sequence_id": "scene1_0129",
+      "split": "train",
+      "archive_path": "train/scene1_0129/anno.npz",
+      "n_frames": 1499,
+      "n_points": 29643
+    },
+    {
+      "sequence_id": "r7_new",
+      "split": "train",
+      "archive_path": "train/r7_new/anno.npz",
+      "n_frames": 984,
+      "n_points": 10281
+    },
+    {
+      "sequence_id": "ani12_new_f",
+      "split": "test",
+      "archive_path": "test/ani12_new_f/anno.npz",
+      "n_frames": 1321,
+      "n_points": 10785
+    },
+    {
+      "sequence_id": "character5",
+      "split": "train",
+      "archive_path": "train/character5/anno.npz",
+      "n_frames": 1338,
+      "n_points": 6000
+    },
+    {
+      "sequence_id": "r2_new_",
+      "split": "train",
+      "archive_path": "train/r2_new_/anno.npz",
+      "n_frames": 1543,
+      "n_points": 10664
+    },
+    {
+      "sequence_id": "character5_f",
+      "split": "train",
+      "archive_path": "train/character5_f/anno.npz",
+      "n_frames": 1634,
+      "n_points": 5987
+    },
+    {
+      "sequence_id": "character1_f",
+      "split": "train",
+      "archive_path": "train/character1_f/anno.npz",
+      "n_frames": 1084,
+      "n_points": 5980
+    },
+    {
+      "sequence_id": "r1_new_",
+      "split": "val",
+      "archive_path": "val/r1_new_/anno.npz",
+      "n_frames": 1400,
+      "n_points": 11609
+    },
+    {
+      "sequence_id": "character1",
+      "split": "train",
+      "archive_path": "train/character1/anno.npz",
+      "n_frames": 1037,
+      "n_points": 5788
+    },
+    {
+      "sequence_id": "ani1_new_",
+      "split": "val",
+      "archive_path": "val/ani1_new_/anno.npz",
+      "n_frames": 1181,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani16_new_",
+      "split": "val",
+      "archive_path": "val/ani16_new_/anno.npz",
+      "n_frames": 1515,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani14_new_",
+      "split": "test",
+      "archive_path": "test/ani14_new_/anno.npz",
+      "n_frames": 1753,
+      "n_points": 10638
+    },
+    {
+      "sequence_id": "ani16_new_f",
+      "split": "train",
+      "archive_path": "train/ani16_new_f/anno.npz",
+      "n_frames": 1009,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "r0_new_",
+      "split": "train",
+      "archive_path": "train/r0_new_/anno.npz",
+      "n_frames": 1521,
+      "n_points": 11306
+    },
+    {
+      "sequence_id": "r0_new_f",
+      "split": "train",
+      "archive_path": "train/r0_new_f/anno.npz",
+      "n_frames": 1521,
+      "n_points": 11306
+    },
+    {
+      "sequence_id": "ani7_new_",
+      "split": "train",
+      "archive_path": "train/ani7_new_/anno.npz",
+      "n_frames": 1591,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani11_new_f",
+      "split": "train",
+      "archive_path": "train/ani11_new_f/anno.npz",
+      "n_frames": 2011,
+      "n_points": 10787
+    },
+    {
+      "sequence_id": "ani7_new_f",
+      "split": "train",
+      "archive_path": "train/ani7_new_f/anno.npz",
+      "n_frames": 1067,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "character",
+      "split": "train",
+      "archive_path": "train/character/anno.npz",
+      "n_frames": 1350,
+      "n_points": 5824
+    },
+    {
+      "sequence_id": "character4_f",
+      "split": "train",
+      "archive_path": "train/character4_f/anno.npz",
+      "n_frames": 1341,
+      "n_points": 6000
+    },
+    {
+      "sequence_id": "character0_f2",
+      "split": "train",
+      "archive_path": "train/character0_f2/anno.npz",
+      "n_frames": 810,
+      "n_points": 5920
+    },
+    {
+      "sequence_id": "r3_new_",
+      "split": "train",
+      "archive_path": "train/r3_new_/anno.npz",
+      "n_frames": 1521,
+      "n_points": 11736
+    },
+    {
+      "sequence_id": "character0_f",
+      "split": "train",
+      "archive_path": "train/character0_f/anno.npz",
+      "n_frames": 2046,
+      "n_points": 5747
+    },
+    {
+      "sequence_id": "character6",
+      "split": "train",
+      "archive_path": "train/character6/anno.npz",
+      "n_frames": 3173,
+      "n_points": 5964
+    },
+    {
+      "sequence_id": "ani9_new_",
+      "split": "train",
+      "archive_path": "train/ani9_new_/anno.npz",
+      "n_frames": 1045,
+      "n_points": 10968
+    },
+    {
+      "sequence_id": "character2_",
+      "split": "train",
+      "archive_path": "train/character2_/anno.npz",
+      "n_frames": 1997,
+      "n_points": 5988
+    },
+    {
+      "sequence_id": "character3_f",
+      "split": "train",
+      "archive_path": "train/character3_f/anno.npz",
+      "n_frames": 1820,
+      "n_points": 5929
+    },
+    {
+      "sequence_id": "character6_f",
+      "split": "train",
+      "archive_path": "train/character6_f/anno.npz",
+      "n_frames": 1998,
+      "n_points": 5507
+    },
+    {
+      "sequence_id": "ani15_new_",
+      "split": "train",
+      "archive_path": "train/ani15_new_/anno.npz",
+      "n_frames": 1271,
+      "n_points": 11000
+    },
+    {
+      "sequence_id": "ani13_new_",
+      "split": "train",
+      "archive_path": "train/ani13_new_/anno.npz",
+      "n_frames": 1461,
+      "n_points": 10827
+    },
+    {
+      "sequence_id": "character2",
+      "split": "train",
+      "archive_path": "train/character2/anno.npz",
+      "n_frames": 1265,
+      "n_points": 5995
+    },
+    {
+      "sequence_id": "character4_",
+      "split": "train",
+      "archive_path": "train/character4_/anno.npz",
+      "n_frames": 2046,
+      "n_points": 6000
+    },
+    {
+      "sequence_id": "character5_",
+      "split": "train",
+      "archive_path": "train/character5_/anno.npz",
+      "n_frames": 2057,
+      "n_points": 5918
+    },
+    {
+      "sequence_id": "footlab_3rd",
+      "split": "train",
+      "archive_path": "train/footlab_3rd/anno.npz",
+      "n_frames": 3129,
+      "n_points": 24757
+    },
+    {
+      "sequence_id": "character4",
+      "split": "train",
+      "archive_path": "train/character4/anno.npz",
+      "n_frames": 1561,
+      "n_points": 5957
+    },
+    {
+      "sequence_id": "character2_f",
+      "split": "train",
+      "archive_path": "train/character2_f/anno.npz",
+      "n_frames": 1272,
+      "n_points": 5982
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "status": "superseded_unapproved_scenario_pending_reuse_audit_and_actual_scope",
+  "approved_so_far_usd": 10,
+  "proposed_total_ceiling_usd": 150,
+  "current_rate_usd_hour": 1.1500000000000001,
+  "hardware": "1x A10080GB;8vCPU;300GB persistent disk; base template",
+  "source": "live Thunder pricing:1.09 GPU +200 additional GB at0.0003/GB/hour",
+  "historical_seconds_per_new_frame": 0.08998709726666713,
+  "timing_scope": "historical128 candidate used as conservative per-frame surrogate; not a measured full-policy forecast",
+  "scenarios": {
+    "preparation_hours": 6,
+    "collection48_plus_control40_hours_upper": 15.203161883134722,
+    "validation": {
+      "configurations_for_pricing_only": 20,
+      "videos": 5,
+      "assumed_frames_per_video": 3000,
+      "measured_repetitions": 3,
+      "forecast_hours": 25.71766701408345
+    },
+    "testing": {
+      "comparators_for_pricing_only": 10,
+      "ordinary5_first1000_frames": 5000,
+      "heavy5_plus_stress5_assumed_full_frames_each": 5000,
+      "total_frames_one_comparator": 55000,
+      "measured_repetitions": 3,
+      "forecast_hours": 46.07542529334744
+    },
+    "recovery_and_deletion_hours": 2
+  },
+  "subtotal_usd": 109.24569231915048,
+  "upper_with_25pct_scenario_allowance_usd": 136.5571153989381,
+  "reserve_remaining_to_ceiling_usd": 13.442884601061905,
+  "not_claimed": [
+    "Actual test video durations",
+    "Vivian scientific model/coefficient grid",
+    "Guaranteed experiment completion under150",
+    "Verified autonomous backup/deletion controller"
+  ],
+  "stage_rule": "Refresh actual durations/configuration count and measured first boundary before expansion. Do not exceed approved total; delete task instance while awaiting artifacts. No scientific grid is narrowed or video truncated to force this estimate.",
+  "authorization_needed": "Explicit total ceiling including current10; task-owned instance cleanup. Snapshot creation/retention/deletion needs an explicit bounded policy before using snapshots.",
+  "reason": "Pricing assumptions for validation grid and full-video durations were not verified; do not treat150 as required spending or authorization."
+}

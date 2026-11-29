@@ -1,0 +1,37 @@
+{
+  "status": "reuse_audit_before_new_rental",
+  "source_commit": "29b846f974aff4360b9b4291376b5fcbda52a9c3",
+  "original_tracking_attempts": 122,
+  "new_gpu_needed_to_change_error_label_window": false,
+  "original98_row_list": "training-v2/original98_rows.json",
+  "old_feature_rows": "reuse only after state/query/definition matching; do not silently fill omitted fields",
+  "old_four_models": "frozen historical controls; refit revised-target models on CPU by Vivian",
+  "heavy_regression_completed_runs": 25,
+  "heavy_regression_videos": 5,
+  "heavy_models_per_video": [
+    "fixed48",
+    "linear",
+    "mlp",
+    "history_mlp",
+    "history_tree"
+  ],
+  "heavy_saved_raw_tracks_hash_verified_in_this_audit": false,
+  "prior_annotation_inventory_clips": 161,
+  "prior_annotation_inventory_sha256": "9aae69ac0276ab17e7f813670f97114d8e886b1cbf3962dfcd8565cad7117379",
+  "prior_inventory_reusable": true,
+  "prior_all_point_occlusion_rank_valid_for_frozen32_query_cohort": false,
+  "genuinely_new_gpu_work": [
+    "mixed-history states from non-fixed48 accepted prefixes",
+    "additional fixed48 states for matched extra-data control",
+    "full rollouts with changed scheduler decisions",
+    "first-time frozen-query tracking on fresh ordinary/heavy cohorts"
+  ],
+  "conditional_reuse": [
+    "old baselines only for identical backbone, source frames, query identities and tracking implementation",
+    "old per-frame predictions for revised offline metrics if complete hashed raw predictions are recovered",
+    "historical costs for forecasts; policy timing comparisons require same-device matched reference"
+  ],
+  "current_authorized_cap_usd": 10,
+  "new_paid_compute_started": false,
+  "full_project_cost_established": false
+}
