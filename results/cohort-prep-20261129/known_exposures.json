@@ -1,0 +1,253 @@
+{
+  "status": "initial_exposure_register_not_final_cohort",
+  "prepared_date": "2026-11-29",
+  "owner": "Gardenia",
+  "scope": "Known exposures from inspected project records; incomplete inventory, no fresh test selected.",
+  "rules": [
+    "Never treat an unlisted sequence as proven fresh; check all prior records and related views.",
+    "All listed sequences are excluded from fresh test; listed scheduler training remains eligible for training-only collection.",
+    "Family aliases mix historical naming conventions and need canonicalization; grouping is not an official dataset label.",
+    "Keep kg_ego1 and kg_ego2 together pending metadata review.",
+    "No tracking errors are used to rank or select new candidates."
+  ],
+  "next_steps": [
+    "Enumerate the full annotation/scene metadata pool, without running tracking.",
+    "Canonicalize scene families and join prior exposure records, including rejected/inspected clips.",
+    "Reserve new validation families separately from fresh ordinary/heavy test families.",
+    "Apply frozen annotation-only occlusion ranking and deterministic query selection; validate inputs before freezing final manifests."
+  ],
+  "records": [
+    {
+      "sequence_id": "ani11_new_f",
+      "family_group": "animal11",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "ani18_new_f",
+      "family_group": "animal18",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "ani6_new_",
+      "family_group": "animal6",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "ani_new_",
+      "family_group": "ani_new_",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "animal8",
+      "family_group": "animal8",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "cab_h_bench_3rd",
+      "family_group": "cab_h_bench",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "footlab_ego1",
+      "family_group": "footlab",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "kitchen_gfloor_ego2",
+      "family_group": "kitchen_gfloor",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "r0_new_f_",
+      "family_group": "robot0",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "scene_j716_3rd",
+      "family_group": "scene_j716",
+      "family_status": "recorded",
+      "status": "scheduler_training",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited training exports"
+    },
+    {
+      "sequence_id": "ani16_new_",
+      "family_group": "animal16",
+      "family_status": "recorded",
+      "status": "scheduler_validation",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited validation exports"
+    },
+    {
+      "sequence_id": "ani1_new_f",
+      "family_group": "animal1",
+      "family_status": "recorded",
+      "status": "scheduler_validation",
+      "exclude_from_fresh_test": true,
+      "evidence": "G1 audited validation exports"
+    },
+    {
+      "sequence_id": "r4_new_f",
+      "family_group": "r4",
+      "family_status": "recorded",
+      "status": "development_pilot",
+      "exclude_from_fresh_test": true,
+      "evidence": "docs/SCHEDULER_FINISH.md at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "scene_d78_0318_3rd",
+      "family_group": "scene_d78",
+      "family_status": "recorded",
+      "status": "development_pilot",
+      "exclude_from_fresh_test": true,
+      "evidence": "docs/SCHEDULER_FINISH.md at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "ani14_new_f",
+      "family_group": "pointodyssey-ani14",
+      "family_status": "recorded",
+      "status": "prior_fixed_length_cohort",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; previously used cohort"
+    },
+    {
+      "sequence_id": "r1_new_f",
+      "family_group": "pointodyssey-r1",
+      "family_status": "recorded",
+      "status": "prior_fixed_length_cohort",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; previously used cohort"
+    },
+    {
+      "sequence_id": "egobody_3rd",
+      "family_group": "pointodyssey-egobody",
+      "family_status": "recorded",
+      "status": "prior_fixed_length_cohort",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; previously used cohort"
+    },
+    {
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "family_group": "pointodyssey-cnb-dlab-0215",
+      "family_status": "recorded",
+      "status": "prior_fixed_length_cohort",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; previously used cohort"
+    },
+    {
+      "sequence_id": "ani10_new_f",
+      "family_group": "pointodyssey-ani10",
+      "family_status": "recorded",
+      "status": "prior_fixed_length_cohort",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; previously used cohort"
+    },
+    {
+      "sequence_id": "scene_recording_20210910_S05_S06_0_ego1",
+      "family_group": "scene_recording_20210910_S05_S06_0",
+      "family_status": "provisional_group_review_needed",
+      "status": "input_rejected",
+      "exclude_from_fresh_test": true,
+      "evidence": "configs/five-scene-sweep-selection.json; input inspection, no inference"
+    },
+    {
+      "sequence_id": "dancingroom1_3rd2",
+      "family_group": "dancingroom1",
+      "family_status": "provisional_group_review_needed",
+      "status": "previous_reserved_test_evaluated",
+      "exclude_from_fresh_test": true,
+      "evidence": "Original reservation and saved preparation; prior reported test outcomes for first two"
+    },
+    {
+      "sequence_id": "seminar_g110_0315_ego1",
+      "family_group": "seminar_g110_0315",
+      "family_status": "provisional_group_review_needed",
+      "status": "previous_reserved_test_evaluated",
+      "exclude_from_fresh_test": true,
+      "evidence": "Original reservation and saved preparation; prior reported test outcomes for first two"
+    },
+    {
+      "sequence_id": "ani12_new_f",
+      "family_group": "animal12",
+      "family_status": "provisional_group_review_needed",
+      "status": "reserved_and_diagnostic_inspected",
+      "exclude_from_fresh_test": true,
+      "evidence": "Original reservation and saved preparation; prior reported test outcomes for first two"
+    },
+    {
+      "sequence_id": "cab_e1_ego2",
+      "family_group": "cab_e1_ego2",
+      "family_status": "provisional_group_review_needed",
+      "status": "input_rejected",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "girl_egocentric",
+      "family_group": "girl_egocentric",
+      "family_status": "recorded",
+      "status": "known_occlusion_stress",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "scene1_0129_ego",
+      "family_group": "scene1_0129",
+      "family_status": "recorded",
+      "status": "known_occlusion_stress",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "scene_carb_h_tables_ego1",
+      "family_group": "scene_carb_h_tables",
+      "family_status": "recorded",
+      "status": "known_occlusion_stress",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "kg_ego1",
+      "family_group": "kg",
+      "family_status": "conservative_related_view_group_review_needed",
+      "status": "known_occlusion_stress",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    },
+    {
+      "sequence_id": "kg_ego2",
+      "family_group": "kg",
+      "family_status": "conservative_related_view_group_review_needed",
+      "status": "known_occlusion_stress",
+      "exclude_from_fresh_test": true,
+      "evidence": "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+    }
+  ]
+}

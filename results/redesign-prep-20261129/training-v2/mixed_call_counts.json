@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "boundaries": 48,
+    "candidate_calls": 288,
+    "continuation_calls": 3059,
+    "prefix_replay_calls": 601,
+    "total_model_calls": 3948
+  },
+  "measured": false,
+  "selected_training_videos": [
+    {
+      "sequence_id": "kitchen_gfloor_ego2",
+      "role": "relative_heavy_training"
+    },
+    {
+      "sequence_id": "r0_new_f_",
+      "role": "relative_heavy_training"
+    },
+    {
+      "sequence_id": "ani_new_",
+      "role": "relative_ordinary_training"
+    },
+    {
+      "sequence_id": "scene_j716_3rd",
+      "role": "relative_ordinary_training"
+    }
+  ],
+  "execution": "deterministic replay per boundary, no shared-prefix reuse discount",
+  "source_annotation_failures": []
+}

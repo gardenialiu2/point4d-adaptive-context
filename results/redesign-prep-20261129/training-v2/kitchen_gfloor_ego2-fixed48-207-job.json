@@ -1,0 +1,852 @@
+{
+  "sequence_id": "kitchen_gfloor_ego2",
+  "policy": "fixed48",
+  "prefix_lengths": [
+    48,
+    48,
+    48,
+    48,
+    48
+  ],
+  "model_prefix_end": 207,
+  "model_endpoint": 999,
+  "source_prefix_end": 207,
+  "source_all_new_start": 208,
+  "candidate_calls": 6,
+  "continuation_calls": 111,
+  "prefix_replay_calls": 5,
+  "branch_calls": {
+    "32": [
+      {
+        "start": 200,
+        "end": 231,
+        "length": 32,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 224,
+        "end": 271,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 264,
+        "end": 311,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 304,
+        "end": 351,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 344,
+        "end": 391,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 384,
+        "end": 431,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 424,
+        "end": 471,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 464,
+        "end": 511,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 504,
+        "end": 551,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 544,
+        "end": 591,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 584,
+        "end": 631,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 624,
+        "end": 671,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 664,
+        "end": 711,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 704,
+        "end": 751,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 744,
+        "end": 791,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 784,
+        "end": 831,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 824,
+        "end": 871,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 864,
+        "end": 911,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 904,
+        "end": 951,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 944,
+        "end": 991,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 984,
+        "end": 999,
+        "length": 16,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "48": [
+      {
+        "start": 200,
+        "end": 247,
+        "length": 48,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 240,
+        "end": 287,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 280,
+        "end": 327,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 320,
+        "end": 367,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 360,
+        "end": 407,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 400,
+        "end": 447,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 440,
+        "end": 487,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 480,
+        "end": 527,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 520,
+        "end": 567,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 560,
+        "end": 607,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 600,
+        "end": 647,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 640,
+        "end": 687,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 680,
+        "end": 727,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 720,
+        "end": 767,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 760,
+        "end": 807,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 800,
+        "end": 847,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 840,
+        "end": 887,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 880,
+        "end": 927,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 920,
+        "end": 967,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 960,
+        "end": 999,
+        "length": 40,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "64": [
+      {
+        "start": 200,
+        "end": 263,
+        "length": 64,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 256,
+        "end": 303,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 296,
+        "end": 343,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 336,
+        "end": 383,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 376,
+        "end": 423,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 416,
+        "end": 463,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 456,
+        "end": 503,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 496,
+        "end": 543,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 536,
+        "end": 583,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 576,
+        "end": 623,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 616,
+        "end": 663,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 656,
+        "end": 703,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 696,
+        "end": 743,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 736,
+        "end": 783,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 776,
+        "end": 823,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 816,
+        "end": 863,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 856,
+        "end": 903,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 896,
+        "end": 943,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 936,
+        "end": 983,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 976,
+        "end": 999,
+        "length": 24,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "80": [
+      {
+        "start": 200,
+        "end": 279,
+        "length": 80,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 272,
+        "end": 319,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 312,
+        "end": 359,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 352,
+        "end": 399,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 392,
+        "end": 439,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 432,
+        "end": 479,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 472,
+        "end": 519,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 512,
+        "end": 559,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 552,
+        "end": 599,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 592,
+        "end": 639,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 632,
+        "end": 679,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 672,
+        "end": 719,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 712,
+        "end": 759,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 752,
+        "end": 799,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 792,
+        "end": 839,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 832,
+        "end": 879,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 872,
+        "end": 919,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 912,
+        "end": 959,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 952,
+        "end": 999,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      }
+    ],
+    "96": [
+      {
+        "start": 200,
+        "end": 295,
+        "length": 96,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 288,
+        "end": 335,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 328,
+        "end": 375,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 368,
+        "end": 415,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 408,
+        "end": 455,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 448,
+        "end": 495,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 488,
+        "end": 535,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 528,
+        "end": 575,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 568,
+        "end": 615,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 608,
+        "end": 655,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 648,
+        "end": 695,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 688,
+        "end": 735,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 728,
+        "end": 775,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 768,
+        "end": 815,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 808,
+        "end": 855,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 848,
+        "end": 895,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 888,
+        "end": 935,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 928,
+        "end": 975,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 968,
+        "end": 999,
+        "length": 32,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "128": [
+      {
+        "start": 200,
+        "end": 327,
+        "length": 128,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 320,
+        "end": 367,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 360,
+        "end": 407,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 400,
+        "end": 447,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 440,
+        "end": 487,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 480,
+        "end": 527,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 520,
+        "end": 567,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 560,
+        "end": 607,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 600,
+        "end": 647,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 640,
+        "end": 687,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 680,
+        "end": 727,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 720,
+        "end": 767,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 760,
+        "end": 807,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 800,
+        "end": 847,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 840,
+        "end": 887,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 880,
+        "end": 927,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 920,
+        "end": 967,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 960,
+        "end": 999,
+        "length": 40,
+        "role": "continuation",
+        "terminal": true
+      }
+    ]
+  },
+  "sequence_manifest_sha256": "8fadc71dc0f4eb0d397a996ec5ad3053c3e4aa746d0fc67eb0c14ceb26db8607"
+}

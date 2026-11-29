@@ -1,0 +1,5 @@
+{
+  "task": "point4d-redesign-20261129",
+  "purpose": "new off-host byte/hash round trip; no compute launched",
+  "nonce": "c7ccc1bbdf1eb516d3acb2f8434207158235aa1ddc2f7eab613f63b775cee9a1"
+}

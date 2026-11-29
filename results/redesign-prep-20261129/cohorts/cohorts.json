@@ -1,0 +1,29 @@
+{
+  "status": "not_frozen",
+  "ordinary_test": [],
+  "heavy_full_video_test": [],
+  "new_validation": [],
+  "requested": {
+    "ordinary_test_families": 5,
+    "heavy_full_video_test_families": 5,
+    "validation_ordinary": 3,
+    "validation_heavy": 2
+  },
+  "known_stress_regression": [
+    "girl_egocentric",
+    "scene1_0129_ego",
+    "scene_carb_h_tables_ego1",
+    "kg_ego1",
+    "kg_ego2"
+  ],
+  "stress_family_note": "kg views share one conservative family; five clips are not five independent families",
+  "reason": "broader annotations/RGB unavailable locally; no fresh cohort fabricated; prepare_redesign_inputs.py provides strict importer/bridge checks",
+  "ranking": "32 identical frozen evaluation queries; descending median valid-hidden fraction then median longest valid hidden run then video ID",
+  "query_selection": "existing importer, initial visible/valid/finite/in-bounds; stride1; no registration filter or weakened2px checks",
+  "extent": {
+    "ordinary_test": "first1000",
+    "heavy_test": "full",
+    "known_stress": "full"
+  },
+  "replacement_order": "freeze candidate list before imports; retain failures and never replace using tracking outcomes"
+}

@@ -1,4 +1,4 @@
-"""Version 0.2 independent 32/48/64 candidates with one common continuation.
+"""Independent v0.2/v0.3 candidates with predicted prefix and common continuation.
 
 All frame indices inside a session are model indices. Exports map them back to
 consecutive original source IDs. Collection never opens annotation/label files.
@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import json
+import hashlib
 from pathlib import Path
 import time
 from typing import Any
@@ -19,6 +20,18 @@ from adaptive_point4d.contracts import (
     TripleRecord, SequenceManifest, validate_chunk_result, validate_manifest, validate_triple_record,
 )
 from adaptive_point4d.paired_runner import _source_frames, _snapshot_fingerprint, aggregate_pass_costs
+from adaptive_point4d.mixed_history import validate_prefix_lengths, prefix_end as history_end
+
+
+def _prefix_fingerprint(snapshot):
+    digest = hashlib.sha256(_snapshot_fingerprint(snapshot).encode())
+    for p in snapshot.passes:
+        digest.update(json.dumps([p.start, p.end, p.length, p.terminal, dict(p.costs)], sort_keys=True).encode())
+        for array in (p.traj_global, p.pred_local, p.confidence):
+            value = np.ascontiguousarray(array)
+            digest.update(str((value.shape, value.dtype)).encode())
+            digest.update(value.tobytes())
+    return digest.hexdigest()
 
 
 @dataclass
@@ -28,6 +41,7 @@ class TripleCollection:
     final_snapshots: dict[int, Any]
     prefix_costs: CostRecord
     branch_pass_start: int
+    history: dict | None = None
 
 
 def snapshot_to_three_way_result(snapshot, manifest, source_frame_ids, *, config_id,
@@ -64,12 +78,14 @@ def snapshot_to_three_way_result(snapshot, manifest, source_frame_ids, *, config
 
 def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, prefix_chunks=1,
                    scoring_frame_ids=None, branch_order=None, triple_id=None,
-                   on_event=None, on_pass=None):
-    """Fork all three candidates from a fixed-48 predicted prefix, then fixed 48.
+                   on_event=None, on_pass=None, prefix_lengths=None, on_prefix=None,
+                   score_all_new=False):
+    """Fork candidates from an immutable predicted prefix, then fixed48.
 
     The session input ends exactly at the common endpoint. Full candidates must
     fit, and only continuation can be truncated. Default scoring begins just
-    after the 32-frame candidate, on a shared interval ending at the endpoint.
+    after the32 candidate for v0.2 or128 for v0.3. Explicit mixed histories use
+    every unprocessed frame. Legacy fixed48 behavior is retained by default.
     """
     validate_manifest(manifest)
     if manifest.manifest_version not in (THREE_WAY_VERSION, SIX_WAY_VERSION):
@@ -85,15 +101,28 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
     branch_order = lengths if branch_order is None else tuple(branch_order)
     if tuple(sorted(branch_order)) != lengths:
         raise ValueError("branch_order must contain 32,48,64 exactly once")
-    prefix_end = 47 + 40 * (prefix_chunks - 1)
+    explicit_history = prefix_lengths is not None
+    if explicit_history and manifest.manifest_version != SIX_WAY_VERSION:
+        raise ValueError("mixed histories require explicit v0.3")
+    if explicit_history and prefix_chunks != 1:
+        raise ValueError("prefix_lengths and prefix_chunks are mutually exclusive")
+    prefix_lengths = validate_prefix_lengths(prefix_lengths if explicit_history else [48] * prefix_chunks)
+    if explicit_history and len(prefix_lengths) < 3:
+        raise ValueError("mixed-history states require at least three completed chunks")
+    prefix_end = history_end(prefix_lengths)
     candidate_start = prefix_end - 7
     if candidate_start + max(lengths) > len(frames):
         raise ValueError("common endpoint must contain full 32,48,64 candidates")
-    scoring_frame_ids = frames[candidate_start + (32 if manifest.manifest_version == "0.2" else max(lengths)):] if scoring_frame_ids is None else list(scoring_frame_ids)
+    if explicit_history:
+        score_all_new = True
+    default_start = prefix_end + 1 if score_all_new else candidate_start + (32 if manifest.manifest_version == "0.2" else max(lengths))
+    scoring_frame_ids = frames[default_start:] if scoring_frame_ids is None else list(scoring_frame_ids)
     if (not scoring_frame_ids or any(isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, np.integer)) for x in scoring_frame_ids)
             or scoring_frame_ids != sorted(set(scoring_frame_ids)) or scoring_frame_ids[-1] != frames[-1]
             or any(x not in frames[candidate_start:] for x in scoring_frame_ids)):
         raise ValueError("scoring frames must be shared, ordered, covered, and end at the common endpoint")
+    if score_all_new and scoring_frame_ids != frames[prefix_end + 1:]:
+        raise ValueError("all-new scoring must include every unprocessed frame and exclude overlap")
     emit = on_event or (lambda event: None)
     indices = {stage: 0 for stage in ["shared_prefix"] + [f"branch_{n}" for n in lengths]}
 
@@ -130,27 +159,47 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
         return snapshot
 
     prefix = advance(None, 48, "shared_prefix")
-    for _ in range(prefix_chunks - 1):
-        prefix = advance(prefix, 48, "shared_prefix")
+    for length in prefix_lengths[1:]:
+        prefix = advance(prefix, length, "shared_prefix")
     if prefix.end_frame != prefix_end:
         raise RuntimeError("predicted prefix ended at an unexpected model frame")
-    fingerprint = _snapshot_fingerprint(prefix)
+    fingerprint = _prefix_fingerprint(prefix)
     pass_start = len(prefix.passes)
+    history = {"prefix_lengths": [p.length for p in prefix.passes],
+               "accepted_history_newest_first": [
+                   {"present": True, "length": p.length, "model_start": p.start, "model_end": p.end,
+                    "source_start": frames[p.start], "source_end": frames[p.end],
+                    "raw_prefix_pass_index": len(prefix.passes) - 1 - i}
+                   for i, p in enumerate(reversed(prefix.passes[-3:]))],
+               "state_fingerprint_before_branching": _snapshot_fingerprint(prefix),
+               "state_and_raw_prefix_fingerprint": fingerprint,
+               "feature_status": "unextracted; requires Vivian versioned extractor; no zero fill",
+               "scoring_mode": "all_new" if score_all_new else "legacy_default_or_explicit"}
+    while len(history["accepted_history_newest_first"]) < 3:
+        history["accepted_history_newest_first"].append({"present": False, "length": None,
+                                                      "raw_prefix_pass_index": None})
+    emit({"event": "incoming_state_frozen", "input_state_id": prefix.state_id, **history})
+    if on_prefix:
+        on_prefix(prefix, history)
+    if _prefix_fingerprint(prefix) != fingerprint:
+        raise RuntimeError("prefix callback mutated the shared incoming snapshot")
     finals, branches = {}, {}
     for length in branch_order:
         snapshot = advance(prefix, length, f"branch_{length}")
-        if _snapshot_fingerprint(prefix) != fingerprint:
+        if _prefix_fingerprint(prefix) != fingerprint:
             raise RuntimeError("candidate mutated the shared incoming snapshot")
         while snapshot.end_frame < session.frame_count - 1:
             previous_end = snapshot.end_frame
             snapshot = advance(snapshot, 48, f"branch_{length}")
             if snapshot.end_frame <= previous_end:
                 raise RuntimeError("continuation did not make forward progress")
-        if snapshot.end_frame != session.frame_count - 1 or _snapshot_fingerprint(prefix) != fingerprint:
+        if snapshot.end_frame != session.frame_count - 1 or _prefix_fingerprint(prefix) != fingerprint:
             raise RuntimeError("continuation endpoint/state isolation failed")
+        if any(np.shares_memory(x, y) for x in (snapshot.traj, snapshot.conf) for y in (prefix.traj, prefix.conf)):
+            raise RuntimeError("branch arrays alias the shared incoming state")
         selected = snapshot.passes[pass_start:]
         branches[length] = snapshot_to_three_way_result(
-            snapshot, manifest, frames, config_id=f"candidate_{length}_then_fixed48_v02",
+            snapshot, manifest, frames, config_id=f"candidate_{length}_then_fixed48_v{manifest.manifest_version.replace('.', '')}",
             input_state_id=prefix.state_id, pass_start=pass_start,
             roles=["candidate"] + ["continuation"] * (len(selected) - 1))
         finals[length] = snapshot
@@ -162,7 +211,7 @@ def collect_triple(session, manifest: SequenceManifest, source_frame_ids, *, pre
         continuation_policy="fixed_48_overlap_8", branch_32=branches[32], branch_48=branches[48], branch_64=branches[64],
         **{f"branch_{n}": branches[n] for n in lengths if n > 64})
     validate_triple_record(triple)
-    return TripleCollection(triple, prefix, finals, aggregate_pass_costs(prefix.passes), pass_start)
+    return TripleCollection(triple, prefix, finals, aggregate_pass_costs(prefix.passes), pass_start, history)
 
 
 def save_triple_pass(output, stage, index, chunk, source_frame_ids):
@@ -209,6 +258,8 @@ def write_triple_outputs(output, collection, source_frame_ids):
                             conf=branch.confidence, frame_ids=np.asarray(branch.frame_ids), query_ids=np.asarray(branch.query_ids))
         payload[f"branch_{length}"] = {"path": f"branch_{length}/chunk_result.json"}
     _write_json(output / "pass_ledger.json", ledger)
+    if collection.history is not None:
+        _write_json(output / "history.json", collection.history)
     _write_json(output / "triple_record.json", payload)
     return ledger
 

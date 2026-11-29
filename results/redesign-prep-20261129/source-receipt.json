@@ -1,0 +1,50 @@
+{
+  "status": "CPU_preparation_partial_no_GPU_launch",
+  "base_commit": "f3ffd64ef35770ccc432a02b7be6ca56ec6a2207",
+  "source_commits": {
+    "docs": "c5ab58e67f2647a4aeb7ccd1f890c8acd693a60f",
+    "six_length_integration": "f3ffd64ef35770ccc432a02b7be6ca56ec6a2207",
+    "vivian": "29b846f974aff4360b9b4291376b5fcbda52a9c3",
+    "earlier_runtime": "6511307fb5828c2af1e964c7a1e108b175b03233",
+    "upstream_Point4D": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+    "checkpoint_revision": "1ad5ce9a54be2d69697ce5d0f08b05b5f4fdb9b9",
+    "dataset": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb"
+  },
+  "checkpoint_expected_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+  "checkpoint_downloaded": false,
+  "python": "3.12.3 (v3.12.3:f6650f9ad7, Apr  9 2024, 08:18:47) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "numpy": "1.26.2",
+  "opencv": "4.11.0",
+  "files": {
+    "scripts/audit_redesign_exposure.py": "79aaf2fa892af34fcabc5c55d18cf1a22187965cb308ad16656c76ff426f6dec",
+    "scripts/audit_redesign_training.py": "868231a4c9b4071382c9b9a997fe83467cf48176326c9c8802670563eba58025",
+    "scripts/check_redesign_launch.py": "cea24198076aa59a12a9bd112e35ea5b75c47d43420a066263b32b7cf47424ed",
+    "scripts/collect_triples.py": "c5a46d4686feb48039f05f60bcc540e8b77210157a234c0c7c8909829ff6cf15",
+    "scripts/estimate_redesign_collection.py": "ce9b7639f4f2c120c53aa41ee8966328e1353503d4b8b3e17cf2aab4397d3bda",
+    "scripts/plan_mixed_history.py": "e6ddf93456e7e6755e729c7b2ac6abb749e5e1743246bf2c45879eade8c912b8",
+    "scripts/prepare_redesign_inputs.py": "24d0172197d54ddb747f65de28afafe1bb657c42d91846f6df6f2582fe0468f8",
+    "src/adaptive_point4d/mixed_history.py": "e7563f559aca84c8a9a6cd771a4be5dcb28621185b90ba0038f5c94e3b484ba8",
+    "src/adaptive_point4d/redesign_cohorts.py": "c85e56f31d18ab0b2b61d554795e8fdfd2d881d19535e336e68c6265fb569588",
+    "src/adaptive_point4d/redesign_lifecycle.py": "6010d3a9ea7d4bdf0a930002bc75f11404059516ab2709a80a0c407ee89e2b91",
+    "src/adaptive_point4d/triple_runner.py": "9277ff1147c404ed51152fcc6d7d0dec1a1dd803996924d563814cb5131c980b",
+    "tests/test_mixed_history.py": "a400ff8699f8fb6058cfd95f2aff38cd249023d7534afca517c3d7c6c9f76e18",
+    "tests/test_redesign_cohorts.py": "9114b03e7ff8b56c6e54c6cdf720083a5132b84b4ecdc31eb664b064ca14f358",
+    "tests/test_redesign_lifecycle.py": "6391d36109da66ac8b1fab2bcf06a212156acb9115c0716a5e16f0e0efefa302"
+  },
+  "outcomes": {
+    "real_redesign_collected_boundaries": 0,
+    "validation_complete": false,
+    "policies_frozen": false,
+    "fresh_tests_complete": false,
+    "fresh_cohorts_frozen": false,
+    "laptop_drive_backup_verified": true,
+    "task_host_backup_verified": false,
+    "live_deletion_tested": false,
+    "paid_compute_launched": false,
+    "spending_cap_requested": false,
+    "paper_changed": false,
+    "vivian_work_modified": false
+  },
+  "primary_training_declarations": "training-v2",
+  "earlier_training_attempt": "training (retained, superseded by v2 control and job declarations)"
+}

@@ -1,0 +1,101 @@
+{
+  "status": "synthetic_cpu_only_unmeasured",
+  "backend": "deterministic FakeSession from tests/test_paired_runner.py",
+  "query_count": 2,
+  "source_offset": 1000,
+  "prefix_lengths": [
+    48,
+    32,
+    64
+  ],
+  "incoming_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+  "history": {
+    "prefix_lengths": [
+      48,
+      32,
+      64
+    ],
+    "accepted_history_newest_first": [
+      {
+        "present": true,
+        "length": 64,
+        "model_start": 64,
+        "model_end": 127,
+        "source_start": 1064,
+        "source_end": 1127,
+        "raw_prefix_pass_index": 2
+      },
+      {
+        "present": true,
+        "length": 32,
+        "model_start": 40,
+        "model_end": 71,
+        "source_start": 1040,
+        "source_end": 1071,
+        "raw_prefix_pass_index": 1
+      },
+      {
+        "present": true,
+        "length": 48,
+        "model_start": 0,
+        "model_end": 47,
+        "source_start": 1000,
+        "source_end": 1047,
+        "raw_prefix_pass_index": 0
+      }
+    ],
+    "state_fingerprint_before_branching": "ddf3191874bf396c74d5814a4ffce2a7b2be1f4ca659c794d6fd462e5ec28005",
+    "state_and_raw_prefix_fingerprint": "769f236d3647d6432f72e92f187d3a8911746053e7f9a8e3632b683477db7841",
+    "feature_status": "unextracted; requires Vivian versioned extractor; no zero fill",
+    "scoring_mode": "all_new"
+  },
+  "scoring_frame_bounds": [
+    1128,
+    1399
+  ],
+  "branches": {
+    "32": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "cffb0e55d1ac85b05c322a975d13f6641c996eed9b04ec97aeb6325dcb606603",
+      "raw_passes": 8,
+      "reordered_tracks_equal": true,
+      "measured": false
+    },
+    "48": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "3441ab75fb51f6fe27c546617857b05e06b715ec0810a54fcbc7466f00e4cdc8",
+      "raw_passes": 7,
+      "reordered_tracks_equal": true,
+      "measured": false
+    },
+    "64": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "c9f0a6f1fe94ff8d9224000ec9259d43b2b9947ee6c8d2b4ca52c76862893e4b",
+      "raw_passes": 7,
+      "reordered_tracks_equal": true,
+      "measured": false
+    },
+    "80": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "625f47c772877c4ea2338e5ae3a4ea80aceb7fb7779e3b513e949afcf759deea",
+      "raw_passes": 6,
+      "reordered_tracks_equal": true,
+      "measured": false
+    },
+    "96": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "c16d337b289a7fc88c915a06bd5bce71f66114f0b2e9cb165c1d69cab424e2e3",
+      "raw_passes": 6,
+      "reordered_tracks_equal": true,
+      "measured": false
+    },
+    "128": {
+      "input_state_id": "3237b978cccd25db3da09d6e346d06c32b148b4400beef8d27458eda2e73d883",
+      "output_state_id": "2d13e239848317537eb6cb503a6856146889fc493cae9419854e330b365e4f8c",
+      "raw_passes": 5,
+      "reordered_tracks_equal": true,
+      "measured": false
+    }
+  },
+  "does_not_establish": "GPU correctness, latency, memory feasibility, scoring compatibility, or collection completion"
+}

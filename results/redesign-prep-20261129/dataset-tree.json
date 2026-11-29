@@ -1,0 +1,98 @@
+[
+  {
+    "type": "file",
+    "oid": "28df5f900b358436f0267334b3e3e9af33f917ba",
+    "size": 2307,
+    "path": ".gitattributes"
+  },
+  {
+    "type": "file",
+    "oid": "a134f18dea7449c6d4821136751cad6d9b0de092",
+    "size": 129,
+    "path": "README.md"
+  },
+  {
+    "type": "file",
+    "oid": "15321fade233e7411af4e988eb014a22bfaba76a",
+    "size": 3324284510,
+    "lfs": {
+      "oid": "436e6a5a01702cebcf8be97254ea583457fd60177e2aba671b90ed578912167f",
+      "size": 3324284510,
+      "pointerSize": 135
+    },
+    "xetHash": "2301f10b1a5c73120a2c4b9b9f6b4e8907621523c1ea44f20025cf904b78f937",
+    "path": "sample.tar.gz"
+  },
+  {
+    "type": "file",
+    "oid": "4a02bee217e83140c8dd1c85df9254b08bd9ec7d",
+    "size": 26521309703,
+    "lfs": {
+      "oid": "14b457a456035c11d0e8b5d5f96d658be1b97cbfbe0f266f6358f16eb4cffdea",
+      "size": 26521309703,
+      "pointerSize": 136
+    },
+    "xetHash": "99cd5aec119ec9782ddae32bea27640de73b246553b67f051592a227189b8c8d",
+    "path": "test.tar.gz"
+  },
+  {
+    "type": "file",
+    "oid": "94d65b14ba38b4ca467869bacb02843c6e619b4b",
+    "size": 34359738368,
+    "lfs": {
+      "oid": "c36953d751f271c9d01e7ab55d2bbb43588acc802131a58be897a42a7d898106",
+      "size": 34359738368,
+      "pointerSize": 136
+    },
+    "xetHash": "c224ee23dd47f97487c877c905fd91e1cc332c351a54c733cc88a9280e332466",
+    "path": "train.tar.gz.partaa"
+  },
+  {
+    "type": "file",
+    "oid": "e41a4d07c1f92cf86834b8cc5c21ab04dbe222ad",
+    "size": 34359738368,
+    "lfs": {
+      "oid": "a281b7316a0f7e2516fe1a936e8c71eced7a65a8fe87ecda42285f4cc8825cb3",
+      "size": 34359738368,
+      "pointerSize": 136
+    },
+    "xetHash": "65d536724c8988917236307749ad2dfda214055d5aa14eb6b5032d54f699e77f",
+    "path": "train.tar.gz.partab"
+  },
+  {
+    "type": "file",
+    "oid": "5a8b6b6a6a5c3cc60fab87bf21e8fb726cb30787",
+    "size": 34359738368,
+    "lfs": {
+      "oid": "ec191f6f70cf429a0b79d4f2529d06f2adfe7c334d83cbd67b09bff6fbb57157",
+      "size": 34359738368,
+      "pointerSize": 136
+    },
+    "xetHash": "b449ab75d385bd24ee969149fe106aa850a0b52d0529acd615a40143519d7f3f",
+    "path": "train.tar.gz.partac"
+  },
+  {
+    "type": "file",
+    "oid": "ae2139150eabf60f94f56ca3abc2da59d3d5a375",
+    "size": 31254171521,
+    "lfs": {
+      "oid": "18a6bba3ed2b905fd85c2a2f66873472d65b6b4db19a861ae39ed50bb31e264b",
+      "size": 31254171521,
+      "pointerSize": 136
+    },
+    "xetHash": "1fcabe6d9141064b29827a95c99f247ba97753c82864505c9932dd46ec253bfa",
+    "path": "train.tar.gz.partad"
+  },
+  {
+    "type": "file",
+    "oid": "e4ada8814b4505057a99afdea6c6fd0f5f70f6e2",
+    "size": 20399261433,
+    "lfs": {
+      "oid": "ed3dcac39968c08a220a3bf31d566d7a528d3cb0b8081b263d692e11a652d4f3",
+      "size": 20399261433,
+      "pointerSize": 136
+    },
+    "xetHash": "2a6af5b7daa344e200879a739557ce8b4a8cc912ac983993625e6af2ab7d0940",
+    "path": "val.tar.gz"
+  }
+]

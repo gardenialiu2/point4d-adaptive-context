@@ -1,0 +1,811 @@
+{
+  "status": "partial_inventory_not_frozen",
+  "dataset": "aharley/pointodyssey",
+  "revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+  "records": [
+    {
+      "sequence_id": "ani10_new_f",
+      "family": "animal10",
+      "historical_roles": [
+        "prior_fixed_length_cohort",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; previously used cohort",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1669,
+      "annotation_bytes": 183982758,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani11_new_f",
+      "family": "animal11",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani12_new_f",
+      "family": "animal12",
+      "historical_roles": [
+        "reserved_and_diagnostic_inspected"
+      ],
+      "evidence": [
+        "Original reservation and saved preparation; prior reported test outcomes for first two"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani14_new_f",
+      "family": "animal14",
+      "historical_roles": [
+        "prior_fixed_length_cohort",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; previously used cohort",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1379,
+      "annotation_bytes": 154459981,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani16_new_",
+      "family": "animal16",
+      "historical_roles": [
+        "scheduler_validation",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "G1 audited validation exports",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1515,
+      "annotation_bytes": 171426924,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani18_new_f",
+      "family": "animal18",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani1_new_",
+      "family": "animal1",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1181,
+      "annotation_bytes": 136456375,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani1_new_f",
+      "family": "animal1",
+      "historical_roles": [
+        "scheduler_validation",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "G1 audited validation exports",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1439,
+      "annotation_bytes": 163834542,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani3_new_",
+      "family": "animal3",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": false,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 2379,
+      "annotation_bytes": 264297585,
+      "dataset_split": "val",
+      "freshness": "unverified; not automatically fresh"
+    },
+    {
+      "sequence_id": "ani6_new_",
+      "family": "animal6",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "ani_new_",
+      "family": "ani_new_",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "animal8",
+      "family": "animal8",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "cab_e1_ego2",
+      "family": "cab_e1",
+      "historical_roles": [
+        "input_rejected",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "cab_h_bench_3rd",
+      "family": "cab_h_bench",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "character2_",
+      "family": "robot2",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "character4",
+      "family": "robot4",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "character5_f",
+      "family": "robot5",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "character6_f",
+      "family": "robot6",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "family": "cnb_dlab_0215",
+      "historical_roles": [
+        "prior_fixed_length_cohort",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; previously used cohort",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 3170,
+      "annotation_bytes": 751098166,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "cnb_dlab_0225_ego2",
+      "family": "cnb_dlab_0225",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": false,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 2600,
+      "annotation_bytes": 742231129,
+      "dataset_split": "val",
+      "freshness": "unverified; not automatically fresh"
+    },
+    {
+      "sequence_id": "dancingroom0_3rd",
+      "family": "dancingroom",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "dancingroom1_3rd2",
+      "family": "dancingroom",
+      "historical_roles": [
+        "previous_reserved_test_evaluated"
+      ],
+      "evidence": [
+        "Original reservation and saved preparation; prior reported test outcomes for first two"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "egobody_3rd",
+      "family": "egobody",
+      "historical_roles": [
+        "prior_fixed_length_cohort",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; previously used cohort",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1149,
+      "annotation_bytes": 442313344,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "footlab_ego1",
+      "family": "footlab",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "girl_egocentric",
+      "family": "girl",
+      "historical_roles": [
+        "known_occlusion_stress",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "gso_out_big",
+      "family": "gso_out_big",
+      "historical_roles": [
+        "prior_preparation_rejected"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "human_egocentric",
+      "family": "human",
+      "historical_roles": [
+        "prior_tracking"
+      ],
+      "evidence": [
+        {
+          "path": "/private/tmp/prior-more-videos.log",
+          "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "kg_ego1",
+      "family": "kg",
+      "historical_roles": [
+        "known_occlusion_stress",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "kg_ego2",
+      "family": "kg",
+      "historical_roles": [
+        "known_occlusion_stress",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "kitchen_gfloor_ego2",
+      "family": "kitchen_gfloor",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r0_new_f_",
+      "family": "robot0",
+      "historical_roles": [
+        "scheduler_training",
+        "prior_tracking"
+      ],
+      "evidence": [
+        "G1 audited training exports",
+        {
+          "path": "/private/tmp/prior-more-videos.log",
+          "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r1_new_",
+      "family": "robot1",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1400,
+      "annotation_bytes": 154547219,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r1_new_f",
+      "family": "robot1",
+      "historical_roles": [
+        "prior_fixed_length_cohort",
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; previously used cohort",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 1458,
+      "annotation_bytes": 166254965,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r3_new_f",
+      "family": "robot3",
+      "historical_roles": [
+        "prior_tracking"
+      ],
+      "evidence": [
+        {
+          "path": "/private/tmp/prior-more-videos.log",
+          "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r4_new_f",
+      "family": "robot4",
+      "historical_roles": [
+        "development_pilot"
+      ],
+      "evidence": [
+        "docs/SCHEDULER_FINISH.md at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r5_new_f",
+      "family": "robot5",
+      "historical_roles": [
+        "prior_tracking"
+      ],
+      "evidence": [
+        {
+          "path": "/private/tmp/prior-more-videos.log",
+          "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "r6_new_f",
+      "family": "robot6",
+      "historical_roles": [
+        "prior_tracking"
+      ],
+      "evidence": [
+        {
+          "path": "/private/tmp/prior-more-videos.log",
+          "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene1_0129_ego",
+      "family": "scene1_0129",
+      "historical_roles": [
+        "known_occlusion_stress",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_carb_h_tables_ego1",
+      "family": "scene_carb_h_tables",
+      "historical_roles": [
+        "known_occlusion_stress",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "results/occlusion-2026-11-26/selection.json at 29b846f974aff4360b9b4291376b5fcbda52a9c3",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_d78_0318_3rd",
+      "family": "scene_d78",
+      "historical_roles": [
+        "development_pilot"
+      ],
+      "evidence": [
+        "docs/SCHEDULER_FINISH.md at 29b846f974aff4360b9b4291376b5fcbda52a9c3"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_d78_3rd",
+      "family": "scene_d78",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 3929,
+      "annotation_bytes": 1023375781,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_d78_ego1",
+      "family": "scene_d78",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 3929,
+      "annotation_bytes": 771800096,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_d78_ego2",
+      "family": "scene_d78",
+      "historical_roles": [
+        "prior_annotation_inventory"
+      ],
+      "evidence": [
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 3929,
+      "annotation_bytes": 844616041,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_j716_3rd",
+      "family": "scene_j716",
+      "historical_roles": [
+        "scheduler_training"
+      ],
+      "evidence": [
+        "G1 audited training exports"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "scene_recording_20210910_S05_S06_0_ego1",
+      "family": "scene_recording_20210910_S05_S06",
+      "historical_roles": [
+        "input_rejected",
+        "prior_annotation_inventory",
+        "prior_input_inspected"
+      ],
+      "evidence": [
+        "configs/five-scene-sweep-selection.json; input inspection, no inference",
+        "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json",
+        {
+          "path": "/private/tmp/prior-occlusion-job.log",
+          "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+        }
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": false,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "rgb_count": 3039,
+      "annotation_bytes": 750719820,
+      "dataset_split": "val",
+      "freshness": "excluded_prior_family"
+    },
+    {
+      "sequence_id": "seminar_g110_0315_ego1",
+      "family": "seminar_g110_0315",
+      "historical_roles": [
+        "previous_reserved_test_evaluated"
+      ],
+      "evidence": [
+        "Original reservation and saved preparation; prior reported test outcomes for first two"
+      ],
+      "annotation_inspection": true,
+      "tracking_or_evaluation_exposure": true,
+      "exclude_from_fresh_test": true,
+      "backbone_training_exposure": "unresolved_by_scheduler_record",
+      "freshness": "excluded_prior_family"
+    }
+  ],
+  "broader_dataset": "pinned archive identities in ../dataset-tree.json; full scene/annotation inventory absent locally"
+}

@@ -1,0 +1,19 @@
+{
+  "task": "point4d-redesign-20261129",
+  "cpu_tests_passed": true,
+  "cohorts_frozen": false,
+  "source_inputs_revalidated": false,
+  "vivian_collection_contract_frozen": false,
+  "source_checkpoint_verified": false,
+  "task_host_backup_roundtrip_verified": false,
+  "autonomous_backup_verified": false,
+  "autonomous_watchdog_verified": false,
+  "exact_instance_deletion_tested": false,
+  "controller_survives_laptop_disconnect": false,
+  "spending_cap_usd": null,
+  "forecast_upper_usd": 16.571446452616847,
+  "hard_deadline_utc": null,
+  "laptop_drive_roundtrip_verified": true,
+  "exact_instance_guards_cpu_mock_tested": true,
+  "paid_compute_launched": false
+}

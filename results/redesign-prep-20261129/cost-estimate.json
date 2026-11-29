@@ -1,0 +1,140 @@
+{
+  "status": "prelaunch_estimate_not_spending_authorization",
+  "measured_redesign_gpu_boundaries": 0,
+  "historical_timing_source": {
+    "run_sha256": "b6641605de0764e9a6d69e918f4a6fc6fbb8d3af5dee32db6835716db0c59f03",
+    "ledger_sha256": "f485f38c863f02184d445c23d66d70dd5f6e1be467f9aff878903dd3105d9455",
+    "hardware": {
+      "upstream_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+      "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+      "checkpoint_file": "point4d_final.pt",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_total_memory_bytes": 85119205376,
+      "precision": "upstream bf16 autocast",
+      "frozen": true,
+      "gpu_uuid": "GPU-19f825c1-7873-55de-83b7-71251a853025",
+      "backend_kind": "point4d_cuda"
+    },
+    "candidate_seconds_by_length": {
+      "32": 1.6757860580000852,
+      "48": 2.783130816000039,
+      "64": 4.047049949999973,
+      "80": 5.312772751000011,
+      "96": 6.965614447000007,
+      "128": 10.798451672000056
+    },
+    "initial48_seconds": 4.510985166999944,
+    "peak_allocated_bytes": 31968430592,
+    "peak_reserved_bytes": 55348035584
+  },
+  "timing_limit": "one historical six-branch animal8 boundary on A100; forecast requires first real redesign boundary gate",
+  "terminal_continuations": "charged as full48 conservatively; repeated prefixes and model loads charged per boundary",
+  "mixed48": {
+    "boundaries": 48,
+    "candidate_calls": 288,
+    "all_model_calls": 3948,
+    "forecast_inference_seconds": 11936.555585411175,
+    "model_reload_seconds": 1135.2341937120036,
+    "input_load_and_serialization_allowance_seconds": 720,
+    "forecast_hours_before_setup_and_reserves": 3.8310527164231054
+  },
+  "fixed48_control40": {
+    "boundaries": 40,
+    "candidate_calls": 240,
+    "all_model_calls": 3480,
+    "forecast_inference_seconds": 10349.77024564015,
+    "model_reload_seconds": 946.028494760003,
+    "input_load_and_serialization_allowance_seconds": 600,
+    "forecast_hours_before_setup_and_reserves": 3.3043885390000423
+  },
+  "mixed48_only_cost": {
+    "forecast_hours_low": 5.331052716423105,
+    "forecast_hours_upper": 10.246579074634658,
+    "forecast_usd_low": 5.8108474609011855,
+    "forecast_usd_upper": 11.168771191351778,
+    "hourly_gpu_usd": 1.09,
+    "gpu": "one A100 80GB",
+    "persistent_disk_gb": 100,
+    "included_base_disk": true,
+    "additional_disk_not_included": true,
+    "setup_download_hours": [
+      0.5,
+      3
+    ],
+    "provisioning_hours": 0.25,
+    "warmup_profile_repetition_hours": [
+      0.25,
+      0.5
+    ],
+    "backup_hours": [
+      0.25,
+      0.5
+    ],
+    "deletion_reserve_hours": 0.25,
+    "failure_allowance": "50% of execution/loading/I/O in upper scenario"
+  },
+  "mixed48_plus_control40_cost": {
+    "forecast_hours_low": 8.635441255423148,
+    "forecast_hours_upper": 15.203161883134722,
+    "forecast_usd_low": 9.412630968411232,
+    "forecast_usd_upper": 16.571446452616847,
+    "hourly_gpu_usd": 1.09,
+    "gpu": "one A100 80GB",
+    "persistent_disk_gb": 100,
+    "included_base_disk": true,
+    "additional_disk_not_included": true,
+    "setup_download_hours": [
+      0.5,
+      3
+    ],
+    "provisioning_hours": 0.25,
+    "warmup_profile_repetition_hours": [
+      0.25,
+      0.5
+    ],
+    "backup_hours": [
+      0.25,
+      0.5
+    ],
+    "deletion_reserve_hours": 0.25,
+    "failure_allowance": "50% of execution/loading/I/O in upper scenario"
+  },
+  "hypothetical_control48_upper_cost": {
+    "forecast_hours_low": 9.296318963223156,
+    "forecast_hours_upper": 16.194478444834733,
+    "forecast_usd_low": 10.132987669913241,
+    "forecast_usd_upper": 17.65198150486986,
+    "hourly_gpu_usd": 1.09,
+    "gpu": "one A100 80GB",
+    "persistent_disk_gb": 100,
+    "included_base_disk": true,
+    "additional_disk_not_included": true,
+    "setup_download_hours": [
+      0.5,
+      3
+    ],
+    "provisioning_hours": 0.25,
+    "warmup_profile_repetition_hours": [
+      0.25,
+      0.5
+    ],
+    "backup_hours": [
+      0.25,
+      0.5
+    ],
+    "deletion_reserve_hours": 0.25,
+    "failure_allowance": "50% of execution/loading/I/O in upper scenario"
+  },
+  "control_shortage": "40 additional same-video fixed48 states available; 40 matched mixed rows predeclared; no 48-row control claimed",
+  "excluded_scope": "full learned-policy validation/test (policies, grids, fresh cohort durations absent); extra disk, ongoing snapshot storage; other project instances",
+  "snapshot_rate_usd_per_gb_hour": 6.849e-05,
+  "snapshot_100gb_usd_per_day": 0.164376,
+  "stop_rule": "one real training boundary, audit+durable backup, then recalculate upper forecast; no expansion beyond recorded cap",
+  "requires_before_cap_request": [
+    "fresh cohort input preparation or explicit documented shortage",
+    "operational autonomous host backup and deletion controller",
+    "Vivian versioned collection contract"
+  ]
+}

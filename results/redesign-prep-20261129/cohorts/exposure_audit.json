@@ -1,0 +1,62 @@
+{
+  "status": "expanded_prior_record_audit_incomplete_source_pool",
+  "sources": [
+    {
+      "path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/five-scene-lifecycle/verified-backup/outputs/five-scene-setup/inventory.json",
+      "sha256": "2c1f197b353883311dc2de102dffb0d14d6673b88b932598ca8d543c50c0f4cf"
+    },
+    {
+      "path": "/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-integration-cost-aware/outputs/scheduler-restart-20261124/pre-deletion-progress.tar.gz",
+      "sha256": "8799e61c1af34269f0f7e666bf9a2b62bbb52277996c52f02b76690742bf322c"
+    },
+    {
+      "path": "/private/tmp/prior-more-videos.log",
+      "sha256": "d58f38e7fb73b115af2e6f1599979f2be9dfa10a751f433ba782f60b8b6b709c"
+    },
+    {
+      "path": "/private/tmp/prior-occlusion-job.log",
+      "sha256": "f68e3d2d17956b0cc9cc45b57f61aef8a425184bdd7be6b51205dac5893aa2e5"
+    }
+  ],
+  "known_initial_sequences": 29,
+  "expanded_sequences": 46,
+  "excluded_families": [
+    "ani_new_",
+    "animal1",
+    "animal10",
+    "animal11",
+    "animal12",
+    "animal14",
+    "animal16",
+    "animal18",
+    "animal6",
+    "animal8",
+    "cab_e1",
+    "cab_h_bench",
+    "cnb_dlab_0215",
+    "dancingroom",
+    "egobody",
+    "footlab",
+    "girl",
+    "gso_out_big",
+    "human",
+    "kg",
+    "kitchen_gfloor",
+    "robot0",
+    "robot1",
+    "robot2",
+    "robot3",
+    "robot4",
+    "robot5",
+    "robot6",
+    "scene1_0129",
+    "scene_carb_h_tables",
+    "scene_d78",
+    "scene_j716",
+    "scene_recording_20210910_S05_S06",
+    "seminar_g110_0315"
+  ],
+  "tracking_scores_used_for_selection": false,
+  "annotation_only_distinguished": true,
+  "remaining": "broader annotation/RGB scene metadata, full family review, audit remaining prior output manifests before freeze"
+}

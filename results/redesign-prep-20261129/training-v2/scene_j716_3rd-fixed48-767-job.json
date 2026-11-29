@@ -1,0 +1,278 @@
+{
+  "sequence_id": "scene_j716_3rd",
+  "policy": "fixed48",
+  "prefix_lengths": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+  ],
+  "model_prefix_end": 767,
+  "model_endpoint": 999,
+  "source_prefix_end": 767,
+  "source_all_new_start": 768,
+  "candidate_calls": 6,
+  "continuation_calls": 27,
+  "prefix_replay_calls": 19,
+  "branch_calls": {
+    "32": [
+      {
+        "start": 760,
+        "end": 791,
+        "length": 32,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 784,
+        "end": 831,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 824,
+        "end": 871,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 864,
+        "end": 911,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 904,
+        "end": 951,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 944,
+        "end": 991,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 984,
+        "end": 999,
+        "length": 16,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "48": [
+      {
+        "start": 760,
+        "end": 807,
+        "length": 48,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 800,
+        "end": 847,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 840,
+        "end": 887,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 880,
+        "end": 927,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 920,
+        "end": 967,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 960,
+        "end": 999,
+        "length": 40,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "64": [
+      {
+        "start": 760,
+        "end": 823,
+        "length": 64,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 816,
+        "end": 863,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 856,
+        "end": 903,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 896,
+        "end": 943,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 936,
+        "end": 983,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 976,
+        "end": 999,
+        "length": 24,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "80": [
+      {
+        "start": 760,
+        "end": 839,
+        "length": 80,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 832,
+        "end": 879,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 872,
+        "end": 919,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 912,
+        "end": 959,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 952,
+        "end": 999,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      }
+    ],
+    "96": [
+      {
+        "start": 760,
+        "end": 855,
+        "length": 96,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 848,
+        "end": 895,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 888,
+        "end": 935,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 928,
+        "end": 975,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 968,
+        "end": 999,
+        "length": 32,
+        "role": "continuation",
+        "terminal": true
+      }
+    ],
+    "128": [
+      {
+        "start": 760,
+        "end": 887,
+        "length": 128,
+        "role": "candidate",
+        "terminal": false
+      },
+      {
+        "start": 880,
+        "end": 927,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 920,
+        "end": 967,
+        "length": 48,
+        "role": "continuation",
+        "terminal": false
+      },
+      {
+        "start": 960,
+        "end": 999,
+        "length": 40,
+        "role": "continuation",
+        "terminal": true
+      }
+    ]
+  },
+  "sequence_manifest_sha256": "f64d9a3c17f3d9823f25668bc60af8fb4c374694b6556d802b9f091e5c7739d6"
+}

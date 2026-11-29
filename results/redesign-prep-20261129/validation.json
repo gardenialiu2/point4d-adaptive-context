@@ -1,0 +1,11 @@
+{
+  "verified_utc": "2026-11-29T23:04:33.839093+00:00",
+  "command": "python3 -m pytest tests/test_mixed_history.py tests/test_redesign_cohorts.py tests/test_redesign_lifecycle.py tests/test_triple_runner.py tests/test_handoff.py tests/test_three_way_contracts.py tests/test_sixway_validation.py tests/test_pointodyssey_importer.py tests/test_input_bridge.py tests/test_triple_feature_export.py -q",
+  "exit_code": 0,
+  "passed": 129,
+  "duration_seconds": 26.77,
+  "git_diff_check": "passed",
+  "GPU_results": false,
+  "lifecycle_tests": "CPU mocks only; live autonomous controller unverified",
+  "smoke_check": "portable real saved-data example passed; no new inference"
+}
