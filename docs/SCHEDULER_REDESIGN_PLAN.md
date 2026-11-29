@@ -121,6 +121,10 @@ Required outputs: per-video error/runtime/memory table; accuracy-versus-runtime 
 
 Gardenia and Vivian jointly choose the new headline only after the fresh freeze/test sequence. Keep original and redesigned results clearly versioned. Do not claim that a 1 cm hindsight pilot difference is an observed gain from retraining, or that a runtime budget implies equal FLOPs. In Overleaf, preserve every `TODO Vivian` for Vivian and mark Gardenia's new prose in red for review.
 
+## Thunder execution handoff
+
+Use [Gardenia's Thunder execution guide](THUNDER_REDESIGN_EXECUTION.md) for the next agent. It records current access/storage constraints, exact source branches, remaining mixed-history implementation, cohort preparation, and the backup/deletion and spending gates. The guide is an execution specification; it does not mark GPU collection or redesigned-policy evaluation complete.
+
 ## Concrete first handoff
 
 1. Gardenia: G1 saved-data index and handoff are committed. Continue with G2's new cohort inventory; verify restored GPU/data access without launching a paid job.
