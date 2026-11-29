@@ -1,0 +1,569 @@
+{
+  "status": "passed",
+  "counts": {
+    "train_original98": 98,
+    "train_replacements2": 2,
+    "validation20": 20,
+    "originally_unscorable2": 2
+  },
+  "raw_archives_audited": 122,
+  "raw_archive_bytes": 1424617525,
+  "branch_tracks_audited": 732,
+  "npz_payloads_checked": 2084,
+  "source_file_hashes_verified": 13230,
+  "max_reproduced_label_difference_m": 0.00012121578447477077,
+  "train_scene_families": [
+    "ani_new_",
+    "animal11",
+    "animal18",
+    "animal6",
+    "animal8",
+    "cab_h_bench",
+    "footlab",
+    "kitchen_gfloor",
+    "robot0",
+    "scene_j716"
+  ],
+  "validation_scene_families": [
+    "animal1",
+    "animal16"
+  ],
+  "family_overlap": [],
+  "completed_export_preserves_original98_exactly": true,
+  "excluded_originals": [
+    {
+      "cohort": "originally_unscorable2",
+      "split": "train",
+      "sequence_id": "ani18_new_f",
+      "boundary_index": 18,
+      "state_id": "a6c32db0fd601d91ae531105ed391a99543ddae0bbc5b0230745f3111e998099",
+      "archive_path": "40azznn2/aacdd7e06b13e8cf20e644aa.tar.gz",
+      "archive_sha256": "4dc5c76de33b266150ece19599727732ec80187f1be4d371465eb3910df010ec",
+      "archive_bytes": 8115973,
+      "archive_hash_in_original_manifest": false,
+      "run_sha256": "3eb201c3bea468e91845f7814729a05415e773dfc41d1300e867b38298adbc5c",
+      "ground_truth_sha256": "623d1a1225ae82a9b5c6196f2ad7ad468ae2b50d92b4747abb397e1495b0d3f7",
+      "last_valid_ground_truth_frame": 821,
+      "query_count": 32,
+      "query_ids": [
+        "p8478",
+        "p8279",
+        "p8493",
+        "p8269",
+        "p8421",
+        "p8484",
+        "p8379",
+        "p8295",
+        "p8492",
+        "p8373",
+        "p8261",
+        "p8476",
+        "p8408",
+        "p8410",
+        "p8390",
+        "p8431",
+        "p8435",
+        "p8283",
+        "p8266",
+        "p8414",
+        "p8453",
+        "p8273",
+        "p8376",
+        "p8488",
+        "p8372",
+        "p8432",
+        "p8387",
+        "p8328",
+        "p8481",
+        "p8329",
+        "p8449",
+        "p8285"
+      ],
+      "prefix_end": 727,
+      "candidate_start": 720,
+      "delayed_start": 848,
+      "all_new_start": 728,
+      "end": 999,
+      "delayed_valid_point_frames": 0,
+      "all_new_valid_point_frames": 3005,
+      "prefix_sources": [
+        {
+          "pass": 0,
+          "member": "boundary/shared_prefix/pass_000.npz",
+          "sha256": "32c633633e53bf93f8af99ca160843b76c8bd4d65518a1d6e5e8a0c470f01c07",
+          "start": 0,
+          "end": 47
+        },
+        {
+          "pass": 1,
+          "member": "boundary/shared_prefix/pass_001.npz",
+          "sha256": "d9557398ccfce22a67e866acbe268c620b4f4278e62c97be95f43868797d7d0b",
+          "start": 40,
+          "end": 87
+        },
+        {
+          "pass": 2,
+          "member": "boundary/shared_prefix/pass_002.npz",
+          "sha256": "7a49dab6609e64147a9039440709ee8eaa4d1a18b1571362fd3695bb321f621e",
+          "start": 80,
+          "end": 127
+        },
+        {
+          "pass": 3,
+          "member": "boundary/shared_prefix/pass_003.npz",
+          "sha256": "601660b335673eb04e8946cb74648ee551151788c4b5f116c1175944727f7c93",
+          "start": 120,
+          "end": 167
+        },
+        {
+          "pass": 4,
+          "member": "boundary/shared_prefix/pass_004.npz",
+          "sha256": "e139a5fcac2c5163e6776e3aa7aa8f2c0ab70482a375501aaf2414f449cb74c2",
+          "start": 160,
+          "end": 207
+        },
+        {
+          "pass": 5,
+          "member": "boundary/shared_prefix/pass_005.npz",
+          "sha256": "374ec08b5a6fd701d96a3cb4effc409c72c7d255f9da288aabfd8f1a9c8dab72",
+          "start": 200,
+          "end": 247
+        },
+        {
+          "pass": 6,
+          "member": "boundary/shared_prefix/pass_006.npz",
+          "sha256": "c43b5e387a57dcb5eeb98fae4eb5abd0273105a54233e255710b725043c66667",
+          "start": 240,
+          "end": 287
+        },
+        {
+          "pass": 7,
+          "member": "boundary/shared_prefix/pass_007.npz",
+          "sha256": "cf5605b9da6aced9cebc94b0c35a34a3bfb68aaf1f18e4c89eae32a5a70d136c",
+          "start": 280,
+          "end": 327
+        },
+        {
+          "pass": 8,
+          "member": "boundary/shared_prefix/pass_008.npz",
+          "sha256": "276d3fcaee7a74f051f9f1374063145b32c82319bb37659cd93191e15ba18ba3",
+          "start": 320,
+          "end": 367
+        },
+        {
+          "pass": 9,
+          "member": "boundary/shared_prefix/pass_009.npz",
+          "sha256": "4067bb8f1d5137e397a2ffecd4911ea5b916438777ecc2f5b37c46c38c44b40c",
+          "start": 360,
+          "end": 407
+        },
+        {
+          "pass": 10,
+          "member": "boundary/shared_prefix/pass_010.npz",
+          "sha256": "31f7821f3947b94de83b7c8c968d924982b2246886d403e65d8f7c661e1721b1",
+          "start": 400,
+          "end": 447
+        },
+        {
+          "pass": 11,
+          "member": "boundary/shared_prefix/pass_011.npz",
+          "sha256": "2f2da44ed68ab51561aa19ee5072dbd8a4c6743dbc7bbe2fe3460eccf5d33887",
+          "start": 440,
+          "end": 487
+        },
+        {
+          "pass": 12,
+          "member": "boundary/shared_prefix/pass_012.npz",
+          "sha256": "f62d48dc4dd60beeb5a1d17008151468b601f0083809daca7045d9559dcf4cbe",
+          "start": 480,
+          "end": 527
+        },
+        {
+          "pass": 13,
+          "member": "boundary/shared_prefix/pass_013.npz",
+          "sha256": "0e8a2a0826a7a2b53cbec134edbce6eb07c504cd35c3071965d5a21089f5003d",
+          "start": 520,
+          "end": 567
+        },
+        {
+          "pass": 14,
+          "member": "boundary/shared_prefix/pass_014.npz",
+          "sha256": "ea0c9e0e0e46fbf52426cba584ece8497e44a40d128c4950ee258ab480ae9ca6",
+          "start": 560,
+          "end": 607
+        },
+        {
+          "pass": 15,
+          "member": "boundary/shared_prefix/pass_015.npz",
+          "sha256": "fa8de32a4b0fb9b1ff111249b9a4a05d8c35824b2b0b1d94d764f84c2b0f2bf8",
+          "start": 600,
+          "end": 647
+        },
+        {
+          "pass": 16,
+          "member": "boundary/shared_prefix/pass_016.npz",
+          "sha256": "55c90e75b4672dde7098d067d7c69ea6f7ff3bf35583fc370036189b149ce8b2",
+          "start": 640,
+          "end": 687
+        },
+        {
+          "pass": 17,
+          "member": "boundary/shared_prefix/pass_017.npz",
+          "sha256": "5675083e74fbf36bdf3113e79dcfe43c7014b01aba41ca01d2052b2f9e5398cf",
+          "start": 680,
+          "end": 727
+        }
+      ],
+      "branches": {
+        "32": {
+          "member": "boundary/branch_32/tracks.npz",
+          "sha256": "154ac010faae9fdaca55c0e53ec9c39afb025527e67a8e46d52ac050722db887",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "48": {
+          "member": "boundary/branch_48/tracks.npz",
+          "sha256": "5b48364be9fb42aaf5689601b1c5088fdbf4ede66540521fb199a41a19a0d237",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "64": {
+          "member": "boundary/branch_64/tracks.npz",
+          "sha256": "7f05fa315e067b54d8360b3d46ad3223f5cd815297e0fc89a35cb6baa43a0d60",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "80": {
+          "member": "boundary/branch_80/tracks.npz",
+          "sha256": "0e42655e298c52aa1a7d973ecca9f0d6523199c2520499f2aa38ec30c454bff2",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "96": {
+          "member": "boundary/branch_96/tracks.npz",
+          "sha256": "f99b5acac8b1601149f8a840f68252d367341924489bb21bfe62b074673f6c92",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "128": {
+          "member": "boundary/branch_128/tracks.npz",
+          "sha256": "9e3a73419aa979062384556fdc0fca7cd61ea920801ee1349454f539177023b7",
+          "shape": [
+            280,
+            32,
+            3
+          ],
+          "start": 720,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        }
+      },
+      "feature_status": "Raw completed-chunk tracks/confidence available; six-feature extraction still to be performed by Vivian"
+    },
+    {
+      "cohort": "originally_unscorable2",
+      "split": "train",
+      "sequence_id": "ani18_new_f",
+      "boundary_index": 20,
+      "state_id": "2043e8883694b3da962102614ec1334610784a80095f6a25bec8d5c5aca3a453",
+      "archive_path": "js2kifsi/423d49b273ff3c0b3637e687.tar.gz",
+      "archive_sha256": "82b3ca5261203229f0ff3bb5928b9c23cc94b751db43988fb0fe890e293f0c27",
+      "archive_bytes": 6691207,
+      "archive_hash_in_original_manifest": false,
+      "run_sha256": "9d36b042cad8cb2c2ffd06c1cf911f6608140be98f11bb2fdf751dce1a60d8aa",
+      "ground_truth_sha256": "623d1a1225ae82a9b5c6196f2ad7ad468ae2b50d92b4747abb397e1495b0d3f7",
+      "last_valid_ground_truth_frame": 821,
+      "query_count": 32,
+      "query_ids": [
+        "p8478",
+        "p8279",
+        "p8493",
+        "p8269",
+        "p8421",
+        "p8484",
+        "p8379",
+        "p8295",
+        "p8492",
+        "p8373",
+        "p8261",
+        "p8476",
+        "p8408",
+        "p8410",
+        "p8390",
+        "p8431",
+        "p8435",
+        "p8283",
+        "p8266",
+        "p8414",
+        "p8453",
+        "p8273",
+        "p8376",
+        "p8488",
+        "p8372",
+        "p8432",
+        "p8387",
+        "p8328",
+        "p8481",
+        "p8329",
+        "p8449",
+        "p8285"
+      ],
+      "prefix_end": 807,
+      "candidate_start": 800,
+      "delayed_start": 928,
+      "all_new_start": 808,
+      "end": 999,
+      "delayed_valid_point_frames": 0,
+      "all_new_valid_point_frames": 445,
+      "prefix_sources": [
+        {
+          "pass": 0,
+          "member": "boundary/shared_prefix/pass_000.npz",
+          "sha256": "32c633633e53bf93f8af99ca160843b76c8bd4d65518a1d6e5e8a0c470f01c07",
+          "start": 0,
+          "end": 47
+        },
+        {
+          "pass": 1,
+          "member": "boundary/shared_prefix/pass_001.npz",
+          "sha256": "3fa40a4a13c64c5c199d9964a90f9bb594cd6eb205f3d08ffb0d4fc0ebb46079",
+          "start": 40,
+          "end": 87
+        },
+        {
+          "pass": 2,
+          "member": "boundary/shared_prefix/pass_002.npz",
+          "sha256": "116891f725acc74b57fda39f5db126136b7e65e72b61cffc8b9e028e5f342f73",
+          "start": 80,
+          "end": 127
+        },
+        {
+          "pass": 3,
+          "member": "boundary/shared_prefix/pass_003.npz",
+          "sha256": "b7806b205f6fcad5e6d8890f3b747f202e1de47ba5b23cb909eb7acbbdf1da33",
+          "start": 120,
+          "end": 167
+        },
+        {
+          "pass": 4,
+          "member": "boundary/shared_prefix/pass_004.npz",
+          "sha256": "1e9c046260c5cd1596b2d1a2d330ac0054ddb3fbc0fa29e22e3eb3fc37ba69dc",
+          "start": 160,
+          "end": 207
+        },
+        {
+          "pass": 5,
+          "member": "boundary/shared_prefix/pass_005.npz",
+          "sha256": "ba063f0d5b4994590a1db760b438bca556d739fda4cb4a38cfb209c158bccc40",
+          "start": 200,
+          "end": 247
+        },
+        {
+          "pass": 6,
+          "member": "boundary/shared_prefix/pass_006.npz",
+          "sha256": "1314f798360a44b4c695a5cbd12e35e9b18cc4e40f6e1686a0f42a11805736fa",
+          "start": 240,
+          "end": 287
+        },
+        {
+          "pass": 7,
+          "member": "boundary/shared_prefix/pass_007.npz",
+          "sha256": "a40f27d305167bcb4231d9ae072de0d1a2d2f0a9cb0d2cef3c5193fe0c6bd812",
+          "start": 280,
+          "end": 327
+        },
+        {
+          "pass": 8,
+          "member": "boundary/shared_prefix/pass_008.npz",
+          "sha256": "c586ca24fb7b80d37065de62f9a416a7134718ee1388d4cde8ff0fae110854ff",
+          "start": 320,
+          "end": 367
+        },
+        {
+          "pass": 9,
+          "member": "boundary/shared_prefix/pass_009.npz",
+          "sha256": "a4e7ca04929f58c8e482d5d9fca07a67565ba929175a46b61eb92db3e1f5b534",
+          "start": 360,
+          "end": 407
+        },
+        {
+          "pass": 10,
+          "member": "boundary/shared_prefix/pass_010.npz",
+          "sha256": "7beaac81767abd9aa3967431cd49aeedc1ce3fadaf138b3da92f645b6676841f",
+          "start": 400,
+          "end": 447
+        },
+        {
+          "pass": 11,
+          "member": "boundary/shared_prefix/pass_011.npz",
+          "sha256": "6b8ce811a8c90e687162c91fdc9b2c6113934d0006c458e0882a90f8ed1c49fd",
+          "start": 440,
+          "end": 487
+        },
+        {
+          "pass": 12,
+          "member": "boundary/shared_prefix/pass_012.npz",
+          "sha256": "5da5146f23c14d1b39feb0b5ed1bbe753876821189508af013073377c4de797c",
+          "start": 480,
+          "end": 527
+        },
+        {
+          "pass": 13,
+          "member": "boundary/shared_prefix/pass_013.npz",
+          "sha256": "dbbf5c7955180b47609b5d5fb78c8f077562101180e350cf76e62eafb74ad109",
+          "start": 520,
+          "end": 567
+        },
+        {
+          "pass": 14,
+          "member": "boundary/shared_prefix/pass_014.npz",
+          "sha256": "00e6e9063e60e53d825f3dba1b75ed525010501ce38be27afaa43cbf4d475d89",
+          "start": 560,
+          "end": 607
+        },
+        {
+          "pass": 15,
+          "member": "boundary/shared_prefix/pass_015.npz",
+          "sha256": "ac0f7fad1a206493f038eef72306c06890303aaabf68f9fccf92eb2546c1c6d8",
+          "start": 600,
+          "end": 647
+        },
+        {
+          "pass": 16,
+          "member": "boundary/shared_prefix/pass_016.npz",
+          "sha256": "8bf385cd5239477b62c40dadcfcf2dcc9c87fbf5dc791dd91a67749105d2f237",
+          "start": 640,
+          "end": 687
+        },
+        {
+          "pass": 17,
+          "member": "boundary/shared_prefix/pass_017.npz",
+          "sha256": "48fb9e58364e76212e6ade4b0291b8aa383d974702dc60b8e470c249509bcb8b",
+          "start": 680,
+          "end": 727
+        },
+        {
+          "pass": 18,
+          "member": "boundary/shared_prefix/pass_018.npz",
+          "sha256": "3916c1b314567312827782ea1f9bfc9fb76e27d23c9a81df4ab218ad4c023eda",
+          "start": 720,
+          "end": 767
+        },
+        {
+          "pass": 19,
+          "member": "boundary/shared_prefix/pass_019.npz",
+          "sha256": "560f605d7efebc4554bfcd932210fa42a179a186719d7d714d29e36a9efad2e1",
+          "start": 760,
+          "end": 807
+        }
+      ],
+      "branches": {
+        "32": {
+          "member": "boundary/branch_32/tracks.npz",
+          "sha256": "debab09d7660fd1f8de33fc05a37cae60276e3a27b5096d8433fcc1a4a1e5230",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "48": {
+          "member": "boundary/branch_48/tracks.npz",
+          "sha256": "ee69d5cba38788382e6fe3ce0dcdd4fa8a291bd630d21151a26d8970623c708c",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "64": {
+          "member": "boundary/branch_64/tracks.npz",
+          "sha256": "c6967fdebc4bf8810e955fa813ce486af252ce5b139b3cc50e6a7b0acbae4fb3",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "80": {
+          "member": "boundary/branch_80/tracks.npz",
+          "sha256": "8a80b31254f8692e8f67650efa0a45025109c7f445e1a527c31954bfdc55bfed",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "96": {
+          "member": "boundary/branch_96/tracks.npz",
+          "sha256": "6962063eb79e30582eee00a43f92f1fb884316d6aa5dc124f52e49b5219790df",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        },
+        "128": {
+          "member": "boundary/branch_128/tracks.npz",
+          "sha256": "b07bc155a3a80b02364abee47e12a9ec2cf262ceac7a352e474fee1a23d4aebe",
+          "shape": [
+            200,
+            32,
+            3
+          ],
+          "start": 800,
+          "end": 999,
+          "reproduced_delayed_epe": null
+        }
+      },
+      "feature_status": "Raw completed-chunk tracks/confidence available; six-feature extraction still to be performed by Vivian"
+    }
+  ],
+  "cohort_rule": "Use original98 + validation20 for paired target ablation; alternatives remain explicitly separate",
+  "not_established": "No assertion that a historical fitted model used 98 rather than completed100 without its training provenance"
+}

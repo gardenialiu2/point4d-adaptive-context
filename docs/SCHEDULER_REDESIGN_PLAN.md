@@ -1,6 +1,6 @@
 # Scheduler redesign: Gardenia and Vivian
 
-Updated November 29, 2026. Status: plan ready for implementation; only the scoring-window pilot below is complete. Owners are Gardenia (tracking/data execution) and Vivian (scoring/features/models). Neither person is assigned the other's existing paper TODOs.
+Updated November 29, 2026. Status: scoring-window pilot and G1 saved-data audit/handoff complete; redesigned fitting and GPU phases remain open. Owners are Gardenia (tracking/data execution) and Vivian (scoring/features/models). Neither person is assigned the other's existing paper TODOs.
 
 ## What we want to establish
 
@@ -14,7 +14,7 @@ These changes are hypotheses to test, not improvements already established by th
 
 ### Gardenia
 
-- [ ] **G1 — Package the saved data.** Identify the original 98 usable training boundaries and 20 validation boundaries, their branch predictions, raw completed-chunk outputs, annotations, state IDs, and hashes. Keep the later 100-row replacement export separate until its use is declared. Deliver a data index Vivian can use without GPU access.
+- [x] **G1 — Package the saved data.** Audited all 122 saved decisions: original 98 training rows, two later replacements, 20 validation rows, and two original unscorable attempts. Delivered the [CPU handoff and cohort guide](SCHEDULER_DATA_HANDOFF.md), checksummed source index, raw download links, and a runnable real six-candidate example. Vivian's access to the shared files is verified. The original 98 and completed 100 remain explicitly versioned.
 - [ ] **G2 — Prepare the expanded cohorts.** Produce family-disjoint training/validation/fresh ordinary-test/fresh heavy-occlusion-test manifests. Record which videos and camera views have already been inspected or evaluated. Prepare queries, frame mappings, and input checks; keep related views in the same family.
 - [ ] **G3 — Collect mixed-length histories.** Implement immutable-state collection under the three prefix policies below, using Vivian's scoring/feature contract. Export six candidate branches, completed-chunk signals, and measured costs from each saved state.
 - [ ] **G4 — Profile and run full policies.** Measure candidate costs, integrate Vivian's frozen policies, then run matched validation and final evaluation through one runner. Include feature/decision overhead in policy runtime. Run the required state-isolation and frame-coverage checks before expanding a batch.
@@ -42,7 +42,7 @@ These changes are hypotheses to test, not improvements already established by th
 
 ## What is already available
 
-- The local collection has all **98 original training archives and 20 validation archives**. These contain six candidate tracks and ground truth; rescoring does not need new Point4D inference.
+- The [completed G1 handoff](SCHEDULER_DATA_HANDOFF.md) includes all **98 original usable training decisions, two replacement decisions, 20 validation decisions, and two original unscorable attempts**. The original training plan was 10 videos × 10 decisions = 100; two late decisions in `ani18_new_f` had no valid annotations in their delayed scoring windows. Earlier replacement boundaries 15 and 17 yield a usable 100-row export, with the original 98 unchanged. The two excluded attempts become scorable under the all-new target, but cannot join a paired delayed/all-new comparison. Saved tracks and ground truth support CPU rescoring without new Point4D inference. An export alone does not establish which rows trained the historical model.
 - The [completed pilot](SCORING_WINDOW_PILOT.md) compared all 20 original validation decisions from two videos. Including all new frames changed the hindsight-best length at 4/20 boundaries. Mean hindsight regret of the original winner was 0.0100 m; maximum was 0.1418 m. Holding the original scale fixed reduced mean regret to 0.0037 m. These are label diagnostics, not retrained-policy results.
 - The pilot's memory/runtime check found that 32 had the lowest candidate peak memory at 20/20 boundaries, while 48 had the lowest candidate time per new frame at 20/20. A memory penalty is therefore not an exact runtime objective.
 - The current six-feature implementation is on [`scheduler-improved`](https://github.com/gardenialiu2/point4d-adaptive-context/tree/29b846f974aff4360b9b4291376b5fcbda52a9c3), including `src/adaptive_point4d/scheduler.py`. Main and the locally inspected label exports still contain older three-feature assumptions. Reconcile these versions before fitting.
@@ -123,9 +123,9 @@ Gardenia and Vivian jointly choose the new headline only after the fresh freeze/
 
 ## Concrete first handoff
 
-1. Gardenia: commit the saved-data index and the new cohort inventory; verify restored GPU/data access without launching a paid job.
+1. Gardenia: G1 saved-data index and handoff are committed. Continue with G2's new cohort inventory; verify restored GPU/data access without launching a paid job.
 2. Vivian: pin the six-feature extractor and scorer; reproduce one original row, then generate both label sets and matched CPU fits.
 3. Together: inspect validation results, approve the mixed-history manifest/cost estimate and spending cap, and freeze the GPU pilot configuration.
 4. Gardenia: execute the real gate, then the declared collection; Vivian consumes the exports and returns frozen policies for validation.
 
-The next GPU phase depends on those specific artifacts. The plan and prior scoring-window pilot are available now; mixed-history collection and redesigned-policy evaluation remain to be done.
+The next GPU phase depends on those specific artifacts. The plan, prior scoring-window pilot, and G1 data handoff are available now; mixed-history collection and redesigned-policy evaluation remain to be done.
