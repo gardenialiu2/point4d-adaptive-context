@@ -26,6 +26,7 @@ from adaptive_point4d.contracts import (
     PolicyDecision,
     validate_decision,
 )
+from adaptive_point4d.feature_contract import FEATURE_CONTRACT_VERSION, extract_decision_row
 from adaptive_point4d.features import extract_confidence_features, track_summaries
 from adaptive_point4d.scheduler import choose_length, load_scheduler
 
@@ -165,15 +166,32 @@ def _learned_direct(
     previous = None
     if partner and partner.get("traj_tail") is not None and partner.get("frame_tail") is not None:
         previous = (partner["frame_tail"], partner["traj_tail"])
-    row = {
-        "confidence_median": features.confidence_median,
-        "confidence_lower_quantile": features.confidence_lower_quantile,
-        "low_confidence_fraction": features.low_confidence_fraction,
-        "previous_chunks": earlier,
-    }
-    row.update(track_summaries(result.trajectories_global, result.confidence, result.frame_ids, previous))
     saved = load_scheduler(scheduler_path)
-    action = choose_length(saved, row, config.get("model_name"), config.get("lengths"))
+    if config.get("feature_contract") == FEATURE_CONTRACT_VERSION:
+        row = extract_decision_row(result, previous_tracks=previous, previous_chunks=earlier)
+        if config.get("runtime_table_s") is not None:
+            row["runtime_table_s"] = config["runtime_table_s"]
+        if config.get("memory_gib") is not None:
+            row["memory_gib"] = config["memory_gib"]
+        action = choose_length(
+            saved,
+            row,
+            config.get("model_name"),
+            config.get("lengths"),
+            cost=str(config.get("cost", "memory")),
+            penalty=config.get("penalty"),
+            memory_limit_gib=config.get("memory_limit_gib"),
+            require_measured=True,
+        )
+    else:
+        row = {
+            "confidence_median": features.confidence_median,
+            "confidence_lower_quantile": features.confidence_lower_quantile,
+            "low_confidence_fraction": features.low_confidence_fraction,
+            "previous_chunks": earlier,
+        }
+        row.update(track_summaries(result.trajectories_global, result.confidence, result.frame_ids, previous))
+        action = choose_length(saved, row, config.get("model_name"), config.get("lengths"))
     decision = PolicyDecision(
         policy_version=SIX_WAY_VERSION,
         policy_name="learned_direct",

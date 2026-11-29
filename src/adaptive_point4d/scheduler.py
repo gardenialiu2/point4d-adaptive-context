@@ -135,11 +135,16 @@ def _names_for_choice(saved: dict[str, Any], model_name: str) -> tuple[str, ...]
     return CURRENT_FEATURES
 
 
-def _current_features(row: dict[str, Any], names: tuple[str, ...] = CURRENT_FEATURES) -> np.ndarray:
+def _current_features(
+    row: dict[str, Any],
+    names: tuple[str, ...] = CURRENT_FEATURES,
+    *,
+    require_measured: bool = False,
+) -> np.ndarray:
     values = []
     for name in names:
         if name not in row or row[name] is None:
-            if name in OPTIONAL_FEATURES:
+            if name in OPTIONAL_FEATURES and not require_measured:
                 values.append(0.0)
                 continue
             raise SchedulerError(f"row is missing {name}")
@@ -150,10 +155,15 @@ def _current_features(row: dict[str, Any], names: tuple[str, ...] = CURRENT_FEAT
     return array
 
 
-def _history_block(chunk: dict[str, Any] | None, names: tuple[str, ...] = CURRENT_FEATURES) -> np.ndarray:
+def _history_block(
+    chunk: dict[str, Any] | None,
+    names: tuple[str, ...] = CURRENT_FEATURES,
+    *,
+    require_measured: bool = False,
+) -> np.ndarray:
     if chunk is None:
         return np.zeros(len(names) + 2, dtype=float)
-    features = _current_features(chunk, names)
+    features = _current_features(chunk, names, require_measured=require_measured)
     length = int(chunk["chosen_length"])
     if length not in LENGTHS:
         raise SchedulerError(f"previous chosen length must be one of {LENGTHS}")
@@ -164,20 +174,31 @@ def feature_matrix(
     rows: list[dict[str, Any]],
     history: bool,
     names: tuple[str, ...] | None = None,
+    *,
+    require_measured: bool = False,
 ) -> np.ndarray:
-    """Stack one feature schema, optionally plus the two previous chunks."""
+    """Stack one feature schema, optionally plus the two previous chunks.
+
+    A missing history slot is an explicit zero block whose last entry is 0.
+    A present slot ends in 1, and its length is divided by 128. With
+    ``require_measured``, a present chunk may not leave speed, confidence
+    drop, or overlap blank. The older default still fills those three with 0
+    so a saved model keeps the vector width it was fit on.
+    """
 
     used = CURRENT_FEATURES if names is None else names
     vectors = []
     for row in rows:
-        current = _current_features(row, used)
+        current = _current_features(row, used, require_measured=require_measured)
         if not history:
             vectors.append(current)
             continue
         chunks = list(row.get("previous_chunks") or [])[-HISTORY_CHUNKS:]
         missing = HISTORY_CHUNKS - len(chunks)
         blocks = [_history_block(None, used) for _ in range(missing)]
-        blocks.extend(_history_block(chunk, used) for chunk in chunks)
+        blocks.extend(
+            _history_block(chunk, used, require_measured=require_measured) for chunk in chunks
+        )
         vectors.append(np.concatenate([current, *blocks]))
     return np.vstack(vectors)
 
@@ -731,8 +752,19 @@ def choose_length(
     row: dict[str, Any],
     model_name: str | None = None,
     menu: Any | None = None,
+    *,
+    cost: str = "memory",
+    penalty: float | None = None,
+    memory_limit_gib: float | None = None,
+    require_measured: bool = False,
 ) -> int:
-    """Pick a length. ``menu`` restricts the choice; the model still predicts six errors."""
+    """Pick a length. ``menu`` restricts the choice; the model still predicts six errors.
+
+    The default cost is peak memory in GiB, using the penalty stored in the
+    fit. ``cost="zero"`` ignores that penalty. ``cost`` may also be a runtime
+    key from ``cost_chooser``. A memory limit drops lengths that do not fit
+    before the penalty is applied.
+    """
 
     if saved.get("evidence_gate") != "passed":
         raise SchedulerError("this fit failed the evidence gate and cannot choose a length")
@@ -747,10 +779,25 @@ def choose_length(
     names = _names_for_choice(saved, name)
     model = load_model(raw)
     history = bool(raw["history"])
-    predicted = model.predict(feature_matrix([row], history, names))[0]
-    return choose_from_prediction(
+    predicted = model.predict(
+        feature_matrix([row], history, names, require_measured=require_measured)
+    )[0]
+    memory = memory_vector(row.get("memory_gib"))
+    if cost == "memory" and penalty is None and memory_limit_gib is None:
+        return choose_from_prediction(
+            predicted,
+            memory,
+            float(saved["lambda_m_per_gib"]),
+            menu,
+        )
+    from adaptive_point4d.cost_chooser import choose_with_cost
+
+    return choose_with_cost(
         predicted,
-        memory_vector(row.get("memory_gib")),
-        float(saved["lambda_m_per_gib"]),
-        menu,
+        row,
+        menu=menu,
+        cost=cost,
+        penalty=float(saved["lambda_m_per_gib"] if penalty is None else penalty),
+        memory_gib=memory,
+        memory_limit_gib=memory_limit_gib,
     )

@@ -13,13 +13,18 @@ from adaptive_point4d.contracts import (
 )
 
 
-def track_summaries(traj, confidence, frame_ids, previous=None) -> dict[str, float]:
+def track_summaries(traj, confidence, frame_ids, previous=None, *, missing_as_none: bool = False) -> dict[str, float | None]:
     """Speed, confidence drop, and overlap disagreement from one finished chunk.
 
     These match the summaries used to fit the saved scheduler. ``previous`` is
     ``(frame_ids, traj)`` for the chunk before this one. Ground truth is not read.
+
+    The default fills an undefined summary with 0 so older saved models keep the
+    vector they were fit on. ``missing_as_none=True`` leaves that summary as
+    None instead of writing a measured zero.
     """
 
+    undefined = None if missing_as_none else 0.0
     traj = np.asarray(traj, dtype=float)
     confidence = np.asarray(confidence, dtype=float)
     frame_ids = np.asarray(frame_ids)
@@ -31,11 +36,11 @@ def track_summaries(traj, confidence, frame_ids, previous=None) -> dict[str, flo
         for point in range(traj.shape[1])
         if usable[:, point].any()
     ]
-    median_speed = float(np.median(speeds)) if speeds else 0.0
+    median_speed = float(np.median(speeds)) if speeds else undefined
     start = confidence[0][np.isfinite(confidence[0])]
     end = confidence[-1][np.isfinite(confidence[-1])]
-    drop = float(np.median(start) - np.median(end)) if start.size and end.size else 0.0
-    overlap = 0.0
+    drop = float(np.median(start) - np.median(end)) if start.size and end.size else undefined
+    overlap = undefined
     if previous is not None:
         prev_frames, prev_traj = previous
         index = {int(frame): i for i, frame in enumerate(frame_ids)}
