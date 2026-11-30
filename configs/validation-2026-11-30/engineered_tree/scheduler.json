@@ -1,0 +1,121 @@
+{
+  "scheduler_version": "0.3",
+  "evidence_gate": "passed",
+  "selected_model": "history_tree",
+  "lambda_m_per_gib": 0.0,
+  "lengths": [
+    32,
+    48,
+    64,
+    80,
+    96,
+    128
+  ],
+  "feature_names": [
+    "confidence_median",
+    "confidence_lower_quantile",
+    "median_speed_m",
+    "confidence_drop",
+    "overlap_disagreement_m",
+    "confidence_relative_spread",
+    "overlap_per_motion",
+    "confidence_change",
+    "overlap_change",
+    "speed_change"
+  ],
+  "models": {
+    "history_tree": {
+      "kind": "history_tree",
+      "history": true,
+      "max_depth": 3,
+      "min_leaf": 8,
+      "root": {
+        "leaf": false,
+        "feature": 22,
+        "threshold": 13.540759325027466,
+        "left": {
+          "leaf": true,
+          "value": [
+            -0.4096377012742128,
+            0.0,
+            -0.28300055904093335,
+            -0.5591771153567927,
+            0.017129100829485794,
+            -0.11839505621387317
+          ],
+          "count": 8
+        },
+        "right": {
+          "leaf": false,
+          "feature": 30,
+          "threshold": -0.016851600279071746,
+          "left": {
+            "leaf": true,
+            "value": [
+              -0.35464741694639185,
+              0.0,
+              -0.09601004634660737,
+              0.03551168347579855,
+              -0.01422373934255947,
+              0.009920407292050681
+            ],
+            "count": 9
+          },
+          "right": {
+            "leaf": false,
+            "feature": 24,
+            "threshold": 0.006286298667924217,
+            "left": {
+              "leaf": true,
+              "value": [
+                0.019814469914735355,
+                0.0,
+                0.010321697892558733,
+                0.009115139578683517,
+                -0.009735191761485724,
+                0.0004217806356052619
+              ],
+              "count": 63
+            },
+            "right": {
+              "leaf": true,
+              "value": [
+                0.007214321582506594,
+                0.0,
+                -0.08481326243649766,
+                0.2377896707004484,
+                -0.14351297450915168,
+                -0.034997865350425414
+              ],
+              "count": 8
+            }
+          }
+        }
+      }
+    }
+  },
+  "notes": "Gap versus fixed 48. Lambda below is meters per second and is applied from the policy config.",
+  "policy": {
+    "model_name": "history_tree",
+    "lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "cost": "runtime_table",
+    "penalty": 0.0,
+    "runtime_table_s": {
+      "32": 40.537140906750146,
+      "48": 40.2404853498864,
+      "64": 40.57863533465905,
+      "80": 40.700425457716,
+      "96": 41.28954076072749,
+      "128": 42.82259217976138
+    },
+    "gap_scheduler": true,
+    "threshold_tuned": true
+  }
+}
