@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "kind": "final_test_handoff_spec_v1",
+  "status": "preparation_required_not_a_launch_declaration",
+  "purpose": "Broad official-test benchmark plus prespecified occlusion/reappearance analysis",
+  "source": {
+    "validation_commit": "d75ed393a40dec429977a8c2ec25083f7d2550b6",
+    "vivian_results_commit": "d59e2a80175a1e080f07a45f2425bae9bdcfd91c",
+    "vivian_recorded_runtime_commit_to_publish": "9a38f099c11efd47e356f8abb3cd0ebf3c336493"
+  },
+  "dataset": {
+    "repository": "aharley/pointodyssey",
+    "revision": "4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb",
+    "candidate_source": "results/occlusion_rank.json on Vivian results commit",
+    "candidate_count": 13,
+    "annotation_frame_total": 29799,
+    "provisional_family_count": 8,
+    "family_metadata_verified": false,
+    "candidates": [
+      {
+        "sequence_id": "ani12_new_f",
+        "archive_annotation_path": "test/ani12_new_f/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1321,
+        "provisional_family": "animal12",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "ani12_new_f",
+            "status": "reserved_and_diagnostic_inspected"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "ani14_new_",
+        "archive_annotation_path": "test/ani14_new_/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1753,
+        "provisional_family": "animal14",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "ani14_new_f",
+            "status": "prior_fixed_length_cohort"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "ani2",
+        "archive_annotation_path": "test/ani2/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1451,
+        "provisional_family": "animal2",
+        "family_metadata_verified": false,
+        "prior_family_records": [],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "anima5_s",
+        "archive_annotation_path": "test/anima5_s/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1171,
+        "provisional_family": "anima5_s",
+        "family_metadata_verified": false,
+        "prior_family_records": [],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "cab_e_3rd",
+        "archive_annotation_path": "test/cab_e_3rd/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 2999,
+        "provisional_family": "cab_e",
+        "family_metadata_verified": false,
+        "prior_family_records": [],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "dancingroom1_3rd",
+        "archive_annotation_path": "test/dancingroom1_3rd/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 4325,
+        "provisional_family": "dancingroom",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "dancingroom1_3rd2",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "dancingroom1_3rd1",
+        "archive_annotation_path": "test/dancingroom1_3rd1/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 3610,
+        "provisional_family": "dancingroom",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "dancingroom1_3rd2",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "dancingroom1_3rd2",
+        "archive_annotation_path": "test/dancingroom1_3rd2/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 3200,
+        "provisional_family": "dancingroom",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "dancingroom1_3rd2",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "dancingroom3_3rd",
+        "archive_annotation_path": "test/dancingroom3_3rd/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1200,
+        "provisional_family": "dancingroom",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "dancingroom1_3rd2",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "egobody_egocentric",
+        "archive_annotation_path": "test/egobody_egocentric/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 1149,
+        "provisional_family": "egobody",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "egobody_3rd",
+            "status": "prior_fixed_length_cohort"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "seminar_g110_0315_3rd",
+        "archive_annotation_path": "test/seminar_g110_0315_3rd/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 2540,
+        "provisional_family": "seminar_g110_0315",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "seminar_g110_0315_ego1",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "seminar_g110_0315_ego1",
+        "archive_annotation_path": "test/seminar_g110_0315_ego1/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 2540,
+        "provisional_family": "seminar_g110_0315",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "seminar_g110_0315_ego1",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      },
+      {
+        "sequence_id": "seminar_g110_0315_ego2",
+        "archive_annotation_path": "test/seminar_g110_0315_ego2/anno.npz",
+        "dataset_split": "test",
+        "annotation_inventory_frames": 2540,
+        "provisional_family": "seminar_g110_0315",
+        "family_metadata_verified": false,
+        "prior_family_records": [
+          {
+            "sequence_id": "seminar_g110_0315_ego1",
+            "status": "previous_reserved_test_evaluated"
+          }
+        ],
+        "eligibility": "pending source, family and frozen-query checks"
+      }
+    ]
+  },
+  "protocol": {
+    "primary_extent": "full",
+    "frame_stride": 1,
+    "max_points": 32,
+    "image_hw": [
+      294,
+      518
+    ],
+    "overlap": 8,
+    "repeat_seeds": [
+      0
+    ],
+    "warmup_runs": 0,
+    "candidate_lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "automatic_runtime_qualification": null,
+    "human_selection_only": true,
+    "failure_handling": "Retain every attempted job and reason; no replacements based on tracking scores",
+    "measurement_protocol_path": "configs/final-test-single-pass-protocol-20261130.json",
+    "measurement_protocol_sha256": "e1b17494fb40c5611b031d2afa2306cc60537b98f1a07219001c91ff88ebda80"
+  },
+  "models": {
+    "scheduler_path": "results/vivian-redesign-2026-11-29-no-r0/all_new_scheduler.json",
+    "scheduler_sha256": "3b41ba1e0a498161ed045ae5fbe70bc4c09b0ff495cdbcef74c2b18546ab3ba3",
+    "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+    "upstream_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+    "runtime_table_s": {
+      "32": 40.537140906750146,
+      "48": 40.2404853498864,
+      "64": 40.57863533465905,
+      "80": 40.700425457716,
+      "96": 41.28954076072749,
+      "128": 42.82259217976138
+    }
+  },
+  "comparison_settings": [
+    {
+      "config_id": "fixed_48",
+      "policy_name": "fixed_48",
+      "first_requested_length": 48,
+      "subsequent_requested_length": 48
+    },
+    {
+      "config_id": "fixed_64_true_start64",
+      "policy_name": "fixed_64",
+      "first_requested_length": 64,
+      "subsequent_requested_length": 64,
+      "runner_support_requires_verification": true
+    },
+    {
+      "config_id": "history_tree-zero-0p0",
+      "policy_name": "learned_direct",
+      "model_name": "history_tree",
+      "lambda": 0,
+      "startup_fixed48_chunks": 4
+    },
+    {
+      "config_id": "history_tree-runtime_table-0p05",
+      "policy_name": "learned_direct",
+      "model_name": "history_tree",
+      "lambda": 0.05,
+      "lambda_unit": "meters per training-mean second",
+      "startup_fixed48_chunks": 4
+    }
+  ],
+  "selection_status": "Carry forward Vivian comparison settings; confirm documented validation-only selection and freeze hashes before new inference",
+  "occlusion_analysis": {
+    "queries": "exact frozen initially visible evaluation queries",
+    "video_hidden_fraction": "median over queries of valid-hidden frames / valid frames",
+    "proposed_video_bins": {
+      "low": "[0,0.25]",
+      "medium": "(0.25,0.50]",
+      "high": "(0.50,1]"
+    },
+    "bin_status": "Freeze after annotation-only coverage check, before tracking outcomes",
+    "duration_bins": [
+      "0",
+      "1-32",
+      "33-64",
+      "65-128",
+      ">128"
+    ],
+    "reappearance_window_frames": 8,
+    "reappearance_definition": "Valid-hidden to valid-visible on consecutive source frames; invalid gaps break runs",
+    "censoring": "Report no-return and clip-truncated episodes separately",
+    "mechanism_label": "Whether an actual candidate contains pre-gap visibility and return; do not treat differing rollout histories as same-state counterfactuals"
+  },
+  "metrics": {
+    "epe": "Existing full-video EPE with whole-video scale; equal-video primary mean plus family-balanced summary",
+    "runtime": "Full-policy measured wall time; sum video work, paired ratios within video/device",
+    "average_memory": "Trapezoidal time-average of raw allocated/reserved samples within recorded execution bounds; aggregate weighted by measured duration",
+    "peak_memory": "Maximum allocator peak on one policy GPU; concurrent devices are not summed",
+    "uncertainty": "Resample scene families; do not count frames/queries/camera views as independent scenes"
+  },
+  "prelaunch_issues": [
+    "Publish actual runtime source and manual-selection receipt path without reinstating primary runtime budgets",
+    "Verify true fixed64 starts at64; validation runner otherwise warm-starts at48",
+    "Audit scheduler fitting/development exposure by scene family",
+    "Freeze validated input identities, policy/measurement definitions and severity bins",
+    "Complete task-owned backup/readback and deletion controls with a new operational cap/deadline"
+  ]
+}
