@@ -1,0 +1,14 @@
+{
+  "sequence_id": "scene1_0129_ego",
+  "config_id": "fixed_48",
+  "error_epe_m": 1.9477472519260715,
+  "runtime_s": 74.10551239200004,
+  "average_gpu_allocated_gib": 14.559456773373645,
+  "peak_gpu_allocated_gib": 14.610219955444336,
+  "n_passes": 38,
+  "first_requested_length": 48,
+  "length_counts": {
+    "48": 38
+  },
+  "gpu": "NVIDIA H100 80GB HBM3"
+}

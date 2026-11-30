@@ -1,0 +1,13 @@
+{
+  "sequence_id": "seminar_g110_0315_ego1",
+  "config_id": "history_tree-zero-0p0",
+  "error_epe_m": 0.8355750670063128,
+  "runtime_s": 110.84791772599965,
+  "average_gpu_allocated_gib": 21.921653226656154,
+  "peak_gpu_allocated_gib": 23.70478868484497,
+  "n_passes": 14,
+  "length_counts": {
+    "48": 4,
+    "96": 10
+  }
+}

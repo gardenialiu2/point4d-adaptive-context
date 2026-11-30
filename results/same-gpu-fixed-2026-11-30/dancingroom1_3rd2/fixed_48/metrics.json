@@ -1,0 +1,14 @@
+{
+  "sequence_id": "dancingroom1_3rd2",
+  "config_id": "fixed_48",
+  "error_epe_m": 1.1609013184092427,
+  "runtime_s": 107.24472452499992,
+  "average_gpu_allocated_gib": 14.538748655649872,
+  "peak_gpu_allocated_gib": 14.586904525756836,
+  "n_passes": 25,
+  "first_requested_length": 48,
+  "length_counts": {
+    "48": 25
+  },
+  "gpu": "NVIDIA L40"
+}

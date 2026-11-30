@@ -1,0 +1,29 @@
+{
+  "pass_index": 2,
+  "stage": "direct",
+  "input_state_id": "22712fd6dc3aabc1d2af2c52325e4af0a973e7705ea0e85554ecfeb18562b2ed",
+  "output_state_id": "9e625dab6940310112ea63fea5aad262b8241fe60bc4b486e72908548341e821",
+  "requested_length": 48,
+  "window": {
+    "model_start": 80,
+    "model_end": 127,
+    "source_start": 80,
+    "source_end": 127,
+    "length": 48,
+    "terminal": false
+  },
+  "accepted": true,
+  "costs": {
+    "runtime_s": 3.9069725099998323,
+    "encode_seconds": 3.6677807989999565,
+    "encoded_frames": 48,
+    "n_passes": 1,
+    "measured": true,
+    "flops": null,
+    "peak_cuda_allocated_bytes": 15662569472,
+    "peak_cuda_reserved_bytes": 17987272704,
+    "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+  },
+  "furthest_observed_model_frame": 127,
+  "furthest_observed_source_frame": 127
+}

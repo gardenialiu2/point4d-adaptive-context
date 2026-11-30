@@ -1,0 +1,14 @@
+{
+  "sequence_id": "girl_egocentric",
+  "config_id": "history_tree-runtime_table-0p05",
+  "error_epe_m": 3.7015147360820544,
+  "runtime_s": 92.08332977600003,
+  "average_gpu_allocated_gib": 14.805064939046977,
+  "peak_gpu_allocated_gib": 17.647154331207275,
+  "n_passes": 48,
+  "length_counts": {
+    "48": 26,
+    "32": 14,
+    "64": 8
+  }
+}

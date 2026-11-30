@@ -1,0 +1,14 @@
+{
+  "sequence_id": "scene_carb_h_tables_ego1",
+  "config_id": "fixed_48",
+  "error_epe_m": 5.523231625364809,
+  "runtime_s": 175.187295469,
+  "average_gpu_allocated_gib": 14.585877257585645,
+  "peak_gpu_allocated_gib": 14.610219955444336,
+  "n_passes": 83,
+  "first_requested_length": 48,
+  "length_counts": {
+    "48": 83
+  },
+  "gpu": "NVIDIA H100 80GB HBM3"
+}

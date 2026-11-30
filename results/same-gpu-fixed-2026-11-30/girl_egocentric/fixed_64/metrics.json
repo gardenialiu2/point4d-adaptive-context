@@ -1,0 +1,14 @@
+{
+  "sequence_id": "girl_egocentric",
+  "config_id": "fixed_64",
+  "error_epe_m": 2.9520211727363193,
+  "runtime_s": 92.28506122499994,
+  "average_gpu_allocated_gib": 17.644932524098344,
+  "peak_gpu_allocated_gib": 17.65065336227417,
+  "n_passes": 32,
+  "first_requested_length": 64,
+  "length_counts": {
+    "64": 32
+  },
+  "gpu": "NVIDIA H100 80GB HBM3"
+}
