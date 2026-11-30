@@ -1,0 +1,631 @@
+{
+  "task": "point4d-validation-sweep-20261129",
+  "uuid": "4taaiz3g",
+  "jobs": [
+    {
+      "job_id": "ani1_new_f/fixed_48/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.0800700187683,
+      "log": "outputs/validation-lambda-sweep/logs/001.log"
+    },
+    {
+      "job_id": "ani16_new_/fixed_48/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.08276462554932,
+      "log": "outputs/validation-lambda-sweep/logs/000.log"
+    },
+    {
+      "job_id": "ani1_new_f/fixed_64/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 148.04667854309082,
+      "log": "outputs/validation-lambda-sweep/logs/003.log"
+    },
+    {
+      "job_id": "ani16_new_/fixed_64/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 153.04785895347595,
+      "log": "outputs/validation-lambda-sweep/logs/002.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-memory-0p001/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.06026077270508,
+      "log": "outputs/validation-lambda-sweep/logs/005.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-memory-0p001/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 175.0625774860382,
+      "log": "outputs/validation-lambda-sweep/logs/004.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-memory-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.0445110797882,
+      "log": "outputs/validation-lambda-sweep/logs/007.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-memory-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 175.0483570098877,
+      "log": "outputs/validation-lambda-sweep/logs/006.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-memory-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 156.06847953796387,
+      "log": "outputs/validation-lambda-sweep/logs/009.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-memory-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 163.07018160820007,
+      "log": "outputs/validation-lambda-sweep/logs/008.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-memory-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.0694010257721,
+      "log": "outputs/validation-lambda-sweep/logs/011.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-memory-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 165.0830488204956,
+      "log": "outputs/validation-lambda-sweep/logs/010.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-runtime_table-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.05884742736816,
+      "log": "outputs/validation-lambda-sweep/logs/013.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-runtime_table-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 174.0487380027771,
+      "log": "outputs/validation-lambda-sweep/logs/012.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-runtime_table-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 165.05321741104126,
+      "log": "outputs/validation-lambda-sweep/logs/015.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-runtime_table-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 178.06288385391235,
+      "log": "outputs/validation-lambda-sweep/logs/014.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-runtime_table-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 162.05989599227905,
+      "log": "outputs/validation-lambda-sweep/logs/017.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-runtime_table-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 177.06775665283203,
+      "log": "outputs/validation-lambda-sweep/logs/016.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-runtime_table-0p5/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 159.06997656822205,
+      "log": "outputs/validation-lambda-sweep/logs/019.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-runtime_table-0p5/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.06693983078003,
+      "log": "outputs/validation-lambda-sweep/logs/018.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_mlp-zero-0p0/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.05353474617004,
+      "log": "outputs/validation-lambda-sweep/logs/021.log"
+    },
+    {
+      "job_id": "ani16_new_/history_mlp-zero-0p0/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 180.06415843963623,
+      "log": "outputs/validation-lambda-sweep/logs/020.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-memory-0p001/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 154.07014918327332,
+      "log": "outputs/validation-lambda-sweep/logs/023.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-memory-0p001/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.07584619522095,
+      "log": "outputs/validation-lambda-sweep/logs/022.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-memory-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.07015299797058,
+      "log": "outputs/validation-lambda-sweep/logs/025.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-memory-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 165.08608651161194,
+      "log": "outputs/validation-lambda-sweep/logs/024.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-memory-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 157.07194995880127,
+      "log": "outputs/validation-lambda-sweep/logs/027.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-memory-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 168.0762915611267,
+      "log": "outputs/validation-lambda-sweep/logs/026.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-memory-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 161.07912921905518,
+      "log": "outputs/validation-lambda-sweep/logs/029.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-memory-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.08106184005737,
+      "log": "outputs/validation-lambda-sweep/logs/028.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-runtime_table-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.07235860824585,
+      "log": "outputs/validation-lambda-sweep/logs/031.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-runtime_table-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.06438040733337,
+      "log": "outputs/validation-lambda-sweep/logs/030.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-runtime_table-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 152.06156396865845,
+      "log": "outputs/validation-lambda-sweep/logs/033.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-runtime_table-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 154.06597304344177,
+      "log": "outputs/validation-lambda-sweep/logs/035.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-runtime_table-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.07114124298096,
+      "log": "outputs/validation-lambda-sweep/logs/032.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-runtime_table-0p5/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 159.07242059707642,
+      "log": "outputs/validation-lambda-sweep/logs/037.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-runtime_table-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.07341361045837,
+      "log": "outputs/validation-lambda-sweep/logs/034.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-runtime_table-0p5/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.05345559120178,
+      "log": "outputs/validation-lambda-sweep/logs/036.log"
+    },
+    {
+      "job_id": "ani1_new_f/history_tree-zero-0p0/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.05995798110962,
+      "log": "outputs/validation-lambda-sweep/logs/039.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-memory-0p001/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 154.05284428596497,
+      "log": "outputs/validation-lambda-sweep/logs/041.log"
+    },
+    {
+      "job_id": "ani16_new_/history_tree-zero-0p0/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 170.06110668182373,
+      "log": "outputs/validation-lambda-sweep/logs/038.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-memory-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 159.07725715637207,
+      "log": "outputs/validation-lambda-sweep/logs/043.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-memory-0p001/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 167.08453035354614,
+      "log": "outputs/validation-lambda-sweep/logs/040.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-memory-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 165.0832302570343,
+      "log": "outputs/validation-lambda-sweep/logs/045.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-memory-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 168.08020091056824,
+      "log": "outputs/validation-lambda-sweep/logs/042.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-memory-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.07470154762268,
+      "log": "outputs/validation-lambda-sweep/logs/047.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-memory-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.07297730445862,
+      "log": "outputs/validation-lambda-sweep/logs/044.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-runtime_table-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.05600547790527,
+      "log": "outputs/validation-lambda-sweep/logs/049.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-memory-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 162.0634651184082,
+      "log": "outputs/validation-lambda-sweep/logs/046.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-runtime_table-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 160.06442403793335,
+      "log": "outputs/validation-lambda-sweep/logs/051.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-runtime_table-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.06855726242065,
+      "log": "outputs/validation-lambda-sweep/logs/048.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-runtime_table-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.0706808567047,
+      "log": "outputs/validation-lambda-sweep/logs/053.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-runtime_table-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 163.0691134929657,
+      "log": "outputs/validation-lambda-sweep/logs/050.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-runtime_table-0p5/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.0723488330841,
+      "log": "outputs/validation-lambda-sweep/logs/055.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-runtime_table-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 166.0809006690979,
+      "log": "outputs/validation-lambda-sweep/logs/052.log"
+    },
+    {
+      "job_id": "ani1_new_f/linear-zero-0p0/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.06375241279602,
+      "log": "outputs/validation-lambda-sweep/logs/057.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-runtime_table-0p5/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.05394792556763,
+      "log": "outputs/validation-lambda-sweep/logs/054.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-memory-0p001/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 162.07252025604248,
+      "log": "outputs/validation-lambda-sweep/logs/059.log"
+    },
+    {
+      "job_id": "ani16_new_/linear-zero-0p0/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 169.08057236671448,
+      "log": "outputs/validation-lambda-sweep/logs/056.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-memory-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 157.0611288547516,
+      "log": "outputs/validation-lambda-sweep/logs/061.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-memory-0p001/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.06662511825562,
+      "log": "outputs/validation-lambda-sweep/logs/058.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-memory-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 153.0783874988556,
+      "log": "outputs/validation-lambda-sweep/logs/063.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-memory-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 165.08867383003235,
+      "log": "outputs/validation-lambda-sweep/logs/060.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-memory-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 155.07831573486328,
+      "log": "outputs/validation-lambda-sweep/logs/065.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-memory-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.0650475025177,
+      "log": "outputs/validation-lambda-sweep/logs/062.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-runtime_table-0p01/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 162.06672501564026,
+      "log": "outputs/validation-lambda-sweep/logs/067.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-memory-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 163.07130932807922,
+      "log": "outputs/validation-lambda-sweep/logs/064.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-runtime_table-0p05/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 159.05892634391785,
+      "log": "outputs/validation-lambda-sweep/logs/069.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-runtime_table-0p01/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.06355690956116,
+      "log": "outputs/validation-lambda-sweep/logs/066.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-runtime_table-0p1/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 156.05294728279114,
+      "log": "outputs/validation-lambda-sweep/logs/071.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-runtime_table-0p05/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 164.05863285064697,
+      "log": "outputs/validation-lambda-sweep/logs/068.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-runtime_table-0p5/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.05932998657227,
+      "log": "outputs/validation-lambda-sweep/logs/073.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-runtime_table-0p1/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 168.06630086898804,
+      "log": "outputs/validation-lambda-sweep/logs/070.log"
+    },
+    {
+      "job_id": "ani1_new_f/mlp-zero-0p0/repeat-0",
+      "gpu_index": 0,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 161.06696581840515,
+      "log": "outputs/validation-lambda-sweep/logs/075.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-runtime_table-0p5/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 158.05278372764587,
+      "log": "outputs/validation-lambda-sweep/logs/072.log"
+    },
+    {
+      "job_id": "ani16_new_/mlp-zero-0p0/repeat-0",
+      "gpu_index": 1,
+      "status": "completed",
+      "exit_code": 0,
+      "wall_seconds": 157.03665447235107,
+      "log": "outputs/validation-lambda-sweep/logs/074.log"
+    }
+  ],
+  "started_epoch": 1795998675.8714614,
+  "status": "all_jobs_attempted",
+  "host_preparation": {
+    "receipt": "/home/ubuntu/point4d-validation/outputs/validation-host-prep/receipt.json",
+    "sha256": "b974d33f590c6a2bfe989214eb15e8b076be2d2c7cfae5ec699ff0da05a2a65f",
+    "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+    "sequences": [
+      "ani16_new_",
+      "ani1_new_f"
+    ]
+  },
+  "gpu_queues": {
+    "0": 38,
+    "1": 38
+  },
+  "parallel_gpu_workers": 2,
+  "summary_exit_code": 0
+}

@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "audited_measured_runs": 76,
+  "unique_settings": 38,
+  "videos": 2,
+  "frozen_runtime_source": "b1e1130b4796990e6d0e955520e32f58f69e4540",
+  "vivian_model_source_commit": "4648f9d21ee6f6e3c99c3bc98324efccc9b8273b",
+  "report_sha256": "75c514451b38d0eec799120aefefd8f431752c93c04efe027b94386a614f0084",
+  "restored_raw_artifacts_reaudited": true,
+  "restored_report_byte_identical": true,
+  "raw_archive": {
+    "bytes": 337595032,
+    "sha256": "6e7db7b28692c01d8c1cae9866040263b34b22fd21cf54a8baa95ce5b93ed1bb",
+    "members": 6275
+  },
+  "original_instance_uuid": "4taaiz3g",
+  "original_instance_absence_verified": true,
+  "final_snapshot_id": "FZQDaJjutwwD4wiLvUIp",
+  "independent_selection_required": true,
+  "test_evaluation_started": false
+}
