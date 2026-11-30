@@ -96,7 +96,9 @@ unit = '\n'.join([
     'Type=simple',
     'User=ubuntu',
     'Group=ubuntu',
-    'WorkingDirectory=' + quoted(root),
+    # WorkingDirectory consumes a single path, not a shell-style argument list.
+    # Quoting it would make the leading quote part of the path on systemd252.
+    'WorkingDirectory=' + str(root).replace('%', '%%'),
     'Environment=' + quoted('PATH=' + str(root / '.venv/bin') + ':/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin'),
     'Environment=PYTHONUNBUFFERED=1',
     'ExecStart=' + ' '.join(quoted(part) for part in command),
