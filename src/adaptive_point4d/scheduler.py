@@ -125,6 +125,9 @@ def feature_names_for_model(raw: dict[str, Any]) -> tuple[str, ...]:
 
 
 def _names_for_choice(saved: dict[str, Any], model_name: str) -> tuple[str, ...]:
+    declared = saved.get("feature_names")
+    if declared:
+        return tuple(declared)
     raw = saved["models"][model_name]
     if raw.get("kind") != "history_tree":
         return feature_names_for_model(raw)

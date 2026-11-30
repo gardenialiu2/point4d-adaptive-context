@@ -49,7 +49,11 @@ def load_policy_config(path: Path | str | None = None) -> dict:
             "lower_quantile": 0.25,
             "threshold_tuned": False,
         }
-    return json.loads(config_path.read_text())
+    config = json.loads(config_path.read_text())
+    scheduler = config.get("scheduler_path")
+    if scheduler and not Path(scheduler).is_absolute():
+        config["scheduler_path"] = str((config_path.parent / scheduler).resolve())
+    return config
 
 
 def decide(
@@ -135,6 +139,40 @@ def decide(
     return decision
 
 
+def _finite(chunk: dict, name: str) -> float:
+    value = chunk.get(name)
+    if value is None:
+        return 0.0
+    return float(value)
+
+
+def _enrich_gap_chunk(chunk: dict, prior: dict | None) -> None:
+    """Add the comparisons used by the November 30 gap trees.
+
+    A missing speed, drop, or overlap is filled with 0. That is the first
+    chunk of a video, which has no chunk before it. The constants match the
+    CPU fit and were not chosen on the validation videos.
+    """
+
+    median = _finite(chunk, "confidence_median")
+    quantile = _finite(chunk, "confidence_lower_quantile")
+    speed = _finite(chunk, "median_speed_m")
+    overlap = _finite(chunk, "overlap_disagreement_m")
+    chunk["median_speed_m"] = speed
+    chunk["confidence_drop"] = _finite(chunk, "confidence_drop")
+    chunk["overlap_disagreement_m"] = overlap
+    chunk["confidence_relative_spread"] = (median - quantile) / max(abs(median), 1.0)
+    chunk["overlap_per_motion"] = overlap / (speed + 0.005)
+    if prior is None:
+        chunk["confidence_change"] = 0.0
+        chunk["overlap_change"] = 0.0
+        chunk["speed_change"] = 0.0
+        return
+    chunk["confidence_change"] = median - _finite(prior, "confidence_median")
+    chunk["overlap_change"] = overlap - _finite(prior, "overlap_disagreement_m")
+    chunk["speed_change"] = speed - _finite(prior, "median_speed_m")
+
+
 def _learned_direct(
     *,
     sequence_id: str,
@@ -167,7 +205,37 @@ def _learned_direct(
     if partner and partner.get("traj_tail") is not None and partner.get("frame_tail") is not None:
         previous = (partner["frame_tail"], partner["traj_tail"])
     saved = load_scheduler(scheduler_path)
-    if config.get("feature_contract") == FEATURE_CONTRACT_VERSION:
+    if config.get("gap_scheduler"):
+        motion = track_summaries(
+            result.trajectories_global, result.confidence, result.frame_ids, previous
+        )
+        history = []
+        prior = None
+        for chunk in earlier:
+            copied = dict(chunk)
+            _enrich_gap_chunk(copied, prior)
+            history.append(copied)
+            prior = copied
+        row = {
+            "confidence_median": features.confidence_median,
+            "confidence_lower_quantile": features.confidence_lower_quantile,
+            "low_confidence_fraction": features.low_confidence_fraction,
+            "previous_chunks": history,
+        }
+        row.update(motion)
+        _enrich_gap_chunk(row, prior)
+        if config.get("runtime_table_s") is not None:
+            row["runtime_table_s"] = config["runtime_table_s"]
+        action = choose_length(
+            saved,
+            row,
+            config.get("model_name"),
+            config.get("lengths"),
+            cost=str(config.get("cost", "runtime_table")),
+            penalty=config.get("penalty", 0.0),
+            require_measured=True,
+        )
+    elif config.get("feature_contract") == FEATURE_CONTRACT_VERSION:
         row = extract_decision_row(result, previous_tracks=previous, previous_chunks=earlier)
         if config.get("runtime_table_s") is not None:
             row["runtime_table_s"] = config["runtime_table_s"]
