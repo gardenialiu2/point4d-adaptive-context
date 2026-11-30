@@ -15,10 +15,13 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def write(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,indent=2,allow_nan=False)+'\n')
 
 
-def main():
+def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--prepared-validation',type=Path,required=True)
-    p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--parallel-by-video',action='store_true',
+        help='Pin ani1_new_f to GPU0 and ani16_new_ to GPU1, retaining all references on the same GPU as each video')
+    a=p.parse_args(argv)
     a.output=a.output.resolve()
     if not a.output.is_relative_to(ROOT):raise ValueError('output must be inside this isolated checkout')
     a.output.mkdir(parents=True,exist_ok=False)
@@ -82,6 +85,9 @@ def main():
     # Outcome-independent order: collect matched references and a real timing
     # gate before spending the rest of the allocation on learned settings.
     jobs.sort(key=lambda job:(not job['policy'].startswith('fixed_'),job['config_id'],job['sequence_id'],job['repeat_id']))
+    video_assignment={'ani1_new_f':0,'ani16_new_':1}
+    if a.parallel_by_video:
+        for job in jobs:job['gpu_index']=video_assignment[job['sequence_id']]
     declaration={'source_vivian_commit':'4648f9d21ee6f6e3c99c3bc98324efccc9b8273b',
         'models_sha256':sha(model_path),'menu_sha256':sha(menu_path),'model_fit':'88 training rows; r0 excluded by Vivian receipt',
         'videos':videos,'configs':[{k:v for k,v in c.items() if k!='config'} for c in configs],
@@ -93,7 +99,15 @@ def main():
         'human_selection_only':True,'automatic_runtime_cutoff':None,'fresh_test_scores_opened':False,
         'memory':'time-weighted allocated/reserved samples; per-pass allocator maximum peaks; loading/warmup excluded',
         'bootstrap':'four fixed48 chunks for strict learned policies; first48 then64 for fixed64; no missing-feature zero fill',
-        'launch_status':'not_launched; operational lifecycle checks and validation spending authorization pending'}
+        'launch_status':'not_launched; host lifecycle checks and external spending authorization receipt required'}
+    if a.parallel_by_video:
+        declaration['parallel_execution']={
+            'enabled':True,'gpu_count':2,'strategy':'one_video_per_gpu',
+            'video_assignment':video_assignment,
+            'max_active_jobs_per_gpu':1,
+            'references':'Every setting and both fixed references for a video run on that same physical GPU; no additional reference runs',
+            'timing_groups':'Compare settings within each video/GPU group; aggregate runtime is sum of video runtimes, not concurrent batch elapsed time',
+            'shared_host_contention':'Two independent model processes run concurrently; preserve this declared concurrency for references and candidates'}
     write(a.output/'declaration.json',declaration)
     print(json.dumps({'configs':len(configs),'videos':len(videos),'measured_runs':len(jobs),'warmups':declaration['warmup_runs'],'GPU_runs':0},indent=2))
 

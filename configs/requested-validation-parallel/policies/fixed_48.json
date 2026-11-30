@@ -1,0 +1,20 @@
+{
+  "config_version": "0.1",
+  "low_confidence_threshold": 0.5,
+  "lower_quantile": 0.25,
+  "threshold_tuned": false,
+  "distance_thresholds_m": [
+    0.1,
+    0.3,
+    0.5,
+    1.0
+  ],
+  "reappearance_window_frames": 8,
+  "overlap": 8,
+  "lengths": [
+    48,
+    64
+  ],
+  "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters.",
+  "validation_candidate": true
+}

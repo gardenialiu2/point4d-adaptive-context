@@ -6,6 +6,7 @@ receipt. No credential is embedded in source or output archives. Run on the
 new task host, with the short-lived token file on /dev/shm.
 """
 import argparse
+from collections import deque
 import datetime
 import hashlib
 import json
@@ -116,6 +117,106 @@ def validate_host_preparation(root,declaration_path,declared):
             'checkpoint_sha256':PINNED_CHECKPOINT_SHA256,'sequences':sorted(records)}
 
 
+def execute_jobs(declared,owner,outputs,state,state_path):
+    """One serial queue per GPU, polled by a single recovery coordinator.
+
+    State and journal writes occur only here, on the coordinator thread. A run
+    and its scorer finish before the next configuration starts on that GPU.
+    Every process group is stopped before this function can return or raise.
+    """
+    queues={};seen_ids=set();seen_outputs=set();active={};sequence_gpus={}
+    for index,job in enumerate(declared['jobs']):
+        gpu=job.get('gpu_index',0)
+        if type(gpu) is not int or gpu not in (0,1):
+            raise ValueError('jobs must declare gpu_index 0 or 1')
+        sequence=job.get('sequence_id')
+        if sequence is not None:
+            if sequence in sequence_gpus and sequence_gpus[sequence]!=gpu:
+                raise ValueError('a validation video cannot be split across physical GPUs')
+            sequence_gpus[sequence]=gpu
+        if job['job_id'] in seen_ids:raise ValueError('duplicate job identity')
+        seen_ids.add(job['job_id'])
+        output=(ROOT/job['output']).resolve()
+        if not output.is_relative_to(Path(outputs).resolve()) or output in seen_outputs:
+            raise ValueError('job outputs must be distinct directories inside the result root')
+        if output.exists():raise FileExistsError('preserve prior attempt: '+str(output))
+        seen_outputs.add(output)
+        queues.setdefault(gpu,[]).append((index,job))
+    rank={'fixed_48':0,'fixed_64':1}
+    queues={gpu:deque(sorted(jobs,key=lambda item:rank.get(item[1].get('policy'),2)))
+            for gpu,jobs in sorted(queues.items())}
+    state['gpu_queues']={str(gpu):len(jobs) for gpu,jobs in queues.items()}
+    state['parallel_gpu_workers']=len(queues)
+    write(state_path,state)
+
+    def finish(gpu,code,reason=None):
+        item=active.pop(gpu);item['stream'].close()
+        row={'job_id':item['job']['job_id'],'gpu_index':gpu,
+             'status':'completed' if code==0 and reason is None else 'failed',
+             'exit_code':code,'wall_seconds':time.time()-item['started_epoch'],
+             'log':str(item['log'].relative_to(ROOT))}
+        if reason:row['error']=reason
+        state['jobs'].append(row)
+        write(state_path,state)
+
+    try:
+        while active or any(queues.values()):
+            now=time.time()
+            if now>=owner['deadline_epoch']-3600:
+                state['status']='tracking_stopped_for_backup_deadline' if active else 'stopped_with_recovery_reserve'
+                break
+            durations=[job['wall_seconds'] for job in state['jobs']]
+            # Use the slowest observed job, including failures and elapsed
+            # in-flight time, for all unfinished jobs on each serial queue.
+            estimate=max(durations+[now-item['started_epoch'] for item in active.values()]+[0])
+            longest_queue=max((len(queue)+(gpu in active) for gpu,queue in queues.items()),default=0)
+            forecast=(now-owner['created_epoch']+estimate*longest_queue+3600)/3600*owner['hourly_usd']
+            if forecast>owner['spending_cap_usd']-owner.get('storage_reserve_usd',1):
+                state['status']='stopped_with_recovery_reserve';state['forecast_usd']=forecast
+                break
+            for gpu in list(active):
+                item=active[gpu];code=item['child'].poll()
+                if code is None:
+                    if item['phase']=='score' and now-item['phase_started_epoch']>=300:
+                        terminate_child(item['child'])
+                        finish(gpu,item['child'].returncode,'scoring exceeded 300 seconds')
+                    continue
+                if item['phase']=='run' and code==0:
+                    item['phase']='score';item['phase_started_epoch']=now
+                    item['child']=subprocess.Popen(item['job']['score_argv'],cwd=ROOT,
+                        stdout=item['stream'],stderr=subprocess.STDOUT,start_new_session=True,env=item['env'])
+                else:finish(gpu,code)
+            for gpu,queue in queues.items():
+                if gpu in active or not queue:continue
+                index,job=queue.popleft()
+                output=ROOT/job['output']
+                if output.exists():raise FileExistsError('preserve prior attempt: '+str(output))
+                log=Path(outputs)/'logs'/(str(index).zfill(3)+'.log')
+                log.parent.mkdir(parents=True,exist_ok=True)
+                stream=log.open('xb')
+                env={**os.environ,'CUDA_VISIBLE_DEVICES':str(gpu)}
+                item={'job':job,'log':log,'stream':stream,'env':env,'phase':'run',
+                      'started_epoch':time.time(),'phase_started_epoch':time.time(),'child':None}
+                active[gpu]=item
+                item['child']=subprocess.Popen(job['run_argv'],cwd=ROOT,
+                    stdout=stream,stderr=subprocess.STDOUT,start_new_session=True,env=env)
+            if active:time.sleep(1)
+        else:state['status']='all_jobs_attempted'
+    finally:
+        # A journal or subprocess error on either GPU must stop both groups.
+        # Best-effort journals must not prevent the other GPU from stopping.
+        cleanup_handlers={sig:signal.signal(sig,signal.SIG_IGN) for sig in (signal.SIGTERM,signal.SIGINT)}
+        try:
+            for gpu,item in list(active.items()):
+                try:terminate_child(item['child'])
+                except Exception as error:state.setdefault('child_stop_errors',[]).append(str(error))
+                try:finish(gpu,None,'stopped for coordinator recovery')
+                except OSError:pass
+            best_effort_write(state_path,state)
+        finally:
+            for sig,handler in cleanup_handlers.items():signal.signal(sig,handler)
+
+
 def recover(owner,request,outputs,backup,state,state_path,summary_argv):
     best_effort_write(state_path,state)
     try:
@@ -167,7 +268,6 @@ def main():
     if verify_owner(owner,request('/instances/list')) is None:raise ValueError('owned instance is absent')
     state={'task':TASK,'uuid':owner['uuid'],'jobs':[],'started_epoch':time.time(),'status':'running'}
     state_path=a.outputs/'supervisor.json'
-    child=None
     class ShutdownRequested(Exception):pass
     def shutdown(signum,frame):
         raise ShutdownRequested('supervisor received signal '+str(signum))
@@ -177,40 +277,13 @@ def main():
         write(state_path,state)
         state['host_preparation']=validate_host_preparation(ROOT,a.declaration,declared)
         write(state_path,state)
-        for index,job in enumerate(declared['jobs']):
-            now=time.time();durations=[x['wall_seconds'] for x in state['jobs']]
-            remaining=len(declared['jobs'])-index
-            forecast=(now-owner['created_epoch']+(sum(durations)/len(durations)*remaining if durations else 0)+3600)/3600*owner['hourly_usd']
-            if now>=owner['deadline_epoch']-3600 or forecast>owner['spending_cap_usd']-owner.get('storage_reserve_usd',1):
-                state['status']='stopped_with_recovery_reserve';break
-            output=ROOT/job['output']
-            if output.exists():raise FileExistsError('preserve prior attempt: '+str(output))
-            log=a.outputs/'logs'/(str(index).zfill(3)+'.log');log.parent.mkdir(parents=True,exist_ok=True)
-            start=time.time()
-            with log.open('xb') as stream:
-                child=subprocess.Popen(job['run_argv'],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,start_new_session=True)
-                while child.poll() is None:
-                    if time.time()>=owner['deadline_epoch']-3600:
-                        terminate_child(child)
-                        state['status']='tracking_stopped_for_backup_deadline';break
-                    time.sleep(1)
-                code=child.returncode;child=None
-                if code==0 and state['status']=='running':
-                    score=subprocess.run(job['score_argv'],cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,timeout=300)
-                    code=score.returncode
-            state['jobs'].append({'job_id':job['job_id'],'status':'completed' if code==0 else 'failed',
-                                 'exit_code':code,'wall_seconds':time.time()-start,'log':str(log.relative_to(ROOT))})
-            write(state_path,state)
-            if state['status']!='running':break
-        else:state['status']='all_jobs_attempted'
+        execute_jobs(declared,owner,a.outputs,state,state_path)
     except Exception as e:
         state.update(status='worker_failed',error_type=type(e).__name__,error=str(e))
     finally:
         # Further graceful-stop signals must not interrupt backup/deletion.
         for sig in old_handlers:signal.signal(sig,signal.SIG_IGN)
         try:
-            try:terminate_child(child)
-            except Exception as error:state['child_stop_error']=str(error)
             recover(owner,request,a.outputs,ROOT/'recovery',state,state_path,
                 [sys.executable,'scripts/summarize_requested_validation.py',
                  '--declaration',str(a.declaration),'--outputs',str(a.outputs)])

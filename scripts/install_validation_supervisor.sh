@@ -4,14 +4,15 @@
 set -euo pipefail
 
 check_only=false
-if [[ ${1-} == --check-only ]]; then
-    check_only=true
+parallel_by_video=false
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --check-only) check_only=true ;;
+        --parallel-by-video) parallel_by_video=true ;;
+        *) echo 'Usage: bash scripts/install_validation_supervisor.sh [--check-only] [--parallel-by-video]' >&2; exit 2 ;;
+    esac
     shift
-fi
-if [[ $# -ne 0 ]]; then
-    echo 'Usage: bash scripts/install_validation_supervisor.sh [--check-only]' >&2
-    exit 2
-fi
+done
 if [[ $(uname -s) != Linux ]]; then
     echo 'The validation supervisor requires a Linux systemd host.' >&2
     exit 1
@@ -21,6 +22,9 @@ task_root=$(pwd -P)
 task_python="$task_root/.venv/bin/python"
 owner_file="$task_root/outputs/validation-owner.json"
 declaration="$task_root/configs/requested-validation-single-pass/declaration.json"
+if [[ $parallel_by_video == true ]]; then
+    declaration="$task_root/configs/requested-validation-parallel/declaration.json"
+fi
 worker_script="$task_root/scripts/run_validation_worker.py"
 token_file=/dev/shm/point4d-validation-token
 unit_name=point4d-validation-sweep-20261129.service

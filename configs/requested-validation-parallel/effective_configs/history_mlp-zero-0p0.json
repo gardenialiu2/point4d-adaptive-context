@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "effective_policy_configuration_v1",
+  "config_id": "history_mlp-zero-0p0",
+  "policy_name": "learned_direct",
+  "decision_timing": "direct",
+  "manifest_version": "0.3",
+  "policy_contract": {
+    "policy_version": "0.3",
+    "result_version": "0.3",
+    "candidate_lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "three_way": false
+  },
+  "policy_config": {
+    "feature_contract": "six-feature-v1",
+    "scoring_target": "all_new",
+    "scheduler_file": "results/vivian-redesign-2026-11-29-no-r0/all_new_scheduler.json",
+    "model_name": "history_mlp",
+    "cost": "zero",
+    "penalty": 0.0,
+    "penalty_unit": "none",
+    "runtime_table_s": null,
+    "runtime_table_meaning": null,
+    "memory_limit_gib": 80.0,
+    "selected": false,
+    "scheduler_path": "results/vivian-redesign-2026-11-29-no-r0/all_new_scheduler.json",
+    "lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "scheduler_sha256": "3b41ba1e0a498161ed045ae5fbe70bc4c09b0ff495cdbcef74c2b18546ab3ba3",
+    "validation_candidate": true,
+    "low_confidence_threshold": 0.5,
+    "lower_quantile": 0.25,
+    "threshold_tuned": false,
+    "startup_protocol": "four_fixed48_chunks_before_strict_six_feature_decisions-v1"
+  },
+  "threshold_override": null,
+  "allow_untuned": false,
+  "measurement_protocol": {
+    "schema_version": 2,
+    "kind": "policy_single_pass_screen_v2",
+    "repeat_seeds": [
+      0
+    ],
+    "warmup_runs": 0
+  },
+  "tracker_settings": {
+    "overlap": 8,
+    "overlap_strategy": "smooth",
+    "image_hw": [
+      294,
+      518
+    ]
+  },
+  "callback_settings": {
+    "version": 1,
+    "raw_pass_npz": true,
+    "pass_metadata_json": true,
+    "events_jsonl": true,
+    "flush_events": true,
+    "update_accepted_pass_metadata": true
+  },
+  "runtime_scope": "full_policy_execution_wall",
+  "timing_definition_sha256": "6f559cf9c71031b89749b778e2c777c27512843ad4319957838067041bdf6551"
+}

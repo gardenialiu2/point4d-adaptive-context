@@ -1,5 +1,10 @@
 # Gardenia execution receipt, November 29, 2026
 
+## Approved two-GPU validation launch
+
+Gardenia approved $15 total and deletion of only new task resources after verified backup, then requested more GPUs. A new instance (ID3, UUID4taaiz3g) has two80GB A100s. The active declaration is configs/requested-validation-parallel/declaration.json: one full validation video and all38settings per GPU, still76runs and zero warmups. Each video retains both fixed controls on its assigned physical GPU; summed video runtimes are GPU work, not elapsed parallel completion time. The setup guardian is active independently of the laptop. A new snapshot was restored to a temporary task-owned A6000; probe/source hashes and a failed-attempt fixture survived. The exact temporary instance was deleted only after its READY backup, and API absence was acknowledged. All three preexisting A6000s and the old historical snapshot are protected. Tracking has not started; pinned environment/data restoration is underway.
+
+
 ## Final single-pass CPU preflight
 
 The isolated validation integration passes all 376 collected CPU tests; setup/supervisor shell syntax checks pass. It preserves the prior six-length collector/importer and old protocol, supports an explicit one-pass/no-warmup protocol, and validates reported scores from raw tracks/journals plus frozen input/model/source identities. Fixed48/fixed64 references run first. New host preparation pins checkpoint/archive revisions and verifies actual decoded RGB/query bytes. Task-owned service recovery has tested failure paths; live guest backup/readback and exact-instance deletion are still unverified until newly approved task resources exist. No paid validation inference has started. See `validation-cpu-preflight.json`, `validation-launch-plan.json`, and `validation-single-pass-estimate.json` under results/redesign-prep-20261129. The proposed $15 total covers this entire validation batch and bounded recovery checks/storage; it is not yet approved.

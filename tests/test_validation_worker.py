@@ -6,7 +6,9 @@ import json
 from pathlib import Path
 import signal
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -101,11 +103,14 @@ class WorkerTest(unittest.TestCase):
             response.__enter__.return_value=io.StringIO(json.dumps({'2':{'uuid':'synthetic-task'}}))
             argv=['worker','--owner',str(owner),'--api-token-file',str(token),
                   '--declaration',str(declaration),'--outputs',str(root/'outputs')]
+            clock=[1001]
+            def advance_clock(seconds):clock[0]=5000
             with mock.patch.object(worker,'ROOT',root), \
                  mock.patch.object(worker.sys,'argv',argv), \
                  mock.patch.object(Path,'is_relative_to',return_value=True) as ram_check, \
                  mock.patch.object(worker.urllib.request,'urlopen',return_value=response), \
-                 mock.patch.object(worker.time,'time',side_effect=[1001,1001,1001,1001,5000,5000]), \
+                 mock.patch.object(worker.time,'time',side_effect=lambda:clock[0]), \
+                 mock.patch.object(worker.time,'sleep',side_effect=advance_clock), \
                  mock.patch.object(worker.subprocess,'Popen',return_value=child), \
                  mock.patch.object(worker.subprocess,'run') as score, \
                  mock.patch.object(worker.os,'killpg') as kill, \
@@ -190,3 +195,99 @@ class WorkerTest(unittest.TestCase):
                 state=recover.call_args.args[4]
                 self.assertEqual(state['status'],'worker_failed')
                 self.assertEqual(state['jobs'],[])
+
+    def test_parallel_queues_overlap_with_gpu_isolation_and_serial_baselines_first(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);outputs=root/'outputs';outputs.mkdir();events=root/'events.jsonl'
+            script=("import json,os,sys,time; "
+                "p=sys.argv[1];name=sys.argv[2];gpu=os.environ['CUDA_VISIBLE_DEVICES']; "
+                "f=open(p,'a');f.write(json.dumps({'job':name,'gpu':gpu,'event':'start','time':time.monotonic()})+'\\n');f.close(); "
+                "time.sleep(.15); "
+                "f=open(p,'a');f.write(json.dumps({'job':name,'gpu':gpu,'event':'end','time':time.monotonic()})+'\\n');f.close()")
+            jobs=[]
+            # Deliberately present learned jobs before the two references.
+            for policy in ('learned_direct','fixed_64','fixed_48'):
+                for gpu in (0,1):
+                    name=f'{gpu}-{policy}'
+                    jobs.append({'job_id':name,'gpu_index':gpu,'policy':policy,'output':'outputs/'+name,
+                        'run_argv':[sys.executable,'-c',script,str(events),name],
+                        'score_argv':[sys.executable,'-c','pass']})
+            now=time.time();owner={**self.owner(),'created_epoch':now-1,'deadline_epoch':now+7200,
+                'spending_cap_usd':15,'hourly_usd':2.24}
+            state={'status':'running','jobs':[]};real_sleep=time.sleep
+            with mock.patch.object(worker,'ROOT',root), \
+                 mock.patch.object(worker.time,'sleep',side_effect=lambda seconds:real_sleep(.01)):
+                worker.execute_jobs({'jobs':jobs},owner,outputs,state,outputs/'supervisor.json')
+            self.assertEqual(state['status'],'all_jobs_attempted')
+            self.assertEqual(len(state['jobs']),6)
+            self.assertTrue(all(job['status']=='completed' for job in state['jobs']))
+            records=[json.loads(line) for line in events.read_text().splitlines()]
+            intervals={}
+            for row in records:
+                self.assertTrue(row['job'].startswith(row['gpu']+'-'))
+                intervals.setdefault(row['job'],{})[row['event']]=row['time']
+            for gpu in (0,1):
+                starts=[row['job'] for row in records if row['gpu']==str(gpu) and row['event']=='start']
+                self.assertEqual(starts,[f'{gpu}-fixed_48',f'{gpu}-fixed_64',f'{gpu}-learned_direct'])
+                for before,after in zip(starts,starts[1:]):
+                    self.assertLessEqual(intervals[before]['end'],intervals[after]['start'])
+            self.assertLess(max(intervals[f'{gpu}-fixed_48']['start'] for gpu in (0,1)),
+                            min(intervals[f'{gpu}-fixed_48']['end'] for gpu in (0,1)))
+
+    def test_parallel_deadline_stops_both_active_groups_before_returning(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);outputs=root/'outputs';outputs.mkdir()
+            jobs=[{'job_id':str(gpu),'gpu_index':gpu,'output':'outputs/job-'+str(gpu),
+                'run_argv':['synthetic-run'],'score_argv':['must-not-score']} for gpu in (0,1)]
+            clock=[1001];children=[]
+            def start(*args,**kwargs):
+                child=mock.Mock(pid=1234+len(children),returncode=-15)
+                child.poll.return_value=None;child.wait.return_value=-15
+                children.append(child);return child
+            def advance(seconds):clock[0]=5000
+            state={'status':'running','jobs':[]}
+            with mock.patch.object(worker,'ROOT',root), \
+                 mock.patch.object(worker.time,'time',side_effect=lambda:clock[0]), \
+                 mock.patch.object(worker.time,'sleep',side_effect=advance), \
+                 mock.patch.object(worker.subprocess,'Popen',side_effect=start) as launch, \
+                 mock.patch.object(worker.os,'killpg') as kill:
+                worker.execute_jobs({'jobs':jobs},{**self.owner(),'deadline_epoch':8200},outputs,state,outputs/'supervisor.json')
+            self.assertEqual(launch.call_count,2)
+            self.assertEqual(state['status'],'tracking_stopped_for_backup_deadline')
+            self.assertEqual(len(state['jobs']),2)
+            self.assertEqual({job['gpu_index'] for job in state['jobs']},{0,1})
+            self.assertTrue(all(job['status']=='failed' for job in state['jobs']))
+            self.assertEqual(kill.call_args_list,[mock.call(1234,signal.SIGTERM),mock.call(1235,signal.SIGTERM)])
+
+    def test_journal_failure_on_one_gpu_still_stops_the_other_group(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);outputs=root/'outputs';outputs.mkdir()
+            jobs=[{'job_id':str(gpu),'gpu_index':gpu,'output':'outputs/job-'+str(gpu),
+                'run_argv':['synthetic-run'],'score_argv':['synthetic-score']} for gpu in (0,1)]
+            run0=mock.Mock(pid=1234,returncode=0);run0.poll.return_value=0
+            run1=mock.Mock(pid=1235,returncode=-15);run1.poll.return_value=None
+            score0=mock.Mock(pid=1236,returncode=0);score0.poll.return_value=0
+            writes=[0]
+            def disk_fills(path,payload):
+                writes[0]+=1
+                if writes[0]>1:raise OSError('disk full')
+            state={'status':'running','jobs':[]}
+            with mock.patch.object(worker,'ROOT',root), \
+                 mock.patch.object(worker.time,'time',return_value=1001), \
+                 mock.patch.object(worker.time,'sleep'), \
+                 mock.patch.object(worker.subprocess,'Popen',side_effect=[run0,run1,score0]), \
+                 mock.patch.object(worker.os,'killpg') as kill, \
+                 mock.patch.object(worker,'write',side_effect=disk_fills), \
+                 mock.patch.object(worker.sys,'stderr',io.StringIO()):
+                with self.assertRaisesRegex(OSError,'disk full'):
+                    worker.execute_jobs({'jobs':jobs},{**self.owner(),'deadline_epoch':8200},outputs,state,outputs/'supervisor.json')
+            kill.assert_called_once_with(1235,signal.SIGTERM)
+            self.assertEqual({row['gpu_index'] for row in state['jobs']},{0,1})
+
+    def test_same_video_cannot_move_between_gpus(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);outputs=root/'outputs';outputs.mkdir()
+            jobs=[{'job_id':str(gpu),'sequence_id':'same-video','gpu_index':gpu,
+                'output':'outputs/job-'+str(gpu)} for gpu in (0,1)]
+            with mock.patch.object(worker,'ROOT',root), self.assertRaisesRegex(ValueError,'cannot be split'):
+                worker.execute_jobs({'jobs':jobs},self.owner(),outputs,{'jobs':[]},outputs/'state.json')
