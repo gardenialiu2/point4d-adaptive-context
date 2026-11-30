@@ -1,6 +1,23 @@
 # Gardenia execution receipt, November 29, 2026
 
+## Final single-pass CPU preflight
+
+The isolated validation integration passes all 376 collected CPU tests; setup/supervisor shell syntax checks pass. It preserves the prior six-length collector/importer and old protocol, supports an explicit one-pass/no-warmup protocol, and validates reported scores from raw tracks/journals plus frozen input/model/source identities. Fixed48/fixed64 references run first. New host preparation pins checkpoint/archive revisions and verifies actual decoded RGB/query bytes. Task-owned service recovery has tested failure paths; live guest backup/readback and exact-instance deletion are still unverified until newly approved task resources exist. No paid validation inference has started. See `validation-cpu-preflight.json`, `validation-launch-plan.json`, and `validation-single-pass-estimate.json` under results/redesign-prep-20261129. The proposed $15 total covers this entire validation batch and bounded recovery checks/storage; it is not yet approved.
+
+
+## Single-pass validation update (current)
+
+Gardenia approved a single-pass validation screen in chat: one measured full-video run per configuration/video and no separate warm-up rollouts. The active batch is Vivian's 36 all-new-target no-r0 settings plus shared fixed48/fixed64 references on `ani1_new_f` (1,439 frames) and `ani16_new_` (1,515 frames): **76 measured runs total, zero warmups**. Retain the older 228-measurement / 228-warmup declaration as superseded preparation, not an active job. No repeat variability can be inferred from the screen. Each job loads a fresh model process; startup inside the execution window is included, while loading/input preparation remain separately recorded. Repeat shortlisted configurations later under a controlled warmup protocol.
+
+Vivian's `scheduler-short-menu` commit `4648f9d21ee6f6e3c99c3bc98324efccc9b8273b` supplies all four refits and versioned contracts; the selected package uses 88 training rows after excluding r0. No new fitting or delivery from Vivian is required for this batch. Strict-feature integration uses four fixed48 bootstrap chunks before learned decisions; fixed64 starts with the common initial48. These integration details must accompany the launch approval and report.
+
+CPU configuration/report checks do not verify a live host backup/deletion cycle. Paid validation remains unlaunched and unapproved; the existing $10 authorization is preparation-only. Fresh ordinary/heavy test preparation remains a later task, after human validation selection; no test scores have been opened.
+
 No paid redesign compute has been created or launched. No learned policy has been refitted, selected, or tested here. Vivian's branches, existing results, and paper TODOs are preserved; no message was sent to Vivian and no paper prose was changed.
+
+## Current scope update
+
+The prepared mixed-history jobs and their fixed48 extra-data control are deferred. Their code/call counts/costs below are retained preparation artifacts, not the active job. Automatic 1.0×/1.25×/1.5× policy selection has been removed; report validation accuracy/runtime for Gardenia/Vivian to choose. Vivian's new November29 push must be checked before repeating any rescoring or fitting.
 
 ## Completed preparation
 

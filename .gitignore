@@ -20,6 +20,8 @@ __pycache__/
 third_party/
 data/
 datasets/
+dataset/
+recovery/
 checkpoints/
 weights/
 outputs/

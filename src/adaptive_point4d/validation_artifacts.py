@@ -290,6 +290,9 @@ def audit_validation_artifacts(plan_path, runs_index_path):
         _require(effective == rebuilt and candidate['config_sha256'] == canonical_sha256(effective), 'Frozen effective configuration differs')
         _require(not effective['allow_untuned'] and not effective['policy_name'].startswith('verification_'),
                  'Diagnostic/scripted policies cannot be validation candidates')
+        if effective['manifest_version'] == '0.3':
+            from adaptive_point4d.policies import validate_sixway_config
+            validate_sixway_config(effective['policy_name'],effective['policy_config'])
         if effective['policy_name'].startswith('confidence_'):
             _require((effective['policy_config'].get('threshold_tuned') is True or
                       (effective['manifest_version'] == '0.3' and effective['policy_config'].get('validation_candidate') is True)) and

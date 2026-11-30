@@ -38,14 +38,16 @@ def write_json(path, value):
 
 def load_measurement_protocol(path_or_dict):
     value = json.loads(Path(path_or_dict).read_text()) if not isinstance(path_or_dict, dict) else dict(path_or_dict)
-    if (value.get('schema_version') != 1 or value.get('kind') != 'policy_measurement_protocol_v1'
+    legacy = value.get('schema_version') == 1 and value.get('kind') == 'policy_measurement_protocol_v1'
+    single = value.get('schema_version') == 2 and value.get('kind') == 'policy_single_pass_screen_v2'
+    if (not (legacy or single)
             or set(value) != {'schema_version', 'kind', 'repeat_seeds', 'warmup_runs'}):
-        raise ValueError('Expected policy_measurement_protocol_v1 with only repeat_seeds and warmup_runs')
+        raise ValueError('Expected a versioned measurement protocol with only repeat_seeds and warmup_runs')
     seeds = value['repeat_seeds']
-    if not isinstance(seeds, list) or len(seeds) != 3 or any(type(x) is not int or x < 0 for x in seeds):
-        raise ValueError('Measurement protocol requires three nonnegative repeat seeds')
-    if type(value['warmup_runs']) is not int or value['warmup_runs'] < 1:
-        raise ValueError('Measurement protocol requires at least one separate warmup rollout')
+    if not isinstance(seeds, list) or len(seeds) != (1 if single else 3) or any(type(x) is not int or x < 0 for x in seeds):
+        raise ValueError('Measurement protocol has the wrong number of nonnegative repeat seeds')
+    if type(value['warmup_runs']) is not int or (value['warmup_runs'] != 0 if single else value['warmup_runs'] < 1):
+        raise ValueError('Single-pass screening requires zero warmups; legacy repeated timing requires at least one')
     return value
 
 
@@ -56,17 +58,10 @@ def build_effective_config(config_id, policy_name, policy_config, protocol, mani
         raise ValueError('config_id must be nonempty')
     if manifest_version not in ('0.1', '0.2', '0.3') or not isinstance(policy_config, dict):
         raise ValueError('Explicit manifest version and policy configuration are required')
-    if manifest_version == '0.3':
-        if threshold is not None:
-            raise ValueError('Six-way policies cannot override frozen thresholds')
-        if policy_name == 'learned_direct' and re.fullmatch('[0-9a-f]{64}', str(policy_config.get('scheduler_sha256'))) is None:
-            raise ValueError('Measured learned policy requires a frozen scheduler_sha256')
-        from adaptive_point4d.policies import validate_sixway_config
-        validate_sixway_config(policy_name, policy_config)
     protocol = load_measurement_protocol(protocol)
     contract = policy_contract(policy_name, SimpleNamespace(manifest_version=manifest_version,
-                               lengths=([32,48,64,80,96,128] if manifest_version == '0.3' else
-                                        [32,48,64] if manifest_version == '0.2' else [48,64])))
+                               lengths=([32, 48, 64, 80, 96, 128] if manifest_version == '0.3'
+                                        else [32, 48, 64] if manifest_version == '0.2' else [48, 64])))
     return {'schema_version': 1, 'kind': 'effective_policy_configuration_v1',
             'config_id': config_id, 'policy_name': policy_name,
             'decision_timing': 'inspect_and_retry' if policy_name.endswith('_extend') or policy_name.startswith('verification_') else 'direct',

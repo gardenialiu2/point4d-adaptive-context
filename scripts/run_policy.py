@@ -43,7 +43,7 @@ def main(argv=None) -> None:
     parser.add_argument('--upstream-root', type=Path, default=ROOT / 'third_party/Point4D')
     parser.add_argument('--checkpoint', type=Path, default=ROOT / 'checkpoints/point4d_final.pt')
     parser.add_argument('--dry-run', action='store_true')
-    parser.add_argument('--measurement-protocol', type=Path, help='Frozen policy_measurement_protocol_v1 JSON')
+    parser.add_argument('--measurement-protocol', type=Path, help='Frozen versioned measurement protocol JSON')
     parser.add_argument('--repeat-id', type=int, choices=[0, 1, 2])
     parser.add_argument('--config-id', help='Immutable configuration ID, defaults to policy name')
     parser.add_argument('--warmup-runs', type=int, help='Separate same-policy warmups; must match measurement protocol')
@@ -70,6 +70,8 @@ def main(argv=None) -> None:
             raise ValueError('Comparable measurement requires --repeat-id')
         if protocol is None and args.repeat_id is not None:
             raise ValueError('--repeat-id requires a measurement protocol')
+        if protocol is not None and args.repeat_id >= len(protocol['repeat_seeds']):
+            raise ValueError('repeat-id is outside the frozen protocol')
         warmups = protocol['warmup_runs'] if protocol else (args.warmup_runs or 0)
         if args.warmup_runs is not None and args.warmup_runs != warmups:
             raise ValueError('warmup-runs differs from frozen measurement protocol')
@@ -207,10 +209,22 @@ def main(argv=None) -> None:
         _write_json(path, record)
         stage = 'measurement'
         measurement_started = time.perf_counter()
-        outcome = run_policy_session(session, manifest, frame_ids, args.policy, seed=args.seed,
-                                     threshold=args.threshold, config_path=args.policy_config,
-                                     frozen_config=config,
+        from adaptive_point4d.memory_sampling import PolicyMemorySampler
+        sampler = PolicyMemorySampler(lambda: {'allocated_bytes': torch.cuda.memory_allocated(),
+                                               'reserved_bytes': torch.cuda.memory_reserved()})
+        sampler.start()
+        outcome = None
+        try:
+            outcome = run_policy_session(session, manifest, frame_ids, args.policy, seed=args.seed,
+                                     threshold=args.threshold, config_path=args.policy_config, frozen_config=config,
                                      on_event=journal.on_event, on_pass=journal.on_pass)
+        finally:
+            bounds = ((outcome.costs['execution_window_start_s'], outcome.costs['execution_window_end_s'])
+                      if outcome is not None else None)
+            memory_summary = sampler.stop(bounds)
+            _write_json(args.output / 'memory_samples.json', {'summary': memory_summary, 'samples': sampler.samples})
+            record['memory_sampling'] = memory_summary
+            _write_json(path, record)
         # Reject measured claims if a fake/test backend was accidentally supplied.
         outcome.result.costs.require_measured()
         if manifest.manifest_version == '0.3':

@@ -1,0 +1,21 @@
+{
+  "status": "cpu_preparation_verified_not_launched",
+  "full_suite_passed": 376,
+  "full_suite_command": "python3 -m pytest -q",
+  "full_suite_warnings": "3 existingmatplotlib/dateutildeprecations",
+  "shell_syntax_checked": [
+    "scripts/setup_requested_validation_host.sh",
+    "scripts/install_validation_supervisor.sh"
+  ],
+  "synthetic_checks_are_not_gpu_evidence": true,
+  "real_new_gpu_runs": 0,
+  "paid_validation_approved": false,
+  "scope": "76 measuredfullvideoruns;onepass;zerowarmups;fourmodelsall36settings+fixed48/fixed64;2frozenvalidationvideos",
+  "lifecycle_cpu_checks": "taskUUID/IDreuse;protectedresources;failedbackupnodel;archivecorruption;SIGTERM;diskfull;budgetdeadline;setupreceiptgate;retryidempotence",
+  "live_host_backup_readback_verified": false,
+  "live_exact_owned_deletion_verified": false,
+  "source_packaging": "localcleancommitandportableGitbundle",
+  "additional_final_focused_tests_passed": 11,
+  "model_package_git_blob_identity_matches": true,
+  "superseded_preparation_preserved_at": "/Users/gardenialiu/point4d-validation-superseded-prep-20261129"
+}

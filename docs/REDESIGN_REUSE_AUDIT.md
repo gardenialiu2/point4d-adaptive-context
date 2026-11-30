@@ -1,5 +1,7 @@
 # Reuse before new GPU work
 
+Current scope update: mixed-history collection and its extra-data control are deferred. Automatic runtime-budget selection is removed; Gardenia/Vivian own the validation tradeoff. The genuinely new execution list below describes possible work, not authorization to launch a deferred collection.
+
 The redesign extends the existing experiment. It does not require repeating the original tracking collection. This audit precedes any new rental; the current authorized preparation cap remains $10 and no new compute has launched.
 
 ## Reuse verified existing material
@@ -15,7 +17,7 @@ The redesign extends the existing experiment. It does not require repeating the 
 
 For unchanged videos, exact source frames, exact query identities, backbone and tracking implementation, complete hashed fixed-baseline predictions can be reused for accuracy. Revised visibility/reappearance metrics can also use complete saved per-frame predictions on CPU. This audit has verified the historical summary, not all heavy-run raw prediction hashes; do not claim those raw artifacts are already restored.
 
-An unchanged historical prediction is not a new run of a changed scheduler. Historical device timings can guide a forecast, but runtime-budget comparisons need a matched reference on the physical GPU used for new policies. Reuse accuracy where valid while measuring only the missing timing scope.
+An unchanged historical prediction is not a new run of a changed scheduler. Historical device timings can guide a forecast, but runtime comparisons need a matched reference on the physical GPU used for new policies. Reuse accuracy where valid while measuring only the missing timing scope.
 
 ## Genuinely new execution in the full redesign
 

@@ -1,0 +1,28 @@
+{
+  "feature_contract": "six-feature-v1",
+  "scoring_target": "all_new",
+  "scheduler_file": "results/vivian-redesign-2026-11-29-no-r0/all_new_scheduler.json",
+  "model_name": "history_tree",
+  "cost": "memory",
+  "penalty": 0.01,
+  "penalty_unit": "meters per GiB",
+  "runtime_table_s": null,
+  "runtime_table_meaning": null,
+  "memory_limit_gib": 80.0,
+  "selected": false,
+  "scheduler_path": "results/vivian-redesign-2026-11-29-no-r0/all_new_scheduler.json",
+  "lengths": [
+    32,
+    48,
+    64,
+    80,
+    96,
+    128
+  ],
+  "scheduler_sha256": "3b41ba1e0a498161ed045ae5fbe70bc4c09b0ff495cdbcef74c2b18546ab3ba3",
+  "validation_candidate": true,
+  "low_confidence_threshold": 0.5,
+  "lower_quantile": 0.25,
+  "threshold_tuned": false,
+  "startup_protocol": "four_fixed48_chunks_before_strict_six_feature_decisions-v1"
+}

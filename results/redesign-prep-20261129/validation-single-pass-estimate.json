@@ -1,0 +1,82 @@
+{
+  "status": "forecast_only_not_authorization",
+  "declaration": "configs/requested-validation-single-pass/declaration.json",
+  "measured_runs": 76,
+  "warmup_runs": 0,
+  "frame_presentations": 112252,
+  "historical_timing_source": {
+    "run_sha256": "b6641605de0764e9a6d69e918f4a6fc6fbb8d3af5dee32db6835716db0c59f03",
+    "ledger_sha256": "f485f38c863f02184d445c23d66d70dd5f6e1be467f9aff878903dd3105d9455",
+    "hardware": {
+      "upstream_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+      "checkpoint_sha256": "dacdabdd8678da9f247f6ac51aefcd1771a94af4b677166a5683b6971c4950cb",
+      "checkpoint_file": "point4d_final.pt",
+      "torch_version": "2.6.0+cu124",
+      "cuda_version": "12.4",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "gpu_total_memory_bytes": 85119205376,
+      "precision": "upstream bf16 autocast",
+      "frozen": true,
+      "gpu_uuid": "GPU-19f825c1-7873-55de-83b7-71251a853025",
+      "backend_kind": "point4d_cuda"
+    },
+    "candidate_seconds_by_length": {
+      "32": 1.6757860580000852,
+      "48": 2.783130816000039,
+      "64": 4.047049949999973,
+      "80": 5.312772751000011,
+      "96": 6.965614447000007,
+      "128": 10.798451672000056
+    },
+    "initial48_seconds": 4.510985166999944,
+    "peak_allocated_bytes": 31968430592,
+    "peak_reserved_bytes": 55348035584
+  },
+  "forecast_method": "Charge every video frame at historical length128 seconds per120 new frames; add one23.65s model reload and15s IO allowance perjob. This is a conservative scenario from one animal8 boundary, not a measured sweep duration.",
+  "gpu": "one A10080GB",
+  "gpu_hourly_usd": 1.09,
+  "disk_gb": 300,
+  "extra_disk_gb": 200,
+  "hourly_gpu_plus_disk_usd": 1.1500000000000001,
+  "execution_loading_io_hours": 3.6218571617838666,
+  "setup_hours_low_upper": [
+    0.5,
+    3
+  ],
+  "provisioning_hours": 0.25,
+  "backup_hours_low_upper": [
+    0.25,
+    0.5
+  ],
+  "deletion_reserve_hours": 0.25,
+  "upper_execution_failure_multiplier": 1.5,
+  "forecast_total_hours_low_upper": [
+    4.871857161783867,
+    9.4327857426758
+  ],
+  "forecast_gpu_and_disk_usd_low_upper": [
+    5.602635736051448,
+    10.847703604077171
+  ],
+  "snapshot_storage_rate_usd_gb_hour": 6.849e-05,
+  "snapshot_300gb_usd_per_day": 0.493128,
+  "storage_and_recovery_allowance_usd": 1,
+  "candidate_total_cap_usd": 15,
+  "candidate_cap_approved": false,
+  "live_controller_gate_verified": false,
+  "not_included": "later shortlist repetitions; heavy/fresh test evaluation; ongoing snapshot storage beyond explicitly approved retention",
+  "parallel_option": "Not yet scheduled; requires matched fixed48/fixed64 on each physical GPU and separate timing groups.",
+  "live_backup_probe_companion_hours_low_upper": [
+    0.5,
+    1
+  ],
+  "live_backup_probe_companion_usd_low_upper": [
+    0.575,
+    1.15
+  ],
+  "forecast_with_probe_and_storage_usd_low_upper": [
+    7.177635736051448,
+    12.997703604077172
+  ],
+  "storage_and_recovery_allowance_scope": "Up to24h ofone300GBfinalsnapshot; temporaryprobe snapshotremovedafterreadback; clone/temporaryinstanceallowance separatelyabove."
+}

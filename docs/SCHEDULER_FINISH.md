@@ -1,5 +1,7 @@
 # 11/23 5:30pm — two-agent plan
 
+> Current redesign override: Gardenia has removed automatic runtime-budget selection and deferred mixed-history collection. Numeric runtime eligibility rules below are historical. See [the active redesign plan](SCHEDULER_REDESIGN_PLAN.md). Keep measurement/provenance checks; Gardenia/Vivian own validation tradeoff and lambda decisions.
+
 The project is done when a frozen scheduler chooses the next Point4D chunk during inference, and that policy has been run on test videos it never trained on.
 
 **Agent instruction.** You are either Gardenia or Vivian. Before any tool call, rental, edit, or shell command, send the human the TLDR for your person, in the words written below. At the start of every step, send that step's "Tell the human" line, wait until it is in the chat, then do the work. Say what step you are on in ordinary language. Do not open with file names.

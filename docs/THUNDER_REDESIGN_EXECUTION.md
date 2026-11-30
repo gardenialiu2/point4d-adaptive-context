@@ -1,5 +1,13 @@
 # Gardenia's Point4D redesign: Thunder execution handoff
 
+## Single-pass validation update (current)
+
+Gardenia approved a single-pass validation screen in chat: one measured full-video run per configuration/video and no separate warm-up rollouts. The active batch is Vivian's 36 all-new-target no-r0 settings plus shared fixed48/fixed64 references on `ani1_new_f` (1,439 frames) and `ani16_new_` (1,515 frames): **76 measured runs total, zero warmups**. Retain the older 228-measurement / 228-warmup declaration as superseded preparation, not an active job. No repeat variability can be inferred from the screen. Each job loads a fresh model process; startup inside the execution window is included, while loading/input preparation remain separately recorded. Repeat shortlisted configurations later under a controlled warmup protocol.
+
+Vivian's `scheduler-short-menu` commit `4648f9d21ee6f6e3c99c3bc98324efccc9b8273b` supplies all four refits and versioned contracts; the selected package uses 88 training rows after excluding r0. No new fitting or delivery from Vivian is required for this batch. Strict-feature integration uses four fixed48 bootstrap chunks before learned decisions; fixed64 starts with the common initial48. These integration details must accompany the launch approval and report.
+
+CPU configuration/report checks do not verify a live host backup/deletion cycle. Paid validation remains unlaunched and unapproved; the existing $10 authorization is preparation-only. Fresh ordinary/heavy test preparation remains a later task, after human validation selection; no test scores have been opened.
+
 Prepared November 29, 2026. This is the CS2883 Point4D project with Vivian. It is separate from the CS2881 Goal vs. Group A/C pilot. The task is to complete Gardenia's data preparation, collection, profiling, and eventual evaluation. Do not redo Vivian's existing feature extraction or model fitting merely because a data handoff was packaged.
 
 ## Message to give the execution agent
@@ -26,6 +34,10 @@ Prepared November 29, 2026. This is the CS2883 Point4D project with Vivian. It i
 | Spending authorization | No new spending cap has been recorded for this redesign. Earlier sweep or other-project budgets do not transfer |
 
 Refresh live branch heads and Thunder inventory. A local worktree was created at `/Users/gardenialiu/.codex/.chatgpt-projects/g-p-6aad8c2d381081919f41569e737c9eb4/point4d-redesign-execution`, on local branch `gardenia/redesign-execution-20261129`, starting from the six-length integration commit above. The collector has not been modified for mixed histories. Preserve existing edits in every checkout. Files under the project `sources/` directory are read-only.
+
+## Current scope override
+
+Gardenia has deferred mixed-history collection and its matched extra-data control, and removed automatic 1.0×/1.25×/1.5× runtime selection. Reuse existing data and pushed model fits, validate supplied policies against fixed48, and report accuracy/runtime for Gardenia/Vivian to choose on validation. Preserve all old code/results. The optional collector section below does not authorize new collection. Rental spending caps, ownership checks, backups and exact-instance deletion controls remain required.
 
 ## Ownership and experiment contract
 
@@ -85,7 +97,9 @@ Run the importer and input bridge checks: rigid camera extrinsics, coordinate co
 
 Deliver `candidate_inventory.json`, `family_aliases.json`, `exposure_audit.json`, query/input preparation receipts, and a frozen `cohorts.json`. Record shortages honestly; no final cohort is frozen in this handoff.
 
-## 3. Implement G3: mixed histories using the existing collector
+## 3. Deferred optional G3: mixed histories using the existing collector
+
+Not part of the current execution batch. Preserve the implementation and declarations; do not collect these rows unless explicitly resumed.
 
 Start from the six-length integration commit, not `main` or Vivian's old `collect_triples.py`: those inspected versions still expose the legacy three-length collector. Bring in plan documentation separately. Work on an isolated execution branch, preserve old contracts/results, and record every source commit and change.
 
@@ -138,9 +152,9 @@ Full learned-policy runs require Vivian's versioned scorer/extractor, fitted mod
 
 Run matched full-video validation with fixed 48 and proposed policies through one runner. Include feature extraction and decision overhead in policy wall time; report loading/preparation separately. The plan calls for three measured repetitions under one declared warmup protocol and consistent hardware/software/inputs. Retain all failed/OOM attempts and run-to-run spread. Do not mix device timings without a matched reference on each physical GPU.
 
-Vivian selects lowest equal-video mean full-video EPE under **1.0× fixed-48 runtime**, with **1.25× and 1.5×** secondary budgets, on validation only. Fixed 48 is the fallback. Preserve frozen V0 and run matched old/new target controls, then cost controls, then history controls. Do not choose a coefficient merely to produce varied lengths.
+Gardenia and Vivian select their desired accuracy/runtime tradeoff on validation. Report equal-video EPE and matched runtime ratios without automatic 1.0×/1.25×/1.5× eligibility rules. Fixed48 remains a reference; agents do not pick lambda or a winner. Preserve frozen V0 and run matched old/new target controls, then cost controls, history controls are deferred. Do not choose a coefficient merely to produce varied lengths.
 
-Commit the policy/selection receipt and cohort freeze before opening any fresh test tracking score. Then run the frozen policies, fixed 32/48/64/80/96/128, and a seeded random-length baseline with distribution fixed in advance. Use the same points and implementation. Report infeasible lengths, budget violations, and actual test costs without retuning.
+Commit the policy/selection receipt and cohort freeze before opening any fresh test tracking score. Then run the frozen policies, fixed 32/48/64/80/96/128, and a seeded random-length baseline with distribution fixed in advance. Use the same points and implementation. Report infeasible lengths, measured runtime ratios, and actual test costs without retuning.
 
 Use first 1,000 frames for ordinary tests; full clips for heavy tests and known stress regression, recording durations and keeping cohort means separate. Apply Vivian's frozen visible/occluded and reappearance metrics; the plan proposes first-eight-valid-frame post-reappearance error and duration bins 0, 1–32, 33–64, 65–128, >128. Definitions need to be frozen before new outcomes, including invalid gaps and truncated events. A long hidden interval alone does not prove that a longer candidate contains a reappearance.
 

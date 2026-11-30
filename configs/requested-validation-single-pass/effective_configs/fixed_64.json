@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "effective_policy_configuration_v1",
+  "config_id": "fixed_64",
+  "policy_name": "fixed_64",
+  "decision_timing": "direct",
+  "manifest_version": "0.3",
+  "policy_contract": {
+    "policy_version": "0.3",
+    "result_version": "0.3",
+    "candidate_lengths": [
+      32,
+      48,
+      64,
+      80,
+      96,
+      128
+    ],
+    "three_way": false
+  },
+  "policy_config": {
+    "config_version": "0.1",
+    "low_confidence_threshold": 0.5,
+    "lower_quantile": 0.25,
+    "threshold_tuned": false,
+    "distance_thresholds_m": [
+      0.1,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "reappearance_window_frames": 8,
+    "overlap": 8,
+    "lengths": [
+      48,
+      64
+    ],
+    "notes": "The confidence threshold is a placeholder until validation scenes exist. Distance thresholds match Point4D and are in meters.",
+    "validation_candidate": true
+  },
+  "threshold_override": null,
+  "allow_untuned": false,
+  "measurement_protocol": {
+    "schema_version": 2,
+    "kind": "policy_single_pass_screen_v2",
+    "repeat_seeds": [
+      0
+    ],
+    "warmup_runs": 0
+  },
+  "tracker_settings": {
+    "overlap": 8,
+    "overlap_strategy": "smooth",
+    "image_hw": [
+      294,
+      518
+    ]
+  },
+  "callback_settings": {
+    "version": 1,
+    "raw_pass_npz": true,
+    "pass_metadata_json": true,
+    "events_jsonl": true,
+    "flush_events": true,
+    "update_accepted_pass_metadata": true
+  },
+  "runtime_scope": "full_policy_execution_wall",
+  "timing_definition_sha256": "6f559cf9c71031b89749b778e2c777c27512843ad4319957838067041bdf6551"
+}

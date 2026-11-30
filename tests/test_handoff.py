@@ -1,9 +1,14 @@
 """State-boundary checks with an independent, deterministic moving 3D scene."""
 
+import json
+
 import numpy as np
 import pytest
 
+from adaptive_point4d.contracts import QuerySpec, SequenceManifest, SIX_WAY_LENGTHS
 from adaptive_point4d.handoff import Appearance, TrackerSession
+from adaptive_point4d.runner import run_policy_session
+from adaptive_point4d.scheduler import LENGTHS, choose_length
 
 
 def apply(points, transform):
@@ -177,7 +182,7 @@ def test_terminal_span_and_progress_cross_session_rejection():
     other = session(frames=105)
     with pytest.raises(ValueError, match="different tracker session"):
         other.advance(tracker.initial(48), 48)
-    with pytest.raises(ValueError, match="Chunk length must be"):
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
         tracker.initial(16)
     full = session(frames=48).initial(48)
     assert full.is_complete and not full.passes[0].terminal
@@ -249,3 +254,152 @@ def test_fixed32_terminal_window_and_completion_keep_forward_progress():
         tracker.advance(state, 32)
     full = session(frames=32).initial(32)
     assert full.is_complete and not full.passes[-1].terminal
+
+
+def test_session_executes_every_length_the_scheduler_can_return():
+    for length in SIX_WAY_LENGTHS:
+        snap = session(frames=length).initial(length)
+        assert snap.passes[-1].requested_length == length
+        assert snap.passes[-1].length == length
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
+        session(frames=40).initial(24)
+    with pytest.raises(ValueError, match="32, 48, 64, 80, 96, or 128"):
+        session(frames=40).initial(True)
+
+
+def test_learned_scheduler_drives_the_real_tracker_past_64(tmp_path):
+    intercept = [0.1 if length == 128 else 1.0 for length in LENGTHS]
+    zeros = [0.0] * len(LENGTHS)
+    saved = {
+        "scheduler_version": "0.3",
+        "evidence_gate": "passed",
+        "selected_model": "linear",
+        "lambda_m_per_gib": 0.0,
+        "lengths": list(LENGTHS),
+        "models": {"linear": {
+            "kind": "linear", "history": False,
+            "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
+            "coef": [zeros, zeros, zeros, intercept],
+        }},
+    }
+    scheduler = tmp_path / "scheduler.json"
+    scheduler.write_text(json.dumps(saved))
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps({"scheduler_path": str(scheduler), "model_name": "linear"}))
+    count = 300
+    manifest = SequenceManifest(
+        "0.3", "dynamic-unit", "dynamic-family", "val", "short_occlusion",
+        "synthetic_fixture", list(range(count)), 1, 4, 6,
+        [QuerySpec("p0", (1.0, 1.0), "object"), QuerySpec("p1", (3.0, 2.0), "object")],
+        "/must/not/read/annotations.json", "frame0_camera", 8, list(SIX_WAY_LENGTHS),
+    )
+    run = run_policy_session(
+        session(frames=count), manifest, list(range(count)), "learned_direct", config_path=config,
+    )
+    actions = [record["decision"]["action"] for record in run.decisions]
+    assert actions[0] == 48
+    assert actions[1:] == [128] * (len(actions) - 1)
+    assert run.result.result_version == "0.3"
+    requested = [entry["requested_length"] for entry in run.passes if entry["accepted"]]
+    assert requested[0] == 48 and set(requested[1:]) == {128}
+
+
+class ScheduledConfidence(SceneBackend):
+    """Each finished chunk reports one scripted confidence, so the scheduler can change its mind."""
+
+    def __init__(self, levels):
+        super().__init__()
+        self.levels = list(levels)
+        self.seen = 0
+
+    def decode(self, cache, xyz, uv, n_local, appearance):
+        traj, _, descriptor = super().decode(cache, xyz, uv, n_local, appearance)
+        level = self.levels[min(self.seen, len(self.levels) - 1)]
+        self.seen += 1
+        return traj, np.full((n_local, len(xyz)), level, dtype=float), descriptor
+
+
+def test_one_session_changes_window_every_step():
+    lengths = [48, 32, 128, 80, 64, 96, 48]
+    tracker = session(frames=600)
+    state = None
+    previous = None
+    seen = []
+    for length in lengths:
+        state = tracker.initial(length) if state is None else tracker.advance(state, length)
+        window = state.passes[-1]
+        start = 0 if previous is None else previous.end_frame - tracker.overlap + 1
+        assert (window.start, window.requested_length, window.length) == (start, length, length)
+        assert window.end == start + length - 1
+        if previous is not None:
+            kept = previous.committed_until + 1
+            np.testing.assert_array_equal(state.traj[:kept], previous.traj[:kept])
+        previous = state
+        seen.append(length)
+    assert seen == lengths
+    assert len(set(seen)) == 6
+    assert state.committed_until == state.end_frame - tracker.overlap
+
+
+def _variety_scheduler(path):
+    """Linear scores whose winner moves 32, 48, 64, 80, 96, 128 as confidence goes 1 through 6."""
+
+    slopes = [5.0, 4.0, 3.0, 2.0, 1.0, 0.0]
+    intercepts = [0.0, 1.5, 4.0, 7.5, 12.0, 17.5]
+    saved = {
+        "scheduler_version": "0.3",
+        "evidence_gate": "passed",
+        "selected_model": "linear",
+        "lambda_m_per_gib": 0.0,
+        "lengths": list(LENGTHS),
+        "models": {"linear": {
+            "kind": "linear", "history": False,
+            "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
+            "coef": [slopes, [0.0] * 6, [0.0] * 6, intercepts],
+        }},
+    }
+    path.write_text(json.dumps(saved))
+    return saved
+
+
+def test_learned_scheduler_changes_window_inside_one_video(tmp_path):
+    saved = _variety_scheduler(tmp_path / "scheduler.json")
+    expected = {1: 32, 2: 48, 3: 64, 4: 80, 5: 96, 6: 128}
+    for level, length in expected.items():
+        row = {
+            "confidence_median": float(level),
+            "confidence_lower_quantile": float(level),
+            "low_confidence_fraction": 0.0,
+        }
+        assert choose_length(saved, row) == length
+    config = tmp_path / "policy.json"
+    config.write_text(json.dumps({
+        "scheduler_path": str(tmp_path / "scheduler.json"),
+        "model_name": "linear",
+    }))
+    count = 500
+    manifest = SequenceManifest(
+        "0.3", "dynamic-variety", "dynamic-family", "val", "short_occlusion",
+        "synthetic_fixture", list(range(count)), 1, 4, 6,
+        [QuerySpec("p0", (1.0, 1.0), "object"), QuerySpec("p1", (3.0, 2.0), "object")],
+        "/must/not/read/annotations.json", "frame0_camera", 8, list(SIX_WAY_LENGTHS),
+    )
+    run = run_policy_session(
+        session(frames=count, backend=ScheduledConfidence([1, 2, 3, 4, 5, 6])),
+        manifest, list(range(count)), "learned_direct", config_path=config,
+    )
+    actions = [record["decision"]["action"] for record in run.decisions]
+    assert actions[:7] == [48, 32, 48, 64, 80, 96, 128]
+    assert set(actions[7:]) <= {128}
+    assert set(actions) == set(SIX_WAY_LENGTHS)
+    accepted = [entry for entry in run.passes if entry["accepted"]]
+    previous_end = None
+    for entry, action in zip(accepted, actions):
+        window = entry["window"]
+        start = 0 if previous_end is None else previous_end - 7
+        assert entry["requested_length"] == action
+        assert window["model_start"] == start
+        assert window["length"] == min(action, count - start)
+        assert window["model_end"] == start + window["length"] - 1
+        previous_end = window["model_end"]
+    assert previous_end == count - 1

@@ -1,5 +1,7 @@
 # Executable cost protocol
 
+> Current redesign override: Gardenia has removed automatic runtime-budget selection and deferred mixed-history collection. Numeric runtime eligibility rules below are historical. See [the active redesign plan](SCHEDULER_REDESIGN_PLAN.md). Keep measurement/provenance checks; Gardenia/Vivian own validation tradeoff and lambda decisions.
+
 Declared November 21, 2026, before any new validation or test run. This engineering decision supersedes the additive peak-memory proposal in Vivian's preserved commit `86e989b`. It does not change saved scores or fit a penalty to the two development clips. Point4D stays frozen; lengths are 32/48/64 and overlap is eight.
 
 ## Primary comparison

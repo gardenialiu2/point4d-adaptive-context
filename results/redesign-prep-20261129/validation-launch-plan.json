@@ -1,0 +1,61 @@
+{
+  "status": "prepared_for_review_not_armed",
+  "task": "point4d-validation-sweep-20261129",
+  "active_declaration": "configs/requested-validation-single-pass/declaration.json",
+  "source_models_commit": "4648f9d21ee6f6e3c99c3bc98324efccc9b8273b",
+  "configs": 38,
+  "validation_videos": [
+    "ani1_new_f",
+    "ani16_new_"
+  ],
+  "measured_runs": 76,
+  "warmups": 0,
+  "bootstrap": "Four fixed48 chunks before strict learned decisions; all controls start with initial48.",
+  "selection": "Gardenia/Vivian choose manually; no automatic runtime cutoff.",
+  "heavy_and_fresh_tests": "Later stage after human validation selection; excluded from this validation-only launch.",
+  "paid_validation_approved": false,
+  "paid_compute_started": false,
+  "current_approved_scope": "$10 preparation only; no paid validation approval.",
+  "candidate_validation_total_cap_usd": 15,
+  "candidate_cap_replaces_existing_prep_cap": true,
+  "instance_scenario": {
+    "gpu": "a100xl",
+    "num_gpus": 1,
+    "vcpus": 8,
+    "storage_gb": 300,
+    "hourly_gpu_plus_extra_disk_usd": 1.15,
+    "use_existing_instances": false
+  },
+  "protected_uuids": [
+    "j06d9c9h",
+    "9vit2oji"
+  ],
+  "pretracking_gates": [
+    "Capture fresh account, workspace and inventory; bind the task creation receipt to numeric ID and immutable UUID.",
+    "Verify the committed clean source tree and portable package hash.",
+    "Restore pinned software, checkpoint and only the two validation videos; verify actual decoded RGB/query hashes.",
+    "Prepare the detached task-owned systemd service and verify liveness after launcher disconnection.",
+    "Write a guest probe and failed-attempt fixture; verify off-host backup, readback hashes and durable acknowledgement.",
+    "Exercise snapshot and exact-owned deletion on a newly created temporary probe instance; retain the receipt and preserve all preexisting resources.",
+    "Set the live roundtrip gate only after verification; recheck deadline and forecast before tracking."
+  ],
+  "after_tracking": [
+    "Audit full-video error, runtime, average allocated/reserved memory and allocator peaks for all supplied lambda settings.",
+    "Obtain a READY snapshot before exact-owned instance deletion; preserve failed attempts.",
+    "Download and hash-verify the result archive; remove only newly created task snapshots after verified delivery and within the approved retention."
+  ],
+  "spending_estimate_path": "results/redesign-prep-20261129/validation-single-pass-estimate.json",
+  "live_host_backup_roundtrip_verified": false,
+  "live_exact_owned_deletion_verified": false,
+  "known_limit": "The detached guest service handles agent/laptop disconnects. Thunder provides no instance TTL guarantee for host failures or persistent API outages.",
+  "temporary_probe_resources": {
+    "purpose": "Verify off-host snapshot readback and exact-owned deletion before tracking.",
+    "max_new_temporary_instances": 1,
+    "max_companion_gpu_hours": 1,
+    "cap_included": true,
+    "requires_explicit_deletion_approval": true
+  },
+  "snapshot_retention": "Retainfinalnewtasksnapshotuntilverifiedresultdelivery,atmost24h; newtemporaryprobesnapshotremovedafterverifiedreadback; preexistingsnapshotuntouched.",
+  "supervisor_install": "bash scripts/install_validation_supervisor.sh afterliveownergatesverified",
+  "host_setup": "bash scripts/setup_requested_validation_host.sh"
+}
