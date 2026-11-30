@@ -70,3 +70,28 @@ winner selection, or test evaluation has been applied.
 The original two-GPU instance was deleted after its READY final snapshot,
 before the requested 11 PM Eastern cutoff. Raw predictions and journals are
 kept in backup storage rather than Git.
+
+## Raw backup
+
+The restored raw data passed all 76 audits again. The exported archive's
+6,275 members were verified locally, and every uploaded backup part was
+independently downloaded from Drive and matched by SHA256.
+
+[raw-backup-manifest.json](raw-backup-manifest.json) lists the four parts,
+their Drive links, byte sizes, hashes, and readback verification times.
+Download them using the exact names in the manifest, then concatenate in
+order to recover `validation-final-export.tar.gz`:
+
+```sh
+cat validation-raw.part-001 validation-raw.part-002 validation-raw.part-003 validation-raw.part-004 > validation-final-export.tar.gz
+shasum -a 256 validation-final-export.tar.gz
+```
+
+The expected archive SHA256 is
+`6e7db7b28692c01d8c1cae9866040263b34b22fd21cf54a8baa95ce5b93ed1bb`.
+The [full member receipt](https://drive.google.com/file/d/1L1N08Z-AVxIwntGrq58wTWm7Dsrtsguk/view)
+contains individual member hashes. The archive also embeds its member
+manifest. All files are in the [backup folder](https://drive.google.com/drive/folders/1ZBqtcZFnQvaj2mpfkIUkmauvUpaPnwlS).
+
+The temporary export instance and the three task-created snapshots were
+deleted after verification. The historical November 24 snapshot was retained.

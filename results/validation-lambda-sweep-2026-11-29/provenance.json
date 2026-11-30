@@ -17,5 +17,11 @@
   "original_instance_absence_verified": true,
   "final_snapshot_id": "FZQDaJjutwwD4wiLvUIp",
   "independent_selection_required": true,
-  "test_evaluation_started": false
+  "test_evaluation_started": false,
+  "final_snapshot_status": "deleted after verified portable backup",
+  "raw_backup_manifest": "raw-backup-manifest.json",
+  "all_drive_parts_independently_readback_verified": true,
+  "temporary_export_instance_uuid": "cr2655d2",
+  "temporary_export_instance_absence_verified": true,
+  "task_snapshot_cleanup_complete": true
 }

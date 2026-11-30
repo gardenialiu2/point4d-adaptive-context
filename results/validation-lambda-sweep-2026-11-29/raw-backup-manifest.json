@@ -1,0 +1,49 @@
+{
+  "archive_name": "validation-final-export.tar.gz",
+  "bytes": 337595032,
+  "sha256": "6e7db7b28692c01d8c1cae9866040263b34b22fd21cf54a8baa95ce5b93ed1bb",
+  "parts": [
+    {
+      "name": "validation-raw.part-001",
+      "bytes": 100663296,
+      "sha256": "a33bf6460b768ccadf70f2f6701ee2533ee80043a4b6c00bb7e8560b2c917314",
+      "drive_file_id": "1VQQMGxE3oUFkK7cSvA1DedPjbeZNUzIX",
+      "drive_url": "https://drive.google.com/file/d/1VQQMGxE3oUFkK7cSvA1DedPjbeZNUzIX/view",
+      "independent_drive_readback_verified_utc": "2026-11-30T07:29:44.703803+00:00"
+    },
+    {
+      "name": "validation-raw.part-002",
+      "bytes": 100663296,
+      "sha256": "fbf0b9231d52547e623a601c65f23f0626323295befccbfffc3d7573ebff6ebb",
+      "drive_file_id": "1SewrQyzNmxDCRJxcTzu1E5y5VHdAmDzq",
+      "drive_url": "https://drive.google.com/file/d/1SewrQyzNmxDCRJxcTzu1E5y5VHdAmDzq/view",
+      "independent_drive_readback_verified_utc": "2026-11-30T07:30:05.052237+00:00"
+    },
+    {
+      "name": "validation-raw.part-003",
+      "bytes": 100663296,
+      "sha256": "49745e57aad7b0c27b88ca9ac241da7576ff4b0b9810873900c3a8d825f5d6b6",
+      "drive_file_id": "14wc3uWHIhDm_NjCyhFMPC8G1uokmy-dg",
+      "drive_url": "https://drive.google.com/file/d/14wc3uWHIhDm_NjCyhFMPC8G1uokmy-dg/view",
+      "independent_drive_readback_verified_utc": "2026-11-30T07:30:08.013841+00:00"
+    },
+    {
+      "name": "validation-raw.part-004",
+      "bytes": 35605144,
+      "sha256": "6a291defbe2a2f46be83f975f3c48ab91ef20acb37405e0b99d07ad922c11e88",
+      "drive_file_id": "106bOm5soi7-yipJwvcS7bEUYX_WHMzC7",
+      "drive_url": "https://drive.google.com/file/d/106bOm5soi7-yipJwvcS7bEUYX_WHMzC7/view",
+      "independent_drive_readback_verified_utc": "2026-11-30T07:30:09.484960+00:00"
+    }
+  ],
+  "member_receipt": "final-raw-receipt.json",
+  "verified_members": 6275,
+  "status": "all_parts_independently_readback_verified",
+  "restored_raw_audit": {
+    "measured_runs": 76,
+    "settings": 38,
+    "failures": 0,
+    "original_report_byte_identical": true
+  },
+  "backup_folder_url": "https://drive.google.com/drive/folders/1ZBqtcZFnQvaj2mpfkIUkmauvUpaPnwlS"
+}
