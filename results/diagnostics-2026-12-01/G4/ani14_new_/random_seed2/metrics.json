@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 1.3790466505472074,
+  "runtime_s": 88.80661183000029,
+  "mean_gpu_allocated_gib": 23.987188831120992,
+  "peak_gpu_allocated_gib": 29.772921085357666,
+  "n_passes": 13,
+  "first_requested_length": 48,
+  "n_valid": 32000,
+  "sequence_id": "ani14_new_",
+  "scene": "ani14_new_",
+  "policy": "random_seed2",
+  "runner_policy": "diag_random",
+  "config": {
+    "seed": 2,
+    "first_length": 48
+  },
+  "wall_seconds": 89.65569616999983,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "accepted_lengths": [
+    48,
+    48,
+    80,
+    128,
+    128,
+    96,
+    48,
+    80,
+    80,
+    128,
+    96,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 10,
+  "n_decisions": 13
+}

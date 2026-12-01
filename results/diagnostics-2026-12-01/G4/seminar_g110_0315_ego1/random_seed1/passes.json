@@ -1,0 +1,437 @@
+[
+  {
+    "pass_index": 0,
+    "stage": "direct",
+    "input_state_id": "seminar_g110_0315_ego1:initial:seed-0",
+    "output_state_id": "c117861c704a12227f718b5313c325a4cbe7e6befa34ab7b4a3b8eea342d9de6",
+    "requested_length": 48,
+    "window": {
+      "model_start": 0,
+      "model_end": 47,
+      "source_start": 0,
+      "source_end": 47,
+      "length": 48,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 3.0296773469999607,
+      "encode_seconds": 2.78937603400027,
+      "encoded_frames": 48,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 15662569472,
+      "peak_cuda_reserved_bytes": 18075353088,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 47,
+    "furthest_observed_source_frame": 47
+  },
+  {
+    "pass_index": 1,
+    "stage": "direct",
+    "input_state_id": "c117861c704a12227f718b5313c325a4cbe7e6befa34ab7b4a3b8eea342d9de6",
+    "output_state_id": "3815caaa3dab030d93ab72a598244ab3fd9c52b00d701a089105372f4ac0b678",
+    "requested_length": 80,
+    "window": {
+      "model_start": 40,
+      "model_end": 119,
+      "source_start": 40,
+      "source_end": 119,
+      "length": 80,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 5.854972160000216,
+      "encode_seconds": 5.333062177000102,
+      "encoded_frames": 80,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 22184698368,
+      "peak_cuda_reserved_bytes": 28678553600,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 119,
+    "furthest_observed_source_frame": 119
+  },
+  {
+    "pass_index": 2,
+    "stage": "direct",
+    "input_state_id": "3815caaa3dab030d93ab72a598244ab3fd9c52b00d701a089105372f4ac0b678",
+    "output_state_id": "1bbff6bc926df348a39c894f10796534caa1c4a2ac9886602c60b4f9d25bda7d",
+    "requested_length": 80,
+    "window": {
+      "model_start": 112,
+      "model_end": 191,
+      "source_start": 112,
+      "source_end": 191,
+      "length": 80,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 5.979197649000525,
+      "encode_seconds": 5.453762791000372,
+      "encoded_frames": 80,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 22184698368,
+      "peak_cuda_reserved_bytes": 28678553600,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 191,
+    "furthest_observed_source_frame": 191
+  },
+  {
+    "pass_index": 3,
+    "stage": "direct",
+    "input_state_id": "1bbff6bc926df348a39c894f10796534caa1c4a2ac9886602c60b4f9d25bda7d",
+    "output_state_id": "a533647f2c135eac3487fff731d95cc3f687b714ef96da7e3709fe5840f844df",
+    "requested_length": 64,
+    "window": {
+      "model_start": 184,
+      "model_end": 247,
+      "source_start": 184,
+      "source_end": 247,
+      "length": 64,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 4.478086842999801,
+      "encode_seconds": 4.112308247000328,
+      "encoded_frames": 64,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 18921355776,
+      "peak_cuda_reserved_bytes": 28678553600,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 247,
+    "furthest_observed_source_frame": 247
+  },
+  {
+    "pass_index": 4,
+    "stage": "direct",
+    "input_state_id": "a533647f2c135eac3487fff731d95cc3f687b714ef96da7e3709fe5840f844df",
+    "output_state_id": "a8f0ed827dbab7f3380d32dc92c9cbb94c5adb5c664603eb5ae8fcc898835160",
+    "requested_length": 80,
+    "window": {
+      "model_start": 240,
+      "model_end": 319,
+      "source_start": 240,
+      "source_end": 319,
+      "length": 80,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 5.938524639000207,
+      "encode_seconds": 5.418418227000075,
+      "encoded_frames": 80,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 22184698368,
+      "peak_cuda_reserved_bytes": 28678553600,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 319,
+    "furthest_observed_source_frame": 319
+  },
+  {
+    "pass_index": 5,
+    "stage": "direct",
+    "input_state_id": "a8f0ed827dbab7f3380d32dc92c9cbb94c5adb5c664603eb5ae8fcc898835160",
+    "output_state_id": "12d47562d111f941d0a973e4604dcbf7fbbf5395ee8ebf19500a3df68defa11c",
+    "requested_length": 96,
+    "window": {
+      "model_start": 312,
+      "model_end": 407,
+      "source_start": 312,
+      "source_end": 407,
+      "length": 96,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 7.716207256999951,
+      "encode_seconds": 6.948514877999514,
+      "encoded_frames": 96,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 25450171904,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 407,
+    "furthest_observed_source_frame": 407
+  },
+  {
+    "pass_index": 6,
+    "stage": "direct",
+    "input_state_id": "12d47562d111f941d0a973e4604dcbf7fbbf5395ee8ebf19500a3df68defa11c",
+    "output_state_id": "ea90461a01b5bd4d7e2a3e7a6e3f99564680be17752593a4f4409a3c1e455e79",
+    "requested_length": 96,
+    "window": {
+      "model_start": 400,
+      "model_end": 495,
+      "source_start": 400,
+      "source_end": 495,
+      "length": 96,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 7.773396251000122,
+      "encode_seconds": 6.992505389000144,
+      "encoded_frames": 96,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 25450171904,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 495,
+    "furthest_observed_source_frame": 495
+  },
+  {
+    "pass_index": 7,
+    "stage": "direct",
+    "input_state_id": "ea90461a01b5bd4d7e2a3e7a6e3f99564680be17752593a4f4409a3c1e455e79",
+    "output_state_id": "09e9da55db0e27b6ccf8c11a13a2853a8745627932c39207d64829a8fcf25283",
+    "requested_length": 96,
+    "window": {
+      "model_start": 488,
+      "model_end": 583,
+      "source_start": 488,
+      "source_end": 583,
+      "length": 96,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 7.807196121000743,
+      "encode_seconds": 7.0007833720001145,
+      "encoded_frames": 96,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 25450171904,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 583,
+    "furthest_observed_source_frame": 583
+  },
+  {
+    "pass_index": 8,
+    "stage": "direct",
+    "input_state_id": "09e9da55db0e27b6ccf8c11a13a2853a8745627932c39207d64829a8fcf25283",
+    "output_state_id": "1b2072eb853bcddf67b10c3bbdc2fb122431def167753a7d7434dca8bc9ccd02",
+    "requested_length": 32,
+    "window": {
+      "model_start": 576,
+      "model_end": 607,
+      "source_start": 576,
+      "source_end": 607,
+      "length": 32,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 1.9164001399994959,
+      "encode_seconds": 1.7604310139995505,
+      "encoded_frames": 32,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 12402668032,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 607,
+    "furthest_observed_source_frame": 607
+  },
+  {
+    "pass_index": 9,
+    "stage": "direct",
+    "input_state_id": "1b2072eb853bcddf67b10c3bbdc2fb122431def167753a7d7434dca8bc9ccd02",
+    "output_state_id": "42a4742ba0364588542c41089a05565ac7cfd000b0171dd90c7346873cfdf0ea",
+    "requested_length": 48,
+    "window": {
+      "model_start": 600,
+      "model_end": 647,
+      "source_start": 600,
+      "source_end": 647,
+      "length": 48,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 3.183715048000522,
+      "encode_seconds": 2.951362070999494,
+      "encoded_frames": 48,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 15662569472,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 647,
+    "furthest_observed_source_frame": 647
+  },
+  {
+    "pass_index": 10,
+    "stage": "direct",
+    "input_state_id": "42a4742ba0364588542c41089a05565ac7cfd000b0171dd90c7346873cfdf0ea",
+    "output_state_id": "53f6e45bbdddf58e0e4100592a98488bb003801d054cc856c8f6f85c2c7b9fad",
+    "requested_length": 48,
+    "window": {
+      "model_start": 640,
+      "model_end": 687,
+      "source_start": 640,
+      "source_end": 687,
+      "length": 48,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 3.120270127999902,
+      "encode_seconds": 2.871868352999627,
+      "encoded_frames": 48,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 15662569472,
+      "peak_cuda_reserved_bytes": 36341547008,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 687,
+    "furthest_observed_source_frame": 687
+  },
+  {
+    "pass_index": 11,
+    "stage": "direct",
+    "input_state_id": "53f6e45bbdddf58e0e4100592a98488bb003801d054cc856c8f6f85c2c7b9fad",
+    "output_state_id": "e02afc41550c51d1848ce02bdd7613fc881ebc1431f2669ce638d175e092b547",
+    "requested_length": 128,
+    "window": {
+      "model_start": 680,
+      "model_end": 807,
+      "source_start": 680,
+      "source_end": 807,
+      "length": 128,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 11.887585916000717,
+      "encode_seconds": 10.563122366000243,
+      "encoded_frames": 128,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 31968430592,
+      "peak_cuda_reserved_bytes": 51455721472,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 807,
+    "furthest_observed_source_frame": 807
+  },
+  {
+    "pass_index": 12,
+    "stage": "direct",
+    "input_state_id": "e02afc41550c51d1848ce02bdd7613fc881ebc1431f2669ce638d175e092b547",
+    "output_state_id": "20fc8b634d46f7f431589b6d5e28201e8e2f83da3ccc44cd0a6c247d802dd19d",
+    "requested_length": 128,
+    "window": {
+      "model_start": 800,
+      "model_end": 927,
+      "source_start": 800,
+      "source_end": 927,
+      "length": 128,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 11.762935741000547,
+      "encode_seconds": 10.444387348999953,
+      "encoded_frames": 128,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 31968430592,
+      "peak_cuda_reserved_bytes": 51455721472,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 927,
+    "furthest_observed_source_frame": 927
+  },
+  {
+    "pass_index": 13,
+    "stage": "direct",
+    "input_state_id": "20fc8b634d46f7f431589b6d5e28201e8e2f83da3ccc44cd0a6c247d802dd19d",
+    "output_state_id": "b0545e3f3030a013344a870b614977bc59b9c84f9b6e6b03f6d349db96be0a5e",
+    "requested_length": 48,
+    "window": {
+      "model_start": 920,
+      "model_end": 967,
+      "source_start": 920,
+      "source_end": 967,
+      "length": 48,
+      "terminal": false
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 3.1875293369994324,
+      "encode_seconds": 2.9378329870005473,
+      "encoded_frames": 48,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 15662569472,
+      "peak_cuda_reserved_bytes": 51455721472,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 967,
+    "furthest_observed_source_frame": 967
+  },
+  {
+    "pass_index": 14,
+    "stage": "direct",
+    "input_state_id": "b0545e3f3030a013344a870b614977bc59b9c84f9b6e6b03f6d349db96be0a5e",
+    "output_state_id": "a6beaf6d758ea56e4b2664a529809d9abb07126bf747160605a5d80c9b91a766",
+    "requested_length": 128,
+    "window": {
+      "model_start": 960,
+      "model_end": 999,
+      "source_start": 960,
+      "source_end": 999,
+      "length": 40,
+      "terminal": true
+    },
+    "accepted": true,
+    "costs": {
+      "runtime_s": 2.5889912480006387,
+      "encode_seconds": 2.4114819589995022,
+      "encoded_frames": 40,
+      "n_passes": 1,
+      "measured": true,
+      "flops": null,
+      "peak_cuda_allocated_bytes": 14031160832,
+      "peak_cuda_reserved_bytes": 51455721472,
+      "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+    },
+    "furthest_observed_model_frame": 999,
+    "furthest_observed_source_frame": 999
+  }
+]

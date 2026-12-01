@@ -1,0 +1,81 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "frames": 1000,
+  "videos": [
+    "ani12_new_f",
+    "ani14_new_",
+    "ani2",
+    "anima5_s",
+    "cab_e_3rd",
+    "dancingroom1_3rd",
+    "dancingroom1_3rd1",
+    "dancingroom1_3rd2",
+    "dancingroom3_3rd",
+    "egobody_egocentric",
+    "seminar_g110_0315_3rd",
+    "seminar_g110_0315_ego1",
+    "seminar_g110_0315_ego2"
+  ],
+  "skipped": [],
+  "policies": {
+    "fixed_48": {
+      "mean_error_m": 0.47103856011331025,
+      "mean_runtime_s": 164.07490750099998,
+      "mean_gpu_allocated_gib": 14.540746466767546,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_videos": 1
+    }
+  },
+  "scenes": {
+    "fixed_48": {
+      "dancingroom1": 0.47103856011331025
+    }
+  },
+  "rows": [
+    {
+      "error_epe_m": 0.47103856011331025,
+      "runtime_s": 164.07490750099998,
+      "mean_gpu_allocated_gib": 14.540746466767546,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 25,
+      "first_requested_length": 48,
+      "n_valid": 32000,
+      "sequence_id": "dancingroom1_3rd1",
+      "scene": "dancingroom1",
+      "policy": "fixed_48",
+      "runner_policy": "fixed_48",
+      "config": null,
+      "wall_seconds": 168.791607087,
+      "gpu": "NVIDIA RTX A6000",
+      "accepted_lengths": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "n_chunks_not_48": 0,
+      "n_decisions": 25
+    }
+  ]
+}

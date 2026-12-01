@@ -1,0 +1,495 @@
+{
+  "status": "complete",
+  "branch": "gardenia/diagnostics-20261201",
+  "source_commit": "c04fe54f10f9c4e16cb27e210eae76f2acb7eb79",
+  "scope": "Post-hoc diagnostics; policies, configurations and lambda unchanged. No refitting or selection.",
+  "instances": [
+    {
+      "id": "0",
+      "uuid": "kye5r8te",
+      "gpu": "A6000",
+      "created_at": "2026-12-01T03:00:57Z",
+      "gpu_hourly_usd": 0.35,
+      "disk_gb": 100,
+      "disk_hourly_usd": 0.03,
+      "setup_job": "job-1796094111638737505-8cf33812",
+      "groups_job": "job-1796094889934850541-087c2932",
+      "assigned_groups": [
+        "G1"
+      ],
+      "deletion_requested_at": "2026-12-01T04:00:27Z",
+      "backup_verified": true,
+      "archive_sha256": "b614de6a0e27333fde06f553bd8d52628c6b6dbd72023479ca2a977c04abad95",
+      "deleted_at": "2026-12-01T04:00:39Z",
+      "deletion_confirmed": true,
+      "gpu_report": "NVIDIA RTX A6000, 49140 MiB, GPU-69596743-d50d-549b-8da8-16c0fce5a016",
+      "hours": 0.995,
+      "estimated_cost_usd": 0.3781
+    },
+    {
+      "id": "1",
+      "uuid": "yawsa2pq",
+      "gpu": "A100 80GB",
+      "created_at": "2026-12-01T03:01:10Z",
+      "gpu_hourly_usd": 1.09,
+      "disk_gb": 100,
+      "disk_hourly_usd": 0.03,
+      "setup_job": "job-1796094113341944284-5b181f89",
+      "groups_job": "job-1796094589669190395-4d9cfd1a",
+      "assigned_groups": [
+        "G3",
+        "G4"
+      ],
+      "deletion_requested_at": "2026-12-01T04:44:09Z",
+      "backup_verified": true,
+      "archive_sha256": "82e4042f394701c0a83dd89c1d5c92ee1ff08d6036f91de1e31ecc7b5ea03344",
+      "deleted_at": "2026-12-01T04:44:24Z",
+      "deletion_confirmed": true,
+      "gpu_report": "NVIDIA A100-SXM4-80GB, 81920 MiB, GPU-042d14b3-7208-5ff7-81dc-55008b991df0",
+      "hours": 1.7205555555555556,
+      "estimated_cost_usd": 1.9270222222222224
+    },
+    {
+      "id": "2",
+      "uuid": "t0v86j2j",
+      "gpu": "A6000",
+      "assigned_groups": [
+        "G2"
+      ],
+      "created_at": "2026-12-01T03:26:42Z",
+      "gpu_hourly_usd": 0.35,
+      "disk_gb": 100,
+      "disk_hourly_usd": 0.03,
+      "setup_job": "job-1796095632039762521-ee06b736",
+      "groups_job": "job-1796096260648624350-bb7829a5",
+      "deletion_requested_at": "2026-12-01T05:08:49Z",
+      "backup_verified": true,
+      "archive_sha256": "97a880724a798b29f7a6697730e27eb65fe4803c3e1161c75b49d9053bc65760",
+      "deleted_at": "2026-12-01T05:09:01Z",
+      "deletion_confirmed": true,
+      "gpu_report": "NVIDIA RTX A6000, 49140 MiB, GPU-8ade6397-6af5-55bd-ae4c-c11579c3b787",
+      "hours": 1.7052777777777777,
+      "estimated_cost_usd": 0.6480055555555555
+    },
+    {
+      "id": "3",
+      "uuid": "c16kh7ms",
+      "gpu": "A6000",
+      "assigned_groups": [
+        "G5"
+      ],
+      "created_at": "2026-12-01T03:26:43Z",
+      "gpu_hourly_usd": 0.35,
+      "disk_gb": 100,
+      "disk_hourly_usd": 0.03,
+      "setup_job": "job-1796095633148527188-1d80eba1",
+      "groups_job": "job-1796096422625762127-43f152bd",
+      "deletion_requested_at": "2026-12-01T05:20:22Z",
+      "backup_verified": true,
+      "archive_sha256": "60c836b7132503b3d65b4fdc33268e64455c5c84cee8b4a921003c7adaf156c9",
+      "deleted_at": "2026-12-01T05:20:33Z",
+      "deletion_confirmed": true,
+      "gpu_report": "NVIDIA RTX A6000, 49140 MiB, GPU-9fd7e45d-5524-5f8f-a73d-bb960b4d1d9a",
+      "hours": 1.8972222222222221,
+      "estimated_cost_usd": 0.7209444444444444
+    }
+  ],
+  "total_gpu_hours": 6.3180555555555555,
+  "estimated_total_cost_usd": 3.6740722222222217,
+  "spending_cap_usd": 5,
+  "billing_note": "Elapsed creation-to-confirmed-deletion hours times published GPU and 100 GB disk rates; estimate, not a settled invoice. No extra vCPUs were selected.",
+  "checks": {
+    "0": {
+      "clip": "dancingroom1_3rd1",
+      "expected_m": 0.471098374676199,
+      "got_m": 0.47103856011331025,
+      "difference_m": -5.981456288878251e-05,
+      "tolerance_m": 0.0005,
+      "gpu": "NVIDIA RTX A6000",
+      "passed": true
+    },
+    "1": {
+      "clip": "dancingroom1_3rd1",
+      "expected_m": 0.471098374676199,
+      "got_m": 0.47140430883829404,
+      "difference_m": 0.0003059341620950118,
+      "tolerance_m": 0.0005,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "passed": true
+    },
+    "2": {
+      "clip": "dancingroom1_3rd1",
+      "expected_m": 0.471098374676199,
+      "got_m": 0.47103856011331025,
+      "difference_m": -5.981456288878251e-05,
+      "tolerance_m": 0.0005,
+      "gpu": "NVIDIA RTX A6000",
+      "passed": true
+    },
+    "3": {
+      "clip": "dancingroom1_3rd1",
+      "expected_m": 0.471098374676199,
+      "got_m": 0.47103856011331025,
+      "difference_m": -5.981456288878251e-05,
+      "tolerance_m": 0.0005,
+      "gpu": "NVIDIA RTX A6000",
+      "passed": true
+    }
+  },
+  "groups": {
+    "G1": {
+      "n_completed_runs": 12,
+      "gpu": "NVIDIA RTX A6000",
+      "policies": {
+        "median_tree": {
+          "mean_error_m": 16.86608924886713,
+          "mean_runtime_s": 170.51060363625,
+          "mean_gpu_allocated_gib": 15.63438959797395,
+          "peak_gpu_allocated_gib": 23.70478868484497,
+          "n_videos": 12
+        }
+      },
+      "skipped": [
+        {
+          "sequence_id": "ani12_new_f",
+          "error": "ValueError: Initial query registration failed the per-point 2px projection check"
+        }
+      ]
+    },
+    "G2": {
+      "n_completed_runs": 36,
+      "gpu": "NVIDIA RTX A6000",
+      "policies": {
+        "fixed_32": {
+          "mean_error_m": 16.853803884883266,
+          "mean_runtime_s": 127.89389545708339,
+          "mean_gpu_allocated_gib": 11.524160228374493,
+          "peak_gpu_allocated_gib": 11.549826622009277,
+          "n_videos": 12
+        },
+        "fixed_80": {
+          "mean_error_m": 17.17910888118749,
+          "mean_runtime_s": 135.3563137131666,
+          "mean_gpu_allocated_gib": 20.497896216240285,
+          "peak_gpu_allocated_gib": 20.66166925430298,
+          "n_videos": 12
+        },
+        "fixed_96": {
+          "mean_error_m": 17.0906912395282,
+          "mean_runtime_s": 143.6298386060832,
+          "mean_gpu_allocated_gib": 23.446577874908527,
+          "peak_gpu_allocated_gib": 23.706375122070312,
+          "n_videos": 12
+        }
+      },
+      "skipped": [
+        {
+          "sequence_id": "ani12_new_f",
+          "error": "ValueError: Initial query registration failed the per-point 2px projection check"
+        }
+      ]
+    },
+    "G3": {
+      "n_completed_runs": 24,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "policies": {
+        "fixed_48": {
+          "mean_error_m": 16.94077127583057,
+          "mean_runtime_s": 80.81142787149999,
+          "mean_gpu_allocated_gib": 14.537328310587911,
+          "peak_gpu_allocated_gib": 14.586904525756836,
+          "n_videos": 12
+        },
+        "fixed_128": {
+          "mean_error_m": 17.241625336063866,
+          "mean_runtime_s": 95.53318848733333,
+          "mean_gpu_allocated_gib": 29.296329860803382,
+          "peak_gpu_allocated_gib": 29.773815631866455,
+          "n_videos": 12
+        }
+      },
+      "skipped": [
+        {
+          "sequence_id": "ani12_new_f",
+          "error": "ValueError: Initial query registration failed the per-point 2px projection check"
+        }
+      ]
+    },
+    "G4": {
+      "n_completed_runs": 36,
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "policies": {
+        "random_seed0": {
+          "mean_error_m": 17.02316671586493,
+          "mean_runtime_s": 86.18281863308319,
+          "mean_gpu_allocated_gib": 22.342852094629098,
+          "peak_gpu_allocated_gib": 29.772921085357666,
+          "n_videos": 12
+        },
+        "random_seed1": {
+          "mean_error_m": 17.142238839415153,
+          "mean_runtime_s": 86.35192096391661,
+          "mean_gpu_allocated_gib": 22.485778220290623,
+          "peak_gpu_allocated_gib": 29.772921085357666,
+          "n_videos": 12
+        },
+        "random_seed2": {
+          "mean_error_m": 17.040456552985198,
+          "mean_runtime_s": 88.10521783016668,
+          "mean_gpu_allocated_gib": 24.00615640382976,
+          "peak_gpu_allocated_gib": 29.772921085357666,
+          "n_videos": 12
+        }
+      },
+      "skipped": [
+        {
+          "sequence_id": "ani12_new_f",
+          "error": "ValueError: Initial query registration failed the per-point 2px projection check"
+        }
+      ]
+    },
+    "G5": {
+      "n_completed_runs": 40,
+      "gpu": "NVIDIA RTX A6000",
+      "policies": {
+        "switch_32_at_5": {
+          "mean_error_m": 0.9035413747552594,
+          "mean_runtime_s": 132.95829374300004,
+          "mean_gpu_allocated_gib": 14.450362683378396,
+          "peak_gpu_allocated_gib": 14.586904525756836,
+          "n_videos": 5
+        },
+        "switch_32_at_10": {
+          "mean_error_m": 0.9018490295594559,
+          "mean_runtime_s": 133.17439987760002,
+          "mean_gpu_allocated_gib": 14.4476358097179,
+          "peak_gpu_allocated_gib": 14.586904525756836,
+          "n_videos": 5
+        },
+        "switch_32_at_15": {
+          "mean_error_m": 0.8676785877674827,
+          "mean_runtime_s": 133.46408963520008,
+          "mean_gpu_allocated_gib": 14.451521847324448,
+          "peak_gpu_allocated_gib": 14.586904525756836,
+          "n_videos": 5
+        },
+        "switch_32_at_20": {
+          "mean_error_m": 0.9325290940427386,
+          "mean_runtime_s": 133.30431471180003,
+          "mean_gpu_allocated_gib": 14.451632296428347,
+          "peak_gpu_allocated_gib": 14.586904525756836,
+          "n_videos": 5
+        },
+        "switch_96_at_5": {
+          "mean_error_m": 0.9780439828324233,
+          "mean_runtime_s": 135.2635865776001,
+          "mean_gpu_allocated_gib": 15.460959871356973,
+          "peak_gpu_allocated_gib": 23.70478868484497,
+          "n_videos": 5
+        },
+        "switch_96_at_10": {
+          "mean_error_m": 0.9051927463830374,
+          "mean_runtime_s": 134.68501183000006,
+          "mean_gpu_allocated_gib": 15.459546915737395,
+          "peak_gpu_allocated_gib": 23.70478868484497,
+          "n_videos": 5
+        },
+        "switch_96_at_15": {
+          "mean_error_m": 0.9314488119009028,
+          "mean_runtime_s": 140.9966786232,
+          "mean_gpu_allocated_gib": 15.436391520438743,
+          "peak_gpu_allocated_gib": 23.70478868484497,
+          "n_videos": 5
+        },
+        "switch_96_at_20": {
+          "mean_error_m": 0.9218450939828389,
+          "mean_runtime_s": 151.64291613600022,
+          "mean_gpu_allocated_gib": 15.47298456663616,
+          "peak_gpu_allocated_gib": 23.70478868484497,
+          "n_videos": 5
+        }
+      },
+      "skipped": []
+    }
+  },
+  "failed_runs": [],
+  "n_completed_diagnostic_runs": 148,
+  "n_completed_check_runs": 4,
+  "all_task_instances_deleted": true,
+  "source_and_policy_hashes_unchanged": true,
+  "all_metrics_decisions_and_passes_verified": true,
+  "G1_scheduler_inputs_complete_after_forced_initial_chunk": true,
+  "raw_summary_note": "The unmodified runner policies blocks include ani2 for G1-G4. Original summaries are retained exactly; separate sensitivity error means exclude ani2.",
+  "sensitivity_error_means_without_ani2": {
+    "G1": {
+      "median_tree": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.9545026073710535,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.0569398435227726
+      }
+    },
+    "G2": {
+      "fixed_32": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.8985950123628295,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.0064072234950021
+      },
+      "fixed_80": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.9340764756607404,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.095162938750987
+      },
+      "fixed_96": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.968257886141795,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.1431365759990508
+      }
+    },
+    "G3": {
+      "fixed_48": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.9461335799160464,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.0767676410016007
+      },
+      "fixed_128": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.8343891576988712,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 0.9472734122573226
+      }
+    },
+    "G4": {
+      "random_seed0": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.887225215370576,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 0.9933463725922259
+      },
+      "random_seed1": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.9173913544079975,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.0250024490330427
+      },
+      "random_seed2": {
+        "n_clips": 11,
+        "equal_clip_epe_m": 0.9063492502849436,
+        "n_scene_groups": 7,
+        "equal_scene_epe_m": 1.0183957819536
+      }
+    },
+    "G5": {
+      "switch_32_at_5": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9035413747552594,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.0323561877326564
+      },
+      "switch_32_at_10": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9018490295594558,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.0357533489050208
+      },
+      "switch_32_at_15": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.8676785877674826,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 0.9936923063742282
+      },
+      "switch_32_at_20": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9325290940427384,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.067419732448244
+      },
+      "switch_96_at_5": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9780439828324232,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.1347096951983522
+      },
+      "switch_96_at_10": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9051927463830375,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.0532444337554525
+      },
+      "switch_96_at_15": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9314488119009026,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.0994561800288212
+      },
+      "switch_96_at_20": {
+        "n_clips": 5,
+        "equal_clip_epe_m": 0.9218450939828389,
+        "n_scene_groups": 3,
+        "equal_scene_epe_m": 1.0525298439987718
+      }
+    }
+  },
+  "G1_requested_length_counts_11_clips": {
+    "32": 40,
+    "48": 223,
+    "96": 15
+  },
+  "G5_single_switch_error_ranges": {
+    "dancingroom1_3rd": {
+      "n_prespecified_single_switch_settings": 8,
+      "min_epe_m": 0.5391190559425512,
+      "max_epe_m": 0.6037725898012949,
+      "range_m": 0.06465353385874373
+    },
+    "dancingroom1_3rd1": {
+      "n_prespecified_single_switch_settings": 8,
+      "min_epe_m": 0.4546553806439963,
+      "max_epe_m": 0.6514041988990662,
+      "range_m": 0.1967488182550699
+    },
+    "dancingroom1_3rd2": {
+      "n_prespecified_single_switch_settings": 8,
+      "min_epe_m": 0.9921530113465672,
+      "max_epe_m": 1.1567874736726997,
+      "range_m": 0.16463446232613255
+    },
+    "seminar_g110_0315_ego1": {
+      "n_prespecified_single_switch_settings": 8,
+      "min_epe_m": 0.8458991480327657,
+      "max_epe_m": 1.025477352424865,
+      "range_m": 0.17957820439209937
+    },
+    "ani14_new_": {
+      "n_prespecified_single_switch_settings": 8,
+      "min_epe_m": 1.4062942106125111,
+      "max_epe_m": 1.7197548746317817,
+      "range_m": 0.31346066401927053
+    }
+  },
+  "request_count_note": "Includes each forced initial 48 request; accepted pass requested lengths, not executed tail lengths.",
+  "timing_note": "G1, G2 and G5 ran on separate A6000 instances; G3/G4 on one A100. Do not compare runtime across GPU types or treat these as matched compute-budget controls.",
+  "prepared_inputs_omitted": true,
+  "datasets_and_checkpoints_omitted": true,
+  "temporary_readonly_deploy_key_revoked": true,
+  "clip_difficulty": {
+    "primary": "clip_difficulty.json",
+    "primary_fixed48_baseline": "results/test-13-1000-2026-11-30/summary.json",
+    "with_G3": "clip_difficulty_with_G3.json",
+    "with_G3_fixed48_baseline": "G3/summary.json (A100 control, loaded last)",
+    "note": "The additional analysis includes fixed128; loading G3 last replaces fixed48 errors with its A100 controls. The primary handoff output retains the November 30 fixed48 baseline."
+  },
+  "main_sha_before_results_push": "f26c1afbae8623e9403bfa8de377e423626a3cfb",
+  "parallel_expansion": {
+    "user_approved": true,
+    "purpose": "G1, G2 and G5 on separate A6000 instances; keep $5 cap",
+    "original_G1_driver_paused_pid": 3449,
+    "G1_python_pid": 3452,
+    "no_duplicate_groups": true
+  },
+  "further_three_instances_created": false
+}

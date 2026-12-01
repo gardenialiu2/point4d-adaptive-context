@@ -1,0 +1,608 @@
+{"event": "plan", "group": "G4", "clips": ["ani12_new_f", "ani14_new_", "ani2", "anima5_s", "cab_e_3rd", "dancingroom1_3rd", "dancingroom1_3rd1", "dancingroom1_3rd2", "dancingroom3_3rd", "egobody_egocentric", "seminar_g110_0315_3rd", "seminar_g110_0315_ego1", "seminar_g110_0315_ego2"], "policies": ["random_seed0", "random_seed1", "random_seed2"], "runs": 39}
+[97m[INFO ] using SwiGLU layer as FFN[0m
+{"event": "model_loaded", "seconds": 26.6, "gpu": "NVIDIA A100-SXM4-80GB"}
+{"event": "skip", "sequence": "ani12_new_f", "error": "Initial query registration failed the per-point 2px projection check"}
+Traceback (most recent call last):
+  File "/home/ubuntu/point4d-adaptive-context/scripts/run_diagnostics.py", line 175, in main
+    base.prepare_clip(args.data / clip, prepared, clip)
+  File "/home/ubuntu/point4d-adaptive-context/scripts/run_test_batch.py", line 73, in prepare_clip
+    write_manifest_dir(
+  File "/home/ubuntu/point4d-adaptive-context/src/adaptive_point4d/pointodyssey.py", line 312, in write_manifest_dir
+    manifest, truth, note = build_manifest_from_annotation(
+  File "/home/ubuntu/point4d-adaptive-context/src/adaptive_point4d/pointodyssey.py", line 274, in build_manifest_from_annotation
+    projection = _projection_check(raw_xyz, raw_uv, selected_visible, selected_valid,
+  File "/home/ubuntu/point4d-adaptive-context/src/adaptive_point4d/pointodyssey.py", line 209, in _projection_check
+    raise ValueError(f'Initial query registration failed the per-point {tolerance:g}px projection check')
+ValueError: Initial query registration failed the per-point 2px projection check
+{"event": "start", "sequence": "ani14_new_", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+/home/ubuntu/point4d-adaptive-context/third_party/Point4D/point4d/models/da3_d4rt.py:435: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+/home/ubuntu/point4d-adaptive-context/third_party/Point4D/point4d/models/da3_d4rt.py:500: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani14_new_", "policy": "random_seed0", "error_epe_m": 1.3613885141535664, "runtime_s": 87.78423281899995}
+{"event": "start", "sequence": "ani14_new_", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani14_new_", "policy": "random_seed1", "error_epe_m": 1.33633721456732, "runtime_s": 86.4858722670001}
+{"event": "start", "sequence": "ani14_new_", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani14_new_", "policy": "random_seed2", "error_epe_m": 1.3790466505472074, "runtime_s": 88.80661183000029}
+{"event": "start", "sequence": "ani2", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani2", "policy": "random_seed0", "error_epe_m": 194.51852322130284, "runtime_s": 86.022908078}
+{"event": "start", "sequence": "ani2", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani2", "policy": "random_seed1", "error_epe_m": 195.61556117449382, "runtime_s": 86.83072573899972}
+{"event": "start", "sequence": "ani2", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "ani2", "policy": "random_seed2", "error_epe_m": 194.515636882688, "runtime_s": 88.45913656699986}
+{"event": "start", "sequence": "anima5_s", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "anima5_s", "policy": "random_seed0", "error_epe_m": 1.9550235446588018, "runtime_s": 86.56452892100015}
+{"event": "start", "sequence": "anima5_s", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "anima5_s", "policy": "random_seed1", "error_epe_m": 2.153426360585404, "runtime_s": 86.10912754399988}
+{"event": "start", "sequence": "anima5_s", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "anima5_s", "policy": "random_seed2", "error_epe_m": 2.1683271641685913, "runtime_s": 88.19410895800002}
+{"event": "start", "sequence": "cab_e_3rd", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "cab_e_3rd", "policy": "random_seed0", "error_epe_m": 0.229109419797184, "runtime_s": 86.20855352299986}
+{"event": "start", "sequence": "cab_e_3rd", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "cab_e_3rd", "policy": "random_seed1", "error_epe_m": 0.2394281441361174, "runtime_s": 86.09059667299971}
+{"event": "start", "sequence": "cab_e_3rd", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "cab_e_3rd", "policy": "random_seed2", "error_epe_m": 0.20897988110883836, "runtime_s": 87.49623905599992}
+{"event": "start", "sequence": "dancingroom1_3rd", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd", "policy": "random_seed0", "error_epe_m": 0.7563806171593946, "runtime_s": 86.05765134100011}
+{"event": "start", "sequence": "dancingroom1_3rd", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd", "policy": "random_seed1", "error_epe_m": 0.7863776020341264, "runtime_s": 86.4195689940002}
+{"event": "start", "sequence": "dancingroom1_3rd", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd", "policy": "random_seed2", "error_epe_m": 0.7501073467829676, "runtime_s": 88.48098794099951}
+{"event": "start", "sequence": "dancingroom1_3rd1", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd1", "policy": "random_seed0", "error_epe_m": 0.7332520831999956, "runtime_s": 86.64509742999962}
+{"event": "start", "sequence": "dancingroom1_3rd1", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd1", "policy": "random_seed1", "error_epe_m": 0.8263999239192826, "runtime_s": 86.72178731799977}
+{"event": "start", "sequence": "dancingroom1_3rd1", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd1", "policy": "random_seed2", "error_epe_m": 0.5758504921318257, "runtime_s": 88.09405749300004}
+{"event": "start", "sequence": "dancingroom1_3rd2", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd2", "policy": "random_seed0", "error_epe_m": 1.0371960584362272, "runtime_s": 85.24352402600016}
+{"event": "start", "sequence": "dancingroom1_3rd2", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd2", "policy": "random_seed1", "error_epe_m": 1.0726933947201993, "runtime_s": 86.03149400299935}
+{"event": "start", "sequence": "dancingroom1_3rd2", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd2", "policy": "random_seed2", "error_epe_m": 1.017803305412759, "runtime_s": 87.49439013000028}
+{"event": "start", "sequence": "dancingroom3_3rd", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom3_3rd", "policy": "random_seed0", "error_epe_m": 1.1603494085099915, "runtime_s": 85.62763029999951}
+{"event": "start", "sequence": "dancingroom3_3rd", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom3_3rd", "policy": "random_seed1", "error_epe_m": 1.1508921418556266, "runtime_s": 86.77836259500054}
+{"event": "start", "sequence": "dancingroom3_3rd", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom3_3rd", "policy": "random_seed2", "error_epe_m": 1.1075708760727443, "runtime_s": 88.33423735199995}
+{"event": "start", "sequence": "egobody_egocentric", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "egobody_egocentric", "policy": "random_seed0", "error_epe_m": 0.8445273405606603, "runtime_s": 85.8584135179999}
+{"event": "start", "sequence": "egobody_egocentric", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "egobody_egocentric", "policy": "random_seed1", "error_epe_m": 0.8367894044584939, "runtime_s": 86.21002097900055}
+{"event": "start", "sequence": "egobody_egocentric", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "egobody_egocentric", "policy": "random_seed2", "error_epe_m": 0.8443102620482291, "runtime_s": 88.08709961099976}
+{"event": "start", "sequence": "seminar_g110_0315_3rd", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_3rd", "policy": "random_seed0", "error_epe_m": 0.6301491220245231, "runtime_s": 86.52907838800002}
+{"event": "start", "sequence": "seminar_g110_0315_3rd", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_3rd", "policy": "random_seed1", "error_epe_m": 0.6256938295934614, "runtime_s": 86.02642135899987}
+{"event": "start", "sequence": "seminar_g110_0315_3rd", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_3rd", "policy": "random_seed2", "error_epe_m": 0.6481805545028816, "runtime_s": 87.67309150899928}
+{"event": "start", "sequence": "seminar_g110_0315_ego1", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego1", "policy": "random_seed0", "error_epe_m": 0.7683057561367492, "runtime_s": 86.00317494399951}
+{"event": "start", "sequence": "seminar_g110_0315_ego1", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego1", "policy": "random_seed1", "error_epe_m": 0.7320720631101337, "runtime_s": 86.2893095899999}
+{"event": "start", "sequence": "seminar_g110_0315_ego1", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego1", "policy": "random_seed2", "error_epe_m": 0.9196982912636629, "runtime_s": 88.36157905400069}
+{"event": "start", "sequence": "seminar_g110_0315_ego2", "policy": "random_seed0"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego2", "policy": "random_seed0", "error_epe_m": 0.28379550443924145, "runtime_s": 85.6490303089995}
+{"event": "start", "sequence": "seminar_g110_0315_ego2", "policy": "random_seed1"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego2", "policy": "random_seed1", "error_epe_m": 0.33119481950780655, "runtime_s": 86.22976450599981}
+{"event": "start", "sequence": "seminar_g110_0315_ego2", "policy": "random_seed2"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "seminar_g110_0315_ego2", "policy": "random_seed2", "error_epe_m": 0.3499669290946726, "runtime_s": 87.78107446100057}

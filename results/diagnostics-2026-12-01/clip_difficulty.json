@@ -1,0 +1,462 @@
+{
+  "note": "Offline analysis of scored points. Gains are policy error minus fixed 48 error; negative is better. Correlations exclude ani2 and use few clips; treat them as descriptive.",
+  "excluded_from_correlations": [
+    "ani2"
+  ],
+  "clips": {
+    "ani14_new_": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.20615625,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2678,
+      "hidden_run_median": 1.0,
+      "longest_hidden_run_median": 19.0,
+      "runs_within_40": 0.9996265870052278,
+      "runs_beyond_120": 0.0,
+      "speed_median_m_per_frame": 0.019366462680390648,
+      "speed_p90_m_per_frame": 0.019552248422541087,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/ani14_new_/ground_truth.json",
+      "errors_m": {
+        "median_tree": 1.3494471176392713,
+        "fixed_48": 1.5415289326533301,
+        "fixed_64": 1.0179966775689193,
+        "fixed_32": 1.5660058080856534,
+        "fixed_80": 1.7944961907396249,
+        "fixed_96": 1.4157618125570925
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.19208181501405885,
+        "fixed_64": -0.5235322550844108,
+        "fixed_32": 0.024476875432323242,
+        "fixed_80": 0.2529672580862947,
+        "fixed_96": -0.12576712009623758
+      }
+    },
+    "ani2": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.85121875,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 732,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 756.0,
+      "runs_within_40": 0.9480874316939891,
+      "runs_beyond_120": 0.04371584699453552,
+      "speed_median_m_per_frame": 0.4157428654563734,
+      "speed_p90_m_per_frame": 0.42805272336843875,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/ani2/ground_truth.json",
+      "errors_m": {
+        "median_tree": 191.90680487589515,
+        "fixed_48": 192.8568997407486,
+        "fixed_64": 191.88997545236882,
+        "fixed_32": 192.3611014826081,
+        "fixed_80": 195.8744653419817,
+        "fixed_96": 194.43745812677872
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.9500948648534404,
+        "fixed_64": -0.9669242883797722,
+        "fixed_32": -0.4957982581404963,
+        "fixed_80": 3.017565601233116,
+        "fixed_96": 1.580558386030134
+      }
+    },
+    "anima5_s": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.6055,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 1663,
+      "hidden_run_median": 3.0,
+      "longest_hidden_run_median": 96.5,
+      "runs_within_40": 0.920625375826819,
+      "runs_beyond_120": 0.003006614552014432,
+      "speed_median_m_per_frame": 0.031980261240092414,
+      "speed_p90_m_per_frame": 0.03233836759430106,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/anima5_s/ground_truth.json",
+      "errors_m": {
+        "median_tree": 2.2249553466654497,
+        "fixed_48": 2.2865727113127554,
+        "fixed_64": 2.3073908858557,
+        "fixed_32": 1.8047925484333265,
+        "fixed_80": 2.3965475736864312,
+        "fixed_96": 3.1337587506629103
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.06161736464730572,
+        "fixed_64": 0.020818174542944767,
+        "fixed_32": -0.48178016287942893,
+        "fixed_80": 0.10997486237367582,
+        "fixed_96": 0.8471860393501549
+      }
+    },
+    "cab_e_3rd": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.331875,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2949,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 30.5,
+      "runs_within_40": 0.9901661580196677,
+      "runs_beyond_120": 0.0013563919972872161,
+      "speed_median_m_per_frame": 0.009556697090880164,
+      "speed_p90_m_per_frame": 0.010470650592899871,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/cab_e_3rd/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.2670036854923163,
+        "fixed_48": 0.2575682289907927,
+        "fixed_64": 0.2287712431715662,
+        "fixed_32": 0.2793445831531829,
+        "fixed_80": 0.21338749336417323,
+        "fixed_96": 0.18751542877654653
+      },
+      "gain_vs_48_m": {
+        "median_tree": 0.00943545650152361,
+        "fixed_64": -0.02879698581922649,
+        "fixed_32": 0.02177635416239021,
+        "fixed_80": -0.04418073562661945,
+        "fixed_96": -0.07005280021424615
+      }
+    },
+    "dancingroom1_3rd": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.773375,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 1703,
+      "hidden_run_median": 4.0,
+      "longest_hidden_run_median": 96.5,
+      "runs_within_40": 0.9107457428068115,
+      "runs_beyond_120": 0.010569583088667059,
+      "speed_median_m_per_frame": 0.03873223708678193,
+      "speed_p90_m_per_frame": 0.038889201238146,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/dancingroom1_3rd/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.7839162021938736,
+        "fixed_48": 0.5569763726097742,
+        "fixed_64": 0.7644844081265121,
+        "fixed_32": 0.7775820692449744,
+        "fixed_80": 0.7358487414374519,
+        "fixed_96": 0.7562809593391217
+      },
+      "gain_vs_48_m": {
+        "median_tree": 0.22693982958409942,
+        "fixed_64": 0.2075080355167379,
+        "fixed_32": 0.22060569663520024,
+        "fixed_80": 0.17887236882767776,
+        "fixed_96": 0.19930458672934748
+      }
+    },
+    "dancingroom1_3rd1": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.82775,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2666,
+      "hidden_run_median": 3.0,
+      "longest_hidden_run_median": 118.5,
+      "runs_within_40": 0.9587396849212303,
+      "runs_beyond_120": 0.00900225056264066,
+      "speed_median_m_per_frame": 0.03857632035868955,
+      "speed_p90_m_per_frame": 0.038894538033256085,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/dancingroom1_3rd1/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.9309842422241037,
+        "fixed_48": 0.471098374676199,
+        "fixed_64": 0.5646940253739436,
+        "fixed_32": 0.5006617965903313,
+        "fixed_80": 0.6480258118307006,
+        "fixed_96": 0.4497131068712829
+      },
+      "gain_vs_48_m": {
+        "median_tree": 0.45988586754790467,
+        "fixed_64": 0.09359565069774461,
+        "fixed_32": 0.02956342191413225,
+        "fixed_80": 0.1769274371545016,
+        "fixed_96": -0.02138526780491612
+      }
+    },
+    "dancingroom1_3rd2": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.62815625,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2787,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 147.0,
+      "runs_within_40": 0.9626838894869035,
+      "runs_beyond_120": 0.010046645138141371,
+      "speed_median_m_per_frame": 0.05519976762247273,
+      "speed_p90_m_per_frame": 0.0561606755612112,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/dancingroom1_3rd2/ground_truth.json",
+      "errors_m": {
+        "median_tree": 1.0878474223676549,
+        "fixed_48": 1.1585125796533602,
+        "fixed_64": 1.0756853591022577,
+        "fixed_32": 1.040172962272293,
+        "fixed_80": 1.047110525684039,
+        "fixed_96": 0.9996487164243081
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.07066515728570533,
+        "fixed_64": -0.08282722055110248,
+        "fixed_32": -0.11833961738106713,
+        "fixed_80": -0.11140205396932124,
+        "fixed_96": -0.1588638632290521
+      }
+    },
+    "dancingroom3_3rd": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.3655625,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2528,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 35.5,
+      "runs_within_40": 0.9968354430379747,
+      "runs_beyond_120": 0.0,
+      "speed_median_m_per_frame": 0.06321712326255048,
+      "speed_p90_m_per_frame": 0.06516020525685254,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/dancingroom3_3rd/ground_truth.json",
+      "errors_m": {
+        "median_tree": 1.1163996024187495,
+        "fixed_48": 1.1136409599082866,
+        "fixed_64": 1.1601671998923875,
+        "fixed_32": 1.120774824216312,
+        "fixed_80": 1.1260205978937026,
+        "fixed_96": 1.1039715747592405
+      },
+      "gain_vs_48_m": {
+        "median_tree": 0.002758642510462872,
+        "fixed_64": 0.04652623998410088,
+        "fixed_32": 0.007133864308025428,
+        "fixed_80": 0.01237963798541597,
+        "fixed_96": -0.009669385149046139
+      }
+    },
+    "egobody_egocentric": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.3171875,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2602,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 39.0,
+      "runs_within_40": 0.9953881629515757,
+      "runs_beyond_120": 0.0,
+      "speed_median_m_per_frame": 0.016098804658201314,
+      "speed_p90_m_per_frame": 0.016187750048781393,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/egobody_egocentric/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.8729018253503721,
+        "fixed_48": 0.8743982243155645,
+        "fixed_64": 0.8449270687104292,
+        "fixed_32": 0.854085514813486,
+        "fixed_80": 0.8313383850673581,
+        "fixed_96": 0.8365081074543704
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.0014963989651923804,
+        "fixed_64": -0.029471155605135246,
+        "fixed_32": -0.02031270950207842,
+        "fixed_80": -0.04305983924820633,
+        "fixed_96": -0.037890116861194034
+      }
+    },
+    "seminar_g110_0315_3rd": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.291125,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 1981,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 38.0,
+      "runs_within_40": 0.9863705199394245,
+      "runs_beyond_120": 0.0020191822311963654,
+      "speed_median_m_per_frame": 0.0163622720292423,
+      "speed_p90_m_per_frame": 0.016886815071815803,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/seminar_g110_0315_3rd/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.6779190183322751,
+        "fixed_48": 0.6478302785571514,
+        "fixed_64": 0.6130217319206536,
+        "fixed_32": 0.6683345325694572,
+        "fixed_80": 0.6005552504060936,
+        "fixed_96": 0.6740493464564371
+      },
+      "gain_vs_48_m": {
+        "median_tree": 0.03008873977512372,
+        "fixed_64": -0.034808546636497795,
+        "fixed_32": 0.020504254012305823,
+        "fixed_80": -0.047275028151057774,
+        "fixed_96": 0.026219067899285742
+      }
+    },
+    "seminar_g110_0315_ego1": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.564625,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 1315,
+      "hidden_run_median": 2.0,
+      "longest_hidden_run_median": 140.0,
+      "runs_within_40": 0.9193916349809886,
+      "runs_beyond_120": 0.024334600760456272,
+      "speed_median_m_per_frame": 0.015263558331685176,
+      "speed_p90_m_per_frame": 0.015774154410705916,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/seminar_g110_0315_ego1/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.8653019802142202,
+        "fixed_48": 1.0062108100144698,
+        "fixed_64": 0.6959842537307237,
+        "fixed_32": 0.8841354523738197,
+        "fixed_80": 0.6572442582839626,
+        "fixed_96": 0.7865715727568359
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.14090882980024955,
+        "fixed_64": -0.31022655628374607,
+        "fixed_32": -0.12207535764065003,
+        "fixed_80": -0.34896655173050717,
+        "fixed_96": -0.2196392372576339
+      }
+    },
+    "seminar_g110_0315_ego2": {
+      "frames": 1000,
+      "queries": 32,
+      "valid_fraction": 1.0,
+      "hidden_fraction": 0.3644375,
+      "queries_ever_hidden": 32,
+      "hidden_runs": 2681,
+      "hidden_run_median": 1.0,
+      "longest_hidden_run_median": 43.0,
+      "runs_within_40": 0.9858261842596047,
+      "runs_beyond_120": 0.0011189854531891085,
+      "speed_median_m_per_frame": 0.016311807443092873,
+      "speed_p90_m_per_frame": 0.01683457460543636,
+      "coordinate_frame": "frame0_camera",
+      "ground_truth_path": "results/diagnostics-2026-12-01/prepared/seminar_g110_0315_ego2/ground_truth.json",
+      "errors_m": {
+        "median_tree": 0.3177943117182476,
+        "fixed_48": 0.42112068387198376,
+        "fixed_64": 0.21010758432041898,
+        "fixed_32": 0.38865504423828734,
+        "fixed_80": 0.22426640387460606,
+        "fixed_96": 0.30705737150159884
+      },
+      "gain_vs_48_m": {
+        "median_tree": -0.10332637215373613,
+        "fixed_64": -0.21101309955156478,
+        "fixed_32": -0.03246563963369642,
+        "fixed_80": -0.1968542799973777,
+        "fixed_96": -0.11406331237038492
+      }
+    }
+  },
+  "spearman": {
+    "fixed_32_gain_vs_hidden_fraction": {
+      "spearman": -0.009090909090909092,
+      "n_clips": 11
+    },
+    "fixed_32_gain_vs_longest_hidden_run_median": {
+      "spearman": -0.43636363636363645,
+      "n_clips": 11
+    },
+    "fixed_32_gain_vs_runs_within_40": {
+      "spearman": 0.16363636363636366,
+      "n_clips": 11
+    },
+    "fixed_32_gain_vs_speed_median_m_per_frame": {
+      "spearman": 0.16363636363636366,
+      "n_clips": 11
+    },
+    "fixed_64_gain_vs_hidden_fraction": {
+      "spearman": 0.5818181818181819,
+      "n_clips": 11
+    },
+    "fixed_64_gain_vs_longest_hidden_run_median": {
+      "spearman": 0.08181818181818183,
+      "n_clips": 11
+    },
+    "fixed_64_gain_vs_runs_within_40": {
+      "spearman": -0.30000000000000004,
+      "n_clips": 11
+    },
+    "fixed_64_gain_vs_speed_median_m_per_frame": {
+      "spearman": 0.45454545454545453,
+      "n_clips": 11
+    },
+    "fixed_80_gain_vs_hidden_fraction": {
+      "spearman": 0.09090909090909091,
+      "n_clips": 11
+    },
+    "fixed_80_gain_vs_longest_hidden_run_median": {
+      "spearman": -0.3454545454545455,
+      "n_clips": 11
+    },
+    "fixed_80_gain_vs_runs_within_40": {
+      "spearman": 0.14545454545454548,
+      "n_clips": 11
+    },
+    "fixed_80_gain_vs_speed_median_m_per_frame": {
+      "spearman": 0.43636363636363645,
+      "n_clips": 11
+    },
+    "fixed_96_gain_vs_hidden_fraction": {
+      "spearman": 0.19090909090909092,
+      "n_clips": 11
+    },
+    "fixed_96_gain_vs_longest_hidden_run_median": {
+      "spearman": -0.14545454545454548,
+      "n_clips": 11
+    },
+    "fixed_96_gain_vs_runs_within_40": {
+      "spearman": -0.17272727272727276,
+      "n_clips": 11
+    },
+    "fixed_96_gain_vs_speed_median_m_per_frame": {
+      "spearman": 0.3545454545454546,
+      "n_clips": 11
+    },
+    "median_tree_gain_vs_hidden_fraction": {
+      "spearman": 0.3727272727272728,
+      "n_clips": 11
+    },
+    "median_tree_gain_vs_longest_hidden_run_median": {
+      "spearman": -0.009090909090909092,
+      "n_clips": 11
+    },
+    "median_tree_gain_vs_runs_within_40": {
+      "spearman": -0.20909090909090913,
+      "n_clips": 11
+    },
+    "median_tree_gain_vs_speed_median_m_per_frame": {
+      "spearman": 0.24545454545454545,
+      "n_clips": 11
+    }
+  }
+}

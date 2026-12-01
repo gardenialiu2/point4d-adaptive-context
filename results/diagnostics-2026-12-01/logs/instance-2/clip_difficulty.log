@@ -1,0 +1,14 @@
+clip                       hidden longest  <=40  >120   speed  gains vs 48 (cm)
+ani14_new_                   0.21      19  1.00  0.00  0.0194  fixed_32 +2.4  fixed_64 -52.4  fixed_80 +25.3  fixed_96 -12.6  median_tree -19.2
+ani2                         0.85     756  0.95  0.04  0.4157  fixed_32 -49.6  fixed_64 -96.7  fixed_80 +301.8  fixed_96 +158.1  median_tree -95.0
+anima5_s                     0.61      96  0.92  0.00  0.0320  fixed_32 -48.2  fixed_64 +2.1  fixed_80 +11.0  fixed_96 +84.7  median_tree -6.2
+cab_e_3rd                    0.33      30  0.99  0.00  0.0096  fixed_32 +2.2  fixed_64 -2.9  fixed_80 -4.4  fixed_96 -7.0  median_tree +0.9
+dancingroom1_3rd             0.77      96  0.91  0.01  0.0387  fixed_32 +22.1  fixed_64 +20.8  fixed_80 +17.9  fixed_96 +19.9  median_tree +22.7
+dancingroom1_3rd1            0.83     118  0.96  0.01  0.0386  fixed_32 +3.0  fixed_64 +9.4  fixed_80 +17.7  fixed_96 -2.1  median_tree +46.0
+dancingroom1_3rd2            0.63     147  0.96  0.01  0.0552  fixed_32 -11.8  fixed_64 -8.3  fixed_80 -11.1  fixed_96 -15.9  median_tree -7.1
+dancingroom3_3rd             0.37      36  1.00  0.00  0.0632  fixed_32 +0.7  fixed_64 +4.7  fixed_80 +1.2  fixed_96 -1.0  median_tree +0.3
+egobody_egocentric           0.32      39  1.00  0.00  0.0161  fixed_32 -2.0  fixed_64 -2.9  fixed_80 -4.3  fixed_96 -3.8  median_tree -0.1
+seminar_g110_0315_3rd        0.29      38  0.99  0.00  0.0164  fixed_32 +2.1  fixed_64 -3.5  fixed_80 -4.7  fixed_96 +2.6  median_tree +3.0
+seminar_g110_0315_ego1       0.56     140  0.92  0.02  0.0153  fixed_32 -12.2  fixed_64 -31.0  fixed_80 -34.9  fixed_96 -22.0  median_tree -14.1
+seminar_g110_0315_ego2       0.36      43  0.99  0.00  0.0163  fixed_32 -3.2  fixed_64 -21.1  fixed_80 -19.7  fixed_96 -11.4  median_tree -10.3
+wrote results/diagnostics-2026-12-01/clip_difficulty.json

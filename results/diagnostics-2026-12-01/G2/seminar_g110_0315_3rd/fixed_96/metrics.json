@@ -1,0 +1,34 @@
+{
+  "error_epe_m": 0.6740493464564371,
+  "runtime_s": 143.6748529610004,
+  "mean_gpu_allocated_gib": 23.444780551381307,
+  "peak_gpu_allocated_gib": 23.706375122070312,
+  "n_passes": 12,
+  "first_requested_length": 96,
+  "n_valid": 32000,
+  "sequence_id": "seminar_g110_0315_3rd",
+  "scene": "seminar_g110_0315",
+  "policy": "fixed_96",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 96
+  },
+  "wall_seconds": 146.25347428200075,
+  "gpu": "NVIDIA RTX A6000",
+  "accepted_lengths": [
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96,
+    96
+  ],
+  "n_chunks_not_48": 12,
+  "n_decisions": 12
+}

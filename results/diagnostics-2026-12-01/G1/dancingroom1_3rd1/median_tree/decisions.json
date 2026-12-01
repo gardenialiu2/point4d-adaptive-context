@@ -1,0 +1,1265 @@
+[
+  {
+    "decision_index": 0,
+    "input_state_id": "dancingroom1_3rd1:initial:seed-0",
+    "decision": {
+      "mode": "direct",
+      "action": 48,
+      "availability": "previous_accepted",
+      "reason": "bootstrap_fixed_48_no_previous_confidence",
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "dancingroom1_3rd1:initial:seed-0",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": null,
+    "decision_seconds": 5.2161999974487117e-05,
+    "standard_pass_index": null,
+    "accepted_pass_index": 0,
+    "furthest_observed_model_frame": 47,
+    "furthest_observed_source_frame": 47,
+    "accepted_model_endpoint": 47,
+    "accepted_source_endpoint": 47,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 1,
+    "input_state_id": "5711124870330cf062734ffeff3b9ca32ca86b49f681b011a98fa28ebcb093f5",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 32,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "5711124870330cf062734ffeff3b9ca32ca86b49f681b011a98fa28ebcb093f5",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 151.1532974243164,
+        "confidence_lower_quantile": 142.91244888305664,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.00018573638095235407,
+        "confidence_drop": 23.815567016601562,
+        "overlap_disagreement_m": 0.0
+      },
+      "history": []
+    },
+    "decision_seconds": 0.006305860000111352,
+    "standard_pass_index": null,
+    "accepted_pass_index": 1,
+    "furthest_observed_model_frame": 71,
+    "furthest_observed_source_frame": 71,
+    "accepted_model_endpoint": 71,
+    "accepted_source_endpoint": 71,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 2,
+    "input_state_id": "f7644e06c1a3e0d03bf131840ce62cc6564bff95a1293d6e03eb95dec8c8e35d",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "f7644e06c1a3e0d03bf131840ce62cc6564bff95a1293d6e03eb95dec8c8e35d",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 158.45946502685547,
+        "confidence_lower_quantile": 152.41895294189453,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 32,
+        "median_speed_m": 0.00024171310558681892,
+        "confidence_drop": 25.339126586914062,
+        "overlap_disagreement_m": 0.007878277097410265
+      },
+      "history": [
+        {
+          "confidence_median": 151.1532974243164,
+          "confidence_lower_quantile": 142.91244888305664,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.00018573638095235407,
+          "confidence_drop": 23.815567016601562,
+          "overlap_disagreement_m": 0.0
+        }
+      ]
+    },
+    "decision_seconds": 0.0072036360002130095,
+    "standard_pass_index": null,
+    "accepted_pass_index": 2,
+    "furthest_observed_model_frame": 111,
+    "furthest_observed_source_frame": 111,
+    "accepted_model_endpoint": 111,
+    "accepted_source_endpoint": 111,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 3,
+    "input_state_id": "a45c8cc06881043935edf9ef425202e0428ec2265c6d56f593eb040553a1cbde",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "a45c8cc06881043935edf9ef425202e0428ec2265c6d56f593eb040553a1cbde",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 145.49398040771484,
+        "confidence_lower_quantile": 125.98217964172363,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.00035483272354969403,
+        "confidence_drop": 43.61426544189453,
+        "overlap_disagreement_m": 0.012567168865157241
+      },
+      "history": [
+        {
+          "confidence_median": 151.1532974243164,
+          "confidence_lower_quantile": 142.91244888305664,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.00018573638095235407,
+          "confidence_drop": 23.815567016601562,
+          "overlap_disagreement_m": 0.0
+        },
+        {
+          "confidence_median": 158.45946502685547,
+          "confidence_lower_quantile": 152.41895294189453,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 32,
+          "median_speed_m": 0.00024171310558681892,
+          "confidence_drop": 25.339126586914062,
+          "overlap_disagreement_m": 0.007878277097410265
+        }
+      ]
+    },
+    "decision_seconds": 0.00828099199998178,
+    "standard_pass_index": null,
+    "accepted_pass_index": 3,
+    "furthest_observed_model_frame": 151,
+    "furthest_observed_source_frame": 151,
+    "accepted_model_endpoint": 151,
+    "accepted_source_endpoint": 151,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 4,
+    "input_state_id": "53ae85b15dc8f0390b4140e3c8747f0445740cd1ecb7bf939d2696f0d92291d7",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "53ae85b15dc8f0390b4140e3c8747f0445740cd1ecb7bf939d2696f0d92291d7",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 127.77556610107422,
+        "confidence_lower_quantile": 120.74316596984863,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0004382612541594265,
+        "confidence_drop": 44.91810607910156,
+        "overlap_disagreement_m": 0.0028292482288914513
+      },
+      "history": [
+        {
+          "confidence_median": 158.45946502685547,
+          "confidence_lower_quantile": 152.41895294189453,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 32,
+          "median_speed_m": 0.00024171310558681892,
+          "confidence_drop": 25.339126586914062,
+          "overlap_disagreement_m": 0.007878277097410265
+        },
+        {
+          "confidence_median": 145.49398040771484,
+          "confidence_lower_quantile": 125.98217964172363,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.00035483272354969403,
+          "confidence_drop": 43.61426544189453,
+          "overlap_disagreement_m": 0.012567168865157241
+        }
+      ]
+    },
+    "decision_seconds": 0.00783626599991294,
+    "standard_pass_index": null,
+    "accepted_pass_index": 4,
+    "furthest_observed_model_frame": 191,
+    "furthest_observed_source_frame": 191,
+    "accepted_model_endpoint": 191,
+    "accepted_source_endpoint": 191,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 5,
+    "input_state_id": "315c1cd81d133d74f04a28a03abeec8d706444b8d2442096ec40176964c1417f",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "315c1cd81d133d74f04a28a03abeec8d706444b8d2442096ec40176964c1417f",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 49.47402763366699,
+        "confidence_lower_quantile": 36.977928161621094,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0036152344883836956,
+        "confidence_drop": 136.88386821746826,
+        "overlap_disagreement_m": 0.003414857890834849
+      },
+      "history": [
+        {
+          "confidence_median": 145.49398040771484,
+          "confidence_lower_quantile": 125.98217964172363,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.00035483272354969403,
+          "confidence_drop": 43.61426544189453,
+          "overlap_disagreement_m": 0.012567168865157241
+        },
+        {
+          "confidence_median": 127.77556610107422,
+          "confidence_lower_quantile": 120.74316596984863,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0004382612541594265,
+          "confidence_drop": 44.91810607910156,
+          "overlap_disagreement_m": 0.0028292482288914513
+        }
+      ]
+    },
+    "decision_seconds": 0.007410474999915095,
+    "standard_pass_index": null,
+    "accepted_pass_index": 5,
+    "furthest_observed_model_frame": 231,
+    "furthest_observed_source_frame": 231,
+    "accepted_model_endpoint": 231,
+    "accepted_source_endpoint": 231,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 6,
+    "input_state_id": "636bef6615f0fadac969f81c72c48fcc1abffd6d414c8b2b9bf9d041200a950b",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 96,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "636bef6615f0fadac969f81c72c48fcc1abffd6d414c8b2b9bf9d041200a950b",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 46.90516662597656,
+        "confidence_lower_quantile": 35.22495460510254,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.003302560562637573,
+        "confidence_drop": 120.8627061843872,
+        "overlap_disagreement_m": 0.031711641252540196
+      },
+      "history": [
+        {
+          "confidence_median": 127.77556610107422,
+          "confidence_lower_quantile": 120.74316596984863,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0004382612541594265,
+          "confidence_drop": 44.91810607910156,
+          "overlap_disagreement_m": 0.0028292482288914513
+        },
+        {
+          "confidence_median": 49.47402763366699,
+          "confidence_lower_quantile": 36.977928161621094,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0036152344883836956,
+          "confidence_drop": 136.88386821746826,
+          "overlap_disagreement_m": 0.003414857890834849
+        }
+      ]
+    },
+    "decision_seconds": 0.00777236199996878,
+    "standard_pass_index": null,
+    "accepted_pass_index": 6,
+    "furthest_observed_model_frame": 319,
+    "furthest_observed_source_frame": 319,
+    "accepted_model_endpoint": 319,
+    "accepted_source_endpoint": 319,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 7,
+    "input_state_id": "c13ac9940581e2bdd2cff13471214e55ac585ed8ffd28b0243f2159e551d36e7",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "c13ac9940581e2bdd2cff13471214e55ac585ed8ffd28b0243f2159e551d36e7",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 41.69760513305664,
+        "confidence_lower_quantile": 29.522457599639893,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 96,
+        "median_speed_m": 0.00361242301674452,
+        "confidence_drop": 66.88491249084473,
+        "overlap_disagreement_m": 0.013476115293316441
+      },
+      "history": [
+        {
+          "confidence_median": 49.47402763366699,
+          "confidence_lower_quantile": 36.977928161621094,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0036152344883836956,
+          "confidence_drop": 136.88386821746826,
+          "overlap_disagreement_m": 0.003414857890834849
+        },
+        {
+          "confidence_median": 46.90516662597656,
+          "confidence_lower_quantile": 35.22495460510254,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003302560562637573,
+          "confidence_drop": 120.8627061843872,
+          "overlap_disagreement_m": 0.031711641252540196
+        }
+      ]
+    },
+    "decision_seconds": 0.009900317999836261,
+    "standard_pass_index": null,
+    "accepted_pass_index": 7,
+    "furthest_observed_model_frame": 359,
+    "furthest_observed_source_frame": 359,
+    "accepted_model_endpoint": 359,
+    "accepted_source_endpoint": 359,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 8,
+    "input_state_id": "fa5594178988963d0340018ebcdc0902f7b2ba055191cd1bacc22d6eacb00342",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "fa5594178988963d0340018ebcdc0902f7b2ba055191cd1bacc22d6eacb00342",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 50.77866554260254,
+        "confidence_lower_quantile": 35.81937217712402,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.003848720096620715,
+        "confidence_drop": 104.89174175262451,
+        "overlap_disagreement_m": 0.0170109511804083
+      },
+      "history": [
+        {
+          "confidence_median": 46.90516662597656,
+          "confidence_lower_quantile": 35.22495460510254,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003302560562637573,
+          "confidence_drop": 120.8627061843872,
+          "overlap_disagreement_m": 0.031711641252540196
+        },
+        {
+          "confidence_median": 41.69760513305664,
+          "confidence_lower_quantile": 29.522457599639893,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 96,
+          "median_speed_m": 0.00361242301674452,
+          "confidence_drop": 66.88491249084473,
+          "overlap_disagreement_m": 0.013476115293316441
+        }
+      ]
+    },
+    "decision_seconds": 0.007779008999932557,
+    "standard_pass_index": null,
+    "accepted_pass_index": 8,
+    "furthest_observed_model_frame": 399,
+    "furthest_observed_source_frame": 399,
+    "accepted_model_endpoint": 399,
+    "accepted_source_endpoint": 399,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 9,
+    "input_state_id": "c342a43e4bc0611c0e2f2d460c5a4ba78d760c0f7a9108f11ca06cff7d8bd997",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "c342a43e4bc0611c0e2f2d460c5a4ba78d760c0f7a9108f11ca06cff7d8bd997",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 62.28573036193848,
+        "confidence_lower_quantile": 46.38330364227295,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0027185994508014794,
+        "confidence_drop": 86.09802055358887,
+        "overlap_disagreement_m": 0.01613365734616799
+      },
+      "history": [
+        {
+          "confidence_median": 41.69760513305664,
+          "confidence_lower_quantile": 29.522457599639893,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 96,
+          "median_speed_m": 0.00361242301674452,
+          "confidence_drop": 66.88491249084473,
+          "overlap_disagreement_m": 0.013476115293316441
+        },
+        {
+          "confidence_median": 50.77866554260254,
+          "confidence_lower_quantile": 35.81937217712402,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003848720096620715,
+          "confidence_drop": 104.89174175262451,
+          "overlap_disagreement_m": 0.0170109511804083
+        }
+      ]
+    },
+    "decision_seconds": 0.007712734999586246,
+    "standard_pass_index": null,
+    "accepted_pass_index": 9,
+    "furthest_observed_model_frame": 439,
+    "furthest_observed_source_frame": 439,
+    "accepted_model_endpoint": 439,
+    "accepted_source_endpoint": 439,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 10,
+    "input_state_id": "a5aabbf03027a198a692949281443437d751be24293f64cc7a561c03f869642d",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "a5aabbf03027a198a692949281443437d751be24293f64cc7a561c03f869642d",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 82.06157684326172,
+        "confidence_lower_quantile": 55.489097595214844,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0015662678821678979,
+        "confidence_drop": 66.05839157104492,
+        "overlap_disagreement_m": 0.006560408105137274
+      },
+      "history": [
+        {
+          "confidence_median": 50.77866554260254,
+          "confidence_lower_quantile": 35.81937217712402,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003848720096620715,
+          "confidence_drop": 104.89174175262451,
+          "overlap_disagreement_m": 0.0170109511804083
+        },
+        {
+          "confidence_median": 62.28573036193848,
+          "confidence_lower_quantile": 46.38330364227295,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0027185994508014794,
+          "confidence_drop": 86.09802055358887,
+          "overlap_disagreement_m": 0.01613365734616799
+        }
+      ]
+    },
+    "decision_seconds": 0.008007883000118454,
+    "standard_pass_index": null,
+    "accepted_pass_index": 10,
+    "furthest_observed_model_frame": 479,
+    "furthest_observed_source_frame": 479,
+    "accepted_model_endpoint": 479,
+    "accepted_source_endpoint": 479,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 11,
+    "input_state_id": "8aa006fe5739248125e805410d129f74907ef4c68a163f6e7c6d529a9dfa60a6",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "8aa006fe5739248125e805410d129f74907ef4c68a163f6e7c6d529a9dfa60a6",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 71.16689682006836,
+        "confidence_lower_quantile": 58.94828796386719,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0018032113103206007,
+        "confidence_drop": 91.2107048034668,
+        "overlap_disagreement_m": 0.009954742305214325
+      },
+      "history": [
+        {
+          "confidence_median": 62.28573036193848,
+          "confidence_lower_quantile": 46.38330364227295,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0027185994508014794,
+          "confidence_drop": 86.09802055358887,
+          "overlap_disagreement_m": 0.01613365734616799
+        },
+        {
+          "confidence_median": 82.06157684326172,
+          "confidence_lower_quantile": 55.489097595214844,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0015662678821678979,
+          "confidence_drop": 66.05839157104492,
+          "overlap_disagreement_m": 0.006560408105137274
+        }
+      ]
+    },
+    "decision_seconds": 0.007673363000321842,
+    "standard_pass_index": null,
+    "accepted_pass_index": 11,
+    "furthest_observed_model_frame": 519,
+    "furthest_observed_source_frame": 519,
+    "accepted_model_endpoint": 519,
+    "accepted_source_endpoint": 519,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 12,
+    "input_state_id": "fc7405dd882a2d227d4c98d507499f23b2e6a16ca2cf26852e95fb46aa0a96ce",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "fc7405dd882a2d227d4c98d507499f23b2e6a16ca2cf26852e95fb46aa0a96ce",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 75.22476959228516,
+        "confidence_lower_quantile": 68.29207611083984,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0016438123296459931,
+        "confidence_drop": 56.291194915771484,
+        "overlap_disagreement_m": 0.008303471896898309
+      },
+      "history": [
+        {
+          "confidence_median": 82.06157684326172,
+          "confidence_lower_quantile": 55.489097595214844,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0015662678821678979,
+          "confidence_drop": 66.05839157104492,
+          "overlap_disagreement_m": 0.006560408105137274
+        },
+        {
+          "confidence_median": 71.16689682006836,
+          "confidence_lower_quantile": 58.94828796386719,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0018032113103206007,
+          "confidence_drop": 91.2107048034668,
+          "overlap_disagreement_m": 0.009954742305214325
+        }
+      ]
+    },
+    "decision_seconds": 0.007530846999998175,
+    "standard_pass_index": null,
+    "accepted_pass_index": 12,
+    "furthest_observed_model_frame": 559,
+    "furthest_observed_source_frame": 559,
+    "accepted_model_endpoint": 559,
+    "accepted_source_endpoint": 559,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 13,
+    "input_state_id": "0a11eeea93d2791211f1387aad46a4a70b0f4329c2dc714d60fb084dfa8bc5f9",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "0a11eeea93d2791211f1387aad46a4a70b0f4329c2dc714d60fb084dfa8bc5f9",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 80.79052352905273,
+        "confidence_lower_quantile": 76.87714195251465,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0015414901843333064,
+        "confidence_drop": 75.06882095336914,
+        "overlap_disagreement_m": 0.005697335960367462
+      },
+      "history": [
+        {
+          "confidence_median": 71.16689682006836,
+          "confidence_lower_quantile": 58.94828796386719,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0018032113103206007,
+          "confidence_drop": 91.2107048034668,
+          "overlap_disagreement_m": 0.009954742305214325
+        },
+        {
+          "confidence_median": 75.22476959228516,
+          "confidence_lower_quantile": 68.29207611083984,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0016438123296459931,
+          "confidence_drop": 56.291194915771484,
+          "overlap_disagreement_m": 0.008303471896898309
+        }
+      ]
+    },
+    "decision_seconds": 0.008416742000008526,
+    "standard_pass_index": null,
+    "accepted_pass_index": 13,
+    "furthest_observed_model_frame": 599,
+    "furthest_observed_source_frame": 599,
+    "accepted_model_endpoint": 599,
+    "accepted_source_endpoint": 599,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 14,
+    "input_state_id": "acf3915bf290819ee5afa980e33d03521ad67f4beb0195b624403efa22bd29ed",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "acf3915bf290819ee5afa980e33d03521ad67f4beb0195b624403efa22bd29ed",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 106.93352508544922,
+        "confidence_lower_quantile": 87.15121841430664,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.001379026876491884,
+        "confidence_drop": 58.32096481323242,
+        "overlap_disagreement_m": 0.006327770160870114
+      },
+      "history": [
+        {
+          "confidence_median": 75.22476959228516,
+          "confidence_lower_quantile": 68.29207611083984,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0016438123296459931,
+          "confidence_drop": 56.291194915771484,
+          "overlap_disagreement_m": 0.008303471896898309
+        },
+        {
+          "confidence_median": 80.79052352905273,
+          "confidence_lower_quantile": 76.87714195251465,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0015414901843333064,
+          "confidence_drop": 75.06882095336914,
+          "overlap_disagreement_m": 0.005697335960367462
+        }
+      ]
+    },
+    "decision_seconds": 0.007511978999900748,
+    "standard_pass_index": null,
+    "accepted_pass_index": 14,
+    "furthest_observed_model_frame": 639,
+    "furthest_observed_source_frame": 639,
+    "accepted_model_endpoint": 639,
+    "accepted_source_endpoint": 639,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 15,
+    "input_state_id": "bbdda02996ee7f9a32f24099403af41a5bddb2715289486d2e76f3af8c5c30d7",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "bbdda02996ee7f9a32f24099403af41a5bddb2715289486d2e76f3af8c5c30d7",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 114.0941276550293,
+        "confidence_lower_quantile": 87.45413780212402,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0017757613648088117,
+        "confidence_drop": 57.645240783691406,
+        "overlap_disagreement_m": 0.004908912748799004
+      },
+      "history": [
+        {
+          "confidence_median": 80.79052352905273,
+          "confidence_lower_quantile": 76.87714195251465,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0015414901843333064,
+          "confidence_drop": 75.06882095336914,
+          "overlap_disagreement_m": 0.005697335960367462
+        },
+        {
+          "confidence_median": 106.93352508544922,
+          "confidence_lower_quantile": 87.15121841430664,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.001379026876491884,
+          "confidence_drop": 58.32096481323242,
+          "overlap_disagreement_m": 0.006327770160870114
+        }
+      ]
+    },
+    "decision_seconds": 0.009146476000296389,
+    "standard_pass_index": null,
+    "accepted_pass_index": 15,
+    "furthest_observed_model_frame": 679,
+    "furthest_observed_source_frame": 679,
+    "accepted_model_endpoint": 679,
+    "accepted_source_endpoint": 679,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 16,
+    "input_state_id": "890d4b26a380602418aa25c746c0fed1e95d585342f43f717e839a66c16ef244",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "890d4b26a380602418aa25c746c0fed1e95d585342f43f717e839a66c16ef244",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 94.34889221191406,
+        "confidence_lower_quantile": 85.05885696411133,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.002550391014013173,
+        "confidence_drop": 70.26134490966797,
+        "overlap_disagreement_m": 0.0071135110585026475
+      },
+      "history": [
+        {
+          "confidence_median": 106.93352508544922,
+          "confidence_lower_quantile": 87.15121841430664,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.001379026876491884,
+          "confidence_drop": 58.32096481323242,
+          "overlap_disagreement_m": 0.006327770160870114
+        },
+        {
+          "confidence_median": 114.0941276550293,
+          "confidence_lower_quantile": 87.45413780212402,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0017757613648088117,
+          "confidence_drop": 57.645240783691406,
+          "overlap_disagreement_m": 0.004908912748799004
+        }
+      ]
+    },
+    "decision_seconds": 0.007434643999658874,
+    "standard_pass_index": null,
+    "accepted_pass_index": 16,
+    "furthest_observed_model_frame": 719,
+    "furthest_observed_source_frame": 719,
+    "accepted_model_endpoint": 719,
+    "accepted_source_endpoint": 719,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 17,
+    "input_state_id": "f25359d2e64dee72872526ddb07541b3b6eb08ba13739952ec4a267cdb34311f",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "f25359d2e64dee72872526ddb07541b3b6eb08ba13739952ec4a267cdb34311f",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 102.13413619995117,
+        "confidence_lower_quantile": 86.91998672485352,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.002680885241075901,
+        "confidence_drop": 96.8946361541748,
+        "overlap_disagreement_m": 0.005022745337381184
+      },
+      "history": [
+        {
+          "confidence_median": 114.0941276550293,
+          "confidence_lower_quantile": 87.45413780212402,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0017757613648088117,
+          "confidence_drop": 57.645240783691406,
+          "overlap_disagreement_m": 0.004908912748799004
+        },
+        {
+          "confidence_median": 94.34889221191406,
+          "confidence_lower_quantile": 85.05885696411133,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002550391014013173,
+          "confidence_drop": 70.26134490966797,
+          "overlap_disagreement_m": 0.0071135110585026475
+        }
+      ]
+    },
+    "decision_seconds": 0.00759041299988894,
+    "standard_pass_index": null,
+    "accepted_pass_index": 17,
+    "furthest_observed_model_frame": 759,
+    "furthest_observed_source_frame": 759,
+    "accepted_model_endpoint": 759,
+    "accepted_source_endpoint": 759,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 18,
+    "input_state_id": "feddcc257ee7e6e8e00bebb1954315d41b192f388f5574074a9f9337f5fa4613",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "feddcc257ee7e6e8e00bebb1954315d41b192f388f5574074a9f9337f5fa4613",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 78.60154724121094,
+        "confidence_lower_quantile": 59.63715934753418,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.002382833800839557,
+        "confidence_drop": 79.29319381713867,
+        "overlap_disagreement_m": 0.008106995509227763
+      },
+      "history": [
+        {
+          "confidence_median": 94.34889221191406,
+          "confidence_lower_quantile": 85.05885696411133,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002550391014013173,
+          "confidence_drop": 70.26134490966797,
+          "overlap_disagreement_m": 0.0071135110585026475
+        },
+        {
+          "confidence_median": 102.13413619995117,
+          "confidence_lower_quantile": 86.91998672485352,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002680885241075901,
+          "confidence_drop": 96.8946361541748,
+          "overlap_disagreement_m": 0.005022745337381184
+        }
+      ]
+    },
+    "decision_seconds": 0.008535968999694887,
+    "standard_pass_index": null,
+    "accepted_pass_index": 18,
+    "furthest_observed_model_frame": 799,
+    "furthest_observed_source_frame": 799,
+    "accepted_model_endpoint": 799,
+    "accepted_source_endpoint": 799,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 19,
+    "input_state_id": "ce2a4aa32415bc93a3b3250400517610cdd253dc107615acc141095f857a866d",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "ce2a4aa32415bc93a3b3250400517610cdd253dc107615acc141095f857a866d",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 93.55024337768555,
+        "confidence_lower_quantile": 81.33227729797363,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0031287402596607825,
+        "confidence_drop": 72.90063095092773,
+        "overlap_disagreement_m": 0.004743146580171649
+      },
+      "history": [
+        {
+          "confidence_median": 102.13413619995117,
+          "confidence_lower_quantile": 86.91998672485352,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002680885241075901,
+          "confidence_drop": 96.8946361541748,
+          "overlap_disagreement_m": 0.005022745337381184
+        },
+        {
+          "confidence_median": 78.60154724121094,
+          "confidence_lower_quantile": 59.63715934753418,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002382833800839557,
+          "confidence_drop": 79.29319381713867,
+          "overlap_disagreement_m": 0.008106995509227763
+        }
+      ]
+    },
+    "decision_seconds": 0.006502066999928502,
+    "standard_pass_index": null,
+    "accepted_pass_index": 19,
+    "furthest_observed_model_frame": 839,
+    "furthest_observed_source_frame": 839,
+    "accepted_model_endpoint": 839,
+    "accepted_source_endpoint": 839,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 20,
+    "input_state_id": "adc27de5ac58503be53e0d9d04d74490525d7f62fe6859885b8dbf982c97374e",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "adc27de5ac58503be53e0d9d04d74490525d7f62fe6859885b8dbf982c97374e",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 88.89340209960938,
+        "confidence_lower_quantile": 69.95852851867676,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.003030739935563258,
+        "confidence_drop": 53.76274108886719,
+        "overlap_disagreement_m": 0.0062398677604095076
+      },
+      "history": [
+        {
+          "confidence_median": 78.60154724121094,
+          "confidence_lower_quantile": 59.63715934753418,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.002382833800839557,
+          "confidence_drop": 79.29319381713867,
+          "overlap_disagreement_m": 0.008106995509227763
+        },
+        {
+          "confidence_median": 93.55024337768555,
+          "confidence_lower_quantile": 81.33227729797363,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0031287402596607825,
+          "confidence_drop": 72.90063095092773,
+          "overlap_disagreement_m": 0.004743146580171649
+        }
+      ]
+    },
+    "decision_seconds": 0.00761495400001877,
+    "standard_pass_index": null,
+    "accepted_pass_index": 20,
+    "furthest_observed_model_frame": 879,
+    "furthest_observed_source_frame": 879,
+    "accepted_model_endpoint": 879,
+    "accepted_source_endpoint": 879,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 21,
+    "input_state_id": "c3f02a333d26e245ab07b2bde5ebf55d8789d44d69c71e7b40cb4889b151c831",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "c3f02a333d26e245ab07b2bde5ebf55d8789d44d69c71e7b40cb4889b151c831",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 102.30670928955078,
+        "confidence_lower_quantile": 88.28177833557129,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0022581649594841267,
+        "confidence_drop": 67.2935905456543,
+        "overlap_disagreement_m": 0.008351241404799713
+      },
+      "history": [
+        {
+          "confidence_median": 93.55024337768555,
+          "confidence_lower_quantile": 81.33227729797363,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0031287402596607825,
+          "confidence_drop": 72.90063095092773,
+          "overlap_disagreement_m": 0.004743146580171649
+        },
+        {
+          "confidence_median": 88.89340209960938,
+          "confidence_lower_quantile": 69.95852851867676,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003030739935563258,
+          "confidence_drop": 53.76274108886719,
+          "overlap_disagreement_m": 0.0062398677604095076
+        }
+      ]
+    },
+    "decision_seconds": 0.007581627000035951,
+    "standard_pass_index": null,
+    "accepted_pass_index": 21,
+    "furthest_observed_model_frame": 919,
+    "furthest_observed_source_frame": 919,
+    "accepted_model_endpoint": 919,
+    "accepted_source_endpoint": 919,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 22,
+    "input_state_id": "516cdf2b30f739801e3bf8756752d603125218c437197d699fce57169280616c",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "516cdf2b30f739801e3bf8756752d603125218c437197d699fce57169280616c",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 84.46228790283203,
+        "confidence_lower_quantile": 68.73950576782227,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.0022569328293688407,
+        "confidence_drop": 84.15414237976074,
+        "overlap_disagreement_m": 0.005361821430597588
+      },
+      "history": [
+        {
+          "confidence_median": 88.89340209960938,
+          "confidence_lower_quantile": 69.95852851867676,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.003030739935563258,
+          "confidence_drop": 53.76274108886719,
+          "overlap_disagreement_m": 0.0062398677604095076
+        },
+        {
+          "confidence_median": 102.30670928955078,
+          "confidence_lower_quantile": 88.28177833557129,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0022581649594841267,
+          "confidence_drop": 67.2935905456543,
+          "overlap_disagreement_m": 0.008351241404799713
+        }
+      ]
+    },
+    "decision_seconds": 0.008003974000075686,
+    "standard_pass_index": null,
+    "accepted_pass_index": 22,
+    "furthest_observed_model_frame": 959,
+    "furthest_observed_source_frame": 959,
+    "accepted_model_endpoint": 959,
+    "accepted_source_endpoint": 959,
+    "observed_beyond_accepted_frames": 0
+  },
+  {
+    "decision_index": 23,
+    "input_state_id": "14ed1fd62256297be5624dd4e4395419d4fdad088726da491cd38a166da136df",
+    "decision": {
+      "policy_version": "0.3",
+      "policy_name": "learned_direct",
+      "mode": "direct",
+      "action": 48,
+      "feature_version": "confidence-v1",
+      "sequence_id": "dancingroom1_3rd1",
+      "state_id": "14ed1fd62256297be5624dd4e4395419d4fdad088726da491cd38a166da136df",
+      "availability": "previous_accepted",
+      "seed": null
+    },
+    "features": null,
+    "scheduler_inputs": {
+      "current": {
+        "confidence_median": 39.45546340942383,
+        "confidence_lower_quantile": 21.57177734375,
+        "low_confidence_fraction": 0.0,
+        "chosen_length": 48,
+        "median_speed_m": 0.003841796171104541,
+        "confidence_drop": 105.39016151428223,
+        "overlap_disagreement_m": 0.007159770586609557
+      },
+      "history": [
+        {
+          "confidence_median": 102.30670928955078,
+          "confidence_lower_quantile": 88.28177833557129,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0022581649594841267,
+          "confidence_drop": 67.2935905456543,
+          "overlap_disagreement_m": 0.008351241404799713
+        },
+        {
+          "confidence_median": 84.46228790283203,
+          "confidence_lower_quantile": 68.73950576782227,
+          "low_confidence_fraction": 0.0,
+          "chosen_length": 48,
+          "median_speed_m": 0.0022569328293688407,
+          "confidence_drop": 84.15414237976074,
+          "overlap_disagreement_m": 0.005361821430597588
+        }
+      ]
+    },
+    "decision_seconds": 0.010014394000336324,
+    "standard_pass_index": null,
+    "accepted_pass_index": 23,
+    "furthest_observed_model_frame": 999,
+    "furthest_observed_source_frame": 999,
+    "accepted_model_endpoint": 999,
+    "accepted_source_endpoint": 999,
+    "observed_beyond_accepted_frames": 0
+  }
+]

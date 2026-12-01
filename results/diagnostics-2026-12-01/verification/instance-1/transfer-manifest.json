@@ -1,0 +1,794 @@
+{
+  "source_commit": "c04fe54f10f9c4e16cb27e210eae76f2acb7eb79",
+  "tracked_source_diff": [],
+  "files": {
+    "outputs/G3.log": {
+      "size_bytes": 33347,
+      "sha256": "ef5f330585289b0d8f706cfe21660fc14ece64a66fcb994511e9d91304ed215d"
+    },
+    "outputs/G4.log": {
+      "size_bytes": 43093,
+      "sha256": "4a99a3efa6c9021825e00986ea460d33a1771a16c9b303dc2f5ea2c9b880362a"
+    },
+    "outputs/diagnostics-setup/checkpoint.log": {
+      "size_bytes": 312,
+      "sha256": "f86a3ff868a28ec0ddcffb2986e89ada83bb2207b4a2743fa5a48c96ef1e32cf"
+    },
+    "outputs/diagnostics-setup/test-download.log": {
+      "size_bytes": 34,
+      "sha256": "eceb6c01d2a047f90ea9f6d154c8f73432de65da97e19dde5519ac8f08b32f1b"
+    },
+    "outputs/gpu.txt": {
+      "size_bytes": 75,
+      "sha256": "43175fcf25954194697b2c25b7771b6dc18cd0dffb1bb7c19ad986ed5c088129"
+    },
+    "outputs/setup.log": {
+      "size_bytes": 7207,
+      "sha256": "d3471a897c0b0b254c8a20f225c7c561b2c807fdba9748443edeef903ffbf427"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_128/decisions.json": {
+      "size_bytes": 7927,
+      "sha256": "91bf0238c4891cffd79d6e89ce889927ba6aca50717feafb8d340f575f956713"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_128/metrics.json": {
+      "size_bytes": 615,
+      "sha256": "3a32974aa433959e2bb653d66872c0a3e4e8233ad104e174faf46cf89b6b015f"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_128/passes.json": {
+      "size_bytes": 8722,
+      "sha256": "9e3ab91b57b7e1eeee7245d58431a303e4219b30828fd67716a47dca2e7051de"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_48/decisions.json": {
+      "size_bytes": 21020,
+      "sha256": "c3eea6f4ea6ee98a3153bf99fc2e97609581ebd41b742b810f1a4f1599e3645c"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_48/metrics.json": {
+      "size_bytes": 713,
+      "sha256": "bb25343273125f539f84de57f3daa8d2c283932cdbfdeb7d8431d8239d9bd2e0"
+    },
+    "results/diagnostics-2026-12-01/G3/ani14_new_/fixed_48/passes.json": {
+      "size_bytes": 24217,
+      "sha256": "568cf091023ea7a398e23f1eeda9d1499ecdefe1afe83e5f9a6ea0d34b885c1d"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_128/decisions.json": {
+      "size_bytes": 7863,
+      "sha256": "345360c30b0fd970dd6a3a0a9db541d2c32bf65e68b1376f7d9e85e39dccdf71"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_128/metrics.json": {
+      "size_bytes": 601,
+      "sha256": "7547d1e977b80da9967e1ddd54daafa1c4796007a8d80dad2e246cfeb9a6878a"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_128/passes.json": {
+      "size_bytes": 8712,
+      "sha256": "77f4c70f3575812c80a5477987843af086e86a94acd61d72c5f862d2492af902"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_48/decisions.json": {
+      "size_bytes": 20863,
+      "sha256": "51e517f9100cebcbe9a3b2cabec454875cbf05ff9dd38fa65e210a9c78a7212d"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_48/metrics.json": {
+      "size_bytes": 701,
+      "sha256": "5ec2eb3c15dce4a654dfb641703cd46854481d03f65fbb2ce1f6f8e4692f02dd"
+    },
+    "results/diagnostics-2026-12-01/G3/ani2/fixed_48/passes.json": {
+      "size_bytes": 24207,
+      "sha256": "8aecbf572b7ff6ab12648b8999a54a11b26e0d2316d33f9c0961f17fc59b3f90"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_128/decisions.json": {
+      "size_bytes": 7905,
+      "sha256": "eab8701b3fa0985199481f595915bcc0a26faaada585b43390c793528dd5bd1a"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_128/metrics.json": {
+      "size_bytes": 603,
+      "sha256": "730d7f71131ac551a5f69c2d51ac8639bd66b79cc90f8eed6cf2051c9aa4b2ea"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_128/passes.json": {
+      "size_bytes": 8720,
+      "sha256": "30732182c837343220b0da83fc3c852453a63cbd6c08bdd164046b04a35215c5"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_48/decisions.json": {
+      "size_bytes": 20970,
+      "sha256": "47a61497ea6110d40e495f8c66b3253d5c7904f6f95b51e57b7cba678061b8ce"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_48/metrics.json": {
+      "size_bytes": 707,
+      "sha256": "2d6e2950147b1b1b34347819db27742f9ed6e4afd0bf39b67af359e1b62676ed"
+    },
+    "results/diagnostics-2026-12-01/G3/anima5_s/fixed_48/passes.json": {
+      "size_bytes": 24211,
+      "sha256": "5bf50abdbeff43a6169297f103357cafdc2530e58154e0232e0abec6298d024c"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_128/decisions.json": {
+      "size_bytes": 7916,
+      "sha256": "900d4f408f692d9ec357ac0927f076a593cf3d70f960177c16c5a2eb8e1e0b60"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_128/metrics.json": {
+      "size_bytes": 613,
+      "sha256": "55fb652baaf95f255deabb8fe3eabc0aa5c83a9b32951b737ae12843ce0bd91d"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_128/passes.json": {
+      "size_bytes": 8713,
+      "sha256": "5b046a5c1e904d961105507d41b45c1fec12d68a219c115cda9824b539eabf21"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_48/decisions.json": {
+      "size_bytes": 20997,
+      "sha256": "076b22e4aed11ad89dcded23743174ba94c4f96a6a2ad04536d0a4eb33d928b7"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_48/metrics.json": {
+      "size_bytes": 711,
+      "sha256": "bec45ffad53a1756786c13f5f1a04cfb96255a9bb5356e0e86e059f51be0446e"
+    },
+    "results/diagnostics-2026-12-01/G3/cab_e_3rd/fixed_48/passes.json": {
+      "size_bytes": 24213,
+      "sha256": "fa068a8371676c1d274b3cfc8807e2aeb35615a354f08679d450bfed62dc4fb1"
+    },
+    "results/diagnostics-2026-12-01/G3/configs/fixed_128.json": {
+      "size_bytes": 20,
+      "sha256": "6f7bc99188aae644b7e407c7ec02e50a7f97b9bbe6be4d5a00d17f98af29b5b5"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_128/decisions.json": {
+      "size_bytes": 7993,
+      "sha256": "f6c90ce3a84638f69c147dab301cf1f1927da7bc2536609c91f2073f35d27d8a"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_128/metrics.json": {
+      "size_bytes": 623,
+      "sha256": "a14563e58a76485339a1bdabe8de03f8bb5af82a1e2d14564b7220c67f86bb56"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_128/passes.json": {
+      "size_bytes": 8726,
+      "sha256": "f6e2ff31fe8bdfe8784f56b9c1a1d8e0a7b06f51c9cd48efcc3010f4910adb0b"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_48/decisions.json": {
+      "size_bytes": 21188,
+      "sha256": "a36a3d99a03109ffab9f344f1aee941f5191abc14da3becffacdc5ae898078ae"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_48/metrics.json": {
+      "size_bytes": 723,
+      "sha256": "bfa8a35609cbb135ba6e34eca334a6cf795ec2a605f860cbeb327156e0073b27"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd/fixed_48/passes.json": {
+      "size_bytes": 24206,
+      "sha256": "1070a053d19245dca8b76b5ea5785a8764a39d282d69d2beb054991ec63f9972"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_128/decisions.json": {
+      "size_bytes": 8007,
+      "sha256": "06d84fc0b3109d68238ddeec754e34b991d842f57a6f27c073672be2fbf8d935"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_128/metrics.json": {
+      "size_bytes": 625,
+      "sha256": "043351facf24d9d7efca20cf6b1441aad585c7e03f98278d912bc36a1278cb87"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_128/passes.json": {
+      "size_bytes": 8723,
+      "sha256": "b8764c61627a60353d23c9658a56dea77978d19c570f0a1d89df0d7c677c6759"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_48/decisions.json": {
+      "size_bytes": 21209,
+      "sha256": "92e20220c71d06e4b30bc3dc29c8cbb70277ec617316b1079002c1caf39d7881"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_48/metrics.json": {
+      "size_bytes": 722,
+      "sha256": "d7e056f6001a15c29f3c1834e2433d56b95bf4b6af78d7d2545b9212109d04ab"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd1/fixed_48/passes.json": {
+      "size_bytes": 24215,
+      "sha256": "cbb40069f56d49a86cc7679716cbb1199f400c3bd888a8161d0246badbc441ac"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_128/decisions.json": {
+      "size_bytes": 8007,
+      "sha256": "8924555600e7ed46442c14ff44b3ba0934a1be5e3f6b19667f956afa04ff7f33"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_128/metrics.json": {
+      "size_bytes": 623,
+      "sha256": "7ac234fa5aba460de5f98fcc29727a9a8bd7156b602e104d510790473fbcb6c9"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_128/passes.json": {
+      "size_bytes": 8728,
+      "sha256": "7bbcd58c1a5d049ca6983f90cff440242e4d2b04fc2c8930cab71a374a331b13"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_48/decisions.json": {
+      "size_bytes": 21214,
+      "sha256": "56f3b211ac3a11a90b148c65010bc4055184109268aa0fe570934b514292aebb"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_48/metrics.json": {
+      "size_bytes": 720,
+      "sha256": "7ae7e359830acd1f50440d9f6a37ac411ede5b2a48ad80806fa05679d5d05870"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom1_3rd2/fixed_48/passes.json": {
+      "size_bytes": 24225,
+      "sha256": "6d2231ff354f1faf7a8a9fe9d8775bbe58c53fdf484f46bfc91416005a405484"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_128/decisions.json": {
+      "size_bytes": 7994,
+      "sha256": "face1a9f45ffc46e110a3c48c5a5898e6db71498c29d7d63a1dd591b11046c5b"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_128/metrics.json": {
+      "size_bytes": 622,
+      "sha256": "5d7ee1465b167e6b59979ef46894de60feea2a6469dad14d2449cc012044b6e2"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_128/passes.json": {
+      "size_bytes": 8726,
+      "sha256": "b81860a2f6d9504b1c52d3279d3b93efb1e92489ebf4d5861efc97b74aa1d5ca"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_48/decisions.json": {
+      "size_bytes": 21182,
+      "sha256": "8bef102b577f2c61403414498630c6653e1fa34672597c39af64c204dd5e0bc2"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_48/metrics.json": {
+      "size_bytes": 720,
+      "sha256": "f663b0d2488413431bde89086ab22c864741797c35c5527f6008c5c1b362aed9"
+    },
+    "results/diagnostics-2026-12-01/G3/dancingroom3_3rd/fixed_48/passes.json": {
+      "size_bytes": 24217,
+      "sha256": "a78a4cdd306708cee4f15303873ea87dbb09dda1bd60837dfe91618a6a572c1e"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_128/decisions.json": {
+      "size_bytes": 8017,
+      "sha256": "62b13638fa807fb7c83b9a873438763638931143281125c0ea0382fb0e9261ba"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_128/metrics.json": {
+      "size_bytes": 631,
+      "sha256": "3c33435990e8c033352106ed261fa75c961492b73981a6cc355039a0f3691557"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_128/passes.json": {
+      "size_bytes": 8725,
+      "sha256": "eb40e37ccc0dea2b2cfecb48c27c8e3f46a896c1b1943c6cf8814d1250526a33"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_48/decisions.json": {
+      "size_bytes": 21241,
+      "sha256": "ac7191a9b7ea451df4b2b9e6ee05800edd29afef5fc6ca5cc957950fa008af5a"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_48/metrics.json": {
+      "size_bytes": 729,
+      "sha256": "5b484cffcf360bb722b7c3ea5334564f5ddacdd67102302cf06ed02d4ecc7bbb"
+    },
+    "results/diagnostics-2026-12-01/G3/egobody_egocentric/fixed_48/passes.json": {
+      "size_bytes": 24216,
+      "sha256": "e717f25ba781012d912f9112ac6eb90f03c08b3e47352af9433c6e80b679782a"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_128/decisions.json": {
+      "size_bytes": 8049,
+      "sha256": "c27d46d5c341e23869bfecab591d3e29c6de44e2c6fb86fe8e5b99e21b090d33"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_128/metrics.json": {
+      "size_bytes": 633,
+      "sha256": "5d0845e74db3de47b528b226f35d684960571ca3d9166b371a2308f0789e695c"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_128/passes.json": {
+      "size_bytes": 8731,
+      "sha256": "583651f535b5446908a6077dfdab5905fb6163fb2a557640cfe7618af5dac8e3"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_48/decisions.json": {
+      "size_bytes": 21324,
+      "sha256": "9e71631b6a5f0856e6364f1e67a2137249c11bbed377705880328f9b714677f9"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_48/metrics.json": {
+      "size_bytes": 730,
+      "sha256": "6aa5aab45cc6ef323bbf684ca6c0903e1882b3d5a3abc3e47eaf0ae5ab1ef357"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_3rd/fixed_48/passes.json": {
+      "size_bytes": 24220,
+      "sha256": "228ab49955e10a9832cdb7c68cc4e64959bdaf8356a48a7cf6a9ad1cb8332cd2"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_128/decisions.json": {
+      "size_bytes": 8061,
+      "sha256": "00691c0337fb2f1008d6f0a5662e8a7f92d47b76ec927517e170d0410988bdb6"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_128/metrics.json": {
+      "size_bytes": 634,
+      "sha256": "8ddd97d91fb9466b435a7113fa3e5f579136ec1652147c017ef5bf8e9f1a7cca"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_128/passes.json": {
+      "size_bytes": 8731,
+      "sha256": "ecc2f91c0c4a4e9ea0ed0ab57810f00a382c55081be289e3b51778c850b40f28"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_48/decisions.json": {
+      "size_bytes": 21347,
+      "sha256": "e0029d79cd99ab37a91a284fcc9cd7d1212b906624ba16b9bab7436ddc134676"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_48/metrics.json": {
+      "size_bytes": 732,
+      "sha256": "3fb794c8fbe5b1891eedf8269202e2c435d2dc27150b50f1175878789c5ce6cb"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego1/fixed_48/passes.json": {
+      "size_bytes": 24221,
+      "sha256": "5b3d329d264ba989866e813cd7d5e5ab50e0d015c72cbefd0b66bad108b3b1f5"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_128/decisions.json": {
+      "size_bytes": 8061,
+      "sha256": "4e42de114746d6a2de68ea70e6304525adb40a98c6b10d9265052eb46cb7b152"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_128/metrics.json": {
+      "size_bytes": 633,
+      "sha256": "3750c0ce3e48fe2cee8180ea12f05fe78fff44616c7a2a7b24860faa0dec566d"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_128/passes.json": {
+      "size_bytes": 8728,
+      "sha256": "932e9f6bec3b96a642842fdca503d60665005111c4c7e1221b0c2d393efe36f8"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_48/decisions.json": {
+      "size_bytes": 21353,
+      "sha256": "5469da99f98f7c6b062858cf0ba4ce37ef14cd1a48a2b5e8428ff24cb602f8c7"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_48/metrics.json": {
+      "size_bytes": 732,
+      "sha256": "28176f07f3906d256636caa9eb16b0e801037808b413dac0813b56589a4ac590"
+    },
+    "results/diagnostics-2026-12-01/G3/seminar_g110_0315_ego2/fixed_48/passes.json": {
+      "size_bytes": 24223,
+      "sha256": "2f181af182f1832a6543af84fb4c7b2f01ef39eaeeb70c17bad2c40d9a35dd46"
+    },
+    "results/diagnostics-2026-12-01/G3/summary.json": {
+      "size_bytes": 21532,
+      "sha256": "b66def0686af3119f21fce88bffa0cb264a338b58ac6a163e9773ab75da94fa5"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed0/decisions.json": {
+      "size_bytes": 13271,
+      "sha256": "e6b6a149bb4440caaea2be9c4eac760470171978d510322296bd9888b5483ae1"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed0/metrics.json": {
+      "size_bytes": 681,
+      "sha256": "4e97eafb0a632999b36b992ab0182b3e18b6b5de2a2e5410cf3e1297d20ed94d"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed0/passes.json": {
+      "size_bytes": 14504,
+      "sha256": "f49a7778198d60e0f93ed6e221e721b0272670a6ab5cbc014e279a866df029c7"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed1/decisions.json": {
+      "size_bytes": 13271,
+      "sha256": "4bfb73200693be8b674e3c5dc2addf8c30419d96f2fc84f9312ce83d3ea72c02"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed1/metrics.json": {
+      "size_bytes": 678,
+      "sha256": "080a7a045668822a51a8657ca577884aa8211badca26a9844bbef3e0882a67ba"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed1/passes.json": {
+      "size_bytes": 14510,
+      "sha256": "5a207400caefdd5d68c776cf0ef7703330301361f708ed010ff691de52f70b63"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed2/decisions.json": {
+      "size_bytes": 11483,
+      "sha256": "e9f31bb55f3e0c9875703a5b918af1ea4d2674670b2337f2aacea143f1e50c2e"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed2/metrics.json": {
+      "size_bytes": 667,
+      "sha256": "83b77ac1c16721bf6d70ac68e0965d192b3083282d55ad1950f10031d7364cf8"
+    },
+    "results/diagnostics-2026-12-01/G4/ani14_new_/random_seed2/passes.json": {
+      "size_bytes": 12561,
+      "sha256": "4d047d9ad4467ee5176c33622aecdc298738166b5d2fe59b11f9e2614f48d398"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed0/decisions.json": {
+      "size_bytes": 13170,
+      "sha256": "a8aa88919e3b52a90c3fbb3c23d7454ff6cdb61d6dcbe23068025627a6594dbd"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed0/metrics.json": {
+      "size_bytes": 665,
+      "sha256": "a6076108933e6902182f576441b486ce3381984ba402e528374b67bcbefc71de"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed0/passes.json": {
+      "size_bytes": 14502,
+      "sha256": "9b8191b06cd9f4f64bf6850a9a0c0266476cad1beb3f801e07a0ef4d613394e1"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed1/decisions.json": {
+      "size_bytes": 13166,
+      "sha256": "a980cf0fe17c14417813de18dcc50baa3ebf4fc0d037ed41781e9aa0df03a166"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed1/metrics.json": {
+      "size_bytes": 669,
+      "sha256": "b6a4e188cbfcd4bade1126c0e7a54ed843a490555ea7875448b1352338f17325"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed1/passes.json": {
+      "size_bytes": 14503,
+      "sha256": "5ac3004a5646e0ab90cdf67ce127bbb1ce5c9eefc6b2d593c664f61474aa172b"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed2/decisions.json": {
+      "size_bytes": 11396,
+      "sha256": "3de8ed31e38d47d80b292e1cc4cd44f181782921a1ff1983bc1558303db4b92c"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed2/metrics.json": {
+      "size_bytes": 652,
+      "sha256": "d26ee4028b76bc58a0170a264e853a34947f2446e8793c520540162d41c07bf1"
+    },
+    "results/diagnostics-2026-12-01/G4/ani2/random_seed2/passes.json": {
+      "size_bytes": 12559,
+      "sha256": "4e68843acf2bf8493579ad1e97227c8c308cc12148881bb0cb649c351d234f89"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed0/decisions.json": {
+      "size_bytes": 13237,
+      "sha256": "c33995078ff8806de69c3f83f7d4231b85c002795826374856dc966c159c7986"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed0/metrics.json": {
+      "size_bytes": 678,
+      "sha256": "840f8218f3d8a93d6080f35a683f0c71c76cdc50b09837e21227815fa04fbda0"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed0/passes.json": {
+      "size_bytes": 14510,
+      "sha256": "ad4fcd4cf1d11814596b767b67d2aad0446e535f458eccde6f3dac7a21f52c77"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed1/decisions.json": {
+      "size_bytes": 13238,
+      "sha256": "37b79b0a57cffa11657cccbf9a124b5322f7519c9246210b4623791498d47b58"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed1/metrics.json": {
+      "size_bytes": 676,
+      "sha256": "687dca3e40b7c5069bee857e1887368ec80541aa66e59393fceab1cfba3ba9ec"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed1/passes.json": {
+      "size_bytes": 14503,
+      "sha256": "96418a740aece5f5f26acfed75d32f2fddfabe28538d8b9a1f3985aa3edc1a86"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed2/decisions.json": {
+      "size_bytes": 11456,
+      "sha256": "d08c2cb79a94aed0913143f3d4dd4e7537b14241142ed97a432ba1712cb16a01"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed2/metrics.json": {
+      "size_bytes": 662,
+      "sha256": "61911e3ebdc74d3d21b5a25b95313528458e66603924840eaea36dcf9a45447b"
+    },
+    "results/diagnostics-2026-12-01/G4/anima5_s/random_seed2/passes.json": {
+      "size_bytes": 12564,
+      "sha256": "51eea7424497044e199a50b05c936464a95d098ac9643fb0e4583f096bfd67d0"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed0/decisions.json": {
+      "size_bytes": 13252,
+      "sha256": "a1987d17408c7efc1435b97256074e69608b6356245c91d837b67d5bdaf90cb6"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed0/metrics.json": {
+      "size_bytes": 677,
+      "sha256": "30dda761599c05f50775816b43a54e34e43cddbc5aa04ea5a56c4172eb506d25"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed0/passes.json": {
+      "size_bytes": 14509,
+      "sha256": "7bf44ddccc33844b0df362d89b1069d632ea7276edc363c231137ff9cab21d5b"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed1/decisions.json": {
+      "size_bytes": 13253,
+      "sha256": "633943bbb20a4b0c36df63aad41ffcbe9269ec590150177a3328fa8412a97cde"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed1/metrics.json": {
+      "size_bytes": 680,
+      "sha256": "343a6f47d38f5ee4445987ae8cd67e8e911b163ee1388a0134bec65ea44c7737"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed1/passes.json": {
+      "size_bytes": 14509,
+      "sha256": "9386d103ad560c9eb958a9558897348b6793612f199d10b04bb42158bc47db7f"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed2/decisions.json": {
+      "size_bytes": 11474,
+      "sha256": "dcf0708ae2ab9e4f728e7fe536d540c1eccb82ab9bce97ddeae027eab1642874"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed2/metrics.json": {
+      "size_bytes": 665,
+      "sha256": "a8513c49748d26ee50ee8a4194f5883411d1094be4e9a284c9f06ed3372a72f0"
+    },
+    "results/diagnostics-2026-12-01/G4/cab_e_3rd/random_seed2/passes.json": {
+      "size_bytes": 12560,
+      "sha256": "239546d00b2ba6d0e57fc83c3b56b8e882d8917ee13660e23bc967e025e28bd8"
+    },
+    "results/diagnostics-2026-12-01/G4/configs/random_seed0.json": {
+      "size_bytes": 38,
+      "sha256": "f0cc28bd5cd15ad322b6ceaaf50805cdb91c0fa08b4bfce3948db4249f72e8da"
+    },
+    "results/diagnostics-2026-12-01/G4/configs/random_seed1.json": {
+      "size_bytes": 38,
+      "sha256": "7807828eeb0f45ee050edb845cc34fefa6a84a60d7e798e73a4371d50b77665c"
+    },
+    "results/diagnostics-2026-12-01/G4/configs/random_seed2.json": {
+      "size_bytes": 38,
+      "sha256": "c2fd10b7dceb0e7835baca0dcf015bef0c114cd52dfcf29c4ca91552aa4b67f9"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed0/decisions.json": {
+      "size_bytes": 13373,
+      "sha256": "3d270bde895d45915a7be22302ba1361e18aa99e90de274318e3c02ecf11818f"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed0/metrics.json": {
+      "size_bytes": 689,
+      "sha256": "455e71591742d72013b3b5b2723323487c637087b592ea601c5ba743991b9577"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed0/passes.json": {
+      "size_bytes": 14514,
+      "sha256": "68ed8d0bf46638c5c079c0eac17d46b33e2e3072c11efd4543fab91bce7023ce"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed1/decisions.json": {
+      "size_bytes": 13372,
+      "sha256": "4d69891589e54a3d5814815c961e59d784b09e8e1c7f23e16631beac3bcadd08"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed1/metrics.json": {
+      "size_bytes": 690,
+      "sha256": "c7b2d5322bb514b0bd46b45658261f0f4a79c587289bd6205933857d240bc482"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed1/passes.json": {
+      "size_bytes": 14519,
+      "sha256": "03f2346a9dfcf9e1c19f6243458adf136b320ecd52abe73d69161191919d7e94"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed2/decisions.json": {
+      "size_bytes": 11574,
+      "sha256": "be6badd6c944068c1e7914491528429af74194e102e0469931530ef49f8b09b1"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed2/metrics.json": {
+      "size_bytes": 675,
+      "sha256": "4d53f18c479adb491528cdedb2beb5db20a369c226802cf4f051e16003e2e089"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd/random_seed2/passes.json": {
+      "size_bytes": 12570,
+      "sha256": "a39c0251f2ed572cf1049dde8b162c3a7886003123b1938c0250a5c183d51527"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed0/decisions.json": {
+      "size_bytes": 13389,
+      "sha256": "e94e2ee844411524daa05140ba6d1a4ea744560e8bada7e65b984455ea9d575f"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed0/metrics.json": {
+      "size_bytes": 691,
+      "sha256": "409d0d85af78f4b9aa1146d09a5c002a0d1ffc920577c54fd1cfec8c7617ab34"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed0/passes.json": {
+      "size_bytes": 14516,
+      "sha256": "de920f381386cdb3b5be0b803034a7cec21a668267d68950076024a32338e184"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed1/decisions.json": {
+      "size_bytes": 13388,
+      "sha256": "f74e0a7643d6b1f9d457c9c06b97b048e0de1e94354b30fd0c38680d71398070"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed1/metrics.json": {
+      "size_bytes": 692,
+      "sha256": "db147344feba1db9b2b538258f6e52bc3675b071fc037a8441ecee2a7b086e9e"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed1/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "9be22ef861fb402b7a5bbe8094fa40575366144402048e5187f9f8b5f9a602b5"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed2/decisions.json": {
+      "size_bytes": 11593,
+      "sha256": "bd2dc0f22dcf99d5aaf1b6602b5393dd72a423f3857199ab0df64d3a1675a1bc"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed2/metrics.json": {
+      "size_bytes": 674,
+      "sha256": "0f86a11aca1d226fc868b9cbc67bf508587fccef01cfa943590ed350c2cc2be1"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd1/random_seed2/passes.json": {
+      "size_bytes": 12570,
+      "sha256": "d0328eced4bf93facda1483481301e887a917c31df6994fab6f177bbfac0fedb"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed0/decisions.json": {
+      "size_bytes": 13391,
+      "sha256": "9153db3277af01eca7ae0cdb121389bd8ca18c4e81d5cf1948715466a48959ad"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed0/metrics.json": {
+      "size_bytes": 691,
+      "sha256": "532e943972e4db7b5fc3b8d44d5828bec59c900d6b482806f55832d22a7419cd"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed0/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "ad3802f3566765218a306bb3b8341b8e8f5498d74ff7acde060e484884e5cfd2"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed1/decisions.json": {
+      "size_bytes": 13393,
+      "sha256": "7c7310ef3637b2128a7d9a262fbfb6e0be913ecf86edb82ab478d26086ec0e80"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed1/metrics.json": {
+      "size_bytes": 692,
+      "sha256": "a2c554cf8c940c08eab5ec06d49d3ee8a0d7f1f9da5c69534be6fe6651f9a56c"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed1/passes.json": {
+      "size_bytes": 14525,
+      "sha256": "61e8c27b2656062c29ba8e6a8967695aae0dc38faea1c7d98b3a1bd09ab44b0e"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed2/decisions.json": {
+      "size_bytes": 11594,
+      "sha256": "491df85ab62e0988fc275655b03eb00224ef38b649ea03211605f4bff1d87ce3"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed2/metrics.json": {
+      "size_bytes": 674,
+      "sha256": "bdb11a51ea00f210fb3052cb03beb18bef9e02744daf1e4971b4fc6d68cb3df2"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom1_3rd2/random_seed2/passes.json": {
+      "size_bytes": 12574,
+      "sha256": "88e4d0f909e2a8acd9bc54b428e1ecb877052e2572f472e45874d5152663e9ec"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed0/decisions.json": {
+      "size_bytes": 13376,
+      "sha256": "c4b4446f2e475ad61a68162fdd3214fd71b5d56ea63f690474e57a605f576dad"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed0/metrics.json": {
+      "size_bytes": 689,
+      "sha256": "a52e54f16bd436a7faf1ca47d7b7ab659e7423ab6a3679bc9f1503c8807ba421"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed0/passes.json": {
+      "size_bytes": 14515,
+      "sha256": "c585cd0dd2b99560599ced7320b75b3e3c5dab00af43cac643a2b3deb436f3fb"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed1/decisions.json": {
+      "size_bytes": 13367,
+      "sha256": "fbc2482a4eeca955fa8045d4739d8cb9af96800512a7434bcc6d4545c40f5a6c"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed1/metrics.json": {
+      "size_bytes": 684,
+      "sha256": "20ca9918e0665801e362bd7a14da14e87ce027b7361f43aa71d51262cb4fbcc7"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed1/passes.json": {
+      "size_bytes": 14521,
+      "sha256": "320885ba4fd6b26dd4e0d122a6f4b848155a4162bb9743cca7011f0e9ba7d22f"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed2/decisions.json": {
+      "size_bytes": 11575,
+      "sha256": "cc1be695aedb579c7adef589fd4b4792f2b28bee106a3add6de52e39e0d83904"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed2/metrics.json": {
+      "size_bytes": 674,
+      "sha256": "3b1623b62d01af461ac84ec9f9f8efe3da0e9fe70205c43d5a7e6fa319234a64"
+    },
+    "results/diagnostics-2026-12-01/G4/dancingroom3_3rd/random_seed2/passes.json": {
+      "size_bytes": 12571,
+      "sha256": "58bb76fde9617af33680f19787688a7a22e594149ad8e85ecf8d39139d283f0b"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed0/decisions.json": {
+      "size_bytes": 13404,
+      "sha256": "62b16d2edd6b9bc2eeac6550f65bd8afe6e86887f58f5ddfcaf355989ba9c1f9"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed0/metrics.json": {
+      "size_bytes": 696,
+      "sha256": "ac309ce623c46afc9962e86d43ee1ecaf8a792b14f6d8abca711c092d9579cbe"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed0/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "dc5211848df3d8d8b624498a2f900ba32c563216f0b75036076c19e430e7155f"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed1/decisions.json": {
+      "size_bytes": 13405,
+      "sha256": "d87739a2ed7cab200c39c549124060f0f6ddf116d43421798e44f8d7dfd40118"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed1/metrics.json": {
+      "size_bytes": 699,
+      "sha256": "520196bd1001ca84c9cc6c045ee6740b7fa67c5d066cc78bfcbdcc85e8f723d0"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed1/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "ed49cf6bea360ae856670ca7faeb9eaa71508634f077352dc69d027b9465790c"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed2/decisions.json": {
+      "size_bytes": 11608,
+      "sha256": "649261c33d92dcde929780020841305096a9129f09d211fc51757bd653e055f9"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed2/metrics.json": {
+      "size_bytes": 683,
+      "sha256": "4c267f3b67eae4bca98df77f9c413dc2ff5ef03c9b6dff43584d01660d9a89af"
+    },
+    "results/diagnostics-2026-12-01/G4/egobody_egocentric/random_seed2/passes.json": {
+      "size_bytes": 12577,
+      "sha256": "f4ecd18b864507eb455c64497998b1add30d003c3b2915da4664848ed6bd2d53"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed0/decisions.json": {
+      "size_bytes": 13454,
+      "sha256": "427c0f7432db36b5483168650a19692cab7fef9610ac71c032eaaa7e282ab4b8"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed0/metrics.json": {
+      "size_bytes": 700,
+      "sha256": "968f6f7f7b978b4e997d589efa6e0606fe60898faf273095de2c6babfa2e28e6"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed0/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "9688c241cfc3808bb7ba846c7baf61f7ca76824fbd0c2086c631add0d7d45b31"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed1/decisions.json": {
+      "size_bytes": 13454,
+      "sha256": "8a95959d3856b783409e5ab609b1ea3aff874b1d7cf6967bef8ec76e6fa955bc"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed1/metrics.json": {
+      "size_bytes": 701,
+      "sha256": "006f28395f1902351b63bd9d2d1f5d9c2a92f57402812917d512b1324fb79bb7"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed1/passes.json": {
+      "size_bytes": 14524,
+      "sha256": "41cdb4e942c652b0a1ac8f7c912ae0793cf34a2640e6ab92c1cf8c29b08f45fe"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed2/decisions.json": {
+      "size_bytes": 11650,
+      "sha256": "b734892f3cb877fd5bffbd716a7c4bad500b0df196d9df27d29de7a9cdea8468"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed2/metrics.json": {
+      "size_bytes": 684,
+      "sha256": "ba23858e2e0090c1826a214249e2c9eea2ca41eff8058794204e7a32875679a9"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_3rd/random_seed2/passes.json": {
+      "size_bytes": 12580,
+      "sha256": "636de39a9163625569d004f107fdc73824e68062aecb4aaa4dd880947c2319ff"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed0/decisions.json": {
+      "size_bytes": 13474,
+      "sha256": "f5ee596c9e593e8be9037978423cc09c59b2748f04f4ba1e59995c4951b2634c"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed0/metrics.json": {
+      "size_bytes": 699,
+      "sha256": "dc13f7c29498726c1227b7aefc6475d3cc6a37e0e8a0b7090f7312680102a425"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed0/passes.json": {
+      "size_bytes": 14521,
+      "sha256": "3542167cb401fd5f42921c4ea7f7326b8a34c0bf18facd6b3341835ca12c1a64"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed1/decisions.json": {
+      "size_bytes": 13476,
+      "sha256": "cd884adadd3fe65fc0f76da9881a7e2e0cdbb4b3d329c700f8c2f4ab859ca32d"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed1/metrics.json": {
+      "size_bytes": 700,
+      "sha256": "63737817839087a7d86630f6132f25d13b7db45860dd6c8330084349c7fa3153"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed1/passes.json": {
+      "size_bytes": 14523,
+      "sha256": "b2d42a94a8ecc9a38ab90f8cd10abfafe31005e35e5439897bb49e58e755f1f0"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed2/decisions.json": {
+      "size_bytes": 11666,
+      "sha256": "9e8fe06e4cf90d8cc4d1733cb0b3564cbf40b16fc4bee3a53dad772ace3ba94b"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed2/metrics.json": {
+      "size_bytes": 686,
+      "sha256": "5ec7da0ff153257b0f97dc32e97abecfc0169b15cf4ae086eb36a04a94da765a"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego1/random_seed2/passes.json": {
+      "size_bytes": 12579,
+      "sha256": "4cffb292337dc3e6090ea9fb386cd628194711945643070784a09a9fa512feb0"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed0/decisions.json": {
+      "size_bytes": 13473,
+      "sha256": "5b54143a51f6be46c2201e62bfa0b5a0938e0379353bf57b62334cb892ba8e10"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed0/metrics.json": {
+      "size_bytes": 700,
+      "sha256": "22720891289ad008cc6a8e076641c455f4e1a6fb5097d1d36fc8d5bc0cbc1275"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed0/passes.json": {
+      "size_bytes": 14517,
+      "sha256": "db1c797fa4628938cf2cdae7bf705463b7226916977b53219eb1adb4465da8a5"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed1/decisions.json": {
+      "size_bytes": 13475,
+      "sha256": "fb432d035c8d5835b7e6824f41fef71c6b12187a585635e6e166ad4c3cff63d5"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed1/metrics.json": {
+      "size_bytes": 702,
+      "sha256": "166a8382eef75b4b09e2ff63ad627de1979922cf5d81468f69af32fc112fde54"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed1/passes.json": {
+      "size_bytes": 14519,
+      "sha256": "c9bc37599201a76424b9db3cc5756c09050e80830beb822f337ef80569d15265"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed2/decisions.json": {
+      "size_bytes": 11667,
+      "sha256": "6f64a29b6db5c9148ca23167f5fcc3c394981606eb20e79b59a831f29bbd7069"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed2/metrics.json": {
+      "size_bytes": 686,
+      "sha256": "cae343762741fc138dbc81c02b08fcdd35b6a1246b089bc4d712153b76ed46fe"
+    },
+    "results/diagnostics-2026-12-01/G4/seminar_g110_0315_ego2/random_seed2/passes.json": {
+      "size_bytes": 12575,
+      "sha256": "527b21b1ee8d76fa4f564c100a218fd3f2b6349e9cf90ed5f9d8155f70234edd"
+    },
+    "results/diagnostics-2026-12-01/G4/summary.json": {
+      "size_bytes": 32384,
+      "sha256": "9e3695169d73c27e59d6d021fbd39872f7f83ea541794f9d2d111cca40bf3740"
+    },
+    "results/diagnostics-2026-12-01/check/check.json": {
+      "size_bytes": 219,
+      "sha256": "be4bd6cd0fa4870a92f05245e663b030f4b07e3d771e0c6e871e7c511202c8bf"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/decisions.json": {
+      "size_bytes": 21208,
+      "sha256": "8266ac60cd1e4bc64759b760436ad73fe48ddeb4b4156a7d879e6fd9e8ac82e4"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/metrics.json": {
+      "size_bytes": 718,
+      "sha256": "3c8cf1976d8fee4ca0fe5789d2f71088426f202814916a9e37ed57a96f9f0e02"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/passes.json": {
+      "size_bytes": 24218,
+      "sha256": "9d3e4dea8821b951dcd02829d5b415b0c0ad18609922f4bc9a2f11253d7be7ce"
+    },
+    "results/diagnostics-2026-12-01/check/summary.json": {
+      "size_bytes": 1640,
+      "sha256": "ea6cf8a5b5169696ca37c24bbef908bd353e3c4bd52d27dbddfc189c9e5dc2d2"
+    }
+  }
+}

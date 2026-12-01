@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 1.7944961907396249,
+  "runtime_s": 136.0499480860001,
+  "mean_gpu_allocated_gib": 20.49768690666647,
+  "peak_gpu_allocated_gib": 20.66166925430298,
+  "n_passes": 14,
+  "first_requested_length": 80,
+  "n_valid": 32000,
+  "sequence_id": "ani14_new_",
+  "scene": "ani14_new_",
+  "policy": "fixed_80",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 80
+  },
+  "wall_seconds": 138.70722021300003,
+  "gpu": "NVIDIA RTX A6000",
+  "accepted_lengths": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 14,
+  "n_decisions": 14
+}

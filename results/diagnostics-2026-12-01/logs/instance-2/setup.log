@@ -1,0 +1,185 @@
+Using CPython 3.10.12 interpreter at: /usr/bin/python3.10
+Creating virtual environment at: .venv
+Activate with: source .venv/bin/activate
+Resolved 14 packages in 343ms
+Downloading numpy (16.0MiB)
+Downloading hf-xet (4.1MiB)
+ Downloaded hf-xet
+ Downloaded numpy
+Prepared 14 packages in 708ms
+Installed 14 packages in 59ms
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.3
+ + filelock==4.1.0
+ + fsspec==2026.9.0
+ + hf-xet==1.8.0
+ + huggingface-hub==0.36.0
+ + idna==3.20
+ + numpy==2.2.6
+ + packaging==26.4
+ + pyyaml==6.0.4
+ + requests==2.34.2
+ + tqdm==4.70.1
+ + typing-extensions==4.16.0
+ + urllib3==2.8.0
+Resolved 23 packages in 417ms
+Downloading networkx (1.6MiB)
+Downloading nvidia-cudnn-cu12 (634.0MiB)
+Downloading nvidia-nccl-cu12 (179.9MiB)
+Downloading nvidia-cublas-cu12 (346.6MiB)
+Downloading nvidia-cufft-cu12 (201.7MiB)
+Downloading sympy (5.9MiB)
+Downloading nvidia-cuda-nvrtc-cu12 (23.5MiB)
+Downloading triton (158.9MiB)
+Downloading nvidia-cusolver-cu12 (122.0MiB)
+Downloading nvidia-cuda-cupti-cu12 (13.2MiB)
+Downloading nvidia-cusparse-cu12 (197.8MiB)
+Downloading nvidia-cusparselt-cu12 (143.1MiB)
+Downloading nvidia-nvjitlink-cu12 (20.1MiB)
+Downloading nvidia-curand-cu12 (53.7MiB)
+Downloading torch (732.8MiB)
+ Downloaded nvidia-cuda-nvrtc-cu12
+ Downloaded nvidia-cuda-cupti-cu12
+ Downloaded nvidia-nvjitlink-cu12
+ Downloaded networkx
+ Downloaded triton
+ Downloaded nvidia-nccl-cu12
+ Downloaded nvidia-cufft-cu12
+ Downloaded nvidia-curand-cu12
+ Downloaded nvidia-cusolver-cu12
+ Downloaded nvidia-cudnn-cu12
+ Downloaded nvidia-cusparselt-cu12
+ Downloaded nvidia-cusparse-cu12
+ Downloaded nvidia-cublas-cu12
+ Downloaded sympy
+ Downloaded torch
+Prepared 20 packages in 1m 09s
+Installed 20 packages in 1.20s
+ + jinja2==3.1.6
+ + markupsafe==3.0.3
+ + mpmath==1.3.0
+ + networkx==3.4.2
+ + nvidia-cublas-cu12==12.4.5.8
+ + nvidia-cuda-cupti-cu12==12.4.127
+ + nvidia-cuda-nvrtc-cu12==12.4.127
+ + nvidia-cuda-runtime-cu12==12.4.127
+ + nvidia-cudnn-cu12==9.1.0.70
+ + nvidia-cufft-cu12==11.2.1.3
+ + nvidia-curand-cu12==10.3.5.147
+ + nvidia-cusolver-cu12==11.6.1.9
+ + nvidia-cusparse-cu12==12.3.1.170
+ + nvidia-cusparselt-cu12==0.6.2
+ + nvidia-nccl-cu12==2.21.5
+ + nvidia-nvjitlink-cu12==12.4.127
+ + nvidia-nvtx-cu12==12.4.127
+ + sympy==1.13.1
+ + torch==2.6.0+cu124
+ + triton==3.2.0
+Resolved 8 packages in 3.42s
+   Building antlr4-python3-runtime==4.9.3
+Downloading pillow (6.3MiB)
+Downloading opencv-python-headless (47.5MiB)
+      Built antlr4-python3-runtime==4.9.3
+ Downloaded pillow
+ Downloaded opencv-python-headless
+Prepared 7 packages in 1.66s
+Uninstalled 1 package in 1ms
+Installed 7 packages in 502ms
+ + addict==2.4.0
+ + antlr4-python3-runtime==4.9.3
+ + einops==0.8.1
+ + omegaconf==2.3.0
+ + opencv-python-headless==4.10.0.84
+ + pillow==11.3.0
+ - pyyaml==6.0.4
+ + pyyaml==6.0.3
+Cloning into 'third_party/Point4D'...
+HEAD is now at 4da8153 readme update
+Resolved 2 packages in 8ms
+   Building point4d @ file:///home/ubuntu/point4d-adaptive-context/third_party/Point4D
+   Building adaptive-point4d @ file:///home/ubuntu/point4d-adaptive-context
+      Built adaptive-point4d @ file:///home/ubuntu/point4d-adaptive-context
+      Built point4d @ file:///home/ubuntu/point4d-adaptive-context/third_party/Point4D
+Prepared 2 packages in 2.72s
+Installed 2 packages in 2ms
+ + adaptive-point4d==0.1.0 (from file:///home/ubuntu/point4d-adaptive-context)
+ + point4d==0.1.0 (from file:///home/ubuntu/point4d-adaptive-context/third_party/Point4D)
+gpu memory GiB 47.4
+cuda ready NVIDIA RTX A6000
+extracted 500
+extracted 1000
+extracted 1500
+extracted 2000
+extracted 2500
+extracted 3000
+extracted 3500
+extracted 4000
+extracted 4500
+extracted 5000
+extracted 5500
+extracted 6000
+extracted 6500
+extracted 7000
+extracted 7500
+extracted 8000
+extracted 8500
+extracted 9000
+extracted 9500
+extracted 10000
+extracted 10500
+extracted 11000
+extracted 11500
+extracted 12000
+extracted 12500
+extracted 13000
+ani12_new_f frames=1000 anno=True
+ani14_new_ frames=1000 anno=True
+ani2 frames=1000 anno=True
+anima5_s frames=1000 anno=True
+cab_e_3rd frames=1000 anno=True
+dancingroom1_3rd frames=1000 anno=True
+dancingroom1_3rd1 frames=1000 anno=True
+dancingroom1_3rd2 frames=1000 anno=True
+dancingroom3_3rd frames=1000 anno=True
+egobody_egocentric frames=1000 anno=True
+seminar_g110_0315_3rd frames=1000 anno=True
+seminar_g110_0315_ego1 frames=1000 anno=True
+seminar_g110_0315_ego2 frames=1000 anno=True
+extracted 13013 files
+SETUP_DONE
+{"event": "plan", "group": "check", "clips": ["dancingroom1_3rd1"], "policies": ["fixed_48"], "runs": 1}
+[97m[INFO ] using SwiGLU layer as FFN[0m
+{"event": "model_loaded", "seconds": 69.2, "gpu": "NVIDIA RTX A6000"}
+{"event": "start", "sequence": "dancingroom1_3rd1", "policy": "fixed_48"}
+[97m[INFO ] Selecting reference view using strategy: first[0m
+/home/ubuntu/point4d-adaptive-context/third_party/Point4D/point4d/models/da3_d4rt.py:435: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+/home/ubuntu/point4d-adaptive-context/third_party/Point4D/point4d/models/da3_d4rt.py:500: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=False):
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+[97m[INFO ] Selecting reference view using strategy: first[0m
+{"event": "done", "sequence_id": "dancingroom1_3rd1", "policy": "fixed_48", "error_epe_m": 0.47103856011331025, "runtime_s": 128.31949445499998}
+{"event": "check", "clip": "dancingroom1_3rd1", "expected_m": 0.471098374676199, "got_m": 0.47103856011331025, "difference_m": -5.981456288878251e-05, "tolerance_m": 0.0005, "gpu": "NVIDIA RTX A6000", "passed": true}
+CHECK_DONE

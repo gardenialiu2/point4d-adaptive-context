@@ -1,0 +1,31 @@
+{
+  "error_epe_m": 0.18147969528993865,
+  "runtime_s": 95.61894933600001,
+  "mean_gpu_allocated_gib": 29.30334056027294,
+  "peak_gpu_allocated_gib": 29.773815631866455,
+  "n_passes": 9,
+  "first_requested_length": 128,
+  "n_valid": 32000,
+  "sequence_id": "cab_e_3rd",
+  "scene": "cab_e_3rd",
+  "policy": "fixed_128",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 128
+  },
+  "wall_seconds": 96.42824933399993,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "accepted_lengths": [
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "n_chunks_not_48": 9,
+  "n_decisions": 9
+}

@@ -1,0 +1,9 @@
+{
+  "clip": "dancingroom1_3rd1",
+  "expected_m": 0.471098374676199,
+  "got_m": 0.47103856011331025,
+  "difference_m": -5.981456288878251e-05,
+  "tolerance_m": 0.0005,
+  "gpu": "NVIDIA RTX A6000",
+  "passed": true
+}

@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 1.1260205978937026,
+  "runtime_s": 134.8429003930005,
+  "mean_gpu_allocated_gib": 20.498257092325463,
+  "peak_gpu_allocated_gib": 20.66166925430298,
+  "n_passes": 14,
+  "first_requested_length": 80,
+  "n_valid": 32000,
+  "sequence_id": "dancingroom3_3rd",
+  "scene": "dancingroom3",
+  "policy": "fixed_80",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 80
+  },
+  "wall_seconds": 137.3311413800002,
+  "gpu": "NVIDIA RTX A6000",
+  "accepted_lengths": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 14,
+  "n_decisions": 14
+}
