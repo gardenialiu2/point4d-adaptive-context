@@ -33,6 +33,7 @@ SEQUENCES = (
 POLICIES = (
     ("median_tree", "learned_direct", ROOT / "configs/validation-2026-11-30/median_tree/policy.json"),
     ("fixed_48", "fixed_48", None),
+    ("fixed_64", "fixed_64", None),
 )
 SCENES = {
     "dancingroom1_3rd": "dancingroom1",
@@ -151,7 +152,7 @@ def one_run(model, images, uv, query_ids, frame_ids, manifest, policy_name, conf
     }
 
 
-def summarize(rows: list[dict], skipped: list[dict], gpu: str | None) -> dict:
+def summarize(rows: list[dict], skipped: list[dict], gpu: str | None, policies=POLICIES) -> dict:
     summary = {
         "gpu": gpu,
         "frames": 1000,
@@ -160,7 +161,7 @@ def summarize(rows: list[dict], skipped: list[dict], gpu: str | None) -> dict:
         "policies": {},
         "scenes": {},
     }
-    for name, _policy, _config in POLICIES:
+    for name, _policy, _config in policies:
         chosen = [row for row in rows if row["policy"] == name and row.get("error_epe_m") is not None]
         if not chosen:
             continue
@@ -188,6 +189,9 @@ def main() -> None:
 
     data = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "data/pointodyssey/test")
     output = Path(sys.argv[2] if len(sys.argv) > 2 else ROOT / "results/test-13-1000-2026-11-30")
+    chosen = [item for item in POLICIES if item[0] == sys.argv[3]] if len(sys.argv) > 3 else POLICIES[:2]
+    if len(sys.argv) > 3 and not chosen:
+        raise SystemExit(f"unknown policy {sys.argv[3]}")
     output.mkdir(parents=True, exist_ok=True)
     lock = json.loads((ROOT / "configs/upstream.json").read_text())
     started = time.perf_counter()
@@ -208,9 +212,9 @@ def main() -> None:
             skipped.append({"sequence_id": sequence, "error": f"{type(error).__name__}: {error}"})
             print(json.dumps({"event": "skip", "sequence": sequence, "error": str(error)}), flush=True)
             traceback.print_exc()
-            write_json(output / "summary.json", summarize(rows, skipped, gpu))
+            write_json(output / "summary.json", summarize(rows, skipped, gpu, chosen))
             continue
-        for name, policy_name, config in POLICIES:
+        for name, policy_name, config in chosen:
             folder = output / sequence / name
             folder.mkdir(parents=True, exist_ok=True)
             print(json.dumps({"event": "start", "sequence": sequence, "policy": name}), flush=True)
@@ -230,8 +234,8 @@ def main() -> None:
             rows.append(row)
             print(json.dumps({"event": "done", **{key: row[key] for key in ("sequence_id", "policy", "error_epe_m", "runtime_s")}}), flush=True)
             torch.cuda.empty_cache()
-        write_json(output / "summary.json", summarize(rows, skipped, gpu))
-    print(json.dumps(summarize(rows, skipped, gpu)["policies"], indent=2), flush=True)
+        write_json(output / "summary.json", summarize(rows, skipped, gpu, chosen))
+    print(json.dumps(summarize(rows, skipped, gpu, chosen)["policies"], indent=2), flush=True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,216 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "frames": 1000,
+  "videos": [
+    "ani12_new_f",
+    "ani14_new_",
+    "ani2",
+    "anima5_s",
+    "cab_e_3rd",
+    "dancingroom1_3rd",
+    "dancingroom1_3rd1",
+    "dancingroom1_3rd2",
+    "dancingroom3_3rd",
+    "egobody_egocentric",
+    "seminar_g110_0315_3rd",
+    "seminar_g110_0315_ego1",
+    "seminar_g110_0315_ego2"
+  ],
+  "skipped": [
+    {
+      "sequence_id": "ani12_new_f",
+      "error": "ValueError: Initial query registration failed the per-point 2px projection check"
+    }
+  ],
+  "policies": {
+    "fixed_64": {
+      "mean_error_m": 16.781100490845194,
+      "mean_runtime_s": 140.97131652216666,
+      "mean_gpu_allocated_gib": 17.508560345205556,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_videos": 12
+    }
+  },
+  "scenes": {
+    "fixed_64": {
+      "ani14_new_": 1.0179966775689193,
+      "ani2": 191.88997545236882,
+      "anima5_s": 2.3073908858557,
+      "cab_e_3rd": 0.2287712431715662,
+      "dancingroom1": 0.8016212642009045,
+      "dancingroom3": 1.1601671998923875,
+      "egobody_egocentric": 0.8449270687104292,
+      "seminar_g110_0315": 0.5063711899905988
+    }
+  },
+  "rows": [
+    {
+      "error_epe_m": 1.0179966775689193,
+      "runtime_s": 143.72497457699995,
+      "mean_gpu_allocated_gib": 17.51218437470888,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "ani14_new_",
+      "scene": "ani14_new_",
+      "policy": "fixed_64",
+      "wall_seconds": 147.36338925799993,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 191.88997545236882,
+      "runtime_s": 139.109679808,
+      "mean_gpu_allocated_gib": 17.51035675942043,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "ani2",
+      "scene": "ani2",
+      "policy": "fixed_64",
+      "wall_seconds": 141.7487159110001,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.3073908858557,
+      "runtime_s": 139.281597959,
+      "mean_gpu_allocated_gib": 17.50674131161834,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "anima5_s",
+      "scene": "anima5_s",
+      "policy": "fixed_64",
+      "wall_seconds": 142.02286836899998,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.2287712431715662,
+      "runtime_s": 138.68550487200002,
+      "mean_gpu_allocated_gib": 17.50804429790856,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "cab_e_3rd",
+      "scene": "cab_e_3rd",
+      "policy": "fixed_64",
+      "wall_seconds": 140.8670005450001,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.7644844081265121,
+      "runtime_s": 139.27160136099997,
+      "mean_gpu_allocated_gib": 17.508012341164868,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "dancingroom1_3rd",
+      "scene": "dancingroom1",
+      "policy": "fixed_64",
+      "wall_seconds": 141.734759552,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.5646940253739436,
+      "runtime_s": 138.73661409700003,
+      "mean_gpu_allocated_gib": 17.511882660485956,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "dancingroom1_3rd1",
+      "scene": "dancingroom1",
+      "policy": "fixed_64",
+      "wall_seconds": 140.9578738099999,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 1.0756853591022577,
+      "runtime_s": 140.0698151229999,
+      "mean_gpu_allocated_gib": 17.497585079756835,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "dancingroom1_3rd2",
+      "scene": "dancingroom1",
+      "policy": "fixed_64",
+      "wall_seconds": 142.45493841799998,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 1.1601671998923875,
+      "runtime_s": 140.97607720200017,
+      "mean_gpu_allocated_gib": 17.506387100036168,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "dancingroom3_3rd",
+      "scene": "dancingroom3",
+      "policy": "fixed_64",
+      "wall_seconds": 143.13581246400008,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.8449270687104292,
+      "runtime_s": 141.97470849599972,
+      "mean_gpu_allocated_gib": 17.509862519205047,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "egobody_egocentric",
+      "scene": "egobody_egocentric",
+      "policy": "fixed_64",
+      "wall_seconds": 144.36350549099984,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.6130217319206536,
+      "runtime_s": 141.43293437700004,
+      "mean_gpu_allocated_gib": 17.51012244971005,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "seminar_g110_0315_3rd",
+      "scene": "seminar_g110_0315",
+      "policy": "fixed_64",
+      "wall_seconds": 143.57658681800012,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.6959842537307237,
+      "runtime_s": 145.45785134100015,
+      "mean_gpu_allocated_gib": 17.510687295727127,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "seminar_g110_0315_ego1",
+      "scene": "seminar_g110_0315",
+      "policy": "fixed_64",
+      "wall_seconds": 147.41479646199969,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.21010758432041898,
+      "runtime_s": 142.934439053,
+      "mean_gpu_allocated_gib": 17.51085795272436,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 18,
+      "first_requested_length": 64,
+      "n_valid": 32000,
+      "sequence_id": "seminar_g110_0315_ego2",
+      "scene": "seminar_g110_0315",
+      "policy": "fixed_64",
+      "wall_seconds": 145.61306351899975,
+      "gpu": "NVIDIA RTX A6000"
+    }
+  ]
+}

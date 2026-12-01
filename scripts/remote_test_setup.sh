@@ -43,5 +43,5 @@ wait "$(cat outputs/test-setup/checkpoint.pid)"
 wait "$(cat outputs/test-setup/test.pid)"
 .venv/bin/python -u scripts/extract_test_clips.py
 echo SETUP_DONE
-.venv/bin/python -u scripts/run_test_batch.py data/pointodyssey/test results/test-13-1000-2026-11-30
+.venv/bin/python -u scripts/run_test_batch.py data/pointodyssey/test results/test-13-1000-fixed64-2026-11-30 fixed_64
 echo BATCH_DONE
