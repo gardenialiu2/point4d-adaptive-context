@@ -42,10 +42,19 @@ Source: `results/test-13-1000-2026-11-30/` and `results/test-13-1000-fixed64-202
 
 | ID | Task | Owner | Status |
 | --- | --- | --- | --- |
-| C1 | Check whether decisions are logged. `run_policy_session` already returns `outcome.decisions` with the features. `scripts/run_test_batch.py` does not write them. Save `decisions.json` and `passes.json` per run. | Gardenia | Finding done. Fix goes with C2. |
-| C2 | Add two policies. Forced switch: fixed 48 except length L at boundary k. Seeded random over the six lengths. CPU tests on a fixture. | Gardenia | In progress |
-| C3 | Leave-one-video-out on the 88 training rows. Tree vs always 48 vs hindsight. One change at a time: confidence features only, speed and overlap only, no history, min leaf 8, 16, 32, short menu vs full menu. Report regret against always 48. | Vivian to approve or run | Not started |
-| C4 | Occlusion fraction, longest hidden run, and median point speed for the 32 scored queries, frames 0 to 999, for every test clip. Correlate with the 64 − 48 gain. | Gardenia | Local inputs exist for `dancingroom1_3rd2` and `seminar_g110_0315_ego1` only. The rest are computed on the GPU host from the same prepared `ground_truth.json` the runner scores. |
+| C1 | Save decisions. `scripts/run_test_batch.py` and `scripts/run_diagnostics.py` now write `decisions.json` and `passes.json` per run. For the tree, each decision record has `scheduler_inputs`: the five summaries of the finished chunk it read, and the two chunks before it. | Gardenia | Done |
+| C2 | Policies in `runner.py`: `diag_fixed` (any of the six lengths), `diag_random` (first chunk 48, then uniform, seeded per decision), `diag_forced_switch` (48 except one decision). They read no confidence and no ground truth. Tests in `tests/test_diagnostics.py`. | Gardenia | Done. Full suite 304 passed on CPU. |
+| C3 | `scripts/ablate_scheduler_lovo.py`. Leave-one-training-video-out. Controls: always 48, best fixed length on the other videos, hindsight. Variants: deployed, mean leaf, confidence only, motion only, no history, min leaf 16 and 32, short menu, 5 cm gate, linear. Reports saved vs 48, regret vs hindsight, videos better than 48, and a video bootstrap interval. | Vivian to approve or run | Script done and tested on synthetic rows. Needs `results/v1v2-2026-11-29/new_target_rows.json`, which is not on GitHub yet. |
+| C4 | `scripts/clip_difficulty.py`. Hidden fraction, hidden-run lengths, share of runs within 40 and beyond 120 frames, and median point speed for the scored queries, joined with any results summaries. | Gardenia | Script done. Run on the GPU host after the clips are prepared. Local preview below. |
+
+C4 local preview, from inputs prepared on November 24 for two clips. Those queries may not be the exact 32 scored on November 30. The GPU host recomputes all clips from the real scored inputs.
+
+| Clip | Hidden | Longest hidden run | Runs within 40 | Median speed | 64 − 48 | Tree − 48 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| dancingroom1_3rd2 | 0.63 | 147 | 0.96 | 0.055 m/frame | −8.3 cm | −7.1 cm |
+| seminar_g110_0315_ego1 | 0.56 | 140 | 0.92 | 0.015 m/frame | −31.0 cm | −14.1 cm |
+
+Occlusion is similar. The dancer's points move about 3.6 times faster.
 
 C3 numbers are one-step offline estimates, not full-video rollouts. Say so wherever they appear.
 
@@ -66,6 +75,55 @@ Every new instance first runs fixed 48 on `dancingroom1_3rd1`. It must give 0.47
 Fixed 128 peaked at 53.5 GiB allocated in the five-scene sweep. An A6000 has 48 GB. Run 128 on an A100 80 GB. G3 runs fixed 48 on the same A100 so 128 has a same-hardware runtime ratio.
 
 The G5 boundaries are fixed here, before any logs are read.
+
+## How to run
+
+On each new instance, from this branch:
+
+```sh
+bash scripts/remote_diagnostics_setup.sh
+```
+
+It installs the same packages, checkpoint revision, and test archive as the November 30 test, extracts the 13 clips, and runs the check. It ends with `CHECK_DONE` and a `check` event. If the check fails, the script exits nonzero. Stop there.
+
+Then, one group at a time, one process per GPU:
+
+```sh
+# A6000
+.venv/bin/python -u scripts/run_diagnostics.py G1
+.venv/bin/python -u scripts/run_diagnostics.py G2
+.venv/bin/python -u scripts/run_diagnostics.py G5
+
+# A100 80 GB
+.venv/bin/python -u scripts/run_diagnostics.py G3
+.venv/bin/python -u scripts/run_diagnostics.py G4
+```
+
+Split a group across GPUs with `--only` or `--clips`, for example `G2 --only fixed_32 fixed_80`. A finished run is skipped on restart. `--dry-run` prints the plan without loading the model.
+
+Outputs go to `results/diagnostics-2026-12-01/<group>/<clip>/<policy>/` with `metrics.json`, `decisions.json`, and `passes.json`, and `<group>/summary.json` per group. Prepared clips are shared in `results/diagnostics-2026-12-01/prepared/`.
+
+C4 on the host, after any group has prepared the clips:
+
+```sh
+.venv/bin/python scripts/clip_difficulty.py \
+  --prepared results/diagnostics-2026-12-01/prepared \
+  --results results/test-13-1000-2026-11-30/summary.json \
+            results/test-13-1000-fixed64-2026-11-30/summary.json \
+            results/diagnostics-2026-12-01/G2/summary.json \
+            results/diagnostics-2026-12-01/G3/summary.json \
+  --out results/diagnostics-2026-12-01/clip_difficulty.json
+```
+
+C3 on any CPU, once the rows file exists:
+
+```sh
+python scripts/ablate_scheduler_lovo.py \
+  --rows results/v1v2-2026-11-29/new_target_rows.json \
+  --out results/diagnostics-2026-12-01/c3_lovo_ablation.json
+```
+
+Copy `results/diagnostics-2026-12-01/` off the host and check it before deleting the instance.
 
 ## Rules
 

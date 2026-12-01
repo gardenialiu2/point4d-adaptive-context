@@ -27,14 +27,73 @@ THREE_WAY_POLICY_NAMES = ('fixed_32', 'random_threeway_direct', 'random_threeway
                           'verification_shorten')
 EXECUTION_POLICY_NAMES = POLICY_NAMES + VERIFICATION_POLICIES + (
     'fixed_32', 'random_threeway_direct', 'random_threeway_extend')
+# December 1 diagnostics on the six-length menu. They read no confidence and no
+# ground truth. Settings come from the config file, so every run is reproducible.
+#   diag_fixed          {"length": L}                      L on every chunk, first included
+#   diag_random         {"seed": s, "first_length": 48}    first chunk 48, then uniform over the menu
+#   diag_forced_switch  {"switch_length": L, "switch_decision": k, "base_length": 48}
+#                       base length everywhere except decision k (k >= 1)
+DIAGNOSTIC_POLICY_NAMES = ('diag_fixed', 'diag_random', 'diag_forced_switch')
+
+
+def _diagnostic_settings(policy_name: str, config: dict) -> dict:
+    def length(value: Any, field: str) -> int:
+        number = int(value)
+        if number not in SIX_WAY_LENGTHS:
+            raise ValueError(f'{policy_name} {field} must be one of {list(SIX_WAY_LENGTHS)}')
+        return number
+
+    if policy_name == 'diag_fixed':
+        return {'length': length(config['length'], 'length')}
+    if policy_name == 'diag_random':
+        seed = int(config['seed'])
+        if seed < 0:
+            raise ValueError('diag_random seed must be nonnegative')
+        menu = [length(item, 'lengths') for item in config.get('lengths', SIX_WAY_LENGTHS)]
+        if not menu:
+            raise ValueError('diag_random needs at least one length')
+        return {'seed': seed, 'lengths': menu,
+                'first_length': length(config.get('first_length', 48), 'first_length')}
+    if policy_name == 'diag_forced_switch':
+        decision = int(config['switch_decision'])
+        if decision < 1:
+            raise ValueError('diag_forced_switch switch_decision must be at least 1; decision 0 is the first chunk')
+        return {'base_length': length(config.get('base_length', 48), 'base_length'),
+                'switch_length': length(config['switch_length'], 'switch_length'),
+                'switch_decision': decision}
+    raise ValueError(f'{policy_name} is not a diagnostic policy')
+
+
+def _diagnostic_decision(policy_name: str, settings: dict, step: int) -> dict:
+    seed = None
+    if policy_name == 'diag_fixed':
+        action, reason = settings['length'], 'diagnostic_fixed_length'
+    elif policy_name == 'diag_random':
+        seed = settings['seed']
+        if step == 0:
+            action, reason = settings['first_length'], 'diagnostic_random_first_chunk_fixed'
+        else:
+            generator = np.random.default_rng(np.random.SeedSequence([seed, step]))
+            action, reason = int(generator.choice(settings['lengths'])), 'diagnostic_random_uniform'
+    else:
+        forced = step == settings['switch_decision']
+        action = settings['switch_length'] if forced else settings['base_length']
+        reason = 'diagnostic_forced_switch' if forced else 'diagnostic_base_length'
+    return {'mode': 'direct', 'action': int(action), 'availability': 'previous_accepted',
+            'reason': reason, 'seed': seed}
+
+
+def _public_chunk(chunk: dict) -> dict:
+    """A history entry without the raw trajectory tail, for decision logs."""
+    return {key: value for key, value in chunk.items() if key not in ('traj_tail', 'frame_tail')}
 
 
 def policy_contract(policy_name: str, manifest: SequenceManifest) -> dict:
     """Keep legacy selectors two-way; new menus require an explicit clip version."""
-    if policy_name == 'learned_direct':
+    if policy_name == 'learned_direct' or policy_name in DIAGNOSTIC_POLICY_NAMES:
         if (manifest.manifest_version != '0.3'
                 or list(manifest.lengths) != list(SIX_WAY_LENGTHS)):
-            raise ValueError('learned_direct requires manifest_version=0.3 and '
+            raise ValueError(f'{policy_name} requires manifest_version=0.3 and '
                              'lengths=[32, 48, 64, 80, 96, 128]')
         return {'policy_version': '0.3', 'result_version': '0.3',
                 'candidate_lengths': list(SIX_WAY_LENGTHS), 'three_way': False}
@@ -166,7 +225,8 @@ def run_policy_session(
     if manifest.overlap != 8:
         raise ValueError('this executor fixes overlap at 8')
     config = load_policy_config(config_path)
-    if policy_name == 'learned_direct':
+    diagnostic = _diagnostic_settings(policy_name, config) if policy_name in DIAGNOSTIC_POLICY_NAMES else None
+    if policy_name == 'learned_direct' or diagnostic is not None:
         config.setdefault('low_confidence_threshold', 0.5)
         config.setdefault('lower_quantile', 0.25)
         config.setdefault('threshold_tuned', False)
@@ -256,9 +316,13 @@ def run_policy_session(
         incoming = snapshot
         incoming_id = initial_state_id if incoming is None else incoming.state_id
         decision_started = time.perf_counter()
+        scheduler_inputs = None
         if mode == 'direct':
             features = None
-            if policy_name in {'confidence_direct', 'learned_direct'} and previous_view is None:
+            if diagnostic is not None:
+                detail = _diagnostic_decision(policy_name, diagnostic, step)
+                choice = int(detail['action'])
+            elif policy_name in {'confidence_direct', 'learned_direct'} and previous_view is None:
                 choice = 48
                 detail = {'mode': 'direct', 'action': choice, 'availability': 'previous_accepted',
                           'reason': 'bootstrap_fixed_48_no_previous_confidence'}
@@ -273,6 +337,12 @@ def run_policy_session(
                                                            low_threshold=low_threshold,
                                                            lower_quantile=lower_quantile).to_dict()
                 history = accepted_history[:-1][-2:] if policy_name == 'learned_direct' else accepted_history[-2:]
+                if policy_name == 'learned_direct':
+                    # The finished chunk the scheduler reads is accepted_history[-1].
+                    scheduler_inputs = {
+                        'current': _public_chunk(accepted_history[-1]) if accepted_history else None,
+                        'history': [_public_chunk(chunk) for chunk in history],
+                    }
                 detail = decide(policy_name, sequence_id=manifest.sequence_id, state_id=incoming_id,
                                 availability='previous_accepted', result=previous_view,
                                 threshold=threshold, seed=step_seed, config_path=config_path,
@@ -322,7 +392,8 @@ def run_policy_session(
                 chosen, view, chosen_index = standard, standard_view, standard_index
         ledger[chosen_index]['accepted'] = True
         record = {'decision_index': step, 'input_state_id': incoming_id,
-                  'decision': detail, 'features': features, 'decision_seconds': elapsed,
+                  'decision': detail, 'features': features, 'scheduler_inputs': scheduler_inputs,
+                  'decision_seconds': elapsed,
                   'standard_pass_index': standard_index, 'accepted_pass_index': chosen_index,
                   'furthest_observed_model_frame': furthest_observed,
                   'furthest_observed_source_frame': int(source_ids[furthest_observed]),

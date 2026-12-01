@@ -46,9 +46,17 @@ SCENES = {
 }
 
 
-def write_json(path: Path, value: dict) -> None:
+def _jsonable(value):
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    raise TypeError(f"cannot write {type(value).__name__} to JSON")
+
+
+def write_json(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, indent=2) + "\n")
+    path.write_text(json.dumps(value, indent=2, default=_jsonable) + "\n")
 
 
 def scene_of(sequence: str) -> str:
@@ -111,7 +119,9 @@ def memory_of(passes: list[dict]) -> tuple[float, float]:
     return mean, max(peaks)
 
 
-def one_run(model, images, uv, query_ids, frame_ids, manifest, policy_name, config_path, ground_truth):
+def one_run(model, images, uv, query_ids, frame_ids, manifest, policy_name, config_path, ground_truth, keep=None):
+    """Run one policy and score it. If ``keep`` is a dict, the decision log and
+    pass ledger are stored in it so the caller can save them."""
     import torch
     from adaptive_point4d.contracts import GroundTruth
     from adaptive_point4d.handoff import TrackerSession
@@ -139,6 +149,9 @@ def one_run(model, images, uv, query_ids, frame_ids, manifest, policy_name, conf
         truth.frame_ids,
         query_ids=[str(item) for item in query_ids],
     )
+    if keep is not None:
+        keep["decisions"] = outcome.decisions
+        keep["passes"] = outcome.passes
     mean_memory, peak_memory = memory_of(outcome.passes)
     first = next(item["requested_length"] for item in outcome.passes)
     return {
@@ -219,10 +232,13 @@ def main() -> None:
             folder.mkdir(parents=True, exist_ok=True)
             print(json.dumps({"event": "start", "sequence": sequence, "policy": name}), flush=True)
             began = time.perf_counter()
+            kept: dict = {}
             row = one_run(
                 model, images, uv, query_ids, frame_ids, manifest, policy_name, config,
-                prepared / "ground_truth.json",
+                prepared / "ground_truth.json", keep=kept,
             )
+            write_json(folder / "decisions.json", kept["decisions"])
+            write_json(folder / "passes.json", kept["passes"])
             row.update(
                 sequence_id=sequence,
                 scene=scene_of(sequence),
