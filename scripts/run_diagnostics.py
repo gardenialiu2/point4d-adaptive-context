@@ -3,7 +3,7 @@
 
 Same clips, frames, queries, overlap, image size, seed, and scorer as
 ``scripts/run_test_batch.py``. These runs explain the test result. They do not
-choose, refit, or replace a policy. See docs/DIAGNOSTICS_PLAN_2026-12-01.md.
+choose, refit, or replace a policy. See docs/experiment-log/DIAGNOSTICS_PLAN_2026-12-01.md.
 
 One group per call, one GPU per process:
 

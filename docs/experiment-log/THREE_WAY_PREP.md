@@ -17,7 +17,7 @@ This separate `part-a/three-way-prep` branch prepares the expanded 32/48/64 plan
 - An expanded upstream/stateful and branch-order correctness harness. Its 32-frame path is CPU-tested but GPU-unverified; the original tolerances are unchanged.
 - All 119 local tests pass. These checks establish execution semantics and compatibility, not tracking performance.
 
-Viv's actual current main workflow (`prepare_manifests.py`, `evaluate.py`, `build_labels.py`) also passed a CPU CLI check on its constructed fixture. The unmeasured-cost check correctly rejected the fixture. See `results/viv-main-pipeline-check.json`; these are synthetic checks, not additional real experiment scores. Main has no `train_controller.py`, `plot_results.py`, trained scheduler or real held-out manifest at this revision.
+Viv's actual current main workflow (`prepare_manifests.py`, `evaluate.py`, `build_labels.py`) also passed a CPU CLI check on its constructed fixture. The unmeasured-cost check correctly rejected the fixture. See `results/checks/viv-main-pipeline-check.json`; these are synthetic checks, not additional real experiment scores. Main has no `train_controller.py`, `plot_results.py`, trained scheduler or real held-out manifest at this revision.
 
 ## What the existing results establish
 
@@ -78,7 +78,7 @@ All six independent 200-frame baselines used one recorded warmup per setting:
 - Person: EPE 32=0.128028 m; 48=0.096765 m; 64=0.092379 m. Tracking times were 26.394 s, 25.243 s and 26.773 s respectively.
 - Peak allocated memory for 32/48/64 was 17.488/23.494/29.507 GiB on each clip. Smaller context reduces peak memory here; it was not automatically faster. These are single measured repeats, not timing uncertainty estimates or matched-FLOP comparisons.
 
-All six same-state triples completed at boundaries 40/80/120, with common scoring intervals 88–199, 128–199 and 168–199 respectively. Every branch continued with fixed 48 to frame 199. Fixed 64 had the lowest EPE in every triple.32 beat 48 at the first two robot boundaries but never beat 64. Exact per-branch scores, coverage, frame/query IDs and complete costs are in `results/pointodyssey-two-scenes-threeway-summary.json`.
+All six same-state triples completed at boundaries 40/80/120, with common scoring intervals 88–199, 128–199 and 168–199 respectively. Every branch continued with fixed 48 to frame 199. Fixed 64 had the lowest EPE in every triple.32 beat 48 at the first two robot boundaries but never beat 64. Exact per-branch scores, coverage, frame/query IDs and complete costs are in `results/two-scenes-threeway/pointodyssey-two-scenes-threeway-summary.json`.
 
 The existing plan's action-variation gate did not pass: all six hindsight labels are 64. No scheduler was trained or confidence threshold tuned. Two development scenes and six overlapping temporal rows cannot establish held-out adaptive improvement. The earlier three robot 48/64 pairs overlap the current robot boundaries and must not be counted as additional independent samples. Retain this result; further data collection is a separate decision, not a reason to train a classifier that merely repeats 64.
 
@@ -86,11 +86,9 @@ The comparison ledger includes 140 actual passes:34 measured baseline passes,34 
 
 ## Verified artifacts and shutdown
 
-- `results/pointodyssey-two-scenes-threeway-artifacts.tar.gz`: all 277 result/log/source/provenance files, checksum-verified locally. SHA256 `bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84`.
-- `results/pointodyssey-two-scenes-threeway-inspection.json`:122 prediction NPZ files loaded with `allow_pickle=False`; zero nonfinite numeric values. Rebuilt robot 48/64 tracks match the earlier NPZ bytes and trajectory/confidence/frame/query arrays exactly.
-- `results/pointodyssey-two-scenes-threeway-features.json` and companion archive: six direct and six standard-pass feature rows, with 36 hashed files. Only the last shared-prefix pass and first 48 candidate were read; no annotation, 32/64 candidate or future-continuation prediction was used. Feature settings remain explicitly untuned.
-- `results/thunder-session-3-cloud-backup.json`: private GitHub commit `42a80fe5f22df6819d6d633b36875688f00e72d8` and committed archive bytes verified before deletion; original baseline 746f047, Viv main 7241331 and executed 6604083 histories all remain reachable.
-- `results/thunder-session-3-shutdown.json`: deletion of the exact approved instance `tex976dh`, no snapshot, zero instances verified. Conservative estimate: 42 billable minutes / $0.245, not an invoice.
+- `results/two-scenes-threeway/pointodyssey-two-scenes-threeway-artifacts.tar.gz`: all 277 result/log/source/provenance files, checksum-verified locally. SHA256 `bda1d3b680b27c9160a879d17ada16aa8771ef9b472fb9120733eaf6ca7b9a84`.
+- `results/two-scenes-threeway/pointodyssey-two-scenes-threeway-inspection.json`:122 prediction NPZ files loaded with `allow_pickle=False`; zero nonfinite numeric values. Rebuilt robot 48/64 tracks match the earlier NPZ bytes and trajectory/confidence/frame/query arrays exactly.
+- `results/two-scenes-threeway/pointodyssey-two-scenes-threeway-features.json` and companion archive: six direct and six standard-pass feature rows, with 36 hashed files. Only the last shared-prefix pass and first 48 candidate were read; no annotation, 32/64 candidate or future-continuation prediction was used. Feature settings remain explicitly untuned.
 
 Weights, original images, real ground-truth datasets and credentials are absent from the backups and GitHub. They stayed on the remote instance and were removed with it. Pinned public identities, preparation code, selected IDs, camera transform and ground-truth hashes permit reconstruction. Summary and feature exports use only saved local outputs and require no GPU; the feature exports completed after shutdown. All 134 current CPU tests passed. No student report draft or held-out learned-policy result was produced.
 

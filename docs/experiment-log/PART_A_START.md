@@ -10,7 +10,7 @@ The development machine is macOS ARM with no available CUDA device and approxima
 
 ## Upstream findings
 
-- Code revision: `4da8153711a4d37afbdea9cdc789db20ac9d3f4a` in [configs/upstream.json](../configs/upstream.json).
+- Code revision: `4da8153711a4d37afbdea9cdc789db20ac9d3f4a` in [configs/upstream.json](../../configs/upstream.json).
 - Upstream license: MIT, with bundled dependency licenses also applicable.
 - Verified upstream requirements document Python 3.10, Torch 2.6.0, and CUDA 12.4. Actual Thunder driver/device compatibility must be checked before installation. The adapter currently requires CUDA and bf16 support.
 - `LongTrackConfig` defaults to 48/8; the demo CLI defaults to 64/16. The baseline passes 48/8 explicitly.
@@ -69,7 +69,7 @@ Run from a checkout containing this working branch's files; they are not publish
 
 ## Input contract v1
 
-[configs/baseline-corridor.json](../configs/baseline-corridor.json) is a concrete manifest example. Paths are relative to the manifest. `image_hw` is `[height, width]`. The runner accepts a video or a sorted image directory, and records original source frame indices separately from contiguous model indices. `max_frames=0` selects all remaining frames.
+[configs/baseline-corridor.json](../../configs/baseline-corridor.json) is a concrete manifest example. Paths are relative to the manifest. `image_hw` is `[height, width]`. The runner accepts a video or a sorted image directory, and records original source frame indices separately from contiguous model indices. `max_frames=0` selects all remaining frames.
 
 For annotated data, replace the grid query block with explicit first-selected-frame queries in resized model pixels:
 

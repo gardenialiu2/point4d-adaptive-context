@@ -60,4 +60,4 @@ Raw rows: `results/test-13-1000-2026-11-30/summary.json` and `results/test-13-10
 
 ## How to read the earlier notes
 
-`docs/GAME_PLAN_2026-11-30.md` is the method. The 20 moments and the five-clip validation are not this test. The November 30 held-out videos scored an older tree. They are not a score for the median leaf.
+`docs/experiment-log/GAME_PLAN_2026-11-30.md` is the method. The 20 moments and the five-clip validation are not this test. The November 30 held-out videos scored an older tree. They are not a score for the median leaf.

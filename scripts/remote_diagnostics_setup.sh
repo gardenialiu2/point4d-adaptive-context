@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # December 1 diagnostics setup. Same packages, checkpoint revision, and test archive as
 # scripts/remote_test_setup.sh. It stops after setup; run the groups with
-# scripts/run_diagnostics.py (see docs/DIAGNOSTICS_PLAN_2026-12-01.md).
+# scripts/run_diagnostics.py (see docs/experiment-log/DIAGNOSTICS_PLAN_2026-12-01.md).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 test "$(uname -s)" = Linux
