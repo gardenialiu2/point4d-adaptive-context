@@ -21,7 +21,7 @@ Every comparison uses identical scoring frames and query IDs within that pair. A
 - Correctness gates executed commit `23fa762aadd9f72d934e7ae7a6ee7a28ccf87b43`.
 - Pair collection executed `c3ccf9c`; core tracker code is unchanged from the verified version.
 - Upstream `4da8153711a4d37afbdea9cdc789db20ac9d3f4a`; checkpoint and dataset revisions/hashes match the original pilot. Recreated ground truth matched the original SHA256 exactly.
-- `results/r4-pilot/pointodyssey-r4-pairs-artifacts.tar.gz` contains all137 verified files, including raw NPZs, event/state IDs, full branch/prefix ledgers, labels, logs, both correctness gates, exact input manifests, dependency freeze, checkpoint identity and approved plan. No weights, original images, ground-truth dataset, or credentials are included.
+- The raw archive `pointodyssey-r4-pairs-artifacts.tar.gz` (removed from the working tree in the repo cleanup; recover it from commit `620ad36` at `results/pointodyssey-r4-pairs-artifacts.tar.gz`) contains all137 verified files, including raw NPZs, event/state IDs, full branch/prefix ledgers, labels, logs, both correctness gates, exact input manifests, dependency freeze, checkpoint identity and approved plan. No weights, original images, ground-truth dataset, or credentials are included.
 - Archive SHA256: `23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5`.
 - `results/r4-pilot/pointodyssey-r4-pairs-summary.json` is the compact scored handoff.
 
