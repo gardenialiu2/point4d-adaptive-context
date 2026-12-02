@@ -21,9 +21,9 @@ Every comparison uses identical scoring frames and query IDs within that pair. A
 - Correctness gates executed commit `23fa762aadd9f72d934e7ae7a6ee7a28ccf87b43`.
 - Pair collection executed `c3ccf9c`; core tracker code is unchanged from the verified version.
 - Upstream `4da8153711a4d37afbdea9cdc789db20ac9d3f4a`; checkpoint and dataset revisions/hashes match the original pilot. Recreated ground truth matched the original SHA256 exactly.
-- `results/pointodyssey-r4-pairs-artifacts.tar.gz` contains all137 verified files, including raw NPZs, event/state IDs, full branch/prefix ledgers, labels, logs, both correctness gates, exact input manifests, dependency freeze, checkpoint identity and approved plan. No weights, original images, ground-truth dataset, or credentials are included.
+- The raw archive `pointodyssey-r4-pairs-artifacts.tar.gz` (removed from the working tree in the repo cleanup; recover it from commit `620ad36` at `results/pointodyssey-r4-pairs-artifacts.tar.gz`) contains all137 verified files, including raw NPZs, event/state IDs, full branch/prefix ledgers, labels, logs, both correctness gates, exact input manifests, dependency freeze, checkpoint identity and approved plan. No weights, original images, ground-truth dataset, or credentials are included.
 - Archive SHA256: `23a32fe2931146bb982a0636f52aafd8b0618b214cd573fca6666a2eb18de1f5`.
-- `results/pointodyssey-r4-pairs-summary.json` is the compact scored handoff.
+- `results/r4-pilot/pointodyssey-r4-pairs-summary.json` is the compact scored handoff.
 
 An extra descriptive field in the initial batch declaration was rejected by the strict plan parser before any paired GPU inference. It was removed without changing any boundary, query, endpoint, tolerance or scoring interval. The original failed execution log is retained and a regression test now checks the actual committed declaration.
 
@@ -35,10 +35,10 @@ Future fixed/random/confidence/learned policy rollouts must use the same held-ou
 
 ## Safe feature handoff
 
-`results/pointodyssey-r4-pair-features.json` and its companion archive contain previous-accepted features from ONLY the last shared-prefix raw pass and standard-pass features from ONLY the first48candidate raw pass. Real state IDs are checked against pass-completed events. Future continuation and64candidate confidence are not opened or aggregated. Raw source file hashes and explicit untuned configuration are retained. The0.5 threshold is an uncalibrated placeholder, not validation-selected.
+`results/r4-pilot/pointodyssey-r4-pair-features.json` and its companion archive contain previous-accepted features from ONLY the last shared-prefix raw pass and standard-pass features from ONLY the first48candidate raw pass. Real state IDs are checked against pass-completed events. Future continuation and64candidate confidence are not opened or aggregated. Raw source file hashes and explicit untuned configuration are retained. The0.5 threshold is an uncalibrated placeholder, not validation-selected.
 
 `scripts/export_pair_features.py` reproduces this CPU-only handoff from the saved pair directories. Its tests prove that changing future continuation data cannot change the exported features. All84 combined CPU tests passed after these additions.
 
 ## Verified shutdown
 
-After the private GitHub backup ref was checked against the local commit, the approved instance `d3pbh4un` was deleted without a snapshot. The API then returned zero total/running instances. The session lasted approximately28 billable minutes, estimated at$0.1633 at the displayed$0.35/hour rate, below the approved$0.70 limit. This is an estimate, not an invoice. No ongoing GPU or snapshot-storage charge remains. The exact receipt is `results/thunder-session-2-shutdown.json`.
+After the private GitHub backup ref was checked against the local commit, the approved instance `d3pbh4un` was deleted without a snapshot. The API then returned zero total/running instances. The session lasted approximately28 billable minutes, estimated at$0.1633 at the displayed$0.35/hour rate, below the approved$0.70 limit. This is an estimate, not an invoice. No ongoing GPU or snapshot-storage charge remains.

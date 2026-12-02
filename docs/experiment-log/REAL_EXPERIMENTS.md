@@ -13,7 +13,7 @@ This is a development pilot, not a held-out benchmark, matched-FLOP comparison, 
 
 ## Data, coordinates, and scorer
 
-Public source: https://huggingface.co/datasets/aharley/pointodyssey at revision `4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb`, sample.tar.gz. Exact point indices, annotation hash, camera transform, checkpoint hash, and hardware are in `results/pointodyssey-r4-200-pilot.json`. The official sample split and pretrained-model exposure are not established; all related scene variants must stay in the local development/train split until a proper held-out protocol is established.
+Public source: https://huggingface.co/datasets/aharley/pointodyssey at revision `4a2ec9492ca732dc3611adbb2a94248cc2bbe3eb`, sample.tar.gz. Exact point indices, annotation hash, camera transform, checkpoint hash, and hardware are in `results/r4-pilot/pointodyssey-r4-200-pilot.json`. The official sample split and pretrained-model exposure are not established; all related scene variants must stay in the local development/train split until a proper held-out protocol is established.
 
 The original dataset stores world-space trajectories. Preparation transforms them once using the first selected frame's world-to-camera extrinsic. Independent projection onto dataset 2D labels gave median 0.204 px and p95 0.440 px for the selected queries. The Part B scorer then estimates one global median norm-ratio scale per complete result on the same frame/query set. No per-window fitting or camera-pose oracle is used during inference.
 
@@ -27,7 +27,7 @@ Execution source commit: `521bb20`; upstream remains `4da8153711a4d37afbdea9cdc7
 - `/home/ubuntu/projects/point4d-adaptive-context/outputs/r4-200-fixed64/`
 - `/home/ubuntu/projects/point4d-adaptive-context/data/prepared/r4-200-pilot/`
 
-A small archive with every run artifact, raw predicted tracks, shared-contract exports, scores, manifests, environment records, checkpoint identity, and setup logs was copied to the parent project's `thunder-backups/point4d-scored-results.tar.gz`. All 42 contained files and the archive were checksum-verified locally. The matching extracted copy is `thunder-backups/scored-results/`. Weights and ground-truth datasets were not copied to the laptop. Ground-truth SHA256 and the exact deterministic regeneration script/dataset revision are retained. A separate complete Git bundle preserves both students' source histories and the new branch. At the student's later explicit request, source and the small artifact archive were published to the private repository on `part-a/experiments`; see [artifact contents and reconstruction](../results/ARTIFACTS.md). Original `part-a/baseline` remains untouched.
+A small archive with every run artifact, raw predicted tracks, shared-contract exports, scores, manifests, environment records, checkpoint identity, and setup logs was copied to the parent project's `thunder-backups/point4d-scored-results.tar.gz`. All 42 contained files and the archive were checksum-verified locally. The matching extracted copy is `thunder-backups/scored-results/`. Weights and ground-truth datasets were not copied to the laptop. Ground-truth SHA256 and the exact deterministic regeneration script/dataset revision are retained. A separate complete Git bundle preserves both students' source histories and the new branch. At the student's later explicit request, source and the small artifact archive were published to the private repository on `part-a/experiments`; see [artifact contents and reconstruction](../../results/ARTIFACTS.md). Original `part-a/baseline` remains untouched.
 
 ## Parallel implementation status
 
@@ -46,7 +46,7 @@ The latter is an explicitly scripted integration check, not a tuned policy. Do n
 
 ## Latest grading audit and shutdown
 
-Fetched Viv's latest main `53cea39985355ac5ae17aee235854a28d71d9c5c`. Its `metrics.py` and `evaluate.py` are byte-for-byte identical to the versions used to score both runs on Thunder. The only contract difference is the documented additive natural-occlusion condition. `results/pointodyssey-r4-200-grades.json` verifies original score checksums, prediction/export equality, finite values, frame/query IDs and measured cost records. This was an audit of existing real ground-truth scores, not a new inference or ground-truth evaluation. Mean APD is the arithmetic average of the four reported distance-threshold accuracies.
+Fetched Viv's latest main `53cea39985355ac5ae17aee235854a28d71d9c5c`. Its `metrics.py` and `evaluate.py` are byte-for-byte identical to the versions used to score both runs on Thunder. The only contract difference is the documented additive natural-occlusion condition. `results/r4-pilot/pointodyssey-r4-200-grades.json` verifies original score checksums, prediction/export equality, finite values, frame/query IDs and measured cost records. This was an audit of existing real ground-truth scores, not a new inference or ground-truth evaluation. Mean APD is the arithmetic average of the four reported distance-threshold accuracies.
 
 The 64 setting has lower EPE and post-reappearance error and higher mean APD on this clip. The first-failure survival metric is poor for both and slightly lower for64 (0.0160 versus0.0180), so it is not an across-all-metrics improvement.
 

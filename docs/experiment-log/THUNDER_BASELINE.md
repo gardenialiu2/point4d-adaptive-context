@@ -10,7 +10,7 @@ Completed November 19, 2026 America/New_York (November 20 UTC). This is an execu
 - Remote SSH: `ubuntu@216.81.200.240`, port `40000`. Dedicated connection files are stored outside Git under the user's `.thunder/point4d-yb6rivht/` directory; never commit or share its token/private key.
 - Remote checkout: `/home/ubuntu/projects/point4d-adaptive-context`; environment `.venv`.
 - Execution commit: `21eee23928691d800447271c65e7f79f1be15750`, a merge of local baseline `746f047` and GitHub main `820e22b`, preserving the proposal, paper, comments, and README links. No push or force-push occurred. The original local `part-a/baseline` branch was unchanged.
-- Upstream: `4da8153711a4d37afbdea9cdc789db20ac9d3f4a`, clean. Checkpoint identity and output hashes are in `results/thunder-fixed48-smoke.json`.
+- Upstream: `4da8153711a4d37afbdea9cdc789db20ac9d3f4a`, clean. Checkpoint identity and output hashes are in `results/checks/thunder-fixed48-smoke.json`.
 
 ## Environment
 

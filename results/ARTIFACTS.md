@@ -6,7 +6,7 @@ Archive SHA256: `db7bf2b2b88962c7e388c29981f012f7a3ee5196446f44066f352120f7262fc
 
 After extracting, prediction/score directories are `outputs/r4-200-fixed48/` and `outputs/r4-200-fixed64/`. Load predicted tracks using `numpy.load(path, allow_pickle=False)`. `experiment-backup-manifest.json` gives exact bytes and SHA256 for every file. `outputs/real-experiments/comparison.json` records the original ground-truth hash, dataset revision, preparation choices, runtime, memory, and scientific caveats.
 
-To recreate the ground truth and environment, follow `docs/PART_A_START.md`, then run the following ON THE GPU HOST, not on the laptop:
+To recreate the ground truth and environment, follow `docs/experiment-log/PART_A_START.md`, then run the following ON THE GPU HOST, not on the laptop:
 
 ```bash
 mkdir -p data/pointodyssey/raw data/pointodyssey/extracted

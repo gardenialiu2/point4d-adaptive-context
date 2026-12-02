@@ -16,9 +16,20 @@ CS2883 final project studying when changing chunk length improves long-range 3D 
 - [Research plan](docs/RESEARCH_PLAN.md): the original interfaces and decision gates.
 - [AI assistance record](docs/AI_USAGE.md): assistance log for the course acknowledgement.
 
-- [Course proposal](docs/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.
-- [Point4D paper](docs/point4d_paper.pdf): original paper PDF.
-- [Teacher comments](docs/teacher_comments.txt): feedback on the proposal.
+- [Course proposal](docs/course/CS2883R_Project_Proposal.pdf): submitted CS2883R project proposal.
+- [Point4D paper](docs/course/point4d_paper.pdf): original paper PDF.
+- [Teacher comments](docs/course/teacher_comments.txt): feedback on the proposal.
+
+## Repository layout
+
+- `src/adaptive_point4d/`: tracker wrapper, policies, scoring, and contracts. `tests/` covers it on CPU.
+- `scripts/`: command-line entry points for preparing data, running Point4D, scoring, and fitting schedulers.
+- `configs/`: frozen run and policy configurations.
+- `report/`: final report source.
+- `docs/`: current protocol and handoff notes (linked above).
+  - `docs/course/`: proposal, Point4D paper, and teacher comments.
+  - `docs/experiment-log/`: dated plans and write-ups from each GPU session, kept for the record.
+- `results/`: scored outputs. Dated folders hold one batch each. `r4-pilot/`, `two-scenes-threeway/`, and `occlusion/` hold the early development runs, and `checks/` holds pipeline and readiness checks. Older JSON records may still cite these files at their previous top-level `results/` paths.
 
 ## What is on main
 

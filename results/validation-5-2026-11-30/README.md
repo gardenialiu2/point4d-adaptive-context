@@ -22,4 +22,4 @@ Error is meters. The mean is the equal-video mean. Memory is the mean, across vi
 | r1_new_ | 2.056 | 2.078 | 2.178 | 2.078 | 2.133 |
 | scene_d78_3rd | 0.553 | 0.564 | 0.543 | 0.564 | 0.496 |
 
-The median tree is the learned policy to send to the official 13, with fixed 48 as the baseline. That test has not been run. Full rows are in `summary.json`. The same note is in `docs/GAME_PLAN_2026-11-30.md`.
+The median tree is the learned policy to send to the official 13, with fixed 48 as the baseline. That test has not been run. Full rows are in `summary.json`. The same note is in `docs/experiment-log/GAME_PLAN_2026-11-30.md`.
