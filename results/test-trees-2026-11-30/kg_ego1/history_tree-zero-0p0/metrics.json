@@ -1,0 +1,14 @@
+{
+  "sequence_id": "kg_ego1",
+  "config_id": "history_tree-zero-0p0",
+  "error_epe_m": 4.553181610823085,
+  "runtime_s": 176.37742581899965,
+  "average_gpu_allocated_gib": 22.86480361380293,
+  "peak_gpu_allocated_gib": 23.72810411453247,
+  "n_passes": 41,
+  "length_counts": {
+    "48": 4,
+    "96": 34,
+    "32": 3
+  }
+}

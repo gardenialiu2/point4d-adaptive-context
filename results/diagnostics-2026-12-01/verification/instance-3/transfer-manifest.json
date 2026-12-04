@@ -1,0 +1,562 @@
+{
+  "source_commit": "c04fe54f10f9c4e16cb27e210eae76f2acb7eb79",
+  "tracked_source_diff": [],
+  "files": {
+    "outputs/G5.log": {
+      "size_bytes": 74152,
+      "sha256": "3ba1ea683ffc8c830d86e7c2933c37544ca0bcf8df26b0d6c23025a85ca092bf"
+    },
+    "outputs/diagnostics-setup/checkpoint.log": {
+      "size_bytes": 312,
+      "sha256": "f86a3ff868a28ec0ddcffb2986e89ada83bb2207b4a2743fa5a48c96ef1e32cf"
+    },
+    "outputs/diagnostics-setup/test-download.log": {
+      "size_bytes": 34,
+      "sha256": "eceb6c01d2a047f90ea9f6d154c8f73432de65da97e19dde5519ac8f08b32f1b"
+    },
+    "outputs/gpu.txt": {
+      "size_bytes": 70,
+      "sha256": "5ea6f531e547853172301ee1d88acffb1f0e433498944483b469adc63610bbf2"
+    },
+    "outputs/setup.log": {
+      "size_bytes": 7194,
+      "sha256": "da9a764c4077fecbd470a7df3d89851591a7af2e5169d82a19f4806f3fb7ecd8"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_10/decisions.json": {
+      "size_bytes": 23228,
+      "sha256": "27855d1d91dad9013173edbda2e89fd7f486cffc1d9164fca91ac72d9705b1cd"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_10/metrics.json": {
+      "size_bytes": 836,
+      "sha256": "afad5e6eba9dec7af9990e8f64bf3a4ac498c3af544162833bee24decc5f3844"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_10/passes.json": {
+      "size_bytes": 25160,
+      "sha256": "c69453918d044ce0ae7c768958bcc1c78f0075e2597fd05a8ad86c4bd4beaf5f"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_15/decisions.json": {
+      "size_bytes": 23234,
+      "sha256": "ed50a0417adf467b9b84abdd851c0165ac765da717055bb74d8a26a7607672a3"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_15/metrics.json": {
+      "size_bytes": 834,
+      "sha256": "88e56b71edbfd387061f735a178ffbdd5e54802f746f741d77db218abf4007dd"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_15/passes.json": {
+      "size_bytes": 25159,
+      "sha256": "7ddbeed4136469d62312bdb55d753c67689e544692a47ab6326e72cc2b60da94"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_20/decisions.json": {
+      "size_bytes": 23231,
+      "sha256": "744bd8733515d23cef2f82c4dae58e027251700e6f05702e04f58715d717633d"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_20/metrics.json": {
+      "size_bytes": 835,
+      "sha256": "a2a33bc7f7cc1e0e67f944ede1ad7c1455a3242378bdf486ba72b3fb10404ee7"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_20/passes.json": {
+      "size_bytes": 25161,
+      "sha256": "066ccec9bb0957f5ea064c27a471a4937b22336c47504b820937862119eaf094"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_5/decisions.json": {
+      "size_bytes": 23232,
+      "sha256": "c01818efb0940136e0eba4254ca398e776845fc536c74d263a9faba39162d206"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_5/metrics.json": {
+      "size_bytes": 834,
+      "sha256": "cc9bb8cf6e4b086262716dff6bf5779fd2b0609742ae6dc8c571173fdf4e2b7a"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_32_at_5/passes.json": {
+      "size_bytes": 25158,
+      "sha256": "03e7099824ad8f7c1376a2c1d6736cced8393d56206014cb81453b62a6aed407"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_10/decisions.json": {
+      "size_bytes": 21431,
+      "sha256": "9d54d24201ebb512f88872a25aaccb697da957e5f8d2decf00f424d5b7d786d9"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_10/metrics.json": {
+      "size_bytes": 819,
+      "sha256": "140433bfbd929c3b375627616808d4a31005902d731e8195208c708032f60b81"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_10/passes.json": {
+      "size_bytes": 23225,
+      "sha256": "a0aff6f0c8ded61e26acdbd43d0d59f41ee967ec7b4da677bc7617cd0ca765f4"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_15/decisions.json": {
+      "size_bytes": 21430,
+      "sha256": "72322aa0cc27b766ca1df5a6f83281c0ce84b916e758c83defd5bd363d30003d"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_15/metrics.json": {
+      "size_bytes": 818,
+      "sha256": "3eceac45e39dbe16d9ce4f4b2619334abe8f91dc31d3aecbfb582434a4d44745"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_15/passes.json": {
+      "size_bytes": 23226,
+      "sha256": "85f2fa550958b9467d7dddc0ec449aa30ffabada3c67fd63957d5e89d71c3f0e"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_20/decisions.json": {
+      "size_bytes": 21434,
+      "sha256": "7d81b1ea0740b388d3981528997a40af9e29869ae5f7b0d33ee5100e98c96f1d"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_20/metrics.json": {
+      "size_bytes": 817,
+      "sha256": "408773ec523078e577dbf1cf8be4fc54b1233f548e6afa1f9be70aabbc069a6b"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_20/passes.json": {
+      "size_bytes": 23215,
+      "sha256": "2760aeea151732a6091d4f81c5e55c5c4db0e16552685cb5a711ae5e7a21a8d1"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_5/decisions.json": {
+      "size_bytes": 21436,
+      "sha256": "9cf242781b8aa9af3650a8c6e8d83ef2608d7490f0176a7ec42ccbfa29c3cb5d"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_5/metrics.json": {
+      "size_bytes": 815,
+      "sha256": "3bb503048de24e9f54582c97965cf80c8b8f2a1a122734db53446f0b94f8ee24"
+    },
+    "results/diagnostics-2026-12-01/G5/ani14_new_/switch_96_at_5/passes.json": {
+      "size_bytes": 23221,
+      "sha256": "f36bb04f6b513b71d0f72092b562dcbdddcf8ee64c0690eb238cfc70d39dc57d"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_32_at_10.json": {
+      "size_bytes": 72,
+      "sha256": "1351fefdfe372c2c2f9e0f41e8bee53294a414a0a6194f3cd2ceefccd98e1e9c"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_32_at_15.json": {
+      "size_bytes": 72,
+      "sha256": "11b4856b63843d8f7a3c2e978b62192dd190ad692adca58ae893a598f6668028"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_32_at_20.json": {
+      "size_bytes": 72,
+      "sha256": "d6a39d8ea56103a5f0916ef3a11ef70b95f15229b5e136720f4494b741f116a3"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_32_at_5.json": {
+      "size_bytes": 71,
+      "sha256": "c462fbf494157b99535e66826a5dad61cd2c085dd346350c3710c188e9a468e9"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_96_at_10.json": {
+      "size_bytes": 72,
+      "sha256": "352b5a4cf671c00cb2a40b9976105b98b92a693cb84b9fe76d6a44a2b6bebb16"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_96_at_15.json": {
+      "size_bytes": 72,
+      "sha256": "366f36dc8fc8e74429c3b0ec5ccd5db19496f00c1c01c389c28c563d44c28e00"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_96_at_20.json": {
+      "size_bytes": 72,
+      "sha256": "fb1177a4b298d8ce94fa972b3c220a87bb81e0fb4129f7975252cd64ebd3c52e"
+    },
+    "results/diagnostics-2026-12-01/G5/configs/switch_96_at_5.json": {
+      "size_bytes": 71,
+      "sha256": "d6161fc55e02a06be10821eb5a11b6891e53fd84c989486d2e4e97db64d3dd74"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_10/decisions.json": {
+      "size_bytes": 23392,
+      "sha256": "fa19f25c363914e37db997eae3c0e221eb5785e757f14fd86de8d322efe5b100"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_10/metrics.json": {
+      "size_bytes": 843,
+      "sha256": "31d0f96000d06c788af745aa55d639bef7c0af43d28ba8682d80665be4877bc1"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_10/passes.json": {
+      "size_bytes": 25164,
+      "sha256": "2134959dd90ae8a97043c8816d73090652e21af6df19e61fa2b14deeb31f93db"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_15/decisions.json": {
+      "size_bytes": 23397,
+      "sha256": "a4383d6d6aa52641f26a2e8a37c029129b45825e8014246bada6913eb663a9f8"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_15/metrics.json": {
+      "size_bytes": 841,
+      "sha256": "f1c4bbb46e9c7c4faf388439e3856db93a0421f094f28ea5cbd9d148ea880de8"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_15/passes.json": {
+      "size_bytes": 25167,
+      "sha256": "6a1de760ddc7ee2ec701f6d98d35b3a28186c05104c4af048e2aefcaa289ff11"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_20/decisions.json": {
+      "size_bytes": 23391,
+      "sha256": "c9c82d28011ed490abccd643248f1624bd4cd65edb87aa02c052d7ff5e94067d"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_20/metrics.json": {
+      "size_bytes": 844,
+      "sha256": "732a691a44c77ec61ee4d19f2c0d424a16647c78f4ba5a0e0d1b51b1ccacef00"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_20/passes.json": {
+      "size_bytes": 25161,
+      "sha256": "7780bbcbfbac8014e37dce8a09ad8f6f60262936434eba028c9d91e6dd713f52"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_5/decisions.json": {
+      "size_bytes": 23396,
+      "sha256": "34967a6049a314d0b413700cdad6ca22594f14cada8a43774559e556948fc385"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_5/metrics.json": {
+      "size_bytes": 836,
+      "sha256": "1f90bf5487a5cfabf305a5868541b8c8c27ce7f5b98caf6cd10a7a77f4f854ec"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_32_at_5/passes.json": {
+      "size_bytes": 25167,
+      "sha256": "3f179b5447d2a7a7e3a8dc47481fc64ac7467a33aa995aa0f95bc8ad95e29fbc"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_10/decisions.json": {
+      "size_bytes": 21588,
+      "sha256": "e5adf27fc655d8aa15bd3b1a3f4b09a11650a9f00336933113f6fcc2b2158e40"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_10/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "e9257ffa6af6c52f9b95d0e43ba35b17352155be0f5437706b3c95be2e4ae454"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_10/passes.json": {
+      "size_bytes": 23226,
+      "sha256": "dcd3c1c534de925e88b33ae27f0ae89b47a702caf4661d1a370d4d5195b6be60"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_15/decisions.json": {
+      "size_bytes": 21594,
+      "sha256": "5b9a4f06e0b69593d7d54a226707c5dacca60d4c43b500707e9241937401d34c"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_15/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "b292375c2cd7f62332e03e5c8a97464dc68a6dd12a9002374c16d0c6684a9f54"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_15/passes.json": {
+      "size_bytes": 23233,
+      "sha256": "fcfca7840405f6e830cb49862b2bd593273a219f12080556d7110ff3707ed205"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_20/decisions.json": {
+      "size_bytes": 21589,
+      "sha256": "fdbcdb6471d4735fac92557385c2589a36bdf46481862b12d20c89079b177771"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_20/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "1062ba6ed0a52795da39a7750bafa3a84d5655baff9a684f9d6f99b880e9c458"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_20/passes.json": {
+      "size_bytes": 23226,
+      "sha256": "0654672b10dbb2e1515b0d9ab4a4d357f2ce8fa3225ccc1b6c088e21f6b1674f"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_5/decisions.json": {
+      "size_bytes": 21588,
+      "sha256": "5fddaed9a6c436a32e6971dae21e47550ea000e5b76b90c04cf9c8fa20c269a1"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_5/metrics.json": {
+      "size_bytes": 825,
+      "sha256": "b731fe125a10bc92a66d55bbf7bb62b58c441cc856bbffe0053cb86eab5aefb6"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd/switch_96_at_5/passes.json": {
+      "size_bytes": 23218,
+      "sha256": "9fba02abfa064c422ee2f34bed1e5c8c28bfc17ff6f76b33b0b233aba51ebc30"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_10/decisions.json": {
+      "size_bytes": 23423,
+      "sha256": "70f6ec1d8b0e1d921b6cb9ee271995efbbc19ec1c626d7aee0c7938e582d5578"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_10/metrics.json": {
+      "size_bytes": 845,
+      "sha256": "d47cb2aa934af4434a71e791a52a4fd7c30d491b3a5145d8dc081f6b04226119"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_10/passes.json": {
+      "size_bytes": 25163,
+      "sha256": "7cad6696637d2ad3043c16a6ba6353bcc2a9b8b326a7f274485c5c4b54b88e38"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_15/decisions.json": {
+      "size_bytes": 23420,
+      "sha256": "04c030a2ab898da04f2e3db985c9473376650536122652aab44710c15e60c650"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_15/metrics.json": {
+      "size_bytes": 846,
+      "sha256": "3fbd729a2b6278596b121480eb392d9ef61286d39aa1f03a6a4f78e549ed2a2f"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_15/passes.json": {
+      "size_bytes": 25166,
+      "sha256": "2559699b0dd95793512d996633bb1f232aaf759d44358512015ef7817b5c550e"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_20/decisions.json": {
+      "size_bytes": 23423,
+      "sha256": "6b4e4070abbe84b14e665524a21eb7b4accb007affd842bf2298e905977d1b97"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_20/metrics.json": {
+      "size_bytes": 843,
+      "sha256": "bef65c0c866571c03a68d1531cc9934e68d70a6cf498307daf1edffab6c18eb7"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_20/passes.json": {
+      "size_bytes": 25164,
+      "sha256": "23286c03adbae01bdea46ef1c715937236ba97108994348d6904b7047409eb66"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_5/decisions.json": {
+      "size_bytes": 23426,
+      "sha256": "00c6a84fcdd451f137a1475c2ea6696119eaead40b844d6ccb4a27383dc5a707"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_5/metrics.json": {
+      "size_bytes": 840,
+      "sha256": "e9b079656968f4c4fd51fab0ef3a0f165b519376aab65f7e3f38c4fa1c3348cb"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_32_at_5/passes.json": {
+      "size_bytes": 25169,
+      "sha256": "33a1c3471d299398b6bda483c047eefc0a655c36d35c77e39ff9b9cc38657767"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_10/decisions.json": {
+      "size_bytes": 21613,
+      "sha256": "11d34db7906af9f688fa21c5eafdec73e0f91d4e76b2637a3dc74a078c8bd179"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_10/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "b0dd0270d278f8bfd26fbe80b278066dd695cb006c7625150dbd0a9978f9ead6"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_10/passes.json": {
+      "size_bytes": 23228,
+      "sha256": "134bb4639a1932f238234bf2ae950e865177148f02afa047002d53bd755689f6"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_15/decisions.json": {
+      "size_bytes": 21617,
+      "sha256": "2a6ca8dfe3446a72fff75a161ebc68abc7226f93651d0d1b12c2d86e81b38d91"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_15/metrics.json": {
+      "size_bytes": 829,
+      "sha256": "5c2a947a88d0c4fdb19e471f65bf82bc5948b281c918d51b0784f735a4184266"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_15/passes.json": {
+      "size_bytes": 23231,
+      "sha256": "c14962a11e216dedbc194db3a2f27e9f566d574dde4893fd3e080119b1b2f376"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_20/decisions.json": {
+      "size_bytes": 21608,
+      "sha256": "b6419b71c9dfcfa42179eff90f6093cbcc0805a4da855f2fe60b3f955601d43c"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_20/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "1978e5b3936d4aca50dd6e151f66a5195312a05ca17f8406580535924d36838f"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_20/passes.json": {
+      "size_bytes": 23233,
+      "sha256": "e0e28871a8577a0ee8d35b39cb286bd9f851787b14ccee712772f96f546a1a6b"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_5/decisions.json": {
+      "size_bytes": 21612,
+      "sha256": "881602d8047286130570b9a6dd155a3b01fc7b6c42579594ab8f9c0f2c6c8c3d"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_5/metrics.json": {
+      "size_bytes": 824,
+      "sha256": "94b37fb2bc1f71f1e49c04bd220c5e7a8b4b5294e7af70531e34a8d210446136"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd1/switch_96_at_5/passes.json": {
+      "size_bytes": 23227,
+      "sha256": "84ecb5bdcfeb8e0c08bfd03966761bd1e9abffef245fa72d805b3d74444c99e4"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_10/decisions.json": {
+      "size_bytes": 23424,
+      "sha256": "78563c1e73159ae4330735cd97358b377163e6837ea0c584a0310930c0fbf9bb"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_10/metrics.json": {
+      "size_bytes": 838,
+      "sha256": "071f9c797c7b6cf2c9e62812ade4c1206931637b7fe329192bfda6d80970e5b2"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_10/passes.json": {
+      "size_bytes": 25161,
+      "sha256": "28424b3d7dd3d143ed1f560304d099142e203436ed42d9b2f6dcf1e6f59cc570"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_15/decisions.json": {
+      "size_bytes": 23422,
+      "sha256": "c6057dcdf399c68b6d053c40a1ec6d2f814649794f68e0498ef0508c6b6540a2"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_15/metrics.json": {
+      "size_bytes": 845,
+      "sha256": "b1fd36a1c7d0aef6ede617cd73327a6c42117689682be001120f1c17db510dd0"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_15/passes.json": {
+      "size_bytes": 25167,
+      "sha256": "d7d09a3b172ab99c072dba6263a53ba2ca9aef7a78cc59f9acdfddde8aa06a1b"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_20/decisions.json": {
+      "size_bytes": 23419,
+      "sha256": "5cf3be2024d51afab49d124fdd4cca4ef166b0f3a4c35774825ae1f9bf25fd6d"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_20/metrics.json": {
+      "size_bytes": 843,
+      "sha256": "d8b223cbd40eb0db8d492db38817dbce62e9aa086a26fb8c415ea5f708dbd87b"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_20/passes.json": {
+      "size_bytes": 25166,
+      "sha256": "8e4a7335ed236e8cf9195c3f78a3b07742e59854cdcf0428484d81c47f1e5490"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_5/decisions.json": {
+      "size_bytes": 23427,
+      "sha256": "35e0c43833b43150ea90b23c159795c84bbf443daa55668591016baec0550891"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_5/metrics.json": {
+      "size_bytes": 843,
+      "sha256": "dc401596da219bd24f2e053843e3c1b47fcc5d6d58f4539c3042147ecb09654e"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_32_at_5/passes.json": {
+      "size_bytes": 25163,
+      "sha256": "7d848c3b19279f90db175d33daf349a443e8de527005d0d6a2b28d71bc02f839"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_10/decisions.json": {
+      "size_bytes": 21617,
+      "sha256": "a8eab7fa6841d6813712708956a07c658df371f5d2242fbda29b2a5e43f54f5d"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_10/metrics.json": {
+      "size_bytes": 828,
+      "sha256": "28b88318b458d394eae42ee14d0b009607113466d42d5ee921b3b230f9d1cd3b"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_10/passes.json": {
+      "size_bytes": 23224,
+      "sha256": "9df700cc1fccb9bd92ae1fbeefab41efd88c40bec6166794d147b3f98a95f5bb"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_15/decisions.json": {
+      "size_bytes": 21614,
+      "sha256": "8ab01215e912e4ab31aba6096d93266504b955a33bd0ec2054b81510018368ff"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_15/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "15fa5c04c26a93dd68d1255443f407bde4520e06e32cbdce1c05498fbc15ef6a"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_15/passes.json": {
+      "size_bytes": 23226,
+      "sha256": "3a76fffaf30c781563059c52e49a1ef10244cda2dc3958a2627401b4822420bf"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_20/decisions.json": {
+      "size_bytes": 21617,
+      "sha256": "bef3923dd2d8465ae627b642e44ecf9f804aeff262184286b313bacf4f6d389c"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_20/metrics.json": {
+      "size_bytes": 827,
+      "sha256": "b3acf77442892db22f0e0b3c73b97622db30b8250b4f7e47b5d22a78a693d9cf"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_20/passes.json": {
+      "size_bytes": 23218,
+      "sha256": "20c2e070e3dde760547ac263a29309f5fcc0a5a5f0c67d9d4c7f597feabdaaea"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_5/decisions.json": {
+      "size_bytes": 21616,
+      "sha256": "0eea961967623bfeefd1ee41b93b2a9df65e82a51200854f26f3420bb79a2854"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_5/metrics.json": {
+      "size_bytes": 823,
+      "sha256": "02d31fe96637399eca02db1c86a54ff6b20f524996d194dc37a818d1d44b74b4"
+    },
+    "results/diagnostics-2026-12-01/G5/dancingroom1_3rd2/switch_96_at_5/passes.json": {
+      "size_bytes": 23231,
+      "sha256": "73cee6d768fff117672bdf55794bd3d67b854cf03a4d814aa5fb9f549fa2546e"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_10/decisions.json": {
+      "size_bytes": 23564,
+      "sha256": "e7455c2c761209d2e5f0fe1a64f3d74d718db37aebd0c4157ed611ee00d70b11"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_10/metrics.json": {
+      "size_bytes": 854,
+      "sha256": "9d8f3a0b5d40945e99cd0ea75e9a07ec0e532b575c672afeb1a0b2873e941cb3"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_10/passes.json": {
+      "size_bytes": 25171,
+      "sha256": "ce6c43fab8e2edd472e6de1dcc6738813dda87bf43894c8f74168991a3a28949"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_15/decisions.json": {
+      "size_bytes": 23562,
+      "sha256": "61d7f2d679c24ecfb0812218264684733ba2d11abbb12bbf77eb932ee89407ae"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_15/metrics.json": {
+      "size_bytes": 854,
+      "sha256": "922c76badaad29c82080c32d12ad462d2618c1264330f0ef8427aa9b07d956e7"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_15/passes.json": {
+      "size_bytes": 25171,
+      "sha256": "a3468eef7ece1b68d4479aae7589bce878bc9128743143e1ec756a3a6291ec93"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_20/decisions.json": {
+      "size_bytes": 23567,
+      "sha256": "c3d484cedd24dfc89fe1b0867e520aa705e723f79489481289dad042d4124dca"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_20/metrics.json": {
+      "size_bytes": 854,
+      "sha256": "e9d3b2c5e45f5b1853e165ed2bc9adbddbe15bac541a7ba8111af4a700190f8d"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_20/passes.json": {
+      "size_bytes": 25168,
+      "sha256": "b9ab136fee15a0d71a7414f23cb77dfeba733a0a2d3e5e59cbfb924eb193a261"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_5/decisions.json": {
+      "size_bytes": 23562,
+      "sha256": "9f66ea0f2e13b82b1ce60d2b57df496aa026571d6e42a8d6a7470d871d1adf88"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_5/metrics.json": {
+      "size_bytes": 853,
+      "sha256": "9e42364572d389bf9199cbbf9cc70a6405df90ef6cf71cbeda1d4e95c9f40146"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_32_at_5/passes.json": {
+      "size_bytes": 25172,
+      "sha256": "8e24948d23ef864957d03e18b2075254f8ddd7afc3bf9ee78b4f8ca76f3b8ace"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_10/decisions.json": {
+      "size_bytes": 21745,
+      "sha256": "245f705226d4539e5dab01710293959257e5f30b655414b8d205908111f67f63"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_10/metrics.json": {
+      "size_bytes": 837,
+      "sha256": "e7808cc6981c5cc1f348b2229018a31f0f82dc7d5f2dd92983704e11222d1105"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_10/passes.json": {
+      "size_bytes": 23230,
+      "sha256": "5df263401d28c1c059aee5ec167b1c86ea303029983c7e4c7c7a2a5b5b4eb2d7"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_15/decisions.json": {
+      "size_bytes": 21745,
+      "sha256": "9df881f9601131016d4f4318514a67fc8858fce5b68fc718a46ebdb20e575872"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_15/metrics.json": {
+      "size_bytes": 837,
+      "sha256": "427d2926e88574ef4cd9b0e44285399571c7e9e4d93987f2b426fb7c311f7b70"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_15/passes.json": {
+      "size_bytes": 23232,
+      "sha256": "5f0b305d874f25963233c99ffa7a63d42a1ba6376519608dcc70136371e47f1c"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_20/decisions.json": {
+      "size_bytes": 21745,
+      "sha256": "966eb5ab7ed00c9c5fa864f4426f6ab4cf8747d4639f8e7636e3d6f6e69c2fb6"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_20/metrics.json": {
+      "size_bytes": 836,
+      "sha256": "9f3406b4779fcac247e6b84f271807bab4da0d01431965617900cccf16fd455f"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_20/passes.json": {
+      "size_bytes": 23230,
+      "sha256": "5608308ddbece1866d111d894e2f33de87e9624ebfe14b8591a760ff7e5e76a2"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_5/decisions.json": {
+      "size_bytes": 21745,
+      "sha256": "e133227cea249d6a1cfc9ee9371804900bc369409bb3222ad721f41f64f34105"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_5/metrics.json": {
+      "size_bytes": 835,
+      "sha256": "72f346f7f375b7c8d8712d4885412ce597347caa34c1c56812b907dae833375f"
+    },
+    "results/diagnostics-2026-12-01/G5/seminar_g110_0315_ego1/switch_96_at_5/passes.json": {
+      "size_bytes": 23234,
+      "sha256": "3d0b35be10c05eb0bb807ecfa4aa1571a86a0a57f61f063101681b417481abcd"
+    },
+    "results/diagnostics-2026-12-01/G5/summary.json": {
+      "size_bytes": 45062,
+      "sha256": "838d66f268b95b0a8568bf65d127d0f6c53a447e546a169fc524f6d55b3520c9"
+    },
+    "results/diagnostics-2026-12-01/check/check.json": {
+      "size_bytes": 215,
+      "sha256": "5681a1f62208ad6f29090512053bd289ff3f5ecc0fddfffa1d6a61527add70d5"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/decisions.json": {
+      "size_bytes": 21206,
+      "sha256": "4b9e2f6342cb13fafa24ab6871e487098bc83e6df429327559a415a0996e1a6e"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/metrics.json": {
+      "size_bytes": 714,
+      "sha256": "eef623cabc7330a4cb9d7bda36b06156c96e2d1f66403973563b21897cc895a8"
+    },
+    "results/diagnostics-2026-12-01/check/dancingroom1_3rd1/fixed_48/passes.json": {
+      "size_bytes": 24193,
+      "sha256": "7c566a5a8e7cf92e8597d9b230dd57a821d85d2a583aa7dcbbc72c76ca0e1988"
+    },
+    "results/diagnostics-2026-12-01/check/summary.json": {
+      "size_bytes": 1631,
+      "sha256": "c4d27b54fe53d4ef36e6dc9e10bb9b7c80d1422b986189fca83ebd83f1a88a76"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "sequence_id": "dancingroom1_3rd2",
+  "config_id": "history_tree-zero-0p0",
+  "error_epe_m": 0.9831280566792251,
+  "runtime_s": 111.8413865399998,
+  "average_gpu_allocated_gib": 21.920743615493926,
+  "peak_gpu_allocated_gib": 23.70478868484497,
+  "n_passes": 14,
+  "length_counts": {
+    "48": 4,
+    "96": 10
+  }
+}

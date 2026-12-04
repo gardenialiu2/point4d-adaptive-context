@@ -1,0 +1,29 @@
+{
+  "pass_index": 0,
+  "stage": "direct",
+  "input_state_id": "seminar_g110_0315_ego1:initial:seed-0",
+  "output_state_id": "bd56db4b5c8dd7b1e62e7fa61ff3ae4a576379d65252eb4bd702bbbb2c87ae1c",
+  "requested_length": 48,
+  "window": {
+    "model_start": 0,
+    "model_end": 47,
+    "source_start": 0,
+    "source_end": 47,
+    "length": 48,
+    "terminal": false
+  },
+  "accepted": true,
+  "costs": {
+    "runtime_s": 5.986543885999708,
+    "encode_seconds": 5.729868604999865,
+    "encoded_frames": 48,
+    "n_passes": 1,
+    "measured": true,
+    "flops": null,
+    "peak_cuda_allocated_bytes": 15662569472,
+    "peak_cuda_reserved_bytes": 17987272704,
+    "timing_notes": "Includes alignment, decoding, CPU overlap geometry snapshot, stitching and synchronization; excludes model loading."
+  },
+  "furthest_observed_model_frame": 47,
+  "furthest_observed_source_frame": 47
+}

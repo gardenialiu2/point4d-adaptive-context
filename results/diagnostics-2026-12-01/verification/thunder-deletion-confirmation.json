@@ -1,0 +1,28 @@
+{
+  "source": "Thunder list_instances",
+  "observed_utc": "2026-12-01T05:20:33Z",
+  "all_task_instances_deleted": true,
+  "task_instances": [
+    {
+      "id": "0",
+      "uuid": "kye5r8te",
+      "gpu": "A6000"
+    },
+    {
+      "id": "1",
+      "uuid": "yawsa2pq",
+      "gpu": "A100 80GB"
+    },
+    {
+      "id": "2",
+      "uuid": "t0v86j2j",
+      "gpu": "A6000"
+    },
+    {
+      "id": "3",
+      "uuid": "c16kh7ms",
+      "gpu": "A6000"
+    }
+  ],
+  "remaining_instances": []
+}

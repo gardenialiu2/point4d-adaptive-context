@@ -1,0 +1,14 @@
+{
+  "sequence_id": "seminar_g110_0315_ego1",
+  "config_id": "fixed_64",
+  "error_epe_m": 0.698105390339099,
+  "runtime_s": 108.49201035600004,
+  "average_gpu_allocated_gib": 17.50827348337062,
+  "peak_gpu_allocated_gib": 17.62733793258667,
+  "n_passes": 18,
+  "first_requested_length": 64,
+  "length_counts": {
+    "64": 18
+  },
+  "gpu": "NVIDIA L40"
+}

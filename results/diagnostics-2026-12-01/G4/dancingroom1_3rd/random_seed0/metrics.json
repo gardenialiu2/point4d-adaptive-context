@@ -1,0 +1,38 @@
+{
+  "error_epe_m": 0.7563806171593946,
+  "runtime_s": 86.05765134100011,
+  "mean_gpu_allocated_gib": 22.37848011846362,
+  "peak_gpu_allocated_gib": 29.772921085357666,
+  "n_passes": 15,
+  "first_requested_length": 48,
+  "n_valid": 32000,
+  "sequence_id": "dancingroom1_3rd",
+  "scene": "dancingroom1",
+  "policy": "random_seed0",
+  "runner_policy": "diag_random",
+  "config": {
+    "seed": 0,
+    "first_length": 48
+  },
+  "wall_seconds": 86.93522201500036,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "accepted_lengths": [
+    48,
+    80,
+    128,
+    80,
+    64,
+    96,
+    64,
+    96,
+    48,
+    48,
+    48,
+    32,
+    128,
+    96,
+    80
+  ],
+  "n_chunks_not_48": 11,
+  "n_decisions": 15
+}

@@ -3,7 +3,7 @@
 
 The input is a JSON object with a ``rows`` list. Each row has the confidence
 summaries from a finished Point4D chunk, the measured 3D error of the 32, 48,
-and 64 candidates, and optionally the two previous chunks. Example::
+64, 80, 96, and 128 candidates, and optionally the two previous chunks. Example::
 
     python scripts/train_scheduler.py \\
         --rows data/scheduler/rows.json \\

@@ -59,7 +59,7 @@ import json, sys, tarfile
 sys.path.insert(0, 'scripts')
 from prepare_pointodyssey import prepare
 from run_context_sweep import ARCHIVE_SHA256, CHECKPOINT_SHA256, sha, verify_inputs
-archive = Path('results/pointodyssey-two-scenes-threeway-artifacts.tar.gz')
+archive = Path('results/two-scenes-threeway/pointodyssey-two-scenes-threeway-artifacts.tar.gz')
 assert sha(archive) == ARCHIVE_SHA256
 assert sha('checkpoints/point4d_final.pt') == CHECKPOINT_SHA256
 with tarfile.open(archive) as tar:

@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 0.8443102620482291,
+  "runtime_s": 88.08709961099976,
+  "mean_gpu_allocated_gib": 23.993984490360003,
+  "peak_gpu_allocated_gib": 29.772921085357666,
+  "n_passes": 13,
+  "first_requested_length": 48,
+  "n_valid": 32000,
+  "sequence_id": "egobody_egocentric",
+  "scene": "egobody_egocentric",
+  "policy": "random_seed2",
+  "runner_policy": "diag_random",
+  "config": {
+    "seed": 2,
+    "first_length": 48
+  },
+  "wall_seconds": 88.93369893300041,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "accepted_lengths": [
+    48,
+    48,
+    80,
+    128,
+    128,
+    96,
+    48,
+    80,
+    80,
+    128,
+    96,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 10,
+  "n_decisions": 13
+}

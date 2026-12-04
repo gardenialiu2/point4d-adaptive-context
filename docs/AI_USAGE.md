@@ -50,7 +50,7 @@ Assistance provided: finished the Part B measurement code. Added the shared reco
 
 ## Annotated pilot and parallel Part A implementation
 
-OpenAI Codex integrated the collaborator's Part B contracts/scorer while preserving both Git histories, prepared a development-only PointOdyssey robot clip, validated world-to-camera projection and exact point/frame identities, and executed/scored fixed48 and fixed64 with one warmup each on the approved A6000. Actual measurements and limitations are in REAL_EXPERIMENTS.md and results/pointodyssey-r4-200-pilot.json. Original Part B scoring semantics were retained; the post-event count-field caveat is documented.
+OpenAI Codex integrated the collaborator's Part B contracts/scorer while preserving both Git histories, prepared a development-only PointOdyssey robot clip, validated world-to-camera projection and exact point/frame identities, and executed/scored fixed48 and fixed64 with one warmup each on the approved A6000. Actual measurements and limitations are in REAL_EXPERIMENTS.md and results/r4-pilot/pointodyssey-r4-200-pilot.json. Original Part B scoring semantics were retained; the post-event count-field caveat is documented.
 
 At the student's explicit request, three subagents implemented immutable tracker snapshots, paired collection, and policy execution. The combined 52 CPU tests pass; those new execution paths remain GPU-unverified. No scheduler was trained and no held-out policy experiment was claimed. Results and source were backed up with checksums before the requested GPU shutdown. No graded report prose was produced. The student later explicitly requested a cloud copy, authorizing publication of code and the small predicted-result archive to the existing private GitHub repository on a separate branch. Weights, datasets, and credentials were excluded.
 ## November 20 2026, scheduler plan
@@ -117,14 +117,37 @@ Assistance provided: recorded the decision not to train an accuracy-only schedul
 
 At the student’s request to fix the importer and settle the protocol, Codex combined Part A and Vivian’s evaluation branch on a separate integration branch, preserving both histories and report files. Parallel agents repaired the importer and implemented a validation-only runtime-budget selector with synthetic regression tests. The declared primary budget is 1.0 times matched fixed-48 policy-execution wall time, with secondary budgets 1.25 and 1.5, three measured repetitions, equal-video EPE weighting and separately reported peak memory/failures. No cost penalty was fit to the pilots. The selector consumes canonical records; a real run/score adapter, independent manifests and real policy execution gates remain future work.
 
-Root reviewed the combined changes and documented the exact timing scope, split/freeze rules and remaining work. Existing raw archives and the tested preparation script were preserved. No real dataset/weights were downloaded, GPU started, validation policy selected, learned scheduler trained or report prose drafted. Final test and integrity evidence is recorded in `results/importer-cost-protocol-validation.json`.
+Root reviewed the combined changes and documented the exact timing scope, split/freeze rules and remaining work. Existing raw archives and the tested preparation script were preserved. No real dataset/weights were downloaded, GPU started, validation policy selected, learned scheduler trained or report prose drafted. Final test and integrity evidence is recorded in `results/checks/importer-cost-protocol-validation.json`.
 
 ## November 22 remaining Part A CPU engineering
 
 At the student's request to finish Part A, Codex fetched current collaborator references and completed the remaining local execution tools in parallel. Expanded the policy GPU harness with explicit three-way fixed/shorten/random cases, independently declared schedules and accepted-state replay, repeated-run checks and full discarded-pass accounting while retaining legacy defaults/tolerances. Added a corrected-importer-to-RGB loader bridge, whole-study family/split/hash validation, study freezer and deterministic batch-command planner. Added actual producer measurement provenance, same-policy warmups and repeated-run identities, plus an artifact auditor that reconstructs/checks saved outputs and recomputes the existing Part B score before canonical budget selection. No scoring formula or tracking math was changed.
 
-Generated and visually checked 3D-track/native-confidence/window diagnostics from the existing robot/person fixed48 predictions; no ground truth/images were loaded or new accuracy calculated for these figures. Read-only peer review caught planner threshold-override, visual configuration-identity and output-symlink issues, all repaired with regressions. Updated the execution handoff with the actual commands and remaining Part B inputs. Final tests and source/archive checks are recorded in `results/part-a-engineering-completion.json`. A read-only Thunder check returned zero instances. No paid compute, real datasets/weights, training, policy tuning or student report prose was produced; final expanded real-GPU gates and held-out experiments remain unrun.
+Generated and visually checked 3D-track/native-confidence/window diagnostics from the existing robot/person fixed48 predictions; no ground truth/images were loaded or new accuracy calculated for these figures. Read-only peer review caught planner threshold-override, visual configuration-identity and output-symlink issues, all repaired with regressions. Updated the execution handoff with the actual commands and remaining Part B inputs. Final tests and source/archive checks are recorded in `results/checks/part-a-engineering-completion.json`. A read-only Thunder check returned zero instances. No paid compute, real datasets/weights, training, policy tuning or student report prose was produced; final expanded real-GPU gates and held-out experiments remain unrun.
 
 ## Future entries
 
 Record the date, tool/model where known, tasks performed, code or analysis produced, human verification, and any writing-polish assistance. Distinguish AI-generated suggestions from student decisions. The proposal and report first drafts must be written by the students under the course policy.
+
+December 1 Thunder diagnostics execution: at Gardenia's explicit request, OpenAI Codex
+ran scripts/remote_diagnostics_setup.sh and groups G1-G5 from source commit
+c04fe54f10f9c4e16cb27e210eae76f2acb7eb79. The initial A6000/A100 were expanded
+by two A6000s with explicit user approval while retaining the $5 spending cap.
+All four calibration checks passed. All 148 diagnostic runs finished, with the
+expected ani12 projection skips in G1-G4 and no unexpected failures. G1, G2,
+and G5 ran on separate A6000s; G3/G4 ran on one A100 80 GB. Codex ran the
+provided clip-difficulty script, retained the exact handoff output and an
+additional G3-inclusive output, and derived separately labeled ani2-excluded
+error summaries from saved rows. These are post-hoc analyses, not refitting,
+retuning, or policy selection. No policy or config source was changed.
+
+Every metric, decisions file, and passes file was copied and hash-checked
+locally before deleting its instance. Forced G5 switches and G1 scheduler-input
+logging were verified. All four task instances were confirmed deleted; no
+pre-existing instance was touched. A temporary read-only GitHub deploy key was
+revoked and its local credential files removed. Prepared data and checkpoints
+were excluded from the result commit. The combined source/config hash audit
+and result credential scan passed. Usage was 6.318 GPU-hours, with an estimated
+$3.67 total including disk, below the $5 cap.
+The exact checks, original policies blocks, cost formula, per-instance receipts,
+and cohort limitations are in results/diagnostics-2026-12-01/execution_report.json.

@@ -1,0 +1,14 @@
+{
+  "sequence_id": "kg_ego2",
+  "config_id": "fixed_48",
+  "error_epe_m": 4.9524000602355,
+  "runtime_s": 169.70677391899994,
+  "average_gpu_allocated_gib": 14.594581316513425,
+  "peak_gpu_allocated_gib": 14.610219955444336,
+  "n_passes": 80,
+  "first_requested_length": 48,
+  "length_counts": {
+    "48": 80
+  },
+  "gpu": "NVIDIA H100 80GB HBM3"
+}

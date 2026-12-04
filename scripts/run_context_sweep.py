@@ -76,7 +76,7 @@ def verify_inputs(prepared, clip):
     sys.path.insert(0, str(ROOT / 'src'))
     from adaptive_point4d.inputs import load_inputs
     from adaptive_point4d.contracts import GroundTruth
-    reference = json.loads((ROOT / 'results/pointodyssey-two-scenes-threeway-summary.json').read_text())
+    reference = json.loads((ROOT / 'results/two-scenes-threeway/pointodyssey-two-scenes-threeway-summary.json').read_text())
     baseline = next(x for x in reference['baselines'] if x['clip'] == clip and x['length'] == 64)
     images, uv, ids, frames, info = load_inputs(prepared / 'runner_manifest.json')
     gt = GroundTruth.from_dict(json.loads((prepared / 'ground_truth.json').read_text()))
@@ -89,7 +89,7 @@ def verify_inputs(prepared, clip):
         raise ValueError('Ground truth must cover all original frames')
     # Compare the exact original query pixels and query order, not just count.
     import tarfile
-    archive = ROOT / 'results/pointodyssey-two-scenes-threeway-artifacts.tar.gz'
+    archive = ROOT / 'results/two-scenes-threeway/pointodyssey-two-scenes-threeway-artifacts.tar.gz'
     if sha(archive) != ARCHIVE_SHA256:
         raise ValueError('Original development archive hash differs')
     with tarfile.open(archive, 'r:gz') as tar:

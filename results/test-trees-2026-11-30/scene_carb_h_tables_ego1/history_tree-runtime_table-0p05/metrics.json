@@ -1,0 +1,14 @@
+{
+  "sequence_id": "scene_carb_h_tables_ego1",
+  "config_id": "history_tree-runtime_table-0p05",
+  "error_epe_m": 5.491230224529847,
+  "runtime_s": 166.7467652790001,
+  "average_gpu_allocated_gib": 14.69424455562573,
+  "peak_gpu_allocated_gib": 17.647154331207275,
+  "n_passes": 85,
+  "length_counts": {
+    "48": 66,
+    "32": 12,
+    "64": 7
+  }
+}

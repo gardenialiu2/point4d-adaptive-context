@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 0.21338749336417323,
+  "runtime_s": 135.39315506000003,
+  "mean_gpu_allocated_gib": 20.496093966180656,
+  "peak_gpu_allocated_gib": 20.66166925430298,
+  "n_passes": 14,
+  "first_requested_length": 80,
+  "n_valid": 32000,
+  "sequence_id": "cab_e_3rd",
+  "scene": "cab_e_3rd",
+  "policy": "fixed_80",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 80
+  },
+  "wall_seconds": 137.9300667929997,
+  "gpu": "NVIDIA RTX A6000",
+  "accepted_lengths": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 14,
+  "n_decisions": 14
+}

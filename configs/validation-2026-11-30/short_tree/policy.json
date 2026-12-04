@@ -1,0 +1,21 @@
+{
+  "scheduler_path": "scheduler.json",
+  "model_name": "history_tree",
+  "lengths": [
+    32,
+    48,
+    64
+  ],
+  "cost": "runtime_table",
+  "penalty": 0.05,
+  "runtime_table_s": {
+    "32": 40.537140906750146,
+    "48": 40.2404853498864,
+    "64": 40.57863533465905,
+    "80": 40.700425457716,
+    "96": 41.28954076072749,
+    "128": 42.82259217976138
+  },
+  "gap_scheduler": true,
+  "threshold_tuned": true
+}

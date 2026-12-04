@@ -163,7 +163,8 @@ def _audit_journal(folder, passes, decisions, costs, uv, ids, frames, *, identit
         _require(type(a) is int and type(b) is int and 0 <= a <= b < len(frames)
                  and window['length'] == b - a + 1, 'Raw pass window is invalid')
         requested = entry['requested_length']
-        _require(type(requested) is int and requested in (32, 48, 64)
+        allowed = set(contract.get('candidate_lengths', ())) | {32, 48, 64}
+        _require(type(requested) is int and requested in allowed
                  and b == min(a + requested, len(frames)) - 1
                  and window['terminal'] is (b - a + 1 < requested), 'Raw pass requested/terminal window differs')
         _require(window['source_start'] == int(frames[a]) and window['source_end'] == int(frames[b]), 'Raw source-frame mapping differs')

@@ -1,0 +1,283 @@
+{
+  "protocol": "single pass, zero warmup, first 1000 frames of the reserved clips",
+  "features": [
+    "confidence_median",
+    "confidence_lower_quantile",
+    "low_confidence_fraction",
+    "median_speed_m",
+    "confidence_drop",
+    "overlap_disagreement_m"
+  ],
+  "point4d_commit": "4da8153711a4d37afbdea9cdc789db20ac9d3f4a",
+  "checkpoint_revision": "1ad5ce9a54be2d69697ce5d0f08b05b5f4fdb9b9",
+  "rows": [
+    {
+      "scene": "ani12_new_f",
+      "model": "fixed_48_diagnostic",
+      "epe_m": 630.8517662633262,
+      "n_valid": 32000,
+      "runtime_s": 129.152534671,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 25
+      },
+      "status": "completed",
+      "diagnostic": true,
+      "frames": 1000,
+      "lambda_m_per_gib": null
+    },
+    {
+      "scene": "ani12_new_f",
+      "model": "history_mlp_diagnostic",
+      "epe_m": 628.6322439208433,
+      "n_valid": 32000,
+      "runtime_s": 145.07072393099997,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 2,
+        "64": 5,
+        "32": 1,
+        "80": 5,
+        "96": 2,
+        "128": 1
+      },
+      "status": "completed",
+      "diagnostic": true,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "ani12_new_f",
+      "model": "history_tree_diagnostic",
+      "epe_m": 696.3494870536991,
+      "n_valid": 32000,
+      "runtime_s": 130.09248265199994,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 32,
+        "80": 1,
+        "64": 2
+      },
+      "status": "completed",
+      "diagnostic": true,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.05
+    },
+    {
+      "scene": "ani12_new_f",
+      "model": "linear_diagnostic",
+      "epe_m": 706.928675221849,
+      "n_valid": 32000,
+      "runtime_s": 143.9982136819999,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 1,
+        "32": 15,
+        "64": 5,
+        "80": 2,
+        "128": 1,
+        "96": 1
+      },
+      "status": "completed",
+      "diagnostic": true,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "ani12_new_f",
+      "model": "mlp_diagnostic",
+      "epe_m": 644.926547627745,
+      "n_valid": 32000,
+      "runtime_s": 143.98190278399989,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 4,
+        "64": 4,
+        "96": 4,
+        "32": 4,
+        "80": 3
+      },
+      "status": "completed",
+      "diagnostic": true,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "dancingroom1_3rd2",
+      "model": "fixed_48",
+      "epe_m": 1.1626646298217633,
+      "n_valid": 32000,
+      "runtime_s": 128.23228357699998,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 25
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": null
+    },
+    {
+      "scene": "dancingroom1_3rd2",
+      "model": "history_mlp",
+      "epe_m": 1.0552405203127486,
+      "n_valid": 32000,
+      "runtime_s": 139.85319302499988,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 2,
+        "64": 1,
+        "80": 12,
+        "32": 2
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "dancingroom1_3rd2",
+      "model": "history_tree",
+      "epe_m": 1.003644225558155,
+      "n_valid": 32000,
+      "runtime_s": 130.22726260799982,
+      "peak_allocated_gib": 17.622862339019775,
+      "length_counts": {
+        "48": 1,
+        "32": 38,
+        "64": 1
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.05
+    },
+    {
+      "scene": "dancingroom1_3rd2",
+      "model": "linear",
+      "epe_m": 1.049197563483787,
+      "n_valid": 32000,
+      "runtime_s": 132.308200574,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 35,
+        "80": 1,
+        "64": 1
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "dancingroom1_3rd2",
+      "model": "mlp",
+      "epe_m": 1.0728949621607433,
+      "n_valid": 32000,
+      "runtime_s": 139.94850733299995,
+      "peak_allocated_gib": 23.70381212234497,
+      "length_counts": {
+        "48": 2,
+        "96": 5,
+        "64": 5,
+        "32": 5,
+        "80": 1
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "seminar_g110_0315_ego1",
+      "model": "fixed_48",
+      "epe_m": 1.0362958543253031,
+      "n_valid": 32000,
+      "runtime_s": 128.31639559199994,
+      "peak_allocated_gib": 14.585927963256836,
+      "length_counts": {
+        "48": 25
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": null
+    },
+    {
+      "scene": "seminar_g110_0315_ego1",
+      "model": "history_mlp",
+      "epe_m": 0.7669765457981023,
+      "n_valid": 32000,
+      "runtime_s": 135.01861365800005,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 2,
+        "32": 2,
+        "80": 9,
+        "64": 4
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "seminar_g110_0315_ego1",
+      "model": "history_tree",
+      "epe_m": 0.8045323076177777,
+      "n_valid": 32000,
+      "runtime_s": 130.79639473499992,
+      "peak_allocated_gib": 20.660133838653564,
+      "length_counts": {
+        "48": 1,
+        "32": 35,
+        "80": 1,
+        "64": 1
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.05
+    },
+    {
+      "scene": "seminar_g110_0315_ego1",
+      "model": "linear",
+      "epe_m": 0.7470312538436203,
+      "n_valid": 32000,
+      "runtime_s": 134.70292412800018,
+      "peak_allocated_gib": 23.70106554031372,
+      "length_counts": {
+        "48": 1,
+        "32": 22,
+        "80": 4,
+        "96": 2
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    },
+    {
+      "scene": "seminar_g110_0315_ego1",
+      "model": "mlp",
+      "epe_m": 0.7702073278110256,
+      "n_valid": 32000,
+      "runtime_s": 142.1102399590004,
+      "peak_allocated_gib": 29.771944522857666,
+      "length_counts": {
+        "48": 4,
+        "128": 1,
+        "96": 3,
+        "80": 3,
+        "64": 1,
+        "32": 10
+      },
+      "status": "completed",
+      "diagnostic": false,
+      "frames": 1000,
+      "lambda_m_per_gib": 0.0
+    }
+  ]
+}

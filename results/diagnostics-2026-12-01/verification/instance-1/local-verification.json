@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "82e4042f394701c0a83dd89c1d5c92ee1ff08d6036f91de1e31ecc7b5ea03344",
+  "manifest_files_verified": 197,
+  "all_json_opened": true,
+  "check_passed": true,
+  "group_metrics_decisions_passes_verified": {
+    "G3": 24,
+    "G4": 36
+  },
+  "source_unchanged": true
+}

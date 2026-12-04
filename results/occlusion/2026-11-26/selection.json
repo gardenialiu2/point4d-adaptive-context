@@ -1,0 +1,51 @@
+{
+  "ready": [
+    "girl_egocentric",
+    "scene1_0129_ego",
+    "scene_carb_h_tables_ego1",
+    "kg_ego1",
+    "kg_ego2"
+  ],
+  "notes": [
+    {
+      "sequence": "cab_e1_ego2",
+      "status": "rejected",
+      "returncode": 1
+    },
+    {
+      "sequence": "girl_egocentric",
+      "family": "girl_egocentric",
+      "split": "train",
+      "status": "prepared"
+    },
+    {
+      "sequence": "scene1_0129_ego",
+      "family": "scene1_0129",
+      "split": "train",
+      "status": "prepared"
+    },
+    {
+      "sequence": "scene_carb_h_tables_ego1",
+      "family": "scene_carb_h_tables",
+      "split": "train",
+      "status": "prepared"
+    },
+    {
+      "sequence": "scene_recording_20210910_S05_S06_0_ego1",
+      "status": "rejected",
+      "returncode": 1
+    },
+    {
+      "sequence": "kg_ego1",
+      "family": "kg_ego1",
+      "split": "train",
+      "status": "prepared"
+    },
+    {
+      "sequence": "kg_ego2",
+      "family": "kg_ego2",
+      "split": "train",
+      "status": "prepared"
+    }
+  ]
+}

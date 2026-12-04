@@ -1,0 +1,479 @@
+{
+  "gpu": "NVIDIA RTX A6000",
+  "videos": [
+    "ani10_new_f",
+    "cnb_dlab_0215_ego2",
+    "egobody_3rd",
+    "r1_new_",
+    "scene_d78_3rd"
+  ],
+  "policies": {
+    "median_tree": {
+      "mean_error_m": 1.2503039746494298,
+      "mean_runtime_s": 27.19992572440001,
+      "mean_gpu_allocated_gib": 14.839582239874792,
+      "peak_gpu_allocated_gib": 23.70478868484497
+    },
+    "short_tree": {
+      "mean_error_m": 1.3230150207137459,
+      "mean_runtime_s": 25.230533389999984,
+      "mean_gpu_allocated_gib": 14.074985331447726,
+      "peak_gpu_allocated_gib": 14.586904525756836
+    },
+    "engineered_tree": {
+      "mean_error_m": 1.360566350650356,
+      "mean_runtime_s": 27.472231079600032,
+      "mean_gpu_allocated_gib": 19.85622025111835,
+      "peak_gpu_allocated_gib": 22.178983211517334
+    },
+    "fixed_48": {
+      "mean_error_m": 1.2960443400319588,
+      "mean_runtime_s": 24.955886017799912,
+      "mean_gpu_allocated_gib": 14.33647854767276,
+      "peak_gpu_allocated_gib": 14.586904525756836
+    },
+    "fixed_64": {
+      "mean_error_m": 1.28729288677158,
+      "mean_runtime_s": 25.982115216800047,
+      "mean_gpu_allocated_gib": 16.891117181091335,
+      "peak_gpu_allocated_gib": 17.62733793258667
+    }
+  },
+  "rows": [
+    {
+      "error_epe_m": 2.98733620901819,
+      "runtime_s": 31.78116121800008,
+      "mean_gpu_allocated_gib": 13.700695059630295,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 3,
+        "32": 3
+      },
+      "n_valid": 6400,
+      "sequence_id": "ani10_new_f",
+      "policy": "median_tree",
+      "wall_seconds": 32.47629414500011,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 3.3218997358016,
+      "runtime_s": 25.292438579999953,
+      "mean_gpu_allocated_gib": 13.453865103618858,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 3,
+        "32": 3
+      },
+      "n_valid": 6400,
+      "sequence_id": "ani10_new_f",
+      "policy": "short_tree",
+      "wall_seconds": 25.84610643399992,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 3.378770484132342,
+      "runtime_s": 27.311623244999964,
+      "mean_gpu_allocated_gib": 18.861630634277198,
+      "peak_gpu_allocated_gib": 20.661110401153564,
+      "n_passes": 4,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 1,
+        "80": 2,
+        "16": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "ani10_new_f",
+      "policy": "engineered_tree",
+      "wall_seconds": 27.80444225500014,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 3.1879094773839656,
+      "runtime_s": 25.171668072999864,
+      "mean_gpu_allocated_gib": 14.33849720985735,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "ani10_new_f",
+      "policy": "fixed_48",
+      "wall_seconds": 25.635277004000045,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 3.0830331467553713,
+      "runtime_s": 25.817661028000202,
+      "mean_gpu_allocated_gib": 16.9002929677907,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 4,
+      "first_requested_length": 64,
+      "length_counts": {
+        "64": 3,
+        "32": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "ani10_new_f",
+      "policy": "fixed_64",
+      "wall_seconds": 26.33222729399995,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.15171558395577983,
+      "runtime_s": 25.40392814100005,
+      "mean_gpu_allocated_gib": 13.910452323548219,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "32": 1,
+        "16": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "policy": "median_tree",
+      "wall_seconds": 25.839472693999824,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.14895342467362732,
+      "runtime_s": 24.86611272899995,
+      "mean_gpu_allocated_gib": 14.337876339176471,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "policy": "short_tree",
+      "wall_seconds": 25.370552234999877,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.15908823448384815,
+      "runtime_s": 27.12274149300015,
+      "mean_gpu_allocated_gib": 20.087793250420248,
+      "peak_gpu_allocated_gib": 22.178983211517334,
+      "n_passes": 3,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 1,
+        "80": 1,
+        "88": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "policy": "engineered_tree",
+      "wall_seconds": 27.732349915999976,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.14895342467362732,
+      "runtime_s": 24.779862277999882,
+      "mean_gpu_allocated_gib": 14.337143103512123,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "policy": "fixed_48",
+      "wall_seconds": 25.31606783799998,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.19280573634033638,
+      "runtime_s": 25.871344420000014,
+      "mean_gpu_allocated_gib": 16.897416033023926,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 4,
+      "first_requested_length": 64,
+      "length_counts": {
+        "64": 3,
+        "32": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "cnb_dlab_0215_ego2",
+      "policy": "fixed_64",
+      "wall_seconds": 26.365545745999952,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.503516372859297,
+      "runtime_s": 25.659651654999834,
+      "mean_gpu_allocated_gib": 13.913435226669225,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "32": 1,
+        "16": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "egobody_3rd",
+      "policy": "median_tree",
+      "wall_seconds": 26.096045530000083,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.501337767091859,
+      "runtime_s": 25.169121914000016,
+      "mean_gpu_allocated_gib": 14.336800484384828,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "egobody_3rd",
+      "policy": "short_tree",
+      "wall_seconds": 25.676270953999847,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.5437433239257035,
+      "runtime_s": 27.541475117000118,
+      "mean_gpu_allocated_gib": 20.106781461551204,
+      "peak_gpu_allocated_gib": 22.178983211517334,
+      "n_passes": 3,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 1,
+        "80": 1,
+        "88": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "egobody_3rd",
+      "policy": "engineered_tree",
+      "wall_seconds": 28.074284443000124,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.501337767091859,
+      "runtime_s": 24.930124089999936,
+      "mean_gpu_allocated_gib": 14.337633820859013,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "egobody_3rd",
+      "policy": "fixed_48",
+      "wall_seconds": 25.51292152300016,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.5320668411780305,
+      "runtime_s": 25.88808470800018,
+      "mean_gpu_allocated_gib": 16.88082521695565,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 4,
+      "first_requested_length": 64,
+      "length_counts": {
+        "64": 3,
+        "32": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "egobody_3rd",
+      "policy": "fixed_64",
+      "wall_seconds": 26.449949552999897,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.056447973344293,
+      "runtime_s": 27.577249033000044,
+      "mean_gpu_allocated_gib": 18.768786375709457,
+      "peak_gpu_allocated_gib": 23.70478868484497,
+      "n_passes": 4,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 2,
+        "32": 1,
+        "96": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "r1_new_",
+      "policy": "median_tree",
+      "wall_seconds": 28.078616563999958,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.0784972403643653,
+      "runtime_s": 25.770035704000065,
+      "mean_gpu_allocated_gib": 13.909225108126543,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "32": 1,
+        "16": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "r1_new_",
+      "policy": "short_tree",
+      "wall_seconds": 26.27769361300011,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.1783509551000044,
+      "runtime_s": 27.70679984100002,
+      "mean_gpu_allocated_gib": 20.106601216944938,
+      "peak_gpu_allocated_gib": 22.178983211517334,
+      "n_passes": 3,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 1,
+        "80": 1,
+        "88": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "r1_new_",
+      "policy": "engineered_tree",
+      "wall_seconds": 28.345559834999904,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.0776340953730634,
+      "runtime_s": 25.119550035999964,
+      "mean_gpu_allocated_gib": 14.330587821238923,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "r1_new_",
+      "policy": "fixed_48",
+      "wall_seconds": 25.694217207000293,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 2.132882560870928,
+      "runtime_s": 26.536439243999666,
+      "mean_gpu_allocated_gib": 16.889266876459793,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 4,
+      "first_requested_length": 64,
+      "length_counts": {
+        "64": 3,
+        "32": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "r1_new_",
+      "policy": "fixed_64",
+      "wall_seconds": 27.018700441999954,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.5525037340695893,
+      "runtime_s": 25.577638575000037,
+      "mean_gpu_allocated_gib": 13.904542213816764,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 6,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "32": 1,
+        "16": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "scene_d78_3rd",
+      "policy": "median_tree",
+      "wall_seconds": 26.030465138999716,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.564386935637279,
+      "runtime_s": 25.054958022999926,
+      "mean_gpu_allocated_gib": 14.337159621931937,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "scene_d78_3rd",
+      "policy": "short_tree",
+      "wall_seconds": 25.53397252600007,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.5428787556098819,
+      "runtime_s": 27.678515701999913,
+      "mean_gpu_allocated_gib": 20.11829469239817,
+      "peak_gpu_allocated_gib": 22.178983211517334,
+      "n_passes": 3,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 1,
+        "80": 1,
+        "88": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "scene_d78_3rd",
+      "policy": "engineered_tree",
+      "wall_seconds": 28.162028233,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.564386935637279,
+      "runtime_s": 24.778225611999915,
+      "mean_gpu_allocated_gib": 14.338530782896395,
+      "peak_gpu_allocated_gib": 14.586904525756836,
+      "n_passes": 5,
+      "first_requested_length": 48,
+      "length_counts": {
+        "48": 4,
+        "40": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "scene_d78_3rd",
+      "policy": "fixed_48",
+      "wall_seconds": 25.36418083000035,
+      "gpu": "NVIDIA RTX A6000"
+    },
+    {
+      "error_epe_m": 0.49567614871323323,
+      "runtime_s": 25.79704668400018,
+      "mean_gpu_allocated_gib": 16.8877848112266,
+      "peak_gpu_allocated_gib": 17.62733793258667,
+      "n_passes": 4,
+      "first_requested_length": 64,
+      "length_counts": {
+        "64": 3,
+        "32": 1
+      },
+      "n_valid": 6400,
+      "sequence_id": "scene_d78_3rd",
+      "policy": "fixed_64",
+      "wall_seconds": 26.42988246599998,
+      "gpu": "NVIDIA RTX A6000"
+    }
+  ]
+}

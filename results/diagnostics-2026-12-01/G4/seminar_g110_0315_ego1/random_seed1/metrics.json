@@ -1,0 +1,38 @@
+{
+  "error_epe_m": 0.7320720631101337,
+  "runtime_s": 86.2893095899999,
+  "mean_gpu_allocated_gib": 22.51167992190882,
+  "peak_gpu_allocated_gib": 29.772921085357666,
+  "n_passes": 15,
+  "first_requested_length": 48,
+  "n_valid": 32000,
+  "sequence_id": "seminar_g110_0315_ego1",
+  "scene": "seminar_g110_0315",
+  "policy": "random_seed1",
+  "runner_policy": "diag_random",
+  "config": {
+    "seed": 1,
+    "first_length": 48
+  },
+  "wall_seconds": 87.07733373099927,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "accepted_lengths": [
+    48,
+    80,
+    80,
+    64,
+    80,
+    96,
+    96,
+    96,
+    32,
+    48,
+    48,
+    128,
+    128,
+    48,
+    128
+  ],
+  "n_chunks_not_48": 11,
+  "n_decisions": 15
+}

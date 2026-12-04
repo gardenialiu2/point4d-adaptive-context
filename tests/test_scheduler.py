@@ -1,4 +1,4 @@
-"""CPU checks for the three learned schedulers. The rows are constructed."""
+"""CPU checks for the six-length schedulers. The rows are constructed."""
 
 from __future__ import annotations
 
@@ -15,14 +15,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from adaptive_point4d.scheduler import (  # noqa: E402
+    LEGACY_FEATURES,
     SchedulerError,
+    choose_from_prediction,
     choose_length,
     feature_matrix,
+    feature_names_for_model,
+    fit_weighted_log_linear,
     hindsight_lengths,
     load_scheduler,
     row_memory,
     target_matrix,
     train_payload,
+    LinearErrorModel,
 )
 
 
@@ -48,7 +53,17 @@ def _row(
         "error_32": error_32,
         "error_48": error_48,
         "error_64": error_64,
-        "memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5},
+        "error_80": 2.0,
+        "error_96": 2.0,
+        "error_128": 2.0,
+        "memory_gib": {
+            "32": 17.5,
+            "48": 23.5,
+            "64": 29.5,
+            "80": 35.5,
+            "96": 41.5,
+            "128": 44.4,
+        },
     }
 
 
@@ -197,10 +212,78 @@ class SchedulerTests(unittest.TestCase):
             train_payload({"rows": rows}, penalty=0.0)
 
     def test_penalty_can_change_the_hindsight_length(self) -> None:
-        errors = np.array([[0.20, 0.10, 0.096]])
-        memory = row_memory([{"memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5}}])
+        errors = np.array([[0.20, 0.10, 0.096, 0.50, 0.50, 0.50]])
+        memory = row_memory([{
+            "memory_gib": {"32": 17.5, "48": 23.5, "64": 29.5, "80": 35.5, "96": 41.5, "128": 44.4},
+        }])
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.0)[0]), 64)
         self.assertEqual(int(hindsight_lengths(errors, memory, 0.01)[0]), 48)
+
+    def test_three_feature_model_ignores_the_new_summaries(self) -> None:
+        zeros = [0.0] * 6
+        saved = {
+            "scheduler_version": "0.3",
+            "evidence_gate": "passed",
+            "selected_model": "linear",
+            "lambda_m_per_gib": 0.0,
+            "lengths": [32, 48, 64, 80, 96, 128],
+            "models": {"linear": {
+                "kind": "linear",
+                "history": False,
+                "x_scale": {"mean": [0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0]},
+                "coef": [[-1.0, 0.0, 0.0, 0.0, 0.0, 0.0], zeros, zeros, [1.0, 1.0, 1.0, 1.0, 1.0, 1.0]],
+            }},
+        }
+        self.assertEqual(feature_names_for_model(saved["models"]["linear"]), LEGACY_FEATURES)
+        row = _row(0.1, 0, 0, 0)
+        row["median_speed_m"] = 1000.0
+        row["confidence_drop"] = 1000.0
+        row["overlap_disagreement_m"] = 1000.0
+        self.assertEqual(choose_length(saved, row, "linear"), 32)
+
+    def test_unknown_feature_width_is_rejected(self) -> None:
+        zeros = [0.0] * 6
+        saved = {
+            "scheduler_version": "0.3",
+            "evidence_gate": "passed",
+            "selected_model": "linear",
+            "lambda_m_per_gib": 0.0,
+            "lengths": [32, 48, 64, 80, 96, 128],
+            "models": {"linear": {
+                "kind": "linear",
+                "history": False,
+                "x_scale": {"mean": [0.0, 0.0, 0.0, 0.0], "std": [1.0, 1.0, 1.0, 1.0]},
+                "coef": [zeros, zeros, zeros, zeros, zeros],
+            }},
+        }
+        with self.assertRaises(SchedulerError):
+            choose_length(saved, _row(0.1, 0, 0, 0), "linear")
+
+    def test_short_menu_ignores_a_longer_predicted_winner(self) -> None:
+        predicted = np.array([1.0, 0.8, 0.7, 0.1, 0.1, 0.05])
+        memory = np.array([17.5, 23.5, 29.5, 35.5, 41.5, 44.4])
+        self.assertEqual(choose_from_prediction(predicted, memory, 0.0), 128)
+        self.assertEqual(choose_from_prediction(predicted, memory, 0.0, [32, 48, 64]), 64)
+        for menu in ((), [16], [32, 32], "32"):
+            with self.assertRaises(SchedulerError):
+                choose_from_prediction(predicted, memory, 0.0, menu)
+
+    def test_short_menu_configs_point_at_the_saved_models(self) -> None:
+        expected = {
+            "linear.json": ("linear", "linear-lambda-0"),
+            "mlp.json": ("mlp", "mlp-lambda-0"),
+            "history_mlp.json": ("history_mlp", "history_mlp-lambda-0"),
+            "history_tree.json": ("history_tree", "history_tree-lambda-0.05"),
+        }
+        for name, (model, folder) in expected.items():
+            payload = json.loads((ROOT / "configs" / "short_menu" / name).read_text())
+            self.assertEqual(payload["model_name"], model)
+            self.assertEqual(payload["lengths"], [32, 48, 64])
+            self.assertEqual(
+                payload["scheduler_path"],
+                f"results/vivian-11-25/test-policies/{folder}/scheduler.json",
+            )
+            self.assertTrue((ROOT / payload["scheduler_path"]).is_file())
 
     def test_saved_scheduler_reloads(self) -> None:
         saved = train_payload(_varied_payload(), penalty=0.0)["previous_accepted"]
@@ -234,6 +317,25 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(saved["evidence_gate"], "passed")
         self.assertFalse(saved["measured"])
         self.assertEqual(set(saved["models"]), {"linear", "mlp", "history_mlp", "history_tree"})
+
+
+class WeightedLogLinearTest(unittest.TestCase):
+    def test_huge_scene_does_not_set_the_scale(self) -> None:
+        features = np.array([[0.2, 0.1, 0.8], [0.8, 0.7, 0.1], [0.2, 0.1, 0.9]], dtype=float)
+        targets = np.array(
+            [
+                [1.0, 1.1, 1.2, 1.3, 1.4, 1.5],
+                [0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+                [1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0],
+            ]
+        )
+        raw = LinearErrorModel().fit(features, targets).predict(features[:1])
+        logged = fit_weighted_log_linear(features, targets)
+        predicted = logged.predict(features[:1])
+        self.assertTrue(np.all(predicted >= 0))
+        self.assertLess(abs(predicted - targets[0]).mean(), abs(raw - targets[0]).mean())
+        restored = LinearErrorModel.from_dict(logged.to_dict())
+        np.testing.assert_allclose(restored.predict(features[:1]), predicted)
 
 
 if __name__ == "__main__":

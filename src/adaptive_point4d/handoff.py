@@ -23,6 +23,8 @@ from typing import Any, Mapping
 
 import numpy as np
 
+from adaptive_point4d.contracts import SIX_WAY_LENGTHS
+
 
 def _frozen_array(value: Any) -> np.ndarray:
     """An array backed by immutable bytes; writeability cannot be re-enabled."""
@@ -259,8 +261,8 @@ class TrackerSession:
         return self.advance(None, length)
 
     def advance(self, snapshot: TrackerSnapshot | None, length: int) -> TrackerSnapshot:
-        if isinstance(length, bool) or length not in (32, 48, 64):
-            raise ValueError("Chunk length must be 32, 48, or 64")
+        if isinstance(length, bool) or length not in SIX_WAY_LENGTHS:
+            raise ValueError("Chunk length must be 32, 48, 64, 80, 96, or 128")
         if snapshot is not None:
             if snapshot.session_id != self.session_id:
                 raise ValueError("Snapshot belongs to a different tracker session")

@@ -1,0 +1,9 @@
+{
+  "clip": "dancingroom1_3rd1",
+  "expected_m": 0.471098374676199,
+  "got_m": 0.47140430883829404,
+  "difference_m": 0.0003059341620950118,
+  "tolerance_m": 0.0005,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "passed": true
+}

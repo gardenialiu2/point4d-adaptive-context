@@ -1,0 +1,389 @@
+{
+  "rows_used": 118,
+  "excluded": [
+    "ani18_new_f boundary 15",
+    "ani18_new_f boundary 17"
+  ],
+  "reason": "Those two training boundaries had no matching saved tracks, so they were left out of the fit.",
+  "features": [
+    "median_speed_m",
+    "confidence_drop",
+    "overlap_disagreement_m"
+  ],
+  "fit": "Train rows only. Lambda is 0 during the fit and is applied when choosing a length.",
+  "selection": "For each model, the lambda with the lowest mean error of the chosen length on the 20 validation boundaries.",
+  "chosen": [
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      },
+      "selected": true
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      },
+      "selected": true
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      },
+      "selected": true
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.05,
+      "val_mean_error_m": 2.062718481305444,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 18,
+        "48": 0,
+        "64": 0,
+        "80": 1,
+        "96": 1,
+        "128": 0
+      },
+      "selected": true
+    }
+  ],
+  "grid": [
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      },
+      "selected": true
+    },
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.001,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      }
+    },
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.01,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      }
+    },
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.05,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      }
+    },
+    {
+      "model": "linear",
+      "lambda_m_per_gib": 0.1,
+      "val_mean_error_m": 2.0704230582884775,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 14,
+        "48": 0,
+        "64": 2,
+        "80": 2,
+        "96": 2,
+        "128": 0
+      }
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      },
+      "selected": true
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.001,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      }
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.01,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      }
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.05,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      }
+    },
+    {
+      "model": "mlp",
+      "lambda_m_per_gib": 0.1,
+      "val_mean_error_m": 2.1032648990570912,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 3,
+        "48": 2,
+        "64": 6,
+        "80": 5,
+        "96": 3,
+        "128": 1
+      }
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      },
+      "selected": true
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.001,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      }
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.01,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      }
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.05,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      }
+    },
+    {
+      "model": "history_mlp",
+      "lambda_m_per_gib": 0.1,
+      "val_mean_error_m": 2.10537763520423,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 2,
+        "64": 8,
+        "80": 5,
+        "96": 0,
+        "128": 1
+      }
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.0,
+      "val_mean_error_m": 2.075021263698448,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 0,
+        "64": 13,
+        "80": 2,
+        "96": 1,
+        "128": 0
+      }
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.001,
+      "val_mean_error_m": 2.075021263698448,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 4,
+        "48": 0,
+        "64": 13,
+        "80": 2,
+        "96": 1,
+        "128": 0
+      }
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.01,
+      "val_mean_error_m": 2.065191849085835,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 17,
+        "48": 1,
+        "64": 0,
+        "80": 1,
+        "96": 1,
+        "128": 0
+      }
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.05,
+      "val_mean_error_m": 2.062718481305444,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 18,
+        "48": 0,
+        "64": 0,
+        "80": 1,
+        "96": 1,
+        "128": 0
+      },
+      "selected": true
+    },
+    {
+      "model": "history_tree",
+      "lambda_m_per_gib": 0.1,
+      "val_mean_error_m": 2.062718481305444,
+      "fixed_48_mean_error_m": 1.9943361441088399,
+      "oracle_mean_error_m": 1.8692131949303366,
+      "length_counts": {
+        "32": 18,
+        "48": 0,
+        "64": 0,
+        "80": 1,
+        "96": 1,
+        "128": 0
+      }
+    }
+  ],
+  "occlusion_top5": "Not run. The occlusion ranking was still reading the training split and had no finished list.",
+  "full_video_test": "Not run. These numbers are the saved boundary labels, not new Point4D videos."
+}

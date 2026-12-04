@@ -1,0 +1,36 @@
+{
+  "error_epe_m": 2.3965475736864312,
+  "runtime_s": 135.681270003,
+  "mean_gpu_allocated_gib": 20.497621842813817,
+  "peak_gpu_allocated_gib": 20.66166925430298,
+  "n_passes": 14,
+  "first_requested_length": 80,
+  "n_valid": 32000,
+  "sequence_id": "anima5_s",
+  "scene": "anima5_s",
+  "policy": "fixed_80",
+  "runner_policy": "diag_fixed",
+  "config": {
+    "length": 80
+  },
+  "wall_seconds": 138.34671380500004,
+  "gpu": "NVIDIA RTX A6000",
+  "accepted_lengths": [
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80,
+    80
+  ],
+  "n_chunks_not_48": 14,
+  "n_decisions": 14
+}

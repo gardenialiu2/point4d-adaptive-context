@@ -13,7 +13,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from adaptive_point4d.contracts import (
-    LENGTHS, MANIFEST_VERSION, RESULT_VERSION, THREE_WAY_LENGTHS, ChunkResult,
+    LENGTHS, MANIFEST_VERSION, RESULT_VERSION, SIX_WAY_LENGTHS, THREE_WAY_LENGTHS, ChunkResult,
     ChunkWindow, CostRecord, GroundTruth, PolicyDecision, QuerySpec, SequenceManifest,
     TripleRecord, lengths_for_version, load_paired_record, load_triple_record,
     validate_chunk_result, validate_manifest, validate_triple_record,
@@ -60,9 +60,10 @@ class ThreeWayContractsTest(unittest.TestCase):
         manifest, _, _ = triple_fixture()
         SequenceManifest.from_dict(manifest.to_dict())
         self.assertEqual(lengths_for_version("0.2"), THREE_WAY_LENGTHS)
+        self.assertEqual(lengths_for_version("0.3"), SIX_WAY_LENGTHS)
         with self.assertRaises(ValueError): validate_manifest(replace(manifest, manifest_version="0.1"))
         with self.assertRaises(ValueError): validate_manifest(replace(manifest, lengths=[48, 64]))
-        with self.assertRaises(ValueError): lengths_for_version("0.3")
+        with self.assertRaises(ValueError): lengths_for_version("0.4")
 
     def test_32_nonterminal_result_and_window_need_explicit_v02(self):
         _, triple, _ = triple_fixture()

@@ -1,0 +1,14 @@
+{
+  "sequence_id": "scene1_0129_ego",
+  "config_id": "history_tree-runtime_table-0p05",
+  "error_epe_m": 2.0357441658610322,
+  "runtime_s": 76.69427035999979,
+  "average_gpu_allocated_gib": 14.244708162041146,
+  "peak_gpu_allocated_gib": 17.647154331207275,
+  "n_passes": 41,
+  "length_counts": {
+    "48": 30,
+    "32": 10,
+    "64": 1
+  }
+}
