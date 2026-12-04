@@ -1,5 +1,0 @@
-Teacher comments
-
-This is an interesting question! Here are some things to think about: 1) In real videos, each point may be occluded for a different period of time, so you can't really pick a global chunk size that works for all points in a frame. But I think it's possible that certain chunk lengths may work better overall, but just not at the point level. 2) do we expect larger chunk length to hurt performance in any way? If the only tradeoff we are considering is that using larger chunk will cost more GPU memory and flops, maybe make sure that the experiments are compute / flops normalized?
-
-You can also consider experimenting with synthetic data so you can control the scene motion (e.g., just one moving object such that they more or less share the same occlusion duration), and also constrain the problem difficulty.
