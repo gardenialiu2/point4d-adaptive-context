@@ -232,10 +232,10 @@ These runs exist and are not part of this record. The report can say they were e
 | Item | Path |
 | --- | --- |
 | This record | `docs/FINAL_PROJECT_STATUS.md` |
-| Method and validation write-up | `docs/GAME_PLAN_2026-11-30.md` |
-| Test handoff the tables follow | `docs/TEST_HANDOFF_2026-11-30.md` |
+| Method and validation write-up | `docs/experiment-log/GAME_PLAN_2026-11-30.md` |
+| Test handoff the tables follow | `docs/experiment-log/TEST_HANDOFF_2026-11-30.md` |
 | Deployed tree | `configs/validation-2026-11-30/median_tree/` |
 | Validation rows | `results/validation-5-2026-11-30/summary.json` |
 | Test, tree and fixed 48 | `results/test-13-1000-2026-11-30/summary.json` |
 | Test, fixed 64 | `results/test-13-1000-fixed64-2026-11-30/summary.json` |
-| Storage map, including Overleaf | `docs/WHERE_RESULTS_LIVE.md` |
+| Report source and PDF | `report/main.tex`, `report/final_report.pdf` |
