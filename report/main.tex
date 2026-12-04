@@ -1,110 +1,507 @@
 \documentclass[sigconf,nonacm]{acmart}
-
-% CS2883 final report. ACM conference layout (sigconf).
-% The body, from the abstract through the conclusion, is the four-page limit.
-% References, contributions, and the AI acknowledgement come after that limit.
-% Each italic paragraph is a prompt. Delete it and write that section yourselves.
-% Add your emails. Do not fill the results table until a run has been measured.
-
-\title{Robust 3D Point Tracking: Learning Dynamic Chunk Sizes for Occlusion}
-
+% Revised against the final median-tree policy and November 30 test artifacts.
+% Main text through the conclusion must fit within four pages.
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+% Automatic last-page balancing can discard late appendix floats.
+\AtBeginDocument{\let\balance\relax}
+\definecolor{clin}{RGB}{31,119,180}
+\definecolor{ctree}{RGB}{180,58,50}
+\definecolor{c64}{RGB}{45,45,45}
+\definecolor{cgood}{RGB}{47,125,109}
+\usepackage{colortbl}
+\setlength{\emergencystretch}{1.5em}
+\title{Adaptive Temporal Chunking for 3D Point Tracking with Point4D}
+\subtitle{CS 2883R Final Project}
 \author{Gardenia Liu}
-\email{add-email@domain.edu}
-\affiliation{%
-  \institution{CS2883}
-  \country{}
-}
-
+\email{gardenialiu@college.harvard.edu}
+\affiliation{\institution{Harvard University}\city{Cambridge}\state{Massachusetts}\country{USA}}
 \author{Vivian Hui}
-\email{add-email@domain.edu}
-\affiliation{%
-  \institution{CS2883}
-  \country{}
-}
-
+\email{vivianhui@college.harvard.edu}
+\affiliation{\institution{Harvard University}\city{Cambridge}\state{Massachusetts}\country{USA}}
 \renewcommand{\shortauthors}{Liu and Hui}
 
 \begin{abstract}
-Replace this paragraph with a short summary. A reader should be able to see the motivation and the main idea without reading the rest of the paper.
+Point4D reconstructs long-range 3D point trajectories by processing videos in overlapping chunks and propagating predictions between them. In this paper we focus on chunk lengths because they determine how many frames are processed together, which shapes both the temporal context available for tracking and the cost of inference. For example, longer chunks may help resolve occlusions and reduce the number of handoffs between chunks, but require more computation. This motivates choosing chunk length based on video content. We propose an adaptive scheduler that uses features from the current tracking state of Point4D to predict the tracking error of each candidate chunk length, and then select the most promising next chunk length. We evaluate our adaptive scheduler on 11 held-out PointOdyssey test videos, and find that our scheduler reduces tracking error relative to Point4D's default of fixed 48-frame chunks (fixed-48) on six of the eleven. Its mean tracking error is 1.5\% worse than fixed-48's, and its largest losses come from two views of a dance scene with repetitive motion and heavy occlusion. In a post hoc analysis excluding that scene, the scheduler reduces mean endpoint error by 5.6\%, comparable to a 5.5\% ``oracle'' gain found on 20 decision points from separate development videos. Our findings suggest that an adaptive scheduler has the potential to improve on a fixed-48 chunk length, but consistent gains on unseen videos will likely require richer signals, such as occlusion and motion-periodicity features, and more varied training data.
 \end{abstract}
-
-\keywords{3D point tracking, chunk length, occlusion}
-
+\keywords{3D point tracking, temporal context, occlusion, inference-time scheduling}
+\captionsetup{labelfont=bf,textfont=normalfont}
+\captionsetup[figure]{skip=8pt}
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 4pt}
 \begin{document}
-
 \maketitle
 
 \section{Research Goal and Problem Statement}
-Long-range 3D point tracking follows a physical point through a video after it is occluded or leaves the camera view. Point4D does this with 3D queries rather than 2D pixels~\cite{jeon2026point4d}. It splits the video into overlapping chunks, aligns neighboring reconstructions, and carries each point into the next chunk as a 3D query together with an appearance descriptor taken from a frame where the point was visible. A track can therefore continue when the point is hidden at a boundary.
-
-The encoder still represents only the current chunk. If a point stays occluded or out of frame for that entire chunk, the chunk has no observation of the point, and the predicted 3D position can become unreliable. Error in depth and in the alignment between chunks can also accumulate. A longer chunk can place the last visible observation and the reappearance inside one window, so a single forward pass sees evidence on both sides of the gap. The extra frames cost memory and computation. Where the point stays visible and easy to follow, that extra context may add little.
-
-The question from our proposal is whether a learned scheduler can improve tracking through occlusion by choosing the chunk length, without paying the cost of always using a long chunk. The experiment we will run first holds Point4D frozen. The overlap stays at eight frames, the overlap used in Point4D's published long-video protocol. The first comparison runs the same videos and the same points at a fixed 48-frame chunk and a fixed 64-frame chunk, beginning with points on one moving object, and scores both on the same frames. We will record 3D error, accuracy at the distance thresholds used by Point4D, survival, error after a point becomes visible again, runtime, and memory. The outcome of interest is whether 64 helps, hurts, or changes little, and what it costs. A learned scheduler is a later step, and only if that comparison shows that the benefit of 64 varies across intervals. No number in this report is a measured improvement.
+Point4D~\cite{jeon2026point4d} tracks points in 3D across long videos by processing overlapping chunks and using the predicted 3D endpoints from each chunk to initialize tracking in the next. When a point remains hidden throughout an entire chunk, the model must predict its trajectory without directly observing it, potentially introducing errors that carry into later chunks. A longer chunk may capture the point's reappearance, but also may require more memory and runtime (Figure~\ref{fig:problem}). Current chunked trackers, including Point4D, fix their chunk length in advance for every video, so it cannot respond to how hard a stretch of video is to track.
 
 \begin{figure}[t]
-  \centering
-  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
-    Problem figure\\[0.4em]
-    \small Replace this box.\vspace{1.15in}}}
-  \caption{Add a figure that shows the problem setting, where a fixed chunk fails, or the intuition for using a longer chunk. Suggested content: a point hidden for part of a 48-frame window and visible again inside a 64-frame window.}
-  \Description{Placeholder box for the problem-setting figure.}
-  \label{fig:problem}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\colorlet{fix}{orange!60!brown}
+\colorlet{ada}{teal!80!black}
+\draw[fill=black!3,draw=black!25] (0,0) rectangle ++(0.8,0.6);
+\draw[black!20] (0.06,0.09)--++(0.68,0);
+\fill[black!45] (0.30,0.09) rectangle ++(0.2,0.43);
+\draw[fill=black!3,draw=black!25] (1,0) rectangle ++(0.8,0.6);
+\draw[black!20] (1.06,0.09)--++(0.68,0);
+\fill[black!45] (1.30,0.09) rectangle ++(0.2,0.43);
+\draw[fill=black!3,draw=black!25] (2,0) rectangle ++(0.8,0.6);
+\draw[black!20] (2.06,0.09)--++(0.68,0);
+\fill[black!45] (2.30,0.09) rectangle ++(0.2,0.43);
+\draw[fill=black!3,draw=black!25] (3,0) rectangle ++(0.8,0.6);
+\draw[black!20] (3.06,0.09)--++(0.68,0);
+\fill[black!45] (3.30,0.09) rectangle ++(0.2,0.43);
+\draw[fill=black!3,draw=black!25] (4,0) rectangle ++(0.8,0.6);
+\draw[black!20] (4.06,0.09)--++(0.68,0);
+\fill[black!45] (4.30,0.09) rectangle ++(0.2,0.43);
+\draw[fill=black!3,draw=black!25] (5,0) rectangle ++(0.8,0.6);
+\draw[black!20] (5.06,0.09)--++(0.68,0);
+\fill[black!45] (5.30,0.09) rectangle ++(0.2,0.43);
+\fill[ada] (0.15,0.22) circle (0.065);
+\fill[ada] (5.65,0.22) circle (0.065);
+\node[ada,font=\scriptsize\bfseries] at (0.4,0.8) {Visible};
+\node[black!65,font=\scriptsize\bfseries] at (2.9,0.8) {Hidden behind obstacle};
+\node[ada,font=\scriptsize\bfseries] at (5.4,0.8) {Visible again};
+\node[anchor=east,fix,font=\scriptsize\bfseries] at (-0.08,-0.4) {Fixed 48};
+\draw[fill=gray!15,draw=none] (0,-0.58) rectangle (1.8,-0.22);
+\draw[fill=fix!25,draw=fix,line width=0.8pt] (2,-0.58) rectangle (3.8,-0.22);
+\draw[fill=gray!15,draw=none] (4,-0.58) rectangle (5.8,-0.22);
+\node at (0.9,-0.4) {chunk 1};
+\node[fix!80!black] at (2.9,-0.4) {never sees point};
+\node at (4.9,-0.4) {chunk 3};
+\node[anchor=east,ada,font=\scriptsize\bfseries] at (-0.08,-1.0) {Adaptive};
+\draw[fill=gray!15,draw=none] (0,-1.18) rectangle (1.8,-0.82);
+\draw[fill=ada!20,draw=ada,line width=0.8pt] (2,-1.18) rectangle (5.8,-0.82);
+\node at (0.9,-1.0) {chunk 1};
+\node[ada] at (3.9,-1.0) {longer chunk reaches reappearance};
+\draw[->,black!50] (0,-1.42)--(5.8,-1.42) node[right] {time};
+\end{tikzpicture}
+\caption{A fixed 48-frame chunk can miss a hidden point entirely; a longer chunk reaches its reappearance.}\label{fig:problem}
+\Description{Six frames show a point that is visible, then hidden behind an obstacle for four frames, then visible again. With fixed 48-frame chunks, the second chunk lies entirely within the hidden frames. With an adaptive schedule, the second chunk is longer and extends to the frames where the point is visible again.}
 \end{figure}
 
-\section{Relationship to Prior Work}
-Long-term point tracking has usually fixed the temporal window and trained the tracker. PointOdyssey supplies long synthetic videos with ground-truth 3D trajectories and visibility, and PIPs++, introduced there, widens the temporal window of PIPs and keeps the wider window fixed~\cite{zheng2023pointodyssey}. CoTracker keeps a short causal window, passes tracks from one window into the next, and trains that recurrence so a point can be followed through an occlusion longer than one window~\cite{karaev2024cotracker}. In both cases the window length belongs to the trained model.
+We ask whether recent tracking confidence and motion can identify when to change the next chunk's length. Our objective is to improve on Point4D's default of fixed 48-frame chunks (fixed-48) without using a costly long chunk throughout the video. We keep Point4D weights and the overlap between chunks fixed.
 
-3D point tracking changes the space in which those updates run. SpatialTracker lifts pixels with a monocular depth estimate, stores each frame as a triplane, and iteratively updates 3D trajectories~\cite{xiao2024spatialtracker}. TAPIP3D lifts video features into a camera-stabilized 3D feature cloud and refines trajectories inside a fixed-length sliding window~\cite{zhang2025tapip3d}. SpatialTrackerV2 estimates depth, camera motion, and point motion together, and separates camera ego-motion from object motion~\cite{xiao2025spatialtrackerv2}. These models can follow a point that is temporarily hidden by reasoning in 3D. Each one is a trained tracker, and each one uses a temporal window set with the architecture.
+\section{Related Work}
+\textbf{Long-range point tracking.} Long-range point tracking estimates point trajectories across video frames, including through occlusions~\cite{doersch2022tapvid}. To handle long videos, CoTracker and 3D trackers such as SpatialTracker and TAPIP3D process them in overlapping, fixed-length windows and carry tracks from one window to the next~\cite{karaev2024cotracker,xiao2024spatialtracker,zhang2025tapip3d}. Point4D, the tracker we build on, follows the same chunked design but passes each point's predicted 3D endpoint to the next chunk, so a point need not be visible at a chunk boundary~\cite{jeon2026point4d}. 
+\\\\
+\textbf{Temporal context in video models.} Several works show that seeing more of a video at once helps. For example, in action recognition, increasing the temporal extent of convolutions improves accuracy~\cite{varol2018ltc}, and long-term feature banks add information from beyond a short clip~\cite{wu2019lfb}. In point tracking, PIPs++ widens the 8-frame temporal window of PIPs and improves accuracy on PointOdyssey~\cite{zheng2023pointodyssey} and on real-world benchmarks. Though longer context also costs memory and time, which is why MeMViT caches features from earlier clips instead of processing more frames at once~\cite{wu2022memvit}.
+\\\\
+\textbf{Adaptive computation.} Adaptive methods decide at inference time what input to process. For example, AdaFrame's learned policy picks which video frame to look at next and stops once confident, classifying a video from a few frames~\cite{wu2019adaframe}. In robotics, EyeRobot learns where to point a movable camera so its views help a manipulation task~\cite{kerr2025eyerobot}. Our scheduler applies the same idea to chunk length for point tracking, using only summaries of a frozen tracker's own predictions.
 
-Feed-forward 4D reconstruction predicts dense geometry and motion on a short clip, then has to be extended to a long video. V-DPM carries dynamic point maps from image pairs to a video window, so one short clip yields depth and scene motion together~\cite{sucar2026vdpm}. Point4D is built for the long video. A shared encoder produces a scene representation, depth, and camera pose for an overlapping chunk. A decoder takes a 3D query, a target time, and a visual descriptor, and predicts the query's 3D position at that time. The predicted endpoint is aligned into the next chunk and queried again, so the handoff does not need a visible pixel~\cite{jeon2026point4d}. The published long-video protocol uses 48-frame chunks with an 8-frame overlap. The same paper evaluates single chunks of up to 64 frames and measures how runtime grows with the frame count. That leaves open whether, on chained tracks, 64 recovers an occluded point more accurately than 48. The limitation stated for the handoff is the one this project starts from: a point hidden for an entire chunk has no supporting evidence in that chunk, so its predicted position can be unreliable. LongDPM also cuts a long monocular video into overlapping chunks and keeps a frozen short-window reconstructor. Its contribution is confidence-weighted registration of the overlap and association of dynamic identities across boundaries. The long-sequence setting it reports uses 16-frame chunks and a 4-frame overlap~\cite{xu2026longdpm}. Both methods run with one chosen chunk length.
+\section{Method}\label{sec:method}
 
-Other work adapts temporal context inside a model that is trained for that purpose. TAPTRv3 attends over past frames and reweights the attention by predicted visibility, so frames where the point is hidden contribute less to a long 2D track~\cite{qu2026taptrv3}. LoGeR reconstructs very long video by running a short bidirectional geometry model on chunks and passing a hybrid memory across the boundaries. Its formulation allows a chunk to hold a variable number of frames, and its measurements show that runtime and memory scale with that length. The length is a setting for geometric consistency and compute. LoGeR is a geometry model, and it does not choose a chunk length at each boundary in order to recover an occluded 3D point with a frozen tracker~\cite{zhang2026loger}.
-
-This project asks whether the chunk length passed to a frozen Point4D should change. The weights stay frozen, and the overlap stays at eight frames. The first experiment compares a fixed 48-frame chunk with a fixed 64-frame chunk on the same points and the same later frames. A learned scheduler is the next step only if the benefit of 64 varies. A new tracker, a new alignment method, or a new memory would answer a different question.
-
-\section{Method}
-\textit{Explain the idea in your own words. Point4D stays frozen. Overlap stays at eight frames. Describe the two decision times: choose 48 or 64 before a run, or run 48 and then accept it or rerun 64 from the same saved state. A learned scheduler is a later step, and only if the 48-versus-64 comparison shows that the longer chunk sometimes helps and sometimes does not. Say what you expect to measure: 3D error, accuracy within the Point4D distance thresholds, survival, error after a point becomes visible again, runtime, and memory. Do not describe an unmeasured change as an improvement.}
+ After each chunk, our scheduler picks the next chunk's length from the set $\mathcal{L}$ of 32, 48, 64, 80, 96 and 128 frames. This enables a video to apply mixed length chunks whereas Point4D and our fixed baseline repeats the same chunk length (Figure~\ref{fig:schedules}). Note that Point4D was trained on chunks of 16--64 frames~\cite{jeon2026point4d}, so 32 and 64 are shorter and longer options within that range, while 80, 96 and 128 test chunk sizes that use more frames than the model saw in training.
 
 \begin{figure}[t]
-  \centering
-  \fbox{\parbox{0.92\linewidth}{\centering\vspace{1.15in}%
-    Method figure\\[0.4em]
-    \small Replace this box.\vspace{1.15in}}}
-  \caption{Add a figure of the method. Suggested content: a video split into overlapping chunks, a saved state at the boundary, and the two choices of 48 and 64 frames scored on the same later frames.}
-  \Description{Placeholder box for the method figure.}
-  \label{fig:method}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\node[anchor=east,font=\scriptsize\bfseries] at (-0.1,1.2) {Fixed 48};
+\node[anchor=east,font=\scriptsize\bfseries] at (-0.1,0.6) {Fixed 96};
+\node[anchor=east,font=\scriptsize\bfseries,teal!70!black] at (-0.1,0) {Scheduler};
+\node[black!60] at (2.448,1.65) {Same frames};
+\draw[fill=gray!20,draw=none] (0.000,0.98) rectangle (0.776,1.42);
+\node[] at (0.388,1.2) {48};
+\draw[fill=gray!20,draw=none] (0.816,0.98) rectangle (1.592,1.42);
+\node[] at (1.204,1.2) {48};
+\draw[fill=gray!20,draw=none] (1.632,0.98) rectangle (2.408,1.42);
+\node[] at (2.020,1.2) {48};
+\draw[fill=gray!20,draw=none] (2.448,0.98) rectangle (3.224,1.42);
+\node[] at (2.836,1.2) {48};
+\draw[fill=gray!20,draw=none] (3.264,0.98) rectangle (4.040,1.42);
+\node[] at (3.652,1.2) {48};
+\draw[fill=gray!20,draw=none] (4.080,0.98) rectangle (4.856,1.42);
+\node[] at (4.468,1.2) {48};
+\draw[fill=teal!8,draw=none] (0.000,0.38) rectangle (1.592,0.82);
+\node[] at (0.796,0.6) {96};
+\draw[fill=teal!8,draw=none] (1.632,0.38) rectangle (3.224,0.82);
+\node[] at (2.428,0.6) {96};
+\draw[fill=teal!8,draw=none] (3.264,0.38) rectangle (4.856,0.82);
+\node[] at (4.060,0.6) {96};
+\draw[fill=teal!70!black,draw=none] (0.000,-0.22) rectangle (0.776,0.22);
+\node[white,font=\scriptsize\bfseries] at (0.388,0) {48};
+\draw[fill=teal!70!black,draw=none] (0.816,-0.22) rectangle (1.320,0.22);
+\node[white,font=\scriptsize\bfseries] at (1.068,0) {32};
+\draw[fill=teal!70!black,draw=none] (1.360,-0.22) rectangle (2.952,0.22);
+\node[white,font=\scriptsize\bfseries] at (2.156,0) {96};
+\draw[fill=teal!70!black,draw=none] (2.992,-0.22) rectangle (3.768,0.22);
+\node[white,font=\scriptsize\bfseries] at (3.380,0) {48};
+\draw[fill=teal!70!black,draw=none] (3.808,-0.22) rectangle (4.856,0.22);
+\node[white,font=\scriptsize\bfseries] at (4.332,0) {64};
+\draw[black!60] (4.856,1.2)--++(0.15,0) (4.856,0.6)--++(0.15,0) (4.856,0)--++(0.15,0);
+\draw[black!60] (5.006,0)--(5.006,1.2);
+\draw[-{Stealth[length=3pt]},teal!70!black,line width=1.2pt] (5.006,0.6)--++(0.3,0);
+\node[draw=teal!70!black,fill=teal!6,rounded corners=4pt,align=center,minimum height=1.3cm,anchor=west] at (5.346,0.6) {Tracking error\\Runtime\\Memory};
+\end{tikzpicture}
+\caption{Fixed schedules versus an illustrative adaptive one.}\label{fig:schedules}
+\Description{Three rows of chunks covering the same frames. Fixed 48 has six 48-frame chunks, fixed 96 has three 96-frame chunks, and the scheduler row has chunks of 48, 32, 96, 48 and 64 frames. All three feed into a box listing tracking error, runtime and memory.}
 \end{figure}
+
+\subsection{Features and Candidate Schedulers}\label{sec:candidates}
+\textbf{Features.} After each chunk, the scheduler summarizes how tracking went. This includes how confident Point4D was (median and 25th-percentile confidence), how fast the points moved, whether confidence dropped during the chunk, and how much the chunk disagreed with the previous one where they overlap. It uses these five summaries for the current chunk and the two before it, along with the lengths chosen for those earlier chunks. All inputs come from the predictions Point4D has already made. We also tested five extra features derived from these summaries which include relative confidence spread, overlap relative to motion, and the changes in confidence, overlap and speed.
+
+\textbf{Candidate schedulers.} Every scheduler predicts, for each allowed length $L$, the error gap $\Delta E(L)$: how much higher or lower the tracking error would be if the next chunk used $L$ instead of 48. We varied the predictor (linear regression or a regression tree), the length options (32, 48 and 64, or all six), the inputs (the five summaries alone, or with the extra features), and, for trees, whether each leaf predicts the mean or the median of its training examples. We also tested two rules applied after prediction. The first adds a runtime penalty,
+\begin{equation}
+L^*=\arg\min_{L\in\mathcal{L}}\left[\widehat{\Delta E}(L)+\lambda\overline{T}(L)\right],
+\end{equation}
+where $\overline{T}(L)$ is the average training runtime of choosing $L$ (the candidate chunk plus its fixed-48 continuation) and $\lambda$, in meters per second, trades error for time. The second keeps 48 unless another length is predicted to be at least 5\,cm better. Together these give 36 settings.
+
+\textbf{Running the scheduler.} Every video starts with a 48-frame chunk. After each chunk, the scheduler uses summaries of the completed chunks to predict the error gap for each candidate length, then applies the setting's selection rule, including any runtime penalty or minimum improvement requirement. The chosen length is shared by all query points, and inference runs only that length. Fixed baselines use their stated length from the first chunk.
+
+\subsection{Training Labels}\label{sec:train}
+ 
+\textbf{Data.}  We build training data from PointOdyssey, a synthetic dataset of long videos of animated humans, animals and robots in realistic scenes, with ground-truth 3D trajectories and visibility for every tracked point~\cite{zheng2023pointodyssey}. We use up to the first 1,000 frames of nine videos from PointOdyssey's official training split: \texttt{ani11\_new\_f}, \texttt{ani18\_new\_f}, \texttt{ani6\_new\_}, \texttt{ani\_new\_}, \texttt{animal8}, \texttt{cab\_h\_bench\_3rd}, \texttt{footlab\_ego1}, \texttt{kitchen\_gfloor\_ego2}, and \texttt{scene\_j716\_3rd}. This gives us 88 examples. 
+
+We first track a video with fixed 48-frame chunks and save the tracker's state after 2, 4, \ldots, 20 chunks. Each chunk moves forward 40 frames in the video because there is an 8 frame overlap, so the next chunk would start at frame 80, 160, \ldots, 800. Each of these starting points is a decision boundary. From each saved state, we run the next chunk once with every candidate length, then finish the video at fixed 48 up to the last annotated frame at or before frame 999 (Figure~\ref{fig:sched}).
+
+To compare schedulers before running whole videos, we label 20 more boundaries the same way, ten saved states each from \texttt{ani1\_new\_f} and \texttt{ani16\_new\_}, which are two videos from PointOdyssey's official validation split. We also use them to measure the oracle in Section~\ref{sec:oracle}.
+
+\textbf{Shared scoring interval.} All branches are scored on the same frames and query points. For example, if the saved state covers frames up to 167, the next chunk starts at frame 160. From there, a 32-frame choice covers frames 160--191 and a 128-frame choice covers frames 160--287. We then score every branch on frames 168--999, excluding the overlap frames 160--167 that were tracked before the choice. Because every branch starts from the same state and is scored over the same frames, the error difference reflects only the length chosen at that point, including its effect on later tracking.
+
+\textbf{Prediction target.} The target is the error gap:
+\begin{equation}
+\Delta E_b(L)=E_b(L)-E_b(48),\qquad L\in\mathcal{L},
+\end{equation}
+where $E_b$ is the mean 3D endpoint error (EPE) at boundary $b$. EPE is calculated by taking the mean distance in meters between predicted and ground-truth 3D point positions over the shared scoring interval. A negative gap favors $L$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{9.5}\selectfont]
+\def\xa{1.0}\def\xb{7.4}
+\node[anchor=south west,text=black!70] at (\xa-0.08,1.45) {Next chunk length (frames)};
+\foreach \y/\len in {1.15/32,0.7/48,0.25/64,-0.2/80,-0.65/96,-1.1/128} {
+  \node[anchor=east] at (\xa-0.1,\y) {\len};
+  \fill[clin!12] (\xa,\y-0.14) rectangle (\xb,\y+0.14);
+  \fill[ctree!70] (\xa,\y-0.14) rectangle (\xa+\len*0.0135,\y+0.14);
+  \fill[black!35] (\xa,\y-0.14) rectangle (\xa+8*0.0135,\y+0.14);
+  \draw[black!35,line width=0.3pt] (\xa,\y-0.14) rectangle (\xb,\y+0.14);
+}
+\draw[black!60,line width=0.4pt] (\xa,-1.42)--(\xb,-1.42);
+\foreach \x/\t in {\xa/160,\xb/999} {\draw[black!60] (\x,-1.42)--(\x,-1.5); \node[below,text=black!70] at (\x,-1.48) {\t};}
+\node[below,text=black!70] at (4.2,-1.48) {frame};
+\draw[decorate,decoration={brace,amplitude=3pt},black!60] (\xb+0.1,1.29)--(\xb+0.1,-1.24);
+\node[anchor=west,align=left,text=black!80] at (\xb+0.2,0.02) {$E(L)$ on\\168--999};
+\fill[black!35] (0.6,-2.15) rectangle (0.85,-1.95); \node[anchor=west] at (0.9,-2.05) {overlap};
+\fill[ctree!70] (2.2,-2.15) rectangle (2.45,-1.95); \node[anchor=west] at (2.5,-2.05) {candidate chunk};
+\fill[clin!12] (4.65,-2.15) rectangle (4.9,-1.95); \draw[black!35,line width=0.3pt] (4.65,-2.15) rectangle (4.9,-1.95); \node[anchor=west] at (4.95,-2.05) {fixed-48 continuation};
+\end{tikzpicture}
+\caption{One training example: from the same saved state, each candidate length runs one chunk, then continues at fixed 48; all branches are scored on the same frames.}
+\Description{A saved Point4D state branches into six runs whose first chunk is 32, 48, 64, 80, 96 or 128 frames, each followed by fixed-48 chunks. Each run's tracking error is measured over all new frames and compared with fixed 48.}
+\label{fig:sched}
+\end{figure}
+
+\subsection{Expected Results}\label{sec:expected}
+Before running experiments, we expected longer chunks to help on some stretches of video, such as long occlusions, and shorter chunks to cost little accuracy on easier stretches while saving runtime. An adaptive scheduler that can tell these cases apart could get the benefits of both by choosing longer chunks only where they help and shorter ones elsewhere, so that it improves accuracy over fixed 48 while keeping a similar average runtime.
 
 \section{Experimental Results}
-\textit{Put early measurements here when they exist. Until then, describe the first experiment and leave the numbers blank. The first comparison is the same videos and the same points, run at a fixed 48 and a fixed 64. Score both on the same frames. Report whether the longer chunk helps, hurts, or changes little, and report the cost. A learned scheduler does not belong in this section yet.}
+\subsection{Protocol and Metrics}\label{sec:protocol}
+\textbf{Inference setup.} Table~\ref{tab:protocol} summarizes the data used at each stage. All of our final rollouts use frozen Point4D weights, images resized to $294\times518$, eight-frame overlap, and random seed zero. We score 11 clips from the PointOdyssey official test split.
+
+\textbf{Query selection.} To select the points to track for each evaluated temporal extent, we choose from initially visible, valid, finite, in-bounds points in front of the camera. We rank eligible points by summed ground-truth 3D displacement over valid consecutive frames and retain up to 32 highest-motion points. This selection uses ground-truth motion from the whole clip.
+
+\textbf{Error metric.} Each clip is scored separately with EPE. Because a monocular tracker cannot recover absolute scale, we rescale each clip's predictions by a single median factor fitted to ground truth before scoring.
+
+\textbf{Computational cost.} All validation and test runs use one RTX A6000 GPU, with a single run per clip and policy. Runtime is the time spent tracking, excluding model loading and saving outputs. Memory is the GPU memory used by each chunk, averaged over the run and then across clips.
 
 \begin{table}[t]
-  \caption{Fixed chunk length on the same videos. Enter a number only after that run has been measured.}
-  \label{tab:fixed}
-  \begin{tabular}{lccc}
-    \toprule
-    Schedule & EPE (m) & APD (\%) & Runtime (s) \\
-    \midrule
-    Fixed 48 & -- & -- & -- \\
-    Fixed 64 & -- & -- & -- \\
-    \bottomrule
-  \end{tabular}
+\caption{Data used at each stage (clip lists in Appendix~\ref{app:protocol}).}\label{tab:protocol}
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrlc}\toprule
+Set & Videos & Frames & Role & Sec.\\\midrule
+Fixed-length sweep & 5 & 1,000 & Compare fixed lengths & \ref{sec:sweep}\\
+Training & 9 & $\leq1{,}000$ & Fit the tree (88 examples) & \ref{sec:train}\\
+Dev.\ decision points & 2 & 1,000 & Compare models; oracle & \ref{sec:train}\\
+Rollout validation & 5 & 200 & Select final policy & \ref{sec:validation}\\
+Test split & 11 & 1,000 & Evaluate final policy & \ref{sec:test}\\\bottomrule
+\end{tabular}
 \end{table}
 
-\section{Conclusion}
-\textit{Summarize the project, its limits, and what should happen next. Name what is deferred: a learned scheduler, adaptive overlap, a separate schedule for every point, and backward repair.}
+\subsection{Fixed-Length Sweep}\label{sec:sweep}
+ We first ran every fixed length on the first 1,000 frames of five scenes (Table~\ref{tab:sweep}). The sweep uses the same settings and scorer as our main experiments, except that its 32 query points are spread evenly over the first frame instead of chosen as the fastest-moving points. Fixed 64 has the lowest mean error, and longer context generally reduces error. In four of the five scenes the best length is 64 frames or more. The trend is not consistent, however, and the best length differs across scenes. Median runtime per chunk grows faster than linearly with length, and average memory per chunk grows roughly linearly, from 11.5\,GiB at 32 frames to 29.0\,GiB at 128 (Figure~\ref{fig:chunkcost}). This tradeoff between accuracy and costs motivated an adaptive scheduler.
 
+\begin{table}[t]
+\caption{Fixed-length EPE (m) on five scenes. Bold: lowest per row; green/red: lower/higher than fixed 48.}\label{tab:sweep}
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrrrr}\toprule
+Scene & 32 & 48 & 64 & 80 & 96 & 128\\\midrule
+\texttt{ani10} (animal) & \cellcolor{ctree!6}1.924 & \cellcolor{black!6}\textbf{1.864} & \cellcolor{ctree!18}2.049 & \cellcolor{ctree!8}1.947 & \cellcolor{ctree!23}2.099 & \cellcolor{ctree!14}2.006\\
+\texttt{ani14} (animal) & \cellcolor{ctree!4}2.353 & \cellcolor{black!6}2.312 & \cellcolor{cgood!35}1.857 & \cellcolor{cgood!49}1.687 & \cellcolor{cgood!50}\textbf{1.669} & \cellcolor{cgood!29}1.942\\
+\texttt{cnb0215} (human) & \cellcolor{ctree!53}0.403 & \cellcolor{black!6}0.312 & \cellcolor{cgood!20}0.277 & \cellcolor{cgood!36}0.249 & \cellcolor{cgood!27}0.265 & \cellcolor{cgood!55}\textbf{0.210}\\
+\texttt{egobody} (human) & \cellcolor{ctree!4}2.573 & \cellcolor{black!6}2.538 & \cellcolor{ctree!6}2.621 & \cellcolor{ctree!49}3.223 & \cellcolor{ctree!54}3.298 & \cellcolor{cgood!15}\textbf{2.333}\\
+\texttt{r1} (robot) & \cellcolor{cgood!4}7.983 & \cellcolor{black!6}8.069 & \cellcolor{cgood!7}\textbf{7.760} & \cellcolor{cgood!4}7.947 & \cellcolor{cgood!4}7.999 & \cellcolor{ctree!4}8.168\\\midrule
+\textbf{Mean} & \cellcolor{ctree!4}3.047 & \cellcolor{black!6}3.019 & \cellcolor{cgood!6}\textbf{2.913} & \cellcolor{cgood!2}3.010 & \cellcolor{ctree!4}3.066 & \cellcolor{cgood!5}2.932\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.54\linewidth, height=3.6cm, bar width=6pt,
+  symbolic x coords={32,48,64,80,96,128}, xtick=data,
+  xlabel={Chunk length}, ylabel={Runtime (s)}, ymin=0, ymax=25,
+  axis x line*=bottom, axis y line*=left,
+  nodes near coords, nodes near coords style={font=\tiny},
+  every axis label/.style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xlabel style={yshift=2pt}, ylabel style={yshift=-4pt}, enlarge x limits=0.12]
+\addplot[fill=gray!50, draw=black] coordinates {(32,3.1) (48,5.0) (64,7.2) (80,9.7) (96,12.7) (128,20.9)};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.54\linewidth, height=3.6cm, bar width=6pt,
+  symbolic x coords={32,48,64,80,96,128}, xtick=data,
+  xlabel={Chunk length}, ylabel={Memory (GiB)}, ymin=0, ymax=35,
+  axis x line*=bottom, axis y line*=left,
+  nodes near coords, nodes near coords style={font=\tiny},
+  every axis label/.style={font=\scriptsize}, tick label style={font=\scriptsize},
+  xlabel style={yshift=2pt}, ylabel style={yshift=-4pt}, enlarge x limits=0.12]
+\addplot[fill=gray!50, draw=black] coordinates {(32,11.5) (48,14.6) (64,17.5) (80,20.5) (96,23.4) (128,29.0)};
+\end{axis}
+\end{tikzpicture}
+\caption{Median runtime (left) and average memory (right) per chunk on one RTX A6000.}\label{fig:chunkcost}
+\Description{Two bar charts by chunk length 32, 48, 64, 80, 96 and 128. Median runtime: 3.1, 5.0, 7.2, 9.7, 12.7 and 20.9 seconds. Average memory: 11.5, 14.6, 17.5, 20.5, 23.4 and 29.0 GiB.}
+\end{figure}
+
+
+\subsection{Saved-State Oracle}\label{sec:oracle}
+Before testing any scheduler, we ask how much a perfect choice of chunk length could help. On the 20 saved development decision points (Section~\ref{sec:train}), an oracle looks at the measured error of all six lengths and picks the lowest one at each point. Its mean EPE is 1.690\,m, versus 1.787\,m for always choosing 48, a reduction of approximately 5.5\%. Restricting the oracle to 32, 48 and 64 gives only 1.751\,m, so most of this gain requires the longer lengths. These checkpoints are scored separately, so the gain may differ over a full video, where each choice changes the state that later choices start from.
+
+
+\subsection{Rollout Validation}\label{sec:validation}
+To choose our final scheduler, we first score all 36 candidate settings from Section~\ref{sec:candidates} on the 20 development decision points (Appendix Table~\ref{tab:dev}). The three best then run on five full 200-frame validation clips (Appendix Table~\ref{tab:validation}). Our validation clips are a subset of PointOdyssey's official validation split. We take the first clip alphabetically from each type of scene, skipping clips with more than 90\% of points hidden and the two videos already used for development (Appendix~\ref{app:protocol}). 
+
+\textbf{The selected scheduler.} The six-length tree has the lowest mean error, 1.250\,m versus 1.296\,m for fixed-48, so we freeze it for testing. It is a regression tree over all six lengths that uses the five summaries. It is small, at most three levels deep with at least eight training examples per leaf, and each leaf predicts the median gap of its training examples, which makes it less sensitive to a few extreme cases. It uses no runtime penalty ($\lambda=0$). Appendix~\ref{app:tree} gives the exact features and the six-length tree's four leaves.
+
+\subsection{Test Results}\label{sec:test}
+We run the frozen six-length tree, fixed 48 and fixed 64 on the 11 test clips (Table~\ref{tab:testmeans}; every clip is listed in Appendix~\ref{app:test}). The six-length tree has lower error than fixed 48 on 6 of the 11 clips.
+
+\begin{table}[t]
+\caption{Average test EPE (m). Percentages are relative to fixed 48. The scene row averages views of the same scene first.}\label{tab:testmeans}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Aggregation & Six-length tree & Fixed-48 & Fixed-64\\\midrule
+11 clips & 0.954 ($+$1.5\%) & 0.940 & 0.862 ($-$8.2\%)\\
+7 scenes & 1.055 ($-$1.5\%) & 1.071 & 0.981 ($-$8.4\%)\\\bottomrule
+\end{tabular}
+\end{table}
+
+The six-length tree's average error is 1.5\% higher than fixed 48's when each clip counts equally, and 1.5\% lower when views of the same scene are averaged first. Most of the six-length tree's losses come from two \texttt{dancingroom1} views (Figure~\ref{fig:differences}; Section~\ref{sec:failure}). Without the three \texttt{dancingroom1} views, the six-length tree is 5.6\% better than fixed 48.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar,bar width=4.5pt,scale only axis,width=0.67\columnwidth,height=3.9cm,
+ xmin=-0.25,xmax=0.50,ymin=-0.6,ymax=10.6,
+ ytick={0,1,2,3,4,5,6,7,8,9,10},
+ yticklabels={ani14\_new\_,seminar\_ego1,seminar\_ego2,dance1\_3rd2,anima5\_s,egobody,dance3\_3rd,cab\_e\_3rd,seminar\_3rd,dance1\_3rd,dance1\_3rd1},
+ xtick={-0.2,0,0.2,0.4},
+ tick label style={font=\fontsize{8.5}{10}\selectfont},
+ yticklabel style={text width=0.24\columnwidth,align=right,anchor=east,font=\ttfamily\fontsize{8.5}{10}\selectfont},
+ label style={font=\fontsize{8.5}{10}\selectfont},
+ xlabel={Six-length tree EPE $-$ fixed-48 EPE (m)},xmajorgrids,major grid style={black!12},
+ axis y line=left,axis x line=bottom]
+\addplot[fill=cgood!80,draw=none] coordinates {(-0.192,0) (-0.141,1) (-0.103,2) (-0.071,3) (-0.062,4) (-0.001,5)};
+\addplot[fill=ctree!75,draw=none] coordinates {(0.003,6) (0.009,7) (0.030,8) (0.227,9) (0.460,10)};
+\draw[black!65] (axis cs:0,-0.6)--(axis cs:0,10.6);
+\node[anchor=east,fill=white,inner sep=1pt,font=\fontsize{8.5}{10}\selectfont] at (axis cs:-0.012,5) {$-0.001$};
+\node[anchor=west,fill=white,inner sep=1pt,font=\fontsize{8.5}{10}\selectfont] at (axis cs:0.015,6) {$+0.003$};
+\node[anchor=west,fill=white,inner sep=1pt,font=\fontsize{8.5}{10}\selectfont] at (axis cs:0.021,7) {$+0.009$};
+\end{axis}
+\end{tikzpicture}
+\caption{Six-length tree minus fixed-48 EPE per test clip; negative favors the six-length tree. \texttt{dance1}/\texttt{dance3} abbreviate \texttt{dancingroom1}/\texttt{dancingroom3}.}
+\Description{Horizontal bars show six small-to-moderate improvements and five losses, including two dancing-room losses of 0.227 and 0.460 meters.}
+\label{fig:differences}
+\end{figure}
+
+In terms of cost, the six-length tree stays close to fixed 48: it takes 3.5\% longer and uses 6.0\% more memory, while fixed 64 takes 14.0\% longer and uses 20.4\% more memory than fixed 48 (Appendix Table~\ref{tab:cost}).
+
+\subsection{Failure Analysis}\label{sec:failure}
+On two \texttt{dancingroom1} clips that show people dancing, the six-length tree's error is 41\% and 98\% higher than fixed-48. We see two plausible explanations.
+
+\textbf{Heavy occlusion.} These two clips are the most occluded test clips. On average 77\% and 83\% of query points are hidden (Appendix Figure~\ref{fig:occlusion}). When many points are hidden, and hidden at different times, the best chunk length can differ from point to point. For example, a longer chunk may help a point that reappears later, while a shorter one may suit a point that reappears earlier. Because the scheduler chooses one length for all points, there may be no single best length to learn on such clips, and training labels that summarize all points at once give a weak, noisy signal about which length to choose. 
+
+\textbf{Repetitive cyclic motion.} We also notice that \texttt{dancingroom1} contains many repeated, back-and-forth motion patterns. On both failing clips, fixed 48 also has lower error than fixed 64 (Appendix Table~\ref{tab:testclips}), which suggests that a steady 48-frame rhythm already suits this motion. Changing the length shifts where every later chunk begins and ends, which may break this alignment with the movement and place handoffs at moments where points are harder to carry from one chunk to the next.
+
+\section{Limitations and Future Work}
+\textbf{Limitations.} Our results support adaptive chunk selection on some videos but do not show a consistent advantage over fixed-length tracking. Limited compute and budget also restricted the size of our training and test sets and the number of runs.
+\begin{itemize}
+\item \textbf{Local training versus sequential deployment.} Each training label changes one chunk length and keeps the rest at fixed 48, but at deployment the scheduler makes repeated decisions that shift later boundaries and tracking states. Thus, a locally good choice may therefore not improve the full trajectory, and the scheduler can reach histories absent from its 88 training decisions. We did this because labeling whole schedules is computationally infeasible as ten decisions over six lengths already give more than 60 million schedules.
+\item \textbf{Limited information and control.} The scheduler sees only five summaries of Point4D's predictions, not the actual video itself, so it cannot separate motion and visibility patterns that may produce similar summaries. It also picks one length for all query points, and its first decisions rely on zero-filled history.
+\item \textbf{Generalization.} We evaluate on 11 synthetic clips from seven scenes, with one run per clip and under one random seed. The six-length tree improves on six clips but loses heavily on two dancing clips (Section~\ref{sec:failure}), so the average depends on which scenes are included.
+\end{itemize}
+
+\textbf{Future work.} In the future some things we can try are to train the scheduler on its own rollouts. We could do this using reinforcement learning or by repeatedly labeling the states it reaches, which would expose it to the histories it creates at deployment. Furthermore, richer inputs, such as explicit occlusion signals, features that detect repetitive motion or lightweight image features, together with separate lengths for groups of points, could address the failures in Section~\ref{sec:failure}. Lastly, evaluating on more scenes, real videos and repeated runs, and on other chunked trackers such as CoTracker or TAPIP3D, would show how general the approach is.
+
+\section{Conclusion}
+We studied whether Point4D should change its chunk length during a video and built an adaptive scheduler that chooses each next length from summaries of Point4D's own predictions. On 11 held-out PointOdyssey test clips, the scheduler has lower error than fixed 48 on six, while its runtime and memory stay close to fixed 48's (3.5\% and 6.0\% higher). Its average error, however, is 1.5\% higher, driven by two heavily occluded dancing clips. The results are therefore mixed but still encouraging. An oracle that picks the best length at each development checkpoint reduces error by 5.5\%, and without the dancing scene the scheduler improves on fixed 48 by 5.6\%, suggesting that adapting chunk length can help. Realizing this improvement consistently will likely require richer features that capture occlusion and motion, more varied training data, and evaluation on more videos.
+
+More broadly, long-range 3D point tracking supports robotics, augmented reality and motion analysis, where compute is often limited. Also, matching inference cost to the content of a video, rather than fixing it in advance, could also apply to other models that process video in chunks or windows.
+
+\textbf{Code availability.} Code and results are available at \url{https://github.com/gardenialiu2/point4d-adaptive-context}.
+
+\clearpage
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
 \section*{Contributions}
-This section is outside the four-page limit. Say what each person did.
 \begin{itemize}
-  \item Gardenia Liu:
-  \item Vivian Hui:
+\item Gardenia Liu built the Point4D tracking pipeline, collected the training labels, and ran the fixed-length sweep.
+\item Vivian Hui built the adaptive scheduler and the scorer, and ran the validation and test evaluation.
+\item Both authors wrote the report and created the presentation slides.
 \end{itemize}
 
 \section*{AI Usage Acknowledgement}
-This section is outside the four-page limit. Cursor, using Grok, drafted the Research Goal and Problem Statement and the Relationship to Prior Work from the students' proposal, the current experiment plan, and a literature search. The citations were checked against paper titles, abstracts, and venues during that search. Gardenia Liu and Vivian Hui still need to revise both sections, confirm every citation, and decide which claims they will stand behind. The tool did not run Point4D and did not measure any result. The method, experimental results, and conclusion are still prompts for the students to write.
+We designed our experimental studies and then used AI coding assistants (OpenAI Codex, Cursor with Grok, and Claude) to help implement almost all our experimental code. We then checked the results and code to make sure code generated by AI aligned with our original methods and plans. 
+
+For this final report, after we outlined and wrote a complete rough draft, we then used AI (ChatGPT Astra) to polish various sections and to insert charts and figures properly.
+
+\FloatBarrier
+\clearpage
+\appendix
+\section{Data Splits}\label{app:protocol}
+\paragraph{Training.}
+Table~\ref{tab:trainids} lists the nine training videos and their 88 examples. Each video contributes up to ten checkpoints, after 2, 4, \ldots, 20 fixed-48 chunks. \nolinkurl{ani18_new_f} contributes eight because its last two checkpoints could not be labeled when the data were collected.
+
+\begin{table}[H]
+\caption{Training videos and their number of examples (88 in total).}\label{tab:trainids}
+\centering\small
+\begin{tabular}{lr}\toprule
+Video & Examples\\\midrule
+\nolinkurl{ani11_new_f} & 10\\
+\nolinkurl{ani18_new_f} & 8\\
+\nolinkurl{ani6_new_} & 10\\
+\nolinkurl{ani_new_} & 10\\
+\nolinkurl{animal8} & 10\\
+\nolinkurl{cab_h_bench_3rd} & 10\\
+\nolinkurl{footlab_ego1} & 10\\
+\nolinkurl{kitchen_gfloor_ego2} & 10\\
+\nolinkurl{scene_j716_3rd} & 10\\\midrule
+Total & 88\\\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rollout validation.}
+The five validation clips (Section~\ref{sec:validation}) are \nolinkurl{ani10_new_f}, \nolinkurl{cnb_dlab_0215_ego2}, \nolinkurl{egobody_3rd}, \nolinkurl{r1_new_} and \nolinkurl{scene_d78_3rd}, each truncated to its first 200 frames.
+
+\FloatBarrier
+\section{The Six-Length Tree}\label{app:tree}
+\paragraph{Features and fitting.} Each completed chunk contributes five summaries: median confidence, 25th-percentile confidence, median 3D speed, the drop in median confidence from the first to the last frame, and disagreement with the preceding chunk over their shared frames. Speed is the median across points of their mean frame-to-frame displacement. Overlap disagreement is the median across shared frames of the mean distance between the two point predictions. Confidence is a raw Point4D score, rather than a calibrated probability.
+
+The six-length tree receives these summaries for the current chunk and the two preceding chunks. Each preceding chunk also contributes its selected length divided by 128 and a presence indicator, giving 19 inputs. Missing history is filled with zeros and a presence indicator of zero; the first chunk has no previous chunk to compare with, so its overlap disagreement is also set to zero. 
+
+We fit a single multi-output regression tree whose splits minimize squared error over the six gap targets, then replace each leaf's mean target vector with its componentwise median, keeping the same splits. Table~\ref{tab:leaves} lists the four leaves. The \textit{newer} history chunk is the one before the chunk just completed, and the \textit{older} history chunk is the one before that.
+
+\begin{table}[H]
+\caption{Leaves of the six-length tree, with each leaf's median gap $E(L)-E(48)$ in cm; negative favors $L$.}\label{tab:leaves}
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{2.55cm}rrrrrrr}\toprule
+Condition & Rows & 32 & 64 & 80 & 96 & 128 & Pick\\\midrule
+1. Newer conf.\ median $\leq13.54$ & 8 & $\mathbf{-28.4}$ & $-25.8$ & $-19.0$ & $+2.0$ & $-5.0$ & 32\\
+2. Else, older overlap $\leq3.5$\,cm and current overlap $\leq3.1$\,cm & 64 & $+0.3$ & $+0.2$ & $+0.3$ & $+0.2$ & $+0.0$ & 48\\
+3. Else, older overlap $\leq3.5$\,cm and current overlap $>3.1$\,cm & 8 & $-0.9$ & $-2.3$ & $-2.7$ & $\mathbf{-24.6}$ & $-3.9$ & 96\\
+4. Else, older overlap $>3.5$\,cm & 8 & $\mathbf{-33.5}$ & $-9.4$ & $+0.8$ & $-0.9$ & $-11.0$ & 32\\\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Model Development on Saved States}\label{app:dev}
+Six models were fit on the 88 training rows: linear and tree predictors on three lengths (32, 48, 64), and five-feature and extra-feature linear and tree predictors on all six lengths. The six-length tree's median leaves reuse the splits of its mean-leaf version. Each was scored on the 20 development checkpoints with the runtime penalties and 5\,cm gate from Section~\ref{sec:candidates}, giving the 36 settings. Table~\ref{tab:dev} groups settings with identical outcomes.
+
+\begin{table}[H]
+\caption{EPE on the 20 development checkpoints (always 48: 1.787\,m; oracle: 1.690\,m).}\label{tab:dev}
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}\toprule
+Model (settings) & EPE (m) & vs 48 (cm)\\\midrule
+Six-length tree, median leaves (4) & \textbf{1.787} & 0.0\\
+Three-length tree, gate or $\lambda\geq0.05$ (6) & 1.794 & $+0.6$\\
+Extra-feature tree (4) & 1.835--1.837 & $+4.7$ to $+4.9$\\
+Six-length tree, mean leaves (4) & 1.840 & $+5.2$\\
+Six-length linear, five features (4) & 1.845--1.868 & $+5.8$ to $+8.1$\\
+Six-length linear, extra features (4) & 1.855--1.873 & $+6.7$ to $+8.6$\\
+Three-length tree, $\lambda<0.05$, no gate (2) & 1.856 & $+6.9$\\
+Three-length linear (8) & 1.858--1.868 & $+7.1$ to $+8.1$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:validation} gives the rollout-validation results (Section~\ref{sec:validation}) for the three best settings.
+
+\begin{table}[H]
+\caption{Validation EPE and runtime on five 200-frame clips.}\label{tab:validation}
+\centering\small
+\begin{tabular}{lrr}\toprule
+Policy & EPE (m) & Time (s)\\\midrule
+Six-length tree, $\lambda=0$ & \textbf{1.250} & 27.2\\
+Three-length tree, $\lambda=0.05$ & 1.323 & 25.2\\
+Extra-feature tree, $\lambda=0$ & 1.361 & 27.5\\\midrule
+Fixed-48 & 1.296 & 25.0\\
+Fixed-64 & 1.287 & 26.0\\\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Per-Clip Results for the Final Policy}\label{app:test}
+Table~\ref{tab:testclips} reports every test clip. The three \texttt{dancingroom1} clips share one room and are grouped as one scene, as are the three \texttt{seminar\_g110\_0315} views, abbreviated \texttt{seminar\_3rd}, \texttt{seminar\_ego1} and \texttt{seminar\_ego2}.
+
+\begin{table}[H]
+\caption{Per-clip test EPE (m), sorted by share of hidden points. Shaded: the two largest losses against fixed 48.}\label{tab:testclips}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+Clip & Hidden & Six-length tree & Fixed-48 & Fixed-64\\\midrule
+\rowcolor{ctree!12}\texttt{dancingroom1\_3rd1} & 83\% & 0.931 & 0.471 & 0.565\\
+\rowcolor{ctree!12}\texttt{dancingroom1\_3rd} & 77\% & 0.784 & 0.557 & 0.764\\
+\texttt{dancingroom1\_3rd2} & 63\% & 1.088 & 1.159 & 1.076\\
+\texttt{anima5\_s} & 61\% & 2.225 & 2.287 & 2.307\\
+\texttt{seminar\_ego1} & 56\% & 0.865 & 1.006 & 0.696\\
+\texttt{dancingroom3\_3rd} & 37\% & 1.116 & 1.114 & 1.160\\
+\texttt{seminar\_ego2} & 36\% & 0.318 & 0.421 & 0.210\\
+\texttt{cab\_e\_3rd} & 33\% & 0.267 & 0.258 & 0.229\\
+\texttt{egobody\_egocentric} & 32\% & 0.873 & 0.874 & 0.845\\
+\texttt{seminar\_3rd} & 29\% & 0.678 & 0.648 & 0.613\\
+\texttt{ani14\_new\_} & 21\% & 1.349 & 1.542 & 1.018\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cost} gives the average runtime and memory per test clip (Section~\ref{sec:test}).
+
+\begin{table}[H]
+\caption{Average runtime and memory per test clip on one RTX A6000. Percentages are relative to fixed 48.}\label{tab:cost}
+\centering\small
+\begin{tabular}{lrr}\toprule
+Policy & Time (s) & Memory (GiB)\\\midrule
+Six-length tree & 128.2 ($+$3.5\%) & 15.41 ($+$6.0\%)\\
+Fixed-48 & 123.8 & 14.54\\
+Fixed-64 & 141.1 ($+$14.0\%) & 17.51 ($+$20.4\%)\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[scale only axis,width=0.78\columnwidth,height=3.2cm,
+ xmin=15,xmax=90,ymin=-0.25,ymax=0.52,
+ xlabel={Query-point observations hidden (\%)},ylabel={Six-length tree $-$ fixed-48 (m)},
+ tick label style={font=\fontsize{8}{9}\selectfont},label style={font=\fontsize{8.5}{10}\selectfont},
+ xmajorgrids,ymajorgrids,major grid style={black!12},axis x line=bottom,axis y line=left]
+\draw[black!55] (axis cs:15,0)--(axis cs:90,0);
+\addplot[only marks,mark=*,mark size=2pt,clin] coordinates {(21,-0.192) (56,-0.141) (36,-0.103) (63,-0.071) (61,-0.062) (32,-0.001)};
+\addplot[only marks,mark=*,mark size=2pt,ctree] coordinates {(37,0.003) (33,0.009) (29,0.030) (77,0.227) (83,0.460)};
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (axis cs:75.5,0.227) {\texttt{dance1\_3rd}};
+\node[anchor=east,font=\fontsize{8}{9}\selectfont] at (axis cs:81.5,0.460) {\texttt{dance1\_3rd1}};
+\node[anchor=west,font=\fontsize{8}{9}\selectfont] at (axis cs:64.5,-0.071) {\texttt{dance1\_3rd2}};
+\end{axis}
+\end{tikzpicture}
+\caption{Share of hidden points versus six-length tree minus fixed-48 EPE per test clip. Blue: six-length tree better; red: worse.}
+\Description{Scatter plot of eleven clips. Most lie near zero. The two most occluded dancing-room clips, at 77 and 83 percent hidden, have losses of 0.23 and 0.46 meters.}
+\label{fig:occlusion}
+\end{figure}
 
 \end{document}
