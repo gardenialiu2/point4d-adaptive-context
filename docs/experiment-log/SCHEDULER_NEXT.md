@@ -4,7 +4,7 @@ Updated November 23, 2026. This work is on `main`. The [executable cost protocol
 
 ## Settled decision
 
-Choose lowest mean EPE under a primary runtime budget of 1.0× fixed-48, with predeclared secondary budgets 1.25× and 1.5×. Run all comparators through the same policy runner and callbacks, with three measured repetitions per video/configuration. Report allocated/reserved peak memory and failures separately. Do not sum per-step peaks or fit a memory penalty to the pilot clips. Exact aggregation, timing exclusions, provenance and freeze rules are in [COST_OBJECTIVE.md](COST_OBJECTIVE.md) and [cost_objective.json](../configs/cost_objective.json).
+Choose lowest mean EPE under a primary runtime budget of 1.0× fixed-48, with predeclared secondary budgets 1.25× and 1.5×. Run all comparators through the same policy runner and callbacks, with three measured repetitions per video/configuration. Report allocated/reserved peak memory and failures separately. Do not sum per-step peaks or fit a memory penalty to the pilot clips. Exact aggregation, timing exclusions, provenance and freeze rules are in [COST_OBJECTIVE.md](COST_OBJECTIVE.md) and [cost_objective.json](../../configs/cost_objective.json).
 
 Point4D stays frozen, overlap stays eight, and actions stay 32/48/64. All six development triples favor 64 under pure EPE; no accuracy-only classifier is justified by those labels. No operating point or policy has been selected from independent validation data.
 

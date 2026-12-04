@@ -9,7 +9,7 @@ Updated November 22, 2026. This is an engineering runbook, not a completed held-
 - An expanded bounded policy correctness harness: fixed32/48/64, scripted accept/extend/shorten, and seeded three-way direct/inspect-and-retry random paths. Numerical tolerances remain `atol=1e-4, rtol=1e-3`. Independent accepted-schedule replay bypasses the policy runner; every discarded pass remains charged. Legacy default behavior remains supported.
 - Explicit measurement protocol, separate same-policy warmups, three measured repeats, actual source/callback/hardware/input provenance and a run-artifact auditor feeding the runtime-budget selector. The auditor reads the actual saved files, recomputes the existing Part B score and rejects incompatible records.
 - A CPU planner that writes exact gate/run/score/audit/selection command arguments and a run index, without executing them. It validates all validation inputs before publication and predeclares the measurement order.
-- Saved 3D-track, raw-confidence and attempted-window diagnostics. Representative [robot](../results/tracking-inspection/r4/tracks-and-schedule.png) and [person](../results/tracking-inspection/d78/tracks-and-schedule.png) figures use the original fixed48 predictions. They have no RGB or ground truth, apply no scale/alignment and make no accuracy claim.
+- Saved 3D-track, raw-confidence and attempted-window diagnostics. Representative [robot](../../results/tracking-inspection/r4/tracks-and-schedule.png) and [person](../../results/tracking-inspection/d78/tracks-and-schedule.png) figures use the original fixed48 predictions. They have no RGB or ground truth, apply no scale/alignment and make no accuracy claim.
 
 ## Inputs still needed from Part B / joint review
 
@@ -46,7 +46,7 @@ The freezer preserves existing split assignments, computes actual artifact hashe
 
 ## Prepare the validation batch, without execution
 
-Review candidate definitions with Vivian before collection. [policy_batch_candidates.json](../configs/policy_batch_candidates.json) is a baseline/random blueprint, not a frozen confidence policy. [policy_measurement_protocol.json](../configs/policy_measurement_protocol.json) declares one warmup and three repetitions with matched seeds. The [cost protocol](COST_OBJECTIVE.md) defines runtime/quality aggregation and the predeclared budgets.
+Review candidate definitions with Vivian before collection. [policy_batch_candidates.json](../../configs/policy_batch_candidates.json) is a baseline/random blueprint, not a frozen confidence policy. [policy_measurement_protocol.json](../../configs/policy_measurement_protocol.json) declares one warmup and three repetitions with matched seeds. The [cost protocol](COST_OBJECTIVE.md) defines runtime/quality aggregation and the predeclared budgets.
 
 ```sh
 python3 scripts/prepare_policy_batch.py \

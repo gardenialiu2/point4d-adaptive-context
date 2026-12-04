@@ -6,7 +6,7 @@ The system that runs frozen Point4D with a chosen chunk schedule and saves relia
 
 ## Current completion status, November 22, 2026
 
-The original tasks below describe the initial 48/64 scope; the implemented development study now also includes 32. The [CPU completion review](../results/checks/part-a-completion-review.json) rechecked the saved evidence without starting a GPU or changing scores.
+The original tasks below describe the initial 48/64 scope; the implemented development study now also includes 32. The [CPU completion review](../../results/checks/part-a-completion-review.json) rechecked the saved evidence without starting a GPU or changing scores.
 
 - **Tasks 1–5: complete for the tested development batch.** Pinned setup, real inference, indexed exports, state handoff, immutable branching and six fixed baselines/six scored triples across two scenes are backed up. Three-length tracker correctness passed on both tested 120-frame inputs. This is development coverage, not general held-out completion.
 - **Task 6: CPU execution tooling complete; real expanded checks pending.** The harness now adds fixed32, scripted shortening, seeded three-way direct/inspect random, independent predicted-state schedule replay and fresh deterministic reruns. It preserves the four-case legacy default. The old legacy paths passed a real-GPU check; the expanded harness has only CPU control-flow verification so far. A runnable three-way confidence selector/settings still needs to come from Part B. A learned model is optional.
