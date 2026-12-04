@@ -18,13 +18,13 @@ Every fixed, random, confidence or learned comparator must use `scripts/run_poli
 
 Record source/checkpoint/configuration hashes, GPU/software identity, frame/query/ground-truth identities, resolution, scoring protocol, seed, decision timing, callback settings, repetition IDs, measured status and raw run/score hashes. An immutable configuration includes policy settings and stochastic seeds. Keep seeds matched across comparators. Warmups cannot become measured repetitions. Failed/OOM candidates are infeasible; incomplete repetition grids, mixed scopes or mismatched cohorts invalidate selection input. Invalid fixed-48 reference data is fatal.
 
-Use [the locked declaration](../configs/cost_objective.json) and the CPU-only selector:
+Use [the locked declaration](../../configs/cost_objective.json) and the CPU-only selector:
 
 ```sh
 python3 scripts/select_validation_policy.py --help
 ```
 
-The selector consumes canonical validation records and produces a receipt with the chosen configuration/hash for each budget. Synthetic tests establish budget logic and input rejection. It does **not** itself ingest raw tracker artifacts, supply a policy or create scene splits. The implemented `scripts/audit_validation_records.py` adapter now derives these records from actual run/result/track/pass/score files, revalidates frozen RGB/query/annotation identities and split isolation, recomputes the existing scorer and retains artifact hashes. Run the adapter before selection and keep its audit receipt; hand-written canonical rows alone are not audited measurements. Never manually relabel pilot results as validation records. See the [canonical input contract](../src/adaptive_point4d/cost_objective.py) and the explicitly synthetic example builder in [its tests](../tests/test_cost_objective.py). Completed records must also attest full valid-observation coverage, with no missing/nonfinite scored predictions; finite EPE alone is insufficient.
+The selector consumes canonical validation records and produces a receipt with the chosen configuration/hash for each budget. Synthetic tests establish budget logic and input rejection. It does **not** itself ingest raw tracker artifacts, supply a policy or create scene splits. The implemented `scripts/audit_validation_records.py` adapter now derives these records from actual run/result/track/pass/score files, revalidates frozen RGB/query/annotation identities and split isolation, recomputes the existing scorer and retains artifact hashes. Run the adapter before selection and keep its audit receipt; hand-written canonical rows alone are not audited measurements. Never manually relabel pilot results as validation records. See the [canonical input contract](../../src/adaptive_point4d/cost_objective.py) and the explicitly synthetic example builder in [its tests](../../tests/test_cost_objective.py). Completed records must also attest full valid-observation coverage, with no missing/nonfinite scored predictions; finite EPE alone is insufficient.
 
 ## Data and policy freeze
 

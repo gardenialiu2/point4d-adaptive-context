@@ -57,7 +57,7 @@ At the student's explicit request, three subagents implemented immutable tracker
 
 Tool: Cursor, Grok.
 
-Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/SCHEDULER_EXPERIMENT.md`, then updated the action to the three lengths 32, 48, and 64. No model was trained and no Point4D result was produced.
+Assistance provided: wrote the two-person plan for the learned scheduler experiment in `docs/experiment-log/SCHEDULER_EXPERIMENT.md`, then updated the action to the three lengths 32, 48, and 64. No model was trained and no Point4D result was produced.
 
 ## Latest scorer audit and approved shutdown
 
@@ -97,7 +97,7 @@ At the student's request for next steps, Codex generated and visually checked de
 
 ## Part A to Part B review handoff
 
-At the student's explicit request, Codex prepared and published `docs/VIV_HANDOFF.md` with links to the measured results, figures, raw/feature archives and validation/shutdown records. The handoff identifies the scoring-protocol, evidence-gate and next-objective decisions; separates completed development collection from remaining held-out policy execution; and gives a safe separate-worktree review path. Updated branch README/agent-handoff navigation. No collaborator message was sent, no GPU started, and no new experiment, tuning or report draft was produced.
+At the student's explicit request, Codex prepared and published `docs/experiment-log/VIV_HANDOFF.md` with links to the measured results, figures, raw/feature archives and validation/shutdown records. The handoff identifies the scoring-protocol, evidence-gate and next-objective decisions; separates completed development collection from remaining held-out policy execution; and gives a safe separate-worktree review path. Updated branch README/agent-handoff navigation. No collaborator message was sent, no GPU started, and no new experiment, tuning or report draft was produced.
 
 ## CPU review of completion and evaluation scope
 
@@ -111,7 +111,7 @@ At the student's request, Codex fetched Vivian's new evaluation branch into an i
 
 Tool: Cursor, Grok.
 
-Assistance provided: recorded the decision not to train an accuracy-only scheduler, wrote the two-person cost-aware split in `docs/SCHEDULER_NEXT.md`, and revised the Overleaf report from the two-clip 32/48/64 measurements. No new Point4D run was launched and no penalty weight was fit.
+Assistance provided: recorded the decision not to train an accuracy-only scheduler, wrote the two-person cost-aware split in `docs/experiment-log/SCHEDULER_NEXT.md`, and revised the Overleaf report from the two-clip 32/48/64 measurements. No new Point4D run was launched and no penalty weight was fit.
 
 ## November 21 importer repair and executable cost protocol
 
